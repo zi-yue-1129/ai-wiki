@@ -207,6 +207,30 @@ Both are constructed teaching examples, not recognizer measurements. Use Play/Pa
 
 [^whisper-timing]: Radford, A. et al. (2022). *Robust Speech Recognition via Large-Scale Weak Supervision*. https://arxiv.org/abs/2212.04356 — Sections 2.2–2.3 and Appendix A of the published version.
 
+### Timestamp constraints during decoding
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-timestamp-rules-still.svg" data-motion-src="../../../assets/concept-animations/whisper-timestamp-rules-motion.svg" data-still-src="../../../assets/concept-animations/whisper-timestamp-rules-still.svg" alt="Three successive decoder prefixes show the structural timestamp mask. After the 0.80-second opening and text A, 0.80 is masked but 1.00 and 1.20 are not. After closing at 1.00, ordinary text is masked but a new opening at 1.00 is not. After two consecutive timestamps, all timestamps are masked." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-timestamp-rules-still.svg)
+
+The reference implementation's `ApplyTimestampRules` logit filter imposes a structural mask before the group-probability rule.[^whisper-decoding-rules] In this constructed prefix, an opening timestamp of 0.80 s followed by text A cannot be closed at 0.80 s: any subsequent closing timestamp must be strictly greater than the previous opening. If 1.00 s is selected as the closing timestamp, ordinary text tokens are masked at the next step, but a new opening timestamp of 1.00 s (or later) is permitted. After these two consecutive timestamps, the next token cannot be a timestamp. The green check marks mean *not blocked by the illustrated structural rules*, not that a token is guaranteed to be selected or allowed by every other filter. EOT (end of transcript) is not masked by these structural rules; the group rule below can still suppress it. The initial timestamp constraint, other special tokens and the no-timestamps token are omitted.
+
+### Group probability can force a timestamp
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-timestamp-mass-still.svg" data-motion-src="../../../assets/concept-animations/whisper-timestamp-mass-motion.svg" data-still-src="../../../assets/concept-animations/whisper-timestamp-mass-still.svg" alt="After earlier masks, three timestamp candidates have probabilities 19, 17 and 14 percent, and two other tokens have 30 and 20 percent. The timestamp group sums to 50 percent, greater than the best individual other token at 30 percent. After masking non-timestamps, the remaining probabilities are 38, 34 and 28 percent." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-timestamp-mass-still.svg)
+
+The same filter computes the log-sum-exp over the remaining timestamp log-probabilities and compares it with the maximum log-probability over all non-timestamp tokens.[^whisper-decoding-rules] Equivalently, it forces a timestamp if the **sum** of timestamp probabilities is strictly greater than the **maximum individual** non-timestamp probability. Equality does not trigger this rule. In the five-candidate example, 0.19 + 0.17 + 0.14 = 0.50 > 0.30, even though the largest single timestamp probability is only 0.19. All non-timestamp logits are then masked; normalising the remaining timestamp masses gives 0.38, 0.34 and 0.28 (at unit temperature). Actual token selection depends on the decoding strategy and temperature. The accumulated bar updates only when each schematic contribution arrives; all bar lengths use a common scale. This is a decoding heuristic of the referenced implementation, not an extra training objective or measured confidence.
+
+Both animations use constructed examples, not model outputs. Use Play/Pause on MkDocs and focus the figure to scroll horizontally on narrow screens. The static fallback shows the completed calculation. Original CC BY-SA 4.0 artwork.
+
+[^whisper-decoding-rules]: OpenAI, *Whisper reference implementation*, `ApplyTimestampRules` in `whisper/decoding.py`. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py#L441 — Timestamp masks and the group-mass comparison at the pinned revision.
+
 ## Low-resource and code-switched speech
 
 Most languages and dialects lack large transcribed corpora. Code-switching (mixing languages within a sentence) and regional languages (e.g. Taiwanese Hokkien, Hakka and Indigenous languages in Taiwan) are active research areas; Whisper-style models often need fine-tuning and post-processing for them.
@@ -231,6 +255,8 @@ Deepfake voice scams, cloning without consent, voice actors' rights. Countermeas
 - Chan, W. et al. (2015). *Listen, Attend and Spell*. arXiv:1508.01211. https://arxiv.org/abs/1508.01211 — End-to-end attention model that transcribes speech directly into characters.
 - Baevski, A. et al. (2020). wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations. *NeurIPS 2020*. https://arxiv.org/abs/2006.11477 — Learns speech representations from unlabelled audio and then fine-tunes them with little labelled data, which matters for low-resource languages.
 - Radford, A. et al. (2022). *Robust Speech Recognition via Large-Scale Weak Supervision*. arXiv:2212.04356. https://arxiv.org/abs/2212.04356 — Whisper: trains on large amounts of weakly labelled multilingual audio for robust transcription and translation.
+
+- OpenAI. *Whisper reference implementation: ApplyTimestampRules*. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py#L441 — The pinned decoder implementation of timestamp masking and group-probability comparison.
 
 ## Further learning
 

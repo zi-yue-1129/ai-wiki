@@ -201,6 +201,30 @@ $
 
 [^whisper-timing]: Radford, A. et al. (2022). *Robust Speech Recognition via Large-Scale Weak Supervision*. https://arxiv.org/abs/2212.04356 — 正式出版版本第 2.2–2.3 節與附錄 A。
 
+### 解碼時的時間戳記限制
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-timestamp-rules-still.svg" data-motion-src="../../../assets/concept-animations/whisper-timestamp-rules-motion.svg" data-still-src="../../../assets/concept-animations/whisper-timestamp-rules-still.svg" alt="三個連續的解碼前綴展示結構性遮罩。0.80 秒的開始時間後接文字 A，0.80 被遮罩，1.00 與 1.20 未被遮罩；選擇 1.00 為結束時間後，一般文字被遮罩，但可再次選擇 1.00 為開始時間；連續兩個時間戳記後，所有時間戳記被遮罩。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-timestamp-rules-still.svg)
+
+參考實作中的 `ApplyTimestampRules` 在群組機率規則之前對 logits 套用結構性遮罩。[^whisper-decoding-rules] 人工算例中，0.80 秒的開始時間後接文字 A，結束時間不能為 0.80 秒，必須嚴格大於前一個開始時間。若選擇 1.00 秒為結束時間，下一步會遮罩一般文字 token，但允許選擇 1.00 秒（或更晚）作為新字幕的開始時間。當兩個時間戳記連續出現，下一個 token 不能是時間戳記。綠色勾號表示**未被圖中的結構性規則遮罩**，不代表一定會被選中，也不代表通過其他所有篩選條件。EOT（轉錄結束）不會被這些結構性規則遮罩，但仍可能被下方群組規則遮罩。圖中省略初始時間戳記限制、其他特殊 token 及 no-timestamps token。
+
+### 群組機率可強制輸出時間戳記
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-timestamp-mass-still.svg" data-motion-src="../../../assets/concept-animations/whisper-timestamp-mass-motion.svg" data-still-src="../../../assets/concept-animations/whisper-timestamp-mass-still.svg" alt="先前遮罩完成後，三個時間戳記候選的機率為 19%、17%、14%，另兩個 token 為 30%、20%。時間戳記群組合計 50%，大於最佳單一非時間戳記的 30%。遮罩非時間戳記後，重新正規化得到 38%、34%、28%。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-timestamp-mass-still.svg)
+
+同一篩選器會對剩餘時間戳記的對數機率計算 log-sum-exp，並與所有非時間戳記 token 的最大對數機率比較。[^whisper-decoding-rules] 等價地，當時間戳記機率**總和**嚴格大於單一非時間戳記的**最大機率**時，強制輸出時間戳記；兩者相等不觸發此規則。五個候選的人工算例中，0.19 + 0.17 + 0.14 = 0.50 > 0.30，儘管最大的單一時間戳記機率只有 0.19。此時將所有非時間戳記 logits 遮罩，將剩餘機率正規化（溫度為 1）得到 0.38、0.34、0.28。實際選取 token 仍取決於解碼策略與溫度。動畫的累積長條僅在每筆示意貢獻抵達後更新，所有長條使用相同尺度。此為參考實作的解碼啟發式規則，並非額外訓練目標或模型實測信心值。
+
+兩圖均為人工教學算例，非模型實測輸出。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成運算。原創圖示採 CC BY-SA 4.0 授權。
+
+[^whisper-decoding-rules]: OpenAI，*Whisper 參考實作*，`whisper/decoding.py` 中的 `ApplyTimestampRules`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py#L441 — 固定版本的時間戳記遮罩與群組機率比較。
+
 ## 台灣與華語語音
 
 - 台語、客語、原住民族語辨識與合成：教育部、中研院、台大等計畫，以及「台灣媠聲」、意傳科技等
