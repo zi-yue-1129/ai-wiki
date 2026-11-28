@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'whisper-mel-projection': 'theory/models/speech/index',
+    'whisper-log-mel-floor': 'theory/models/speech/index',
     'whisper-temperature-fallback': 'theory/models/speech/index',
     'whisper-silence-gate': 'theory/models/speech/index',
     'whisper-timestamp-rules': 'theory/models/speech/index',
@@ -513,7 +515,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'whisper-temperature-fallback': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'whisper-mel-projection': '0 0 640 360',
+ 'whisper-log-mel-floor': '0 0 640 360',
+ 'whisper-temperature-fallback': '0 0 640 360',
  'whisper-silence-gate': '0 0 640 360',
  'whisper-timestamp-rules': '0 0 640 360',
  'whisper-timestamp-mass': '0 0 640 360',
@@ -1415,7 +1419,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"ctc-collapse-scan", "ctc-path-mass", "ctc-forward-lattice", "ctc-repeat-skip", "ctc-alignment-posterior", "ctc-prefix-repeat", "wav2vec-mask-target", "wav2vec-product-quantization", "wav2vec-contrastive-normalization", "wav2vec-diversity-mean", "wav2vec-window-hop", "wav2vec-mask-overlap", "whisper-timestamp-interleave", "whisper-window-seek", "whisper-timestamp-rules", "whisper-timestamp-mass", "whisper-temperature-fallback", "whisper-silence-gate"}:
+            if stem in {"ctc-collapse-scan", "ctc-path-mass", "ctc-forward-lattice", "ctc-repeat-skip", "ctc-alignment-posterior", "ctc-prefix-repeat", "wav2vec-mask-target", "wav2vec-product-quantization", "wav2vec-contrastive-normalization", "wav2vec-diversity-mean", "wav2vec-window-hop", "wav2vec-mask-overlap", "whisper-timestamp-interleave", "whisper-window-seek", "whisper-timestamp-rules", "whisper-timestamp-mass", "whisper-temperature-fallback", "whisper-silence-gate", "whisper-mel-projection", "whisper-log-mel-floor"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 images = [img for img in MotionImages(text).images if stem in (img.get("src") or "")]
                 if not images or any(not (img.get("alt") or "").strip() for img in images):

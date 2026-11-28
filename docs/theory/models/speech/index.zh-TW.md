@@ -249,6 +249,30 @@ $
 
 [^whisper-fallback]: OpenAI，*Whisper 參考實作*，固定版本的 `transcribe.py`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/transcribe.py — 預設門檻、溫度回退與略過音訊區段。
 
+### 梅爾濾波器組：加權功率聚合
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-mel-projection-still.svg" data-motion-src="../../../assets/concept-animations/whisper-mel-projection-motion.svg" data-still-src="../../../assets/concept-animations/whisper-mel-projection-still.svg" alt="三個功率頻率格的數值為 4、2、6，輸入兩個示意梅爾濾波器；中間頻率格在兩組的權重皆為 0.5，最後累積值為 5 與 7。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-mel-projection-still.svg)
+
+固定版本的 Whisper 音訊前端先計算 Hann 視窗的短時傅立葉轉換（16 kHz 下視窗 400 個取樣點、步幅 160 個取樣點），取得振幅平方，再透過梅爾濾波器組投影頻率格，最後才取對數。[^whisper-frontend] 人工算例的功率為 $(4,2,6)$，兩個濾波器的權重列為 $(1,0.5,0)$ 與 $(0,0.5,1)$，得到梅爾能量 5 與 7。中間頻率格對兩個頻帶各貢獻 1；重疊濾波器不必將能量切成互斥的頻率格。移動圓點代表加權貢獻，抵達後更新累積值；此順序是教學示意，不代表矩陣乘法必須依序執行。這些權重並非 Whisper 實際濾波器係數。
+
+### 對數梅爾頻譜：相對動態範圍下限
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-log-mel-floor-still.svg" data-motion-src="../../../assets/concept-animations/whisper-log-mel-floor-motion.svg" data-still-src="../../../assets/concept-animations/whisper-log-mel-floor-still.svg" alt="三個對數梅爾能量為 0、負 5、負 10，最大值為 0；下限負 8 僅將最弱項目提高至負 8。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-log-mel-floor-still.svg)
+
+參考實作先將梅爾能量限制於至少 $10^{-10}$，計算 $z=\log_{10}(\max(E,10^{-10}))$，再以整個張量的最大值減 8 作為 $z$ 的下限（相對功率範圍 80 dB），最後進行 $(z_{\mathrm{clipped}}+4)/4$ 縮放。[^whisper-frontend] 人工能量算例 $(1,10^{-5},10^{-10})$ 的最大值為 1，取對數後為 $(0,-5,-10)$，限制下限後為 $(0,-5,-8)$，最終縮放值為 $(1,-0.25,-1)$。圖中只有第三項改變；移動標記代表數值截限，而非真實訊號逐漸變化。此相對下限不同於最初的絕對能量下限，也不是每個頻率格各自計算。
+
+兩圖皆為人工教學算例，並非模型實測特徵。MkDocs 網站可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態回退圖呈現完整運算。原創圖示，CC BY-SA 4.0。
+
+[^whisper-frontend]: OpenAI. *Whisper 參考實作*，固定版本的 `whisper/audio.py`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/audio.py — 短時傅立葉轉換、梅爾濾波器組投影、對數、動態範圍下限及縮放。
+
 ## 台灣與華語語音
 
 - 台語、客語、原住民族語辨識與合成：教育部、中研院、台大等計畫，以及「台灣媠聲」、意傳科技等

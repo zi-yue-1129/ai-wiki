@@ -255,6 +255,30 @@ Both are artificial numerical examples, not measured recognizer outputs. The tra
 
 [^whisper-fallback]: OpenAI. *Whisper reference implementation*, `transcribe.py`, pinned revision. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/transcribe.py — Default thresholds, temperature fallback and segment skipping.
 
+### Mel filterbank: weighted power aggregation
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-mel-projection-still.svg" data-motion-src="../../../assets/concept-animations/whisper-mel-projection-motion.svg" data-still-src="../../../assets/concept-animations/whisper-mel-projection-still.svg" alt="Three power bins 4, 2 and 6 feed two illustrative Mel filters. The shared middle bin has weight 0.5 in both. The two accumulators reach 5 and 7." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-mel-projection-still.svg)
+
+The pinned Whisper audio frontend computes a Hann-windowed STFT (400 samples, 160-sample hop at 16 kHz), takes squared magnitudes, and projects frequency bins through a Mel filterbank before taking logarithms.[^whisper-frontend] In a small constructed example, power bins $(4,2,6)$ are multiplied by rows $(1,0.5,0)$ and $(0,0.5,1)$, giving Mel energies 5 and 7. The middle frequency contributes 1 to each band; overlapping filters need not partition energy into disjoint bins. Moving dots represent weighted contributions, and the output updates after each arrival. The order is illustrative, not serial execution of the matrix multiplication. These weights are not Whisper's actual Mel filter coefficients.
+
+### Log-Mel: relative dynamic-range floor
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-log-mel-floor-still.svg" data-motion-src="../../../assets/concept-animations/whisper-log-mel-floor-motion.svg" data-still-src="../../../assets/concept-animations/whisper-log-mel-floor-still.svg" alt="Log10 Mel energies 0, minus 5 and minus 10 share a maximum of 0. The floor at minus 8 moves only the weakest entry to minus 8." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-log-mel-floor-still.svg)
+
+The reference frontend first clamps Mel energies to at least $10^{-10}$ and computes $z=\log_{10}(\max(E,10^{-10}))$. It then clips $z$ from below at $\max(z)-8$ (a relative 80 dB power range), taking the maximum over the tensor in the referenced implementation, before applying $(z_{\mathrm{clipped}}+4)/4$.[^whisper-frontend] For illustrative energies $(1,10^{-5},10^{-10})$ with maximum 1, the log values $(0,-5,-10)$ become $(0,-5,-8)$ and the final scaled values are $(1,-0.25,-1)$. Only the third entry changes in the diagram. The animated marker shows clipping, not a gradual physical change in the signal. The relative floor is not the initial absolute energy clamp and is not independent per frequency bin.
+
+Both are constructed examples, not measured model features. Use Play/Pause on MkDocs and focus the diagram to scroll horizontally on narrow screens. Static fallbacks show completed computations. Original CC BY-SA 4.0 artwork.
+
+[^whisper-frontend]: OpenAI. *Whisper reference implementation*, `whisper/audio.py`, pinned revision. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/audio.py — STFT, Mel filterbank projection, logarithm, dynamic-range floor and scaling.
+
 ## Low-resource and code-switched speech
 
 Most languages and dialects lack large transcribed corpora. Code-switching (mixing languages within a sentence) and regional languages (e.g. Taiwanese Hokkien, Hakka and Indigenous languages in Taiwan) are active research areas; Whisper-style models often need fine-tuning and post-processing for them.

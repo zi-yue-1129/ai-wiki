@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "whisper-mel-projection": {
+      "origins": [
+        {
+          "origin_blob": "0034b725fb5ebe12507a81a60fe0ea171cf1b5e2",
+          "origin_commit": "8a62e2e263b1c503d0df9589175e1cce92483dff",
+          "path": "docs/assets/concept-animations/whisper-mel-projection-motion.svg"
+        },
+        {
+          "origin_blob": "4799177818f1966adf4427c6bad774a5dbda5683",
+          "origin_commit": "8a62e2e263b1c503d0df9589175e1cce92483dff",
+          "path": "docs/assets/concept-animations/whisper-mel-projection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "whisper-log-mel-floor": {
+      "origins": [
+        {
+          "origin_blob": "ab4200487345bb4e67dd3e8df9c2047e742598dc",
+          "origin_commit": "8a62e2e263b1c503d0df9589175e1cce92483dff",
+          "path": "docs/assets/concept-animations/whisper-log-mel-floor-motion.svg"
+        },
+        {
+          "origin_blob": "066901e4d53c0b6d0e5c350c531bca41c15e8161",
+          "origin_commit": "8a62e2e263b1c503d0df9589175e1cce92483dff",
+          "path": "docs/assets/concept-animations/whisper-log-mel-floor-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "whisper-temperature-fallback": {
       "origins": [
         {
