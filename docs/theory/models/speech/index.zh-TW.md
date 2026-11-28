@@ -225,6 +225,30 @@ $
 
 [^whisper-decoding-rules]: OpenAI，*Whisper 參考實作*，`whisper/decoding.py` 中的 `ApplyTimestampRules`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py#L441 — 固定版本的時間戳記遮罩與群組機率比較。
 
+### 溫度回退：對同一音訊視窗重新解碼
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-temperature-fallback-still.svg" data-motion-src="../../../assets/concept-animations/whisper-temperature-fallback-motion.svg" data-still-src="../../../assets/concept-animations/whisper-temperature-fallback-still.svg" alt="溫度 0、0.2、0.4 的三次解碼，壓縮比分別為 3.0、1.8、1.5，平均對數機率為 −0.5、−1.2、−0.6；前兩次觸發重試，第三次停止回退。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-temperature-fallback-still.svg)
+
+參考轉錄實作在 gzip 壓縮比超過 2.4（偵測重複文字的啟發式指標），或平均 token 對數機率低於 −1.0 時，使用下一個設定的溫度對**同一個**音訊視窗重新解碼。上述為預設門檻。溫度為零時停用 best-of 取樣；溫度為正時移除 beam size 與 patience 選項。人工算例的無語音機率固定為 0.10，低於門檻。第一次嘗試（壓縮比 3.0、平均對數機率 −0.5）未通過壓縮比檢查；第二次（1.8、−1.2）未通過對數機率檢查；第三次（1.5、−0.6）停止重試。若所有設定的溫度皆未通過檢查，仍回傳最後一次結果，而非保證正確。移動訊號呈現各次解碼結果的評估過程，不代表推論速度，也不是修改已解碼的 token 序列。[^whisper-fallback]
+
+### 無語音判斷：高信心覆寫
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-silence-gate-still.svg" data-motion-src="../../../assets/concept-animations/whisper-silence-gate-motion.svg" data-still-src="../../../assets/concept-animations/whisper-silence-gate-still.svg" alt="無語音機率固定為 0.8，標記依序經過平均對數機率 −1.6、−1.0、−0.4；前兩者屬於略過區域，最後一者保留。垂直實線屬於略過區域，水平虛線屬於保留區域。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-silence-gate-still.svg)
+
+回退迴圈與後續略過音訊區段的判斷是兩個不同步驟。兩個預設門檻均啟用時，若無語音機率 $p_{ns}>0.6$ 且平均對數機率 $\ell<-1.0$，即使壓縮比觸發重試，仍會取消重試。回退結束後，若 $p_{ns}>0.6$ 則略過視窗，除非 $\ell>-1.0$ 的高信心條件覆寫判斷。因此後續略過條件為 $p_{ns}>0.6$ 且 $\ell\leq-1.0$。垂直實線屬於略過區域，但 $p_{ns}=0.6$ 的水平虛線不包含在其中。當 $p_{ns}=0.8$ 時，標記由 −1.6（略過）移至 −1.0（仍略過，但不符合取消重試的嚴格低對數機率條件），再移至 −0.4（保留）。略過時，音訊定位向前移動當前區段的長度。此為啟發式規則，並非獨立訓練的語音活動偵測器或經校準的靜音保證。門檻可以停用，圖示假設兩者均已啟用。[^whisper-fallback]
+
+兩圖皆為人工數值算例，非模型實測輸出；第二張圖的軌跡掃描假設的分數，而非實際語音的連續觀測。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的比較。原創圖示採 CC BY-SA 4.0 授權。
+
+[^whisper-fallback]: OpenAI，*Whisper 參考實作*，固定版本的 `transcribe.py`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/transcribe.py — 預設門檻、溫度回退與略過音訊區段。
+
 ## 台灣與華語語音
 
 - 台語、客語、原住民族語辨識與合成：教育部、中研院、台大等計畫，以及「台灣媠聲」、意傳科技等

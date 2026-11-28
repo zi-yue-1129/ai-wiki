@@ -231,6 +231,30 @@ Both animations use constructed examples, not model outputs. Use Play/Pause on M
 
 [^whisper-decoding-rules]: OpenAI, *Whisper reference implementation*, `ApplyTimestampRules` in `whisper/decoding.py`. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py#L441 — Timestamp masks and the group-mass comparison at the pinned revision.
 
+### Temperature fallback: retry the same window
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-temperature-fallback-still.svg" data-motion-src="../../../assets/concept-animations/whisper-temperature-fallback-motion.svg" data-still-src="../../../assets/concept-animations/whisper-temperature-fallback-still.svg" alt="Three decoding attempts at temperatures 0, 0.2 and 0.4: compression ratios 3.0, 1.8, 1.5 and average log probabilities −0.5, −1.2, −0.6. The first two trigger retries and the third stops the fallback loop." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-temperature-fallback-still.svg)
+
+The reference transcriber retries the **same** audio window with the next configured temperature if the gzip compression ratio exceeds 2.4 (a repetition heuristic) or the average token log probability is below −1.0, using the default thresholds. At temperature zero, best-of sampling is disabled; at positive temperatures, beam size and patience are removed from the decoding options. In this constructed example, no-speech probability remains 0.10, below its threshold. The first attempt (ratio 3.0, log probability −0.5) fails the compression test; the second (1.8, −1.2) fails the log-probability test; the third (1.5, −0.6) stops retrying. If all configured temperatures fail, the last result is returned, not guaranteed correct. The moving signal represents the evaluation of each attempted result, not inference speed or a modification of an already decoded token sequence.[^whisper-fallback]
+
+### No-speech gating: a confidence override
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-silence-gate-still.svg" data-motion-src="../../../assets/concept-animations/whisper-silence-gate-motion.svg" data-still-src="../../../assets/concept-animations/whisper-silence-gate-still.svg" alt="With no-speech probability fixed at 0.8, a marker traverses average log probabilities −1.6, −1.0 and −0.4. The first two lie in the skip region and the last is kept. The solid vertical boundary belongs to skip; the dashed horizontal boundary belongs to keep." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-silence-gate-still.svg)
+
+The fallback loop and the subsequent segment-skip decision are distinct. With both default thresholds enabled, high no-speech probability ($p_{ns}>0.6$) together with average log probability $\ell<-1.0$ cancels the retry, even if compression triggered it. After fallback, the transcriber skips a window when $p_{ns}>0.6$ unless $\ell>-1.0$ overrides that decision. Thus the post-fallback skip condition is $p_{ns}>0.6$ and $\ell\leq-1.0$. The solid vertical boundary is included in the skip region, but the dashed horizontal boundary at $p_{ns}=0.6$ is excluded. At fixed $p_{ns}=0.8$, the marker passes from −1.6 (skip), through −1.0 (still skip, but no strict low-log-probability retry veto), to −0.4 (keep). Skipping advances the audio seek by the current segment size. This is a heuristic, not a separate trained voice-activity detector or calibrated guarantee of silence. The thresholds can be disabled; the plotted decision regions assume both are enabled.[^whisper-fallback]
+
+Both are artificial numerical examples, not measured recognizer outputs. The trajectory in the second figure sweeps hypothetical scores, not successive observations of real speech. Use Play/Pause on MkDocs; focus the diagram for horizontal scrolling on narrow screens. Static fallbacks show the completed comparison. Original CC BY-SA 4.0 artwork.
+
+[^whisper-fallback]: OpenAI. *Whisper reference implementation*, `transcribe.py`, pinned revision. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/transcribe.py — Default thresholds, temperature fallback and segment skipping.
+
 ## Low-resource and code-switched speech
 
 Most languages and dialects lack large transcribed corpora. Code-switching (mixing languages within a sentence) and regional languages (e.g. Taiwanese Hokkien, Hakka and Indigenous languages in Taiwan) are active research areas; Whisper-style models often need fine-tuning and post-processing for them.
@@ -257,6 +281,8 @@ Deepfake voice scams, cloning without consent, voice actors' rights. Countermeas
 - Radford, A. et al. (2022). *Robust Speech Recognition via Large-Scale Weak Supervision*. arXiv:2212.04356. https://arxiv.org/abs/2212.04356 — Whisper: trains on large amounts of weakly labelled multilingual audio for robust transcription and translation.
 
 - OpenAI. *Whisper reference implementation: ApplyTimestampRules*. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py#L441 — The pinned decoder implementation of timestamp masking and group-probability comparison.
+
+- OpenAI. *Whisper reference implementation: transcribe*. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/transcribe.py — Pinned temperature fallback and no-speech decision logic.
 
 ## Further learning
 

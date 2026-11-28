@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "whisper-temperature-fallback": {
+      "origins": [
+        {
+          "origin_blob": "48d063f64d9526ab8101d3681aab4f40ad751572",
+          "origin_commit": "b219e7826a77114f17cb7b9660ac73f1a2a959be",
+          "path": "docs/assets/concept-animations/whisper-temperature-fallback-motion.svg"
+        },
+        {
+          "origin_blob": "4e1c48a69778c43c300e606371293e591e7eb2e8",
+          "origin_commit": "b219e7826a77114f17cb7b9660ac73f1a2a959be",
+          "path": "docs/assets/concept-animations/whisper-temperature-fallback-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "whisper-silence-gate": {
+      "origins": [
+        {
+          "origin_blob": "8871372242bfa431fcc097767211cc66fe30aa08",
+          "origin_commit": "b219e7826a77114f17cb7b9660ac73f1a2a959be",
+          "path": "docs/assets/concept-animations/whisper-silence-gate-motion.svg"
+        },
+        {
+          "origin_blob": "e554056546bc137448b906f8d8dfdbe89a3a3ce8",
+          "origin_commit": "b219e7826a77114f17cb7b9660ac73f1a2a959be",
+          "path": "docs/assets/concept-animations/whisper-silence-gate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "whisper-timestamp-rules": {
       "origins": [
         {
