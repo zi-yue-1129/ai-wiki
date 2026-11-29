@@ -600,6 +600,32 @@ For artificial bounds $[8,11]$ represented with four bits, the first shared bit 
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed examples.
 
+### Arithmetic coding: refill the integer range
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-range-refill-still.svg" data-motion-src="../../../assets/concept-animations/codec-range-refill-motion.svg" data-still-src="../../../assets/concept-animations/codec-range-refill-still.svg" alt="The inclusive interval expands from 2–4 to 4–9 and 8–19, doubling its width from 3 to 6 to 12. Reading bits 1 and 0 updates the decoder value from 3 to 7 to 14." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-range-refill-still.svg)
+
+The [EnCodec reference arithmetic coder](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/ac.py) enlarges the inclusive integer interval before coding or decoding the next symbol while its width $H-L+1$ is below $M=2^b$. Each iteration maps $L\gets 2L$ and $H\gets 2H+1$; the decoder also reads a bit $a$ and updates its current code value $c\gets 2c+a$. The width doubles exactly, and $L\le c\le H$ remains true if it held before the update. This is a refill of precision, not a new symbol decision.
+
+The toy threshold is $M=8$ (not the reference default). Starting with $[2,4]$ and $c=3$, the decoder consumes 1 to obtain $[4,9]$ and $c=7$, then 0 to obtain $[8,19]$ and $c=14$. The widths are 3, 6 and 12; the loop stops at 12, which need not equal $M$. Each bar uses a common integer axis with one cell per possible integer; the orange dot is the current decoder value. Bar growth is visual interpolation between discrete updates, not a physical transfer or a measured bitrate.
+
+### Arithmetic decoding: binary search over symbol intervals
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-decoder-search-still.svg" data-motion-src="../../../assets/concept-animations/codec-decoder-search-motion.svg" data-still-src="../../../assets/concept-animations/codec-decoder-search-still.svg" alt="The current code value 10 lies above B's upper bound 7; binary search moves right to C, whose inclusive interval is 8–11, then returns C." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-decoder-search-still.svg)
+
+After refilling, the reference decoder searches for the symbol whose integer subinterval contains the current code value. Encoder and decoder must use the same quantized CDF. For current width $D=H-L+1$ and cumulative boundaries $F_{i-1},F_i$ (with $F_{-1}=0$), the reference code uses inclusive bounds $L+\lceil F_{i-1}D/M\rceil$ and $L+\lfloor(F_i-1)D/M\rfloor$. It compares the current value with both bounds to choose the next search half or return the symbol.
+
+For a separate synthetic example with $[L,H]=[0,15]$, $M=D=16$, CDF (4,8,12,16) and $c=10$, the first midpoint is B, whose interval is [4,7]. Since 10 exceeds 7, search moves right to C, interval [8,11], and returns C. The blue outline records the first candidate; the moving green rail traces the next probe. The selected interval becomes the new bounds before common-prefix removal. This is a simplified equal-width example, not a probability argmax or an actual model output. The two examples are independent and do not form one complete compressed stream.
+
+Both figures are original CC BY-SA 4.0 teaching visuals. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculations.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

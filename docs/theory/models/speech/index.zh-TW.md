@@ -594,6 +594,32 @@ SoundStream 使用首批訓練樣本的分群結果初始化量化器碼本。[^
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
 
+### 算術編碼：補充整數區間精度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-range-refill-still.svg" data-motion-src="../../../assets/concept-animations/codec-range-refill-motion.svg" data-still-src="../../../assets/concept-animations/codec-range-refill-still.svg" alt="含端點區間從 2–4 擴張至 4–9、8–19，寬度由 3 加倍至 6、12；讀入位元 1、0 後，解碼器的目前值由 3 變為 7、14。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-range-refill-still.svg)
+
+[EnCodec 參考算術編碼器](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/ac.py)在處理下一個符號前，若含端點的區間寬度 $H-L+1$ 小於 $M=2^b$，便持續擴張區間。每次更新 $L\gets 2L$、$H\gets 2H+1$；解碼器也讀取位元 $a$，更新目前編碼值 $c\gets 2c+a$。區間寬度恰好加倍，原本成立的 $L\le c\le H$ 仍成立。此為補充有限精度表示的操作，不是新的符號判定。
+
+人工算例的門檻為 $M=8$，並非參考實作的預設值。起始區間為 $[2,4]$、$c=3$，讀入 1 後得到 $[4,9]$、$c=7$，再讀入 0 得到 $[8,19]$、$c=14$。寬度依序為 3、6、12，在 12 時停止，不必恰等於 $M$。各色條共用整數座標軸，每格代表一個可能的整數；橘色圓點為解碼器目前值。色條擴張為離散更新間的視覺插值，並非實際傳輸或實測位元率。
+
+### 算術解碼：二分搜尋符號區間
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-decoder-search-still.svg" data-motion-src="../../../assets/concept-animations/codec-decoder-search-motion.svg" data-still-src="../../../assets/concept-animations/codec-decoder-search-still.svg" alt="目前編碼值 10 大於 B 的上界 7，二分搜尋向右移至 C；10 落在 C 的含端點區間 8–11，最後回傳 C。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-decoder-search-still.svg)
+
+補充區間精度後，參考解碼器搜尋包含目前編碼值的符號子區間。編碼端與解碼端必須使用相同的量化 CDF。令目前寬度為 $D=H-L+1$，累積邊界為 $F_{i-1},F_i$（其中 $F_{-1}=0$），參考實作使用含端點的上下界 $L+\lceil F_{i-1}D/M\rceil$ 與 $L+\lfloor(F_i-1)D/M\rfloor$。解碼器比較目前值與兩界，據此搜尋下一半區間或回傳符號。
+
+另一個獨立人工算例使用 $[L,H]=[0,15]$、$M=D=16$、CDF (4,8,12,16) 與 $c=10$。第一個中點為 B，其區間為 [4,7]；由於 10 大於 7，搜尋向右移至區間為 [8,11] 的 C，並回傳 C。藍色外框記錄第一個候選，移動的綠色軌道呈現下一次探查。選定的子區間會成為新的上下界，之後才移除共同前綴。本例為等寬簡化算例，不是機率 Argmax 或模型實測輸出；兩個算例彼此獨立，不構成同一個完整的壓縮位元串。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 

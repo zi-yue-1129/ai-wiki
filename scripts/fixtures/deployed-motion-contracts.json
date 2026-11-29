@@ -10368,6 +10368,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "codec-range-refill": {
+      "origins": [
+        {
+          "origin_blob": "7393e6e86226e6c1f1881e1d12341f8a1d7d36ab",
+          "origin_commit": "6f5e5c9d43ffd28ec04aff2ea958a38ee13b1f5b",
+          "path": "docs/assets/concept-animations/codec-range-refill-motion.svg"
+        },
+        {
+          "origin_blob": "dd5f90a3dabf0e0a6b303a172564131163602f20",
+          "origin_commit": "6f5e5c9d43ffd28ec04aff2ea958a38ee13b1f5b",
+          "path": "docs/assets/concept-animations/codec-range-refill-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-decoder-search": {
+      "origins": [
+        {
+          "origin_blob": "ab3c4e68b85263aaa446f692cba3c96cc88f2985",
+          "origin_commit": "6f5e5c9d43ffd28ec04aff2ea958a38ee13b1f5b",
+          "path": "docs/assets/concept-animations/codec-decoder-search-motion.svg"
+        },
+        {
+          "origin_blob": "8ab22a70e2130994ca1c3c78a21c1393c6c6886b",
+          "origin_commit": "6f5e5c9d43ffd28ec04aff2ea958a38ee13b1f5b",
+          "path": "docs/assets/concept-animations/codec-decoder-search-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
