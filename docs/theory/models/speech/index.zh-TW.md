@@ -273,6 +273,31 @@ $
 
 [^whisper-frontend]: OpenAI. *Whisper 參考實作*，固定版本的 `whisper/audio.py`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/audio.py — 短時傅立葉轉換、梅爾濾波器組投影、對數、動態範圍下限及縮放。
 
+### 置中 STFT：為何移除最後一個時間影格
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-stft-centered-frames-still.svg" data-motion-src="../../../assets/concept-animations/whisper-stft-centered-frames-motion.svg" data-still-src="../../../assets/concept-animations/whisper-stft-centered-frames-still.svg" alt="八個輸入取樣點在兩端各反射填補兩個取樣點；長度四的視窗每次移動兩點，形成中心索引為 0、2、4、6、8 的五個影格，最後一個影格被移除。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-stft-centered-frames-still.svg)
+
+參考前端使用 PyTorch 預設的置中 STFT 與反射填補，並在計算功率前取出 `stft[..., :-1]`。[^whisper-frontend][^whisper-stft] 對獨立的 30 秒音訊（16 kHz、480,000 個取樣點），400 點 FFT 與 160 點步幅會先產生 201 個單邊頻率格及 3,001 個時間影格；移除最後一個**時間**影格後保留 3,000 個。人工算例使用八個取樣點（索引 0–7）、FFT 長度 4、步幅 2，左側反射來源索引為 2、1，右側為 6、5。移動長條顯示各次涵蓋的四個連續填補後取樣位置，中心為 0、2、4、6、8。第五個影格 F4 先形成再被劃除，保留 F0–F3。格內數字為來源索引而非振幅；長條移動中的插值位置並非額外的 STFT 影格。此圖呈現分幀幾何，不是 Hann 權重或傅立葉係數，人工算例的參數比例亦不同於實際模型。
+
+### 編碼器時間步幅：兩層卷積
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-encoder-temporal-stride-still.svg" data-motion-src="../../../assets/concept-animations/whisper-encoder-temporal-stride-motion.svg" data-still-src="../../../assets/concept-animations/whisper-encoder-temporal-stride-still.svg" alt="六個梅爾影格通過兩層核大小為三、步幅分別為一與二的卷積。移動圓點呈現經中間影格傳至三個輸出位置的有效連線；中間輸出的幾何輸入支撐範圍涵蓋五個影格。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-encoder-temporal-stride-still.svg)
+
+參考音訊編碼器的兩層時間卷積皆使用核大小 3 與零填補 1，第一層步幅為 1、第二層為 2，各層之後使用 GELU。[^whisper-encoder] 若輸入為 3,000 個梅爾影格，兩層輸出長度分別為 3,000 與 1,500，名義上的位置間距由 10 ms 變為 20 ms。六影格人工算例的長度依序為 6、6、3。輸出 $z_j$ 使用有效中間位置 $h_{2j-1},h_{2j},h_{2j+1}$，超界位置使用零填補；每個有效中間位置又接收包含自身在內的三個鄰近輸入位置。因此內部輸出 $z_1$ 的幾何輸入支撐範圍包含 $m_0$ 至 $m_4$ 共五個影格，算例中首尾輸出的有效範圍因填補而較小。藍色圓點呈現輸入至中間層的相依關係，再由綠色圓點呈現中間層至輸出的相依關係；省略零填補的連線。此圖不代表實際學得的權重、序列執行順序、後續 Transformer 的感受野或串流延遲。
+
+兩圖皆為人工教學算例，並非模型實測特徵。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態回退呈現完成的影格數或內部卷積的支撐範圍。原創圖示，CC BY-SA 4.0。
+
+[^whisper-stft]: PyTorch. *torch.stft*. https://docs.pytorch.org/docs/stable/generated/torch.stft.html — 置中、反射填補、單邊輸出與影格數公式。
+[^whisper-encoder]: OpenAI. *Whisper 參考實作*，固定版本 `whisper/model.py` 的 `AudioEncoder`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py — 卷積核大小、步幅與填補。
+
 ## 台灣與華語語音
 
 - 台語、客語、原住民族語辨識與合成：教育部、中研院、台大等計畫，以及「台灣媠聲」、意傳科技等

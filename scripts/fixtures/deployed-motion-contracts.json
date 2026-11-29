@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "whisper-stft-centered-frames": {
+      "origins": [
+        {
+          "origin_blob": "ef73672f70c49b7ed61ff3651c35480a4b402ef7",
+          "origin_commit": "9494083fd4093d7a4165e970dc9e0535eb82dd90",
+          "path": "docs/assets/concept-animations/whisper-stft-centered-frames-motion.svg"
+        },
+        {
+          "origin_blob": "84bb037c7ba06da8d841bfd93208ddd8c437b891",
+          "origin_commit": "9494083fd4093d7a4165e970dc9e0535eb82dd90",
+          "path": "docs/assets/concept-animations/whisper-stft-centered-frames-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "whisper-encoder-temporal-stride": {
+      "origins": [
+        {
+          "origin_blob": "dfe7b498fabdc135ebfcf9e3688076edd6365b80",
+          "origin_commit": "9494083fd4093d7a4165e970dc9e0535eb82dd90",
+          "path": "docs/assets/concept-animations/whisper-encoder-temporal-stride-motion.svg"
+        },
+        {
+          "origin_blob": "5793fe20023822d35885c3d61e9fe0eae8d35af2",
+          "origin_commit": "9494083fd4093d7a4165e970dc9e0535eb82dd90",
+          "path": "docs/assets/concept-animations/whisper-encoder-temporal-stride-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "whisper-mel-projection": {
       "origins": [
         {

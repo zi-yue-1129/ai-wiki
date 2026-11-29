@@ -279,6 +279,31 @@ Both are constructed examples, not measured model features. Use Play/Pause on Mk
 
 [^whisper-frontend]: OpenAI. *Whisper reference implementation*, `whisper/audio.py`, pinned revision. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/audio.py — STFT, Mel filterbank projection, logarithm, dynamic-range floor and scaling.
 
+### Centered STFT: why one time frame is removed
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-stft-centered-frames-still.svg" data-motion-src="../../../assets/concept-animations/whisper-stft-centered-frames-motion.svg" data-still-src="../../../assets/concept-animations/whisper-stft-centered-frames-still.svg" alt="Eight input samples with two reflected samples at each edge. A four-sample window advances two samples at a time, forming five frames centered at indices 0, 2, 4, 6 and 8. The last frame is removed." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-stft-centered-frames-still.svg)
+
+The reference frontend uses PyTorch's centered STFT with default reflection padding, followed by `stft[..., :-1]` before computing power.[^whisper-frontend][^whisper-stft] For an isolated 30-second input of 480,000 samples at 16 kHz, a 400-sample FFT and 160-sample hop produce 201 one-sided frequency bins and 3,001 time frames before slicing; removing the last **time** frame gives 3,000. In the illustrative example, eight samples are indexed 0–7, FFT length is 4, and hop is 2. The reflected source indices are 2, 1 on the left and 6, 5 on the right. The moving bar shows four consecutive padded sample positions at each of five centers (0, 2, 4, 6, 8). The fifth frame F4 is formed before it is crossed out; F0–F3 remain. The source indices in the cells are not amplitudes. Intermediate bar positions are visual interpolation, not additional STFT frames. The diagram shows framing rather than Hann weights or Fourier coefficients; the toy ratio is not the model's parameter ratio.
+
+### Encoder temporal stride: two convolutions
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-encoder-temporal-stride-still.svg" data-motion-src="../../../assets/concept-animations/whisper-encoder-temporal-stride-motion.svg" data-still-src="../../../assets/concept-animations/whisper-encoder-temporal-stride-still.svg" alt="Six Mel frames pass through two width-three convolutions of strides one and two. Moving markers trace valid input connections through intermediate frames to three output positions. The middle output depends geometrically on five input frames." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-encoder-temporal-stride-still.svg)
+
+The reference audio encoder uses two temporal convolutions with kernel size 3 and zero padding 1; the first has stride 1 and the second stride 2, with GELU after each.[^whisper-encoder] With 3,000 Mel frames, their output lengths are 3,000 and 1,500, respectively. Thus the nominal position spacing changes from 10 ms to 20 ms. For a six-frame example the lengths are 6, 6, 3. Output $z_j$ uses valid intermediate positions $h_{2j-1},h_{2j},h_{2j+1}$ and zero padding for out-of-range positions. Each valid intermediate position in turn receives its three neighboring input positions (including itself), so the interior output $z_1$ has a five-frame geometric input support, $m_0$ through $m_4$. The first and last outputs in this example have smaller valid support due to padding. Blue dots show input-to-intermediate dependencies, then green dots show intermediate-to-output dependencies; edges to zero padding are omitted. This is not a claim about learned weight values, serial execution, the subsequent Transformer's receptive field, or streaming latency.
+
+Both animations are constructed teaching examples, not measured model features. Use Play/Pause on MkDocs and focus the diagram for horizontal scrolling. The static fallback shows the completed frame count or interior convolution support. Original CC BY-SA 4.0 artwork.
+
+[^whisper-stft]: PyTorch. *torch.stft*. https://docs.pytorch.org/docs/stable/generated/torch.stft.html — Centering, reflection padding, one-sided output and frame-count formula.
+[^whisper-encoder]: OpenAI. *Whisper reference implementation*, `AudioEncoder` in `whisper/model.py`, pinned revision. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py — Convolutional kernel sizes, strides and padding.
+
 ## Low-resource and code-switched speech
 
 Most languages and dialects lack large transcribed corpora. Code-switching (mixing languages within a sentence) and regional languages (e.g. Taiwanese Hokkien, Hakka and Indigenous languages in Taiwan) are active research areas; Whisper-style models often need fine-tuning and post-processing for them.
