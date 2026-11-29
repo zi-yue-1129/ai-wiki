@@ -38,7 +38,7 @@ def main():
                         assert record['math']['containers'] >= 20, record
                         record['geometry'] = assert_document_fits(page, viewport)
                         article = page.locator('.md-content__inner')
-                        assert article.locator('table').count() == 2
+                        assert article.locator('table').count() == 3
                         assert article.locator('h1').count() == 1
                         page.screenshot(path=str(OUT / f'{locale}-{width}.png'), full_page=True)
                         record['tables'] = []

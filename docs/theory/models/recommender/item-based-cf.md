@@ -109,7 +109,46 @@ These are illustrative ratings and stipulated similarities, **not model measurem
 
 ## Precomputation and evaluation
 
-A full similarity table for $n$ items stores $O(n^2)$ values. Keeping $k$ neighbours per item reduces storage to $O(nk)$; intersecting a retained list with $I_u$ may yield fewer than $k$ usable neighbours. It need not equal finding the best $k$ items *within* $I_u$. The paper explicitly explores this storage/accuracy trade-off.[^sarwar]
+A full similarity table for $n$ items stores $O(n^2)$ values. Keeping $L$ neighbours per item reduces storage to $O(nL)$. The paper explicitly explores this storage/accuracy trade-off.[^sarwar]
+
+### Cache capacity and prediction neighbourhood
+
+Use separate parameters for the number of similarities stored per item, $L$, and the maximum number of rated neighbours combined in a prediction, $k$. The paper distinguishes these in its model-size experiments.[^sarwar] In the following comparison, $E_i$ contains items other than $i$ with defined, positive similarities to $i$; use the same deterministic tie rule for both selections. Write $\operatorname{Top}_q(S;s_i)$ for the at most $q$ items of $S$ with the largest $s_{ij}$ values.
+
+A cache stores
+
+$$G_i^{(L)}=\operatorname{Top}_L(E_i;s_i).$$
+
+Selecting rated neighbours from that cache and selecting them from the full eligible pool give different rules:
+
+$$N_i^{\mathrm{cache}}(u)=\operatorname{Top}_k(G_i^{(L)}\cap I_u;s_i),\qquad N_i^{\mathrm{rated}}(u)=\operatorname{Top}_k(E_i\cap I_u;s_i).$$
+
+Both are possible choices for $N_i(u)$ in the weighted prediction. Increasing $k$ cannot recover an item already discarded from $G_i^{(L)}$. Storing more candidates can reduce omissions, but matching the full-pool neighbourhood requires retaining the items that selection would use.
+
+#### Constructed cache example
+
+Let $L=k=2$ and supply these similarities and training ratings. The target item $i$ is unrated by both users. For this example, one available neighbour suffices; an empty neighbourhood invokes fallback. A dash means unobserved, not a zero rating.
+
+| Neighbour | Similarity to $i$ | User $u$ rating | User $v$ rating |
+| --- | --- | --- | --- |
+| A | $0.9$ | — | $1$ |
+| B | $0.8$ | — | — |
+| C | $0.7$ | $5$ | — |
+| D | $0.6$ | $1$ | $5$ |
+
+The global cache contains A and B. For $u$, its intersection with the rated history is empty, so a prediction requires the declared fallback. Selecting from all rated items instead uses C and D:
+
+$$\hat r_{ui}^{\mathrm{rated}}=\frac{0.7\cdot5+0.6\cdot1}{0.7+0.6}=\frac{41}{13}\approx3.1538.$$
+
+For $v$, the cache supplies only A, giving a prediction of $1$. Full-pool selection uses A and D, giving $(0.9\cdot1+0.6\cdot5)/(0.9+0.6)=2.6$. Thus truncation can change a prediction even when the retained neighbourhood is nonempty. These are stipulated inputs and exact calculations, not measured accuracy improvements from a larger cache.
+
+### Symmetric scores can produce asymmetric lists
+
+Even if $s_{ij}=s_{ji}$, independently truncated lists need not be reciprocal. For an invented three-item example with $s_{AB}=0.9$, $s_{AC}=0.8$ and $s_{BC}=0.7$, storing one neighbour per item gives A→B, B→A and C→A. C stores A, but A does not store C.
+
+Record whether a stored row lists a target's neighbours or items reached from a rated item. Reversing these truncated lists can change which ratings contribute; symmetry of the original scores does not justify treating the stored lists as undirected.
+
+### Evaluation
 
 Its experiments use MovieLens ratings and mean absolute error (MAE); adjusted cosine and basic weighted prediction perform well in that setting, while regression is not uniformly better.[^sarwar] Those comparisons are not evidence of universal superiority or modern click-ranking quality. GroupLens provides the MovieLens 100K benchmark and its documentation.[^data]
 
@@ -121,7 +160,7 @@ Sparse co-rating support makes pair estimates fragile. A new item has no collabo
 
 [Matrix factorization](matrix-factorization.md) represents users and items with learned latent vectors instead of explicit neighbour tables. [BPR](bpr.md) directly optimises an implicit-feedback ranking criterion, including an adaptive k-nearest-neighbour model.[^bpr] [Neural collaborative filtering](neural-cf.md) learns a neural user–item interaction function.[^ncf] These change the representation or objective; they are not alternative names for the weighted sum above.
 
-[^sarwar]: Sarwar et al. (2001), References; especially §§3.1–3.3 and §4.3.
+[^sarwar]: Sarwar et al. (2001), References; §§3.1–3.3 cover similarity, prediction and precomputation; §§4.3–4.4 distinguish prediction neighbourhood and stored model size.
 [^knn]: Surprise, *k-NN inspired algorithms*, References.
 [^data]: GroupLens, *MovieLens 100K Dataset*, References.
 [^bpr]: Rendle et al., *BPR*, References.
