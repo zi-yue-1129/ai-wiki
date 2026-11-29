@@ -524,6 +524,32 @@ The first layer has $(r_1,f_1)=(4,3)$ and the second $(r_2,f_2)=(2,1)$. Both abs
 
 Both figures are original CC BY-SA 4.0 teaching artwork. All values are synthetic. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed examples.
 
+### Commitment loss: move the latent toward a fixed target
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-commitment-step-still.svg" data-motion-src="../../../assets/concept-animations/codec-commitment-step-motion.svg" data-still-src="../../../assets/concept-animations/codec-commitment-step-still.svg" alt="A latent starts at 3, with codebook target 1. Its initial gradient is 4, and a step of size 0.25 moves it to 2, reducing the squared error from 4 to 1." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-commitment-step-still.svg)
+
+In the [EnCodec vector quantizer](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py), the commitment term is a mean squared error between the latent and a detached quantized target, scaled by the commitment weight. With one scalar latent, identity projections and unit weight, $L=(x-\operatorname{stop}(q))^2$ has derivative $2(x-q)$ with respect to $x$; the target receives no gradient from this term.
+
+For a synthetic example with $x_0=3$ and fixed selected code $q=1$, the initial loss is 4 and gradient is 4. One direct latent-space gradient step with $\eta=0.25$ gives $x_1=3-0.25(4)=2$ and loss 1. The moving point interpolates this single illustrative step; it is not a sequence of training iterations. The codebook value does not move in this example. Actual training updates encoder parameters through their Jacobian and may update the codebook separately through EMA; other losses and reassignment are omitted.
+
+### Multi-scale STFT: window size and frame spacing
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-stft-scale-hop-still.svg" data-motion-src="../../../assets/concept-animations/codec-stft-scale-hop-motion.svg" data-still-src="../../../assets/concept-animations/codec-stft-scale-hop-still.svg" alt="On the same sample axis, a 512-sample window advances in 128-sample steps while a 2048-sample window advances in 512-sample steps. The longer FFT has one quarter of the shorter FFT's bin spacing." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-stft-scale-hop-still.svg)
+
+The [EnCodec multi-scale discriminator](https://github.com/facebookresearch/encodec/blob/main/encodec/msstftd.py) uses separate complex STFTs; the reference defaults include FFT/window lengths 512, 1024 and 2048 and corresponding hops 128, 256 and 512, with Hann windows and no centering. At an illustrative sample rate of 24 kHz, compare the shortest and longest scales. For window length equal to FFT length $N$ and hop $H$, the window duration is $N/f_s$, the frame interval is $H/f_s$, and FFT bin spacing is $\Delta f=f_s/N$.
+
+The short scale covers about 21.33 ms per window and advances every 5.33 ms; the long scale covers about 85.33 ms and advances every 21.33 ms. Their bin spacings are about 46.88 and 11.72 Hz. The animation marks starts from sample 0 through 512: five short-window starts (0, 128, 256, 384, 512) and two long-window starts (0, 512). Only those starts are shown, not all frames of the illustrated sample axis. Moving rectangles interpolate the hops for clarity, not continuous STFT evaluation. Both scales overlap by 75%; longer windows give denser frequency bins, not a guarantee of resolving arbitrary close tones. Neither the waveform nor discriminator output is measured.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the final states.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

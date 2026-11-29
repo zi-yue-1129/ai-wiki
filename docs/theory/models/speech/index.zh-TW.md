@@ -518,6 +518,32 @@ EnCodec 論文的相對特徵匹配損失比較真實音訊與重建音訊在判
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。所有數值皆為人工算例。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
 
+### 承諾損失：將潛在向量移向固定目標
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-commitment-step-still.svg" data-motion-src="../../../assets/concept-animations/codec-commitment-step-motion.svg" data-still-src="../../../assets/concept-animations/codec-commitment-step-still.svg" alt="潛在值起始為 3、碼本目標為 1，初始梯度為 4。步長 0.25 的更新使潛在值變為 2，平方誤差從 4 降為 1。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-commitment-step-still.svg)
+
+[EnCodec 向量量化器](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py)的承諾損失（Commitment Loss）計算潛在向量與停止梯度的量化目標之間的均方誤差，再乘上承諾損失權重。在單一純量、恆等投影與單位權重的假設下，$L=(x-\operatorname{stop}(q))^2$ 對 $x$ 的導數為 $2(x-q)$；目標不會從此損失項接收梯度。
+
+人工算例令 $x_0=3$、固定選取的碼本值 $q=1$，初始損失及梯度皆為 4。直接在潛在空間使用 $\eta=0.25$ 執行一次梯度更新，得到 $x_1=3-0.25(4)=2$，損失為 1。移動點僅插值呈現單次更新，並非多次訓練迭代。碼本值在此算例中不移動；實際訓練透過編碼器的 Jacobian 更新參數，碼本可另外使用 EMA 更新。本例省略其他損失項與重新指派。
+
+### 多尺度 STFT：視窗長度與影格間距
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-stft-scale-hop-still.svg" data-motion-src="../../../assets/concept-animations/codec-stft-scale-hop-motion.svg" data-still-src="../../../assets/concept-animations/codec-stft-scale-hop-still.svg" alt="在相同取樣點座標軸上，512 點視窗每次前進 128 點，2048 點視窗每次前進 512 點。較長 FFT 的頻率格間距為較短 FFT 的四分之一。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-stft-scale-hop-still.svg)
+
+[EnCodec 多尺度判別器](https://github.com/facebookresearch/encodec/blob/main/encodec/msstftd.py)分別計算複數 STFT；參考實作預設包含 FFT／視窗長度 512、1024、2048，對應步幅 128、256、512，使用 Hann 視窗且不置中。以 24 kHz 的示意取樣率比較最短及最長尺度。當視窗長度等於 FFT 長度 $N$，步幅為 $H$ 時，視窗時間長度為 $N/f_s$、影格間隔為 $H/f_s$，FFT 頻率格間距為 $\Delta f=f_s/N$。
+
+短視窗涵蓋約 21.33 ms，每隔 5.33 ms 前進一次；長視窗涵蓋約 85.33 ms，每隔 21.33 ms 前進一次。頻率格間距分別約為 46.88 與 11.72 Hz。動畫標記取樣點 0 至 512 的視窗起點：短視窗為 0、128、256、384、512，長視窗為 0、512；僅呈現這段起點範圍，並非整個座標軸上的所有影格。矩形移動是步幅間的視覺插值，不代表連續計算 STFT。兩種尺度重疊比例皆為 75%；較長視窗具有較密的頻率格，但不保證能區分任意接近的音調。圖示並非波形或判別器輸出的實測結果。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現最終狀態。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 
