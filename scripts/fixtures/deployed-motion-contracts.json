@@ -10414,6 +10414,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "codec-causal-context": {
+      "origins": [
+        {
+          "origin_blob": "5a91f270d4af3834239198f4d3f4bd94538d54d9",
+          "origin_commit": "ccf474bfb8c3a20e5262d336dc833038009c7e93",
+          "path": "docs/assets/concept-animations/codec-causal-context-motion.svg"
+        },
+        {
+          "origin_blob": "8c93ce8d759d5a88e9b47d2d6db3e4a5c301c324",
+          "origin_commit": "ccf474bfb8c3a20e5262d336dc833038009c7e93",
+          "path": "docs/assets/concept-animations/codec-causal-context-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-laplace-counts": {
+      "origins": [
+        {
+          "origin_blob": "91391444624e865c7a19eda6a083b3d4e018db48",
+          "origin_commit": "ccf474bfb8c3a20e5262d336dc833038009c7e93",
+          "path": "docs/assets/concept-animations/codec-laplace-counts-motion.svg"
+        },
+        {
+          "origin_blob": "75f0464a3864d9b6c4c4e5047594b51486989850",
+          "origin_commit": "ccf474bfb8c3a20e5262d336dc833038009c7e93",
+          "path": "docs/assets/concept-animations/codec-laplace-counts-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "codec-bit-unpack": {
       "origins": [
         {

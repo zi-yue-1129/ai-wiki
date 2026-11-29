@@ -642,6 +642,32 @@ SoundStream 使用首批訓練樣本的分群結果初始化量化器碼本。[^
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的映射。
 
+### 因果卷積：輸出時間點的輸入感受野
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-causal-context-still.svg" data-motion-src="../../../assets/concept-animations/codec-causal-context-motion.svg" data-still-src="../../../assets/concept-animations/codec-causal-context-still.svg" alt="在輸出時間索引 2、3、4，三點因果卷積視窗以橘色輸出時間標記為末端；置中視窗則包含其右側一個位置。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-causal-context-still.svg)
+
+對步幅與膨脹率均為一、核心大小為三的卷積，[EnCodec 卷積包裝器](https://github.com/facebookresearch/encodec/blob/main/encodec/modules/conv.py)在因果模式將兩個固定填補位置配置於左側，非因果模式則平均配置於兩側。在序列內部的輸出索引 $t$，因果視窗讀取 $(x_{t-2},x_{t-1},x_t)$，置中視窗讀取 $(x_{t-1},x_t,x_{t+1})$。因此後者在此層需等待一個未來取樣點，前者在序列內部不需要。
+
+圖中兩個視窗同步掃過輸出索引 2、3、4；橘色圓點標記輸出索引，色帶在停留時標出三個輸入位置。中間移動為視覺插值，並非分數卷積索引。本示意省略邊界填補值、有步幅的其他層、正規化與整個模型的串流延遲；只描述序列內部的相依關係，不保證編解碼器啟動行為，也不是實測延遲。
+
+### 碼本訓練：EMA 指派計數的拉普拉斯平滑
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-laplace-counts-still.svg" data-motion-src="../../../assets/concept-animations/codec-laplace-counts-motion.svg" data-still-src="../../../assets/concept-animations/codec-laplace-counts-still.svg" alt="三個 EMA 指派計數 0、2、6 平滑為 8/11、24/11、56/11，總和仍為 8。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-laplace-counts-still.svg)
+
+[EnCodec EuclideanCodebook 實作](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py)在將 EMA 向量總和除以 EMA 指派計數前，先平滑計數。令碼本項目數為 $K$、計數為 $N_i$、正總和為 $S=\sum_i N_i$，且 $\epsilon>0$，平滑後計數為 $\widetilde N_i=S(N_i+\epsilon)/(S+K\epsilon)$。當 $S>0$ 時，此操作保留總和 $S$，並令每個項目的分母為正值，但不表示原本未使用的項目真的取得了新指派。
+
+人工算例設定 $K=3$、$N=(0,2,6)$、$\epsilon=1$，得到 $\widetilde N=(8,24,56)/11$，總和仍為 8。刻意使用較大的 epsilon 以突顯重新分配的效果，並非參考實作預設值或模型訓練實測統計。下方色條由原始寬度插值至平滑後寬度，不代表實際 EMA 迭代。閒置碼本項目替換是另一個獨立機制，總和為零的情況亦不在本例範圍。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 

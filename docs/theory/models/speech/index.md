@@ -648,6 +648,32 @@ The inverse unpacker reads a byte whenever fewer than five bits are pending, mas
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed mapping.
 
+### Causal convolution: context at the output time
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-causal-context-still.svg" data-motion-src="../../../assets/concept-animations/codec-causal-context-motion.svg" data-still-src="../../../assets/concept-animations/codec-causal-context-still.svg" alt="At output times 2, 3 and 4, a three-tap causal window ends at the orange output-time marker, while the centered window includes one position to its right." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-causal-context-still.svg)
+
+For a stride-one, dilation-one convolution with kernel size three, the [EnCodec convolution wrapper](https://github.com/facebookresearch/encodec/blob/main/encodec/modules/conv.py) places the two fixed padding positions on the left in causal mode and splits them evenly in noncausal mode. At an interior output index $t$, the causal window reads $(x_{t-2},x_{t-1},x_t)$; the centered window reads $(x_{t-1},x_t,x_{t+1})$. Thus the latter needs one future sample for this layer, while the former does not at interior positions.
+
+The diagram moves both windows together across output indices 2, 3 and 4; the orange dot marks the output index, and the rails mark the three input positions at each hold. Intermediate movement is visual interpolation, not a fractional convolution index. This schematic excludes boundary padding values, strided layers, normalization and full-model streaming latency. It describes interior dependencies, not a guarantee about the codec's startup behavior or a measured delay.
+
+### Codebook training: Laplace-smoothed EMA counts
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-laplace-counts-still.svg" data-motion-src="../../../assets/concept-animations/codec-laplace-counts-motion.svg" data-still-src="../../../assets/concept-animations/codec-laplace-counts-still.svg" alt="Three EMA counts 0, 2 and 6 are smoothed to 8/11, 24/11 and 56/11 while their total remains eight." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-laplace-counts-still.svg)
+
+The [EnCodec EuclideanCodebook implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) smooths the EMA assignment counts before dividing the EMA vector sums by them. With $K$ entries, counts $N_i$, positive total $S=\sum_i N_i$, and $\epsilon>0$, the smoothed count is $\widetilde N_i=S(N_i+\epsilon)/(S+K\epsilon)$. This preserves the total $S$ while giving every entry a positive denominator when $S>0$. It does not imply that an unused entry has actually received new assignments.
+
+In a synthetic example, $K=3$, $N=(0,2,6)$ and $\epsilon=1$ give $\widetilde N=(8,24,56)/11$, still summing to 8. The deliberately large epsilon makes the redistribution visible; it is not the implementation's default or a measured training statistic. The lower bar interpolates from the original to the smoothed widths, not actual EMA steps. Dead-code replacement is a separate mechanism, and an all-zero total is outside this example.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed examples.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 
