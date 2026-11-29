@@ -400,6 +400,28 @@ The reference 48 kHz EnCodec model uses one-second segments with a default overl
 
 Both figures are original CC BY-SA 4.0 artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculation.
 
+### Segment scale: normalize stereo without discarding channels
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-segment-scale-still.svg" data-motion-src="../../../assets/concept-animations/codec-segment-scale-motion.svg" data-still-src="../../../assets/concept-animations/codec-segment-scale-still.svg" alt="Four stereo sample pairs are averaged into mono values 2, minus 2, 2, minus 2. Their RMS is 2; dividing the original stereo pairs by approximately 2 preserves both channels." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-segment-scale-still.svg)
+
+When normalization is enabled, the EnCodec reference implementation computes a mono signal $m_t=C^{-1}\sum_c x_{c,t}$, then a segment scale $a=10^{-8}+\sqrt{T^{-1}\sum_t m_t^2}$. It divides the **original** multichannel signal by this scalar, not by separate channel scales, and retains the scale with the encoded frame. After decoding, it multiplies the reconstructed waveform by the saved scale before overlap-add. See the [official model implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/model.py). The toy stereo pairs (4,0), (0,−4), (4,0), (0,−4) have mono means 2, −2, 2, −2 and RMS 2. The normalized stereo values are rounded to integers in the figure. The rails indicate calculation progress, not a measured execution time. This does not remove the stereo channels, and restoring the scale does not undo quantization loss.
+
+### Stride padding: preserve the original output length
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-stride-trim-still.svg" data-motion-src="../../../assets/concept-animations/codec-stride-trim-motion.svg" data-still-src="../../../assets/concept-animations/codec-stride-trim-still.svg" alt="Five input positions with two left padding cells and one right padding cell form three latent positions. Eight decoded positions are trimmed on the right to six and finally five." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-stride-trim-still.svg)
+
+For a causal convolution with effective kernel size $k=4$, stride $s=2$ and length $L=5$, the EnCodec wrapper adds fixed left padding $k-s=2$ and extra right padding $\lceil L/s\rceil s-L=1$. The three full convolution windows produce $\lceil L/s\rceil=3$ output positions. With the matching transposed convolution (no internal padding or output padding), the raw length is $(3-1)2+4=8$. The default causal right trim removes $k-s=2$ positions, yielding six; the remaining extra position is removed by the final output-length crop. See the [official convolution wrappers](https://github.com/facebookresearch/encodec/blob/main/encodec/modules/conv.py) and [model implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/model.py). P denotes padding, not a particular sample value; the numbers are position indices, not waveform amplitudes or a guarantee of exact reconstruction. The single-layer schematic illustrates length accounting, not the full multi-layer codec or its actual streaming latency.
+
+Both figures are original CC BY-SA 4.0 artwork and use synthetic examples, not model measurements. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculations.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

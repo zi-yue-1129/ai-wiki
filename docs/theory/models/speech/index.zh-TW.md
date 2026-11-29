@@ -394,6 +394,28 @@ EnCodec 可選擇使用語言模型預測碼本索引的機率，再以算術編
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態回退呈現完整計算。
 
+### 區段尺度：保留雙聲道的正規化
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-segment-scale-still.svg" data-motion-src="../../../assets/concept-animations/codec-segment-scale-motion.svg" data-still-src="../../../assets/concept-animations/codec-segment-scale-still.svg" alt="四組雙聲道取樣點先計算單聲道平均值 2、−2、2、−2，其均方根為 2；原始雙聲道除以約 2 的共同尺度，仍保留兩個聲道。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-segment-scale-still.svg)
+
+啟用正規化時，EnCodec 參考實作先計算單聲道訊號 $m_t=C^{-1}\sum_c x_{c,t}$，再計算區段尺度 $a=10^{-8}+\sqrt{T^{-1}\sum_t m_t^2}$。將**原始**多聲道訊號除以此共同純量，而非各聲道各自正規化，並隨編碼影格保留尺度。解碼後先乘回此尺度，再執行重疊相加。見[官方模型實作](https://github.com/facebookresearch/encodec/blob/main/encodec/model.py)。人工雙聲道算例 (4,0)、(0,−4)、(4,0)、(0,−4) 的單聲道平均值為 2、−2、2、−2，均方根為 2。圖中正規化後的數值四捨五入至整數，長條呈現計算進度而非實測時間。此運算不會移除雙聲道，乘回尺度亦無法逆轉量化失真。
+
+### 步幅填補：保留原始輸出長度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-stride-trim-still.svg" data-motion-src="../../../assets/concept-animations/codec-stride-trim-motion.svg" data-still-src="../../../assets/concept-animations/codec-stride-trim-still.svg" alt="五個輸入位置加上兩個左側及一個右側填補位置，形成三個潛在位置；八個解碼位置由右側裁切至六個，最後保留五個。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-stride-trim-still.svg)
+
+以有效卷積核大小 $k=4$、步幅 $s=2$、長度 $L=5$ 的因果卷積為例，EnCodec 的卷積包裝器加入固定左側填補 $k-s=2$ 與額外右側填補 $\lceil L/s\rceil s-L=1$。三個完整卷積視窗產生 $\lceil L/s\rceil=3$ 個輸出位置。匹配的轉置卷積（無內部填補或 output padding）原始長度為 $(3-1)2+4=8$。預設因果右側裁切移除 $k-s=2$ 個位置，得到六個；最後依原始長度裁去額外的一個位置。見[官方卷積包裝器](https://github.com/facebookresearch/encodec/blob/main/encodec/modules/conv.py)與[模型實作](https://github.com/facebookresearch/encodec/blob/main/encodec/model.py)。P 代表填補位置，並非特定取樣值；數字代表位置索引，而非波形振幅或精確重建保證。此單層示意呈現長度計算，並非完整多層編解碼器或其實際串流延遲。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示，採用人工算例而非模型實測值。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的計算。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 
