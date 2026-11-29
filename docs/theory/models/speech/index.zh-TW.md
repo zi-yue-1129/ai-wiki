@@ -466,6 +466,32 @@ EnCodec [參考實作](https://github.com/facebookresearch/encodec/blob/main/enc
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示；所有數值皆為人工算例，非模型實測結果。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完整計算。
 
+### 損失平衡：先重新縮放波形梯度，再加總
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-loss-balancer-still.svg" data-motion-src="../../../assets/concept-animations/codec-loss-balancer-motion.svg" data-still-src="../../../assets/concept-animations/codec-loss-balancer-still.svg" alt="正交梯度 (4,0) 與 (0,1) 分別縮放為 (1,0) 與 (0,3)；向量和為 (1,3)，其範數為根號十。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-loss-balancer-still.svg)
+
+EnCodec 的[損失平衡器](https://github.com/facebookresearch/encodec/blob/main/encodec/balancer.py) 計算各選定損失對共用輸入（例如重建波形）的梯度 $g_i$，並維護其範數的指數移動估計 $\bar n_i$。對非負且總和為正的權重 $w_i$ 與參考範數 $R$，重新縮放後的貢獻為 $\tilde g_i=R(w_i/\sum_j w_j)g_i/(\bar n_i+\epsilon)$；再將這些向量相加並反向傳播。預設逐批次樣本計算範數後平均，以及移動估計與數值穩定項，皆意味著當前貢獻的範數比例不一定精確等於目標比例。
+
+人工二維算例令 $R=4$、權重為 1 與 3，以當前範數代替移動估計，且忽略極小的 epsilon。原始梯度 (4,0)、(0,1) 變為 (1,0)、(0,3)。長條採相同範數尺度，填滿後才顯示數值。各貢獻範數之和為 4，但合併向量 (1,3) 的範數為 $\sqrt{10}$，而非 4；若梯度方向衝突，還可能進一步抵消。這是共用輸入處的梯度貢獻，而非純量損失值、參數梯度比例或訓練實測結果。
+
+### 複數 STFT 判別器：保留相位資訊
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-complex-stft-still.svg" data-motion-src="../../../assets/concept-animations/codec-complex-stft-motion.svg" data-still-src="../../../assets/concept-animations/codec-complex-stft-still.svg" alt="複數係數 3+4i 與 3−4i 的幅值皆為 5，但虛部為 +4 與 −4；判別器接收實部及虛部通道。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-complex-stft-still.svg)
+
+EnCodec 的[多尺度 STFT 判別器](https://github.com/facebookresearch/encodec/blob/main/encodec/msstftd.py) 在各設定解析度計算複數頻譜圖，沿通道軸串接實部與虛部，再重排為時間與頻率網格供二維卷積使用。若波形有 $C$ 個聲道，各頻譜圖便提供 $2C$ 個輸入通道。僅保留幅值會遺失相位資訊。
+
+單一頻率格的人工係數 $3+4i$ 與 $3-4i$ 幅值皆為 5，但相位及虛部不同。向量從原點延伸，隨後揭露幅值、實部及虛部；幅值欄僅供比較，不是額外的判別器輸入。兩個係數不必同時出現在任何實際波形中；本例並未模擬 STFT 加窗、判別器輸出分數或音訊品質實測。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的計算。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 

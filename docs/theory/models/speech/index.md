@@ -472,6 +472,32 @@ The EnCodec [reference implementation](https://github.com/facebookresearch/encod
 
 Both figures are original CC BY-SA 4.0 artwork. All values are synthetic, not measured model results. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed computations.
 
+### Loss balancing: rescale waveform gradients before summing
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-loss-balancer-still.svg" data-motion-src="../../../assets/concept-animations/codec-loss-balancer-motion.svg" data-still-src="../../../assets/concept-animations/codec-loss-balancer-still.svg" alt="Orthogonal gradients (4,0) and (0,1) are rescaled to (1,0) and (0,3); the sum is (1,3), whose norm is the square root of ten." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-loss-balancer-still.svg)
+
+The EnCodec [loss balancer](https://github.com/facebookresearch/encodec/blob/main/encodec/balancer.py) computes each selected loss gradient $g_i$ with respect to a shared input (e.g. the reconstructed waveform), and maintains an exponential moving estimate $\bar n_i$ of its norm. With nonnegative weights $w_i$ of positive total and reference norm $R$, the rescaled contribution is $\tilde g_i=R(w_i/\sum_j w_j)g_i/(\bar n_i+\epsilon)$. It backpropagates the vector sum of these contributions. The default per-item norm and averaging, numerical epsilon, and moving estimates mean that current contribution norms need not exactly match the target shares.
+
+In a synthetic two-dimensional example with $R=4$, weights 1 and 3, instantaneous norms used in place of the moving estimates, and negligible epsilon, the raw gradients (4,0) and (0,1) become (1,0) and (0,3). Bar lengths share one norm scale and fill before their numeric labels appear. The contribution norms sum to 4, but the combined vector (1,3) has norm $\sqrt{10}$, not 4; conflicting gradients could cancel further. These are gradient contributions at the selected shared input, not scalar loss values, parameter-gradient shares, or measured training results.
+
+### Complex STFT discriminator: preserve phase information
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-complex-stft-still.svg" data-motion-src="../../../assets/concept-animations/codec-complex-stft-motion.svg" data-still-src="../../../assets/concept-animations/codec-complex-stft-still.svg" alt="Two complex coefficients 3+4i and 3−4i have the same magnitude five but distinct imaginary components +4 and −4; the discriminator receives real and imaginary channels." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-complex-stft-still.svg)
+
+The EnCodec [multi-scale STFT discriminator](https://github.com/facebookresearch/encodec/blob/main/encodec/msstftd.py) computes a complex spectrogram at each configured resolution, concatenates real and imaginary parts along the channel axis, and rearranges to a time-frequency grid for two-dimensional convolution. For a waveform with $C$ channels, each spectrogram therefore supplies $2C$ input channels. A magnitude-only representation would discard phase information.
+
+The artificial single-bin coefficients $3+4i$ and $3-4i$ have equal magnitude 5 but distinct phase and imaginary components. The vectors extend from the origin before their magnitude and real/imaginary channels are revealed; the magnitude column is a comparison, not another discriminator input. These two coefficients need not be paired in any real waveform; the example does not simulate STFT windowing, discriminator logits, or measured audio quality.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculations.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

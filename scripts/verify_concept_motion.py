@@ -23,6 +23,8 @@ TOPICS = {
     'codec-stride-trim': 'theory/models/speech/index',
     'codec-lm-shift': 'theory/models/speech/index',
     'codec-ema-centroid': 'theory/models/speech/index',
+    'codec-loss-balancer': 'theory/models/speech/index',
+    'codec-complex-stft': 'theory/models/speech/index',
     'codec-ste-gradient': 'theory/models/speech/index',
     'codec-rvq-gradient-cancellation': 'theory/models/speech/index',
     'whisper-beam-eot-routing': 'theory/models/speech/index',
@@ -539,6 +541,8 @@ CANONICAL_VIEWBOXES = {'codec-residual-quantization': '0 0 640 360',
  'codec-stride-trim': '0 0 640 360',
  'codec-lm-shift': '0 0 640 360',
  'codec-ema-centroid': '0 0 640 360',
+ 'codec-loss-balancer': '0 0 640 360',
+ 'codec-complex-stft': '0 0 640 360',
  'codec-ste-gradient': '0 0 640 360',
  'codec-rvq-gradient-cancellation': '0 0 640 360',
  'whisper-beam-eot-routing': '0 0 640 360',
@@ -1451,7 +1455,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"ctc-collapse-scan", "ctc-path-mass", "ctc-forward-lattice", "ctc-repeat-skip", "ctc-alignment-posterior", "ctc-prefix-repeat", "wav2vec-mask-target", "wav2vec-product-quantization", "wav2vec-contrastive-normalization", "wav2vec-diversity-mean", "wav2vec-window-hop", "wav2vec-mask-overlap", "whisper-timestamp-interleave", "whisper-window-seek", "whisper-timestamp-rules", "whisper-timestamp-mass", "whisper-temperature-fallback", "whisper-silence-gate", "whisper-mel-projection", "whisper-log-mel-floor", "whisper-stft-centered-frames", "whisper-encoder-temporal-stride", "whisper-self-cross-cache", "whisper-beam-cache-gather", "whisper-beam-eot-routing", "whisper-final-length-rank", "codec-residual-quantization", "codec-prefix-bitrate", "codec-entropy-interval", "codec-overlap-add", "codec-segment-scale", "codec-stride-trim", "codec-lm-shift", "codec-ema-centroid", "codec-ste-gradient", "codec-rvq-gradient-cancellation"}:
+            if stem in {"ctc-collapse-scan", "ctc-path-mass", "ctc-forward-lattice", "ctc-repeat-skip", "ctc-alignment-posterior", "ctc-prefix-repeat", "wav2vec-mask-target", "wav2vec-product-quantization", "wav2vec-contrastive-normalization", "wav2vec-diversity-mean", "wav2vec-window-hop", "wav2vec-mask-overlap", "whisper-timestamp-interleave", "whisper-window-seek", "whisper-timestamp-rules", "whisper-timestamp-mass", "whisper-temperature-fallback", "whisper-silence-gate", "whisper-mel-projection", "whisper-log-mel-floor", "whisper-stft-centered-frames", "whisper-encoder-temporal-stride", "whisper-self-cross-cache", "whisper-beam-cache-gather", "whisper-beam-eot-routing", "whisper-final-length-rank", "codec-residual-quantization", "codec-prefix-bitrate", "codec-entropy-interval", "codec-overlap-add", "codec-segment-scale", "codec-stride-trim", "codec-lm-shift", "codec-ema-centroid", "codec-ste-gradient", "codec-rvq-gradient-cancellation", "codec-loss-balancer", "codec-complex-stft"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 images = [img for img in MotionImages(text).images if stem in (img.get("src") or "")]
                 if not images or any(not (img.get("alt") or "").strip() for img in images):
