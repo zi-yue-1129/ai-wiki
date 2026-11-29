@@ -503,6 +503,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "codec-entropy-interval": {
+      "origins": [
+        {
+          "origin_blob": "36e2995606ac1574b5782348708f629aeda0b554",
+          "origin_commit": "460dd51ab7a1fbb034c8e7cc8bff817beb810317",
+          "path": "docs/assets/concept-animations/codec-entropy-interval-motion.svg"
+        },
+        {
+          "origin_blob": "f965350a5acdcb974eaa8c3976e66f3df5590bdf",
+          "origin_commit": "460dd51ab7a1fbb034c8e7cc8bff817beb810317",
+          "path": "docs/assets/concept-animations/codec-entropy-interval-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-overlap-add": {
+      "origins": [
+        {
+          "origin_blob": "5088a6ce85355c875bcf2df9ffe6787425e63b0b",
+          "origin_commit": "460dd51ab7a1fbb034c8e7cc8bff817beb810317",
+          "path": "docs/assets/concept-animations/codec-overlap-add-motion.svg"
+        },
+        {
+          "origin_blob": "7705865b520a603170030f3faa34f683ef6d0433",
+          "origin_commit": "460dd51ab7a1fbb034c8e7cc8bff817beb810317",
+          "path": "docs/assets/concept-animations/codec-overlap-add-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "whisper-final-length-rank": {
       "origins": [
         {

@@ -372,6 +372,28 @@ $
 
 兩圖為原創 CC BY-SA 4.0 教學視覺。向量為人工算例；位元率使用已公開的模型設定計算，而非實測結果。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；GitHub 與減少動態效果的使用者可觀看靜態回退。
 
+### 熵編碼：依條件機率縮小區間
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-entropy-interval-still.svg" data-motion-src="../../../assets/concept-animations/codec-entropy-interval-motion.svg" data-still-src="../../../assets/concept-animations/codec-entropy-interval-still.svg" alt="第一個符號 A 選取零至 0.5 的區間；給定 A 後，符號 B 選取該區間的中間一半，即 0.125 至 0.375。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-entropy-interval-still.svg)
+
+EnCodec 可選擇使用語言模型預測碼本索引的機率，再以算術編碼取代固定寬度索引封裝。[^codec-encodec] 理想化的實數算術編碼中，若符號在條件分布的累積機率上下界為 $a,b$，目前區間 $[l,u)$ 便縮小為 $[l+(u-l)a,l+(u-l)b)$。人工符號 A、B、C 的初始機率為 (0.5, 0.25, 0.25)，選取 A 後保留 $[0,0.5)$；給定 A 後，機率變為 (0.25, 0.5, 0.25)，選取 B 後保留 $[0.125,0.375)$，寬度為 0.25。橘色長條連續縮至選定區間，中間寬度僅為視覺插值，不是額外編碼操作。理想資訊量為 $-\log_2(0.5\times0.5)=2$ 位元，並非實際序列化資料的精確長度。EnCodec 實作採用量化累積分布及有限精度算術編碼，封裝、終止與中繼資料皆影響大小。熵編碼對已量化的索引是無失真的，但不會逆轉編解碼器先前的有失真量化。
+
+### 重疊相加：正規化區段邊界的貢獻
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-overlap-add-still.svg" data-motion-src="../../../assets/concept-animations/codec-overlap-add-motion.svg" data-still-src="../../../assets/concept-animations/codec-overlap-add-still.svg" alt="區段 A 與 B 有四個重疊取樣點，數值分別固定為零與一。B 的正規化權重由 20% 增至 80%，輸出數值由 0.2 增至 0.8。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-overlap-add-still.svg)
+
+48 kHz EnCodec 參考模型使用一秒區段，預設重疊比例 1%，再透過正規化三角權重合併解碼區段。[^codec-encodec] 在取樣位置 $t$，重建值為 $y_t=\sum_i w_{i,t}x_{i,t}/\sum_i w_{i,t}$，只加總涵蓋該位置的區段。人工四取樣點重疊算例中，A 權重正比於 (4,3,2,1)、B 正比於 (1,2,3,4)，取樣值 A=0、B=1，因此 B 的正規化權重依序為 0.2、0.4、0.6、0.8，亦即輸出值。各彩色直條呈現互補的正規化權重，填滿後顯示對應輸出點。若某位置僅被單一區段涵蓋，正規化會抵消該權重。圖中放大重疊範圍並使用人工固定取樣值，並非模型輸出、品質實測或實際執行順序。此混合可降低邊界突變，但不保證音訊完全無失真。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態回退呈現完整計算。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 

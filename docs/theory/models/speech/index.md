@@ -378,6 +378,28 @@ The residual sum retains the latent dimension as the number of stages changes. S
 
 Both are original CC BY-SA 4.0 teaching visuals. The vector example is synthetic; the bitrate arithmetic uses documented model settings rather than measured outputs. On MkDocs use Play/Pause; focus the diagram to scroll on narrow screens. GitHub and reduced-motion users have a static fallback.
 
+### Entropy coding: conditional interval refinement
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-entropy-interval-still.svg" data-motion-src="../../../assets/concept-animations/codec-entropy-interval-motion.svg" data-still-src="../../../assets/concept-animations/codec-entropy-interval-still.svg" alt="The first symbol A selects the interval from zero to 0.5. Conditional symbol B selects the middle half of that interval, from 0.125 to 0.375." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-entropy-interval-still.svg)
+
+EnCodec optionally predicts codebook-index probabilities with a language model and uses an arithmetic coder rather than fixed-width index packing.[^codec-encodec] For an idealized real-valued arithmetic coder, a symbol with cumulative bounds $a,b$ in its conditional distribution maps the current interval $[l,u)$ to $[l+(u-l)a,l+(u-l)b)$. The illustrative alphabet A, B, C has initial probabilities (0.5, 0.25, 0.25); selecting A leaves $[0,0.5)$. Given A, the probabilities become (0.25, 0.5, 0.25); selecting B leaves $[0.125,0.375)$, of width 0.25. The orange rail continuously narrows to the selected interval; intermediate widths are visual interpolation, not additional coding operations. The ideal information content is $-\log_2(0.5\times0.5)=2$ bits, not the exact length of the serialized stream. Actual EnCodec uses a quantized CDF and finite-precision arithmetic coding; framing, termination and metadata affect the size. Entropy coding is lossless with respect to the already quantized indices and does not reverse the codec's lossy quantization.
+
+### Overlap-add: normalize contributions at segment boundaries
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-overlap-add-still.svg" data-motion-src="../../../assets/concept-animations/codec-overlap-add-motion.svg" data-still-src="../../../assets/concept-animations/codec-overlap-add-still.svg" alt="Four overlapping samples of segments A and B, with constant values zero and one. The normalized weights of B increase from 20 to 80 percent, and the output samples increase from 0.2 to 0.8." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-overlap-add-still.svg)
+
+The reference 48 kHz EnCodec model uses one-second segments with a default overlap of 1%, then combines the decoded segments with normalized triangular weights.[^codec-encodec] At sample $t$, the reconstructed value is $y_t=\sum_i w_{i,t}x_{i,t}/\sum_i w_{i,t}$, summing only segments covering that sample. For a synthetic four-sample overlap, take weights proportional to (4,3,2,1) for A and (1,2,3,4) for B, and sample values A=0 and B=1. The normalized weights of B are 0.2, 0.4, 0.6, 0.8; these are also the output values. Each colored column shows complementary normalized weights; the output point appears when the column fills. At positions covered by only one segment, normalization cancels its weight. The demonstration exaggerates the overlap and uses constant artificial samples, not model output, measured quality or execution order. This blending reduces abrupt boundary changes but does not guarantee artifact-free audio.
+
+Both figures are original CC BY-SA 4.0 artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculation.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 
