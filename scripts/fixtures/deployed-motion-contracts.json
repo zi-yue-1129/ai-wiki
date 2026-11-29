@@ -10564,6 +10564,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "wav2vec-aligned-crop": {
+      "origins": [
+        {
+          "origin_blob": "ef9624839e697595b25a6ff91ca2f4aa6be81878",
+          "origin_commit": "7f2ae3ce7ff809ca11dde2b061db775dcc36ba78",
+          "path": "docs/assets/concept-animations/wav2vec-aligned-crop-motion.svg"
+        },
+        {
+          "origin_blob": "a42e7ce2dfd20a0426a2a49c3c5ac748def257bd",
+          "origin_commit": "7f2ae3ce7ff809ca11dde2b061db775dcc36ba78",
+          "path": "docs/assets/concept-animations/wav2vec-aligned-crop-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "wav2vec-codebook-cartesian": {
+      "origins": [
+        {
+          "origin_blob": "424bd4a8ee6517976f2fcf768e02c20532572fe9",
+          "origin_commit": "7f2ae3ce7ff809ca11dde2b061db775dcc36ba78",
+          "path": "docs/assets/concept-animations/wav2vec-codebook-cartesian-motion.svg"
+        },
+        {
+          "origin_blob": "66387fa64e01e538d1d4f4c5d91f75912d678d96",
+          "origin_commit": "7f2ae3ce7ff809ca11dde2b061db775dcc36ba78",
+          "path": "docs/assets/concept-animations/wav2vec-codebook-cartesian-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "wav2vec-layerdrop": {
       "origins": [
         {

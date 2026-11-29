@@ -296,6 +296,28 @@ Fairseq 在最後一個有效特徵位置設置標記，透過反向累積和建
 兩圖皆為原創 CC BY-SA 4.0 教學動畫，數值為人工示意而非模型實測值。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽保留完成的擷取結果與兩條層級運算路徑。
 
 
+### 對齊序列裁切：保留特徵與遮罩的對應關係
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-aligned-crop-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-aligned-crop-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-aligned-crop-still.svg" alt="七個特徵影格與填補遮罩共同保留前四個位置，位置 4、5、6 同步裁切。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-aligned-crop-still.svg)
+
+[Fairseq wav2vec 2.0 前向運算](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) 可在輸入投影與遮罩之前，將特徵長度裁切至 $m>0$ 的倍數。先計算 $r=T\bmod m$，只有 $r>0$ 時才同步移除特徵張量、未遮罩的特徵副本及存在時的填補遮罩最後 $r$ 個位置。新長度為 $T'=T-r$。人工算例 $T=7$、$m=4$，填補旗標為 $(0,0,0,0,0,1,1)$，保留位置 $(0,1,2,3)$ 與遮罩 $(0,0,0,0)$。索引 4 的最後一個有效影格也會被移除：此操作是對齊張量長度，而非僅移除填補。移動標記逐一揭露保留前綴，實際切片為單次張量操作。若 $r=0$，則不裁切。算例假設保留長度為正。
+
+### 笛卡兒積碼本：列舉聯合負樣本候選
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-codebook-cartesian-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-codebook-cartesian-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-codebook-cartesian-still.svg" alt="兩組各有兩個項目，形成 A0 B0、A0 B1、A1 B0、A1 B1 四個有序組合，聯合索引為 0 至 3。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-codebook-cartesian-still.svg)
+
+[Fairseq Gumbel 向量量化器](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/gumbel_vector_quantizer.py) 在選用碼本負樣本時，列舉 $G$ 組、每組 $V$ 個項目的笛卡兒積。聯合組合 $(i_0,\dots,i_{G-1})$ 的索引為 $\sum_{g=0}^{G-1}i_g V^{G-1-g}$，候選數量為 $V^G$ 而非 $GV$。兩個獨立組別各有兩個項目時，四個有序串接組合為 $(A_0,B_0)$、$(A_0,B_1)$、$(A_1,B_0)$、$(A_1,B_1)$，索引 0 至 3。橘色外框標示選取的項目，再揭露相應組合。獨立組別的碼本表在擷取向量時，將組內索引加上 $gV$，這與聯合索引不同。動畫列舉候選集合，而非亂數抽取順序。選用的碼本負樣本路徑以均勻、放回方式抽取聯合列，投影後附加至其他負樣本；之後再遮罩與正樣本完全相同的向量。這不是編碼器學習到的指派分布，儲存的組內項目數也不必等於聯合組合數。
+
+兩圖皆為原創 CC BY-SA 4.0 教學動畫，數值為人工示意而非模型實測值。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽保留裁切後的前綴與四個聯合組合。
+
 ## Whisper：時間戳記條件式轉錄
 
 ### 交錯產生時間戳記與文字

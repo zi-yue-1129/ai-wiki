@@ -302,6 +302,28 @@ The [Fairseq wav2vec 2.0 encoder](https://github.com/facebookresearch/fairseq/bl
 Both animations are original CC BY-SA 4.0 artwork and use constructed examples, not model measurements. Use Play/Pause on MkDocs; focus the figure to scroll on narrow screens. Static previews preserve the completed gather and both layer paths.
 
 
+### Aligned sequence cropping: preserve feature and mask correspondence
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-aligned-crop-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-aligned-crop-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-aligned-crop-still.svg" alt="Seven feature frames and their padding mask share a four-frame retained prefix; positions 4, 5 and 6 are cropped together." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-aligned-crop-still.svg)
+
+The [Fairseq wav2vec 2.0 forward path](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) optionally crops the feature length to a multiple $m>0$ before input projection and masking. It computes $r=T\bmod m$ and, only if $r>0$, removes the last $r$ positions from both the feature tensor and its unmasked clone, as well as the padding mask when present. The new length is $T'=T-r$. With a constructed $T=7$, $m=4$, and padding flags $(0,0,0,0,0,1,1)$, the retained positions are $(0,1,2,3)$ with mask $(0,0,0,0)$. The last valid frame at index 4 is also discarded: this operation aligns tensor lengths, not just padding removal. The moving marker reveals the retained prefix; the actual slice is a single tensor operation. When $r=0$ no crop occurs. Assume a positive retained length in this example.
+
+### Cartesian codebook: enumerate joint negative candidates
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-codebook-cartesian-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-codebook-cartesian-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-codebook-cartesian-still.svg" alt="Two groups with two entries each form four ordered tuples A0 B0, A0 B1, A1 B0 and A1 B1 with joint indices 0 through 3." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-codebook-cartesian-still.svg)
+
+The [Fairseq Gumbel vector quantizer](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/gumbel_vector_quantizer.py) enumerates the Cartesian product of $G$ groups with $V$ entries each when sampling optional codebook negatives. A joint tuple $(i_0,\dots,i_{G-1})$ has index $\sum_{g=0}^{G-1}i_g V^{G-1-g}$, so the candidate count is $V^G$, not $GV$. For two distinct groups with two entries each, the four ordered concatenations are $(A_0,B_0)$, $(A_0,B_1)$, $(A_1,B_0)$ and $(A_1,B_1)$, indexed 0 through 3. The orange outlines identify the selected entries before the corresponding tuple appears. For separate group tables, the implementation offsets group-local indices by $gV$ when gathering vectors; this is different from the joint index. The animation enumerates the available tuples, not the order of random draws. The optional codebook-negative path samples joint rows uniformly with replacement, projects them, and appends them to other negatives; exact positive collisions are subsequently masked. It is not the learned distribution of encoder assignments, and the number of stored group entries need not equal the number of joint tuples.
+
+Both figures are original CC BY-SA 4.0 artwork with constructed examples, not model measurements. Use Play/Pause on MkDocs; focus the figure to scroll horizontally on narrow screens. Static previews retain the completed prefix and all four joint combinations.
+
 ## Whisper: timestamp-conditioned transcription
 
 ### Interleaving timestamps and text
