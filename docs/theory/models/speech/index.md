@@ -422,6 +422,32 @@ For a causal convolution with effective kernel size $k=4$, stride $s=2$ and leng
 
 Both figures are original CC BY-SA 4.0 artwork and use synthetic examples, not model measurements. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculations.
 
+### Temporal entropy model: shift the inputs, predict codebooks in parallel
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-lm-shift-still.svg" data-motion-src="../../../assets/concept-animations/codec-lm-shift-motion.svg" data-still-src="../../../assets/concept-animations/codec-lm-shift-still.svg" alt="At time zero the two input IDs are zero. Two codebook probability heads decode indices 0 and 2 from the bitstream. The next input IDs are 1 and 3; the two next decoded indices are 2 and 1." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-lm-shift-still.svg)
+
+The optional EnCodec entropy model uses a separate embedding table for each codebook and sums the embeddings before a streaming Transformer. Each codebook has a separate output head with a softmax over its entries. The initial input ID is 0 (missing history); subsequent input IDs are one plus the previous frame's actual indices. Thus an actual index of 0 is not confused with the missing-history ID. The state carries earlier temporal context; the heads for the same frame are predicted together, not conditioned on the other newly decoded indices of that frame. See the [official LMModel and streaming compression implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/model.py) and [compression loop](https://github.com/facebookresearch/encodec/blob/main/encodec/compress.py). The arithmetic decoder consumes the stream using each predicted CDF in codebook order; it does not choose the argmax.
+
+The synthetic two-codebook, three-entry example begins with input IDs (0,0). Both heads predict (0.5,0.25,0.25); the stream supplies indices (0,2). Only after decoding do the selected bars turn orange. The next input is (1,3); the two distributions are (0.5,0.25,0.25) and (0.25,0.5,0.25), with decoded indices (2,1). These are illustrative distributions and indices, not measured model outputs. The orange returning signal shows next-frame feedback, not a physical transmission delay; the probability heads do not perform a new RVQ search.
+
+### Codebook training: exponential moving statistics before division
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-ema-centroid-still.svg" data-motion-src="../../../assets/concept-animations/codec-ema-centroid-motion.svg" data-still-src="../../../assets/concept-animations/codec-ema-centroid-still.svg" alt="An old count 4 and sum 8 are combined with a batch count 2 and sum 8 using decay 0.5. The updated count is 3 and sum is 8, so the centroid moves from 2 to about 2.67." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-ema-centroid-still.svg)
+
+For a codebook entry, let $N$ be its running assignment count and $S$ its running sum of assigned latent vectors. For a new batch with count $n$ and sum $s$, an idealized EMA update is $N'=\gamma N+(1-\gamma)n$ and $S'=\gamma S+(1-\gamma)s$, followed by the centroid $S'/N'$ when $N'>0$. EnCodec's [EuclideanCodebook reference implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) maintains these separate statistics during training; it additionally applies Laplace smoothing to the counts and has a dead-code replacement mechanism. The visual omits those mechanisms, uses a one-dimensional centroid and exaggerates the update with $\gamma=0.5$, not the default decay.
+
+Here $N=4,S=8,n=2,s=8$, so $N'=3,S'=8$ and the centroid moves from 2 to $8/3\approx2.67$. This differs from directly averaging the old centroid 2 and the batch centroid 4, which would give 3. The two paths converge before revealing the corresponding updated statistic; the point moves only after both statistics have been computed. This is a schematic training update, not an inference-time codebook change or measured learning dynamics.
+
+Both are original CC BY-SA 4.0 teaching visuals. On MkDocs use Play/Pause; focus the diagram to scroll horizontally at narrow widths. The static fallbacks show the completed calculation.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

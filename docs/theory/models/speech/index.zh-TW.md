@@ -416,6 +416,32 @@ EnCodec 可選擇使用語言模型預測碼本索引的機率，再以算術編
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示，採用人工算例而非模型實測值。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的計算。
 
+### 時間熵模型：位移輸入並平行預測各碼本
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-lm-shift-still.svg" data-motion-src="../../../assets/concept-animations/codec-lm-shift-motion.svg" data-still-src="../../../assets/concept-animations/codec-lm-shift-still.svg" alt="時間零的兩個輸入 ID 皆為零。兩個碼本的機率輸出頭依位元串解出索引 0、2；下一步輸入 ID 為 1、3，再解出索引 2、1。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-lm-shift-still.svg)
+
+EnCodec 的選用熵模型對各碼本使用獨立的嵌入表，將嵌入向量相加後輸入串流 Transformer。各碼本有獨立的輸出頭，對該碼本項目執行 softmax。初始輸入 ID 為 0（缺少歷史）；後續使用前一影格的實際索引加 1，因此實際索引 0 不會與缺少歷史的 ID 混淆。模型狀態保留更早的時間脈絡；同一影格的各輸出頭一起預測，不以該影格其他剛解出的索引為條件。見[官方 LMModel](https://github.com/facebookresearch/encodec/blob/main/encodec/model.py) 與[串流壓縮迴圈](https://github.com/facebookresearch/encodec/blob/main/encodec/compress.py)。算術解碼器依碼本順序，使用各預測累積分布從位元串還原索引，而非選取最大機率項目。
+
+人工算例有兩個碼本，各含三個項目，初始輸入 ID 為 (0,0)。兩頭的機率皆為 (0.5,0.25,0.25)，位元串解出索引 (0,2)；解碼後對應長條才轉為橘色。下一步輸入為 (1,3)，兩組機率為 (0.5,0.25,0.25) 與 (0.25,0.5,0.25)，解出 (2,1)。這些是人工機率與索引，並非模型實測輸出。橘色返回訊號表示下一影格的回饋，並非實體傳輸延遲；機率輸出頭並未再次執行 RVQ 搜尋。
+
+### 碼本訓練：先更新指數移動統計量，再相除
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-ema-centroid-still.svg" data-motion-src="../../../assets/concept-animations/codec-ema-centroid-motion.svg" data-still-src="../../../assets/concept-animations/codec-ema-centroid-still.svg" alt="舊的指派計數 4、總和 8，與批次計數 2、總和 8 以衰減率 0.5 合併。更新後計數為 3、總和為 8，質心從 2 移至約 2.67。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-ema-centroid-still.svg)
+
+對某個碼本項目，令 $N$ 為累積指派計數、$S$ 為指派潛在向量的累積總和，新批次的計數及總和為 $n,s$。理想化指數移動平均更新為 $N'=\gamma N+(1-\gamma)n$、$S'=\gamma S+(1-\gamma)s$，當 $N'>0$ 時質心為 $S'/N'$。EnCodec 的 [EuclideanCodebook 參考實作](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) 在訓練時分別維護兩種統計量，另對計數執行拉普拉斯平滑，並具有閒置碼本項目替換機制。圖示省略這些機制，採一維質心並以 $\gamma=0.5$ 放大更新幅度，而非預設衰減率。
+
+本例 $N=4,S=8,n=2,s=8$，因此 $N'=3,S'=8$，質心從 2 移至 $8/3\approx2.67$。這不同於直接平均舊質心 2 與批次質心 4（結果為 3）。兩條路徑匯合後才顯示更新後的統計量，兩者皆完成後質心才移動。這是訓練更新的人工算例，並非推論時修改碼本或實測學習動態。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的計算。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 
