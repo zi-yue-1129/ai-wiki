@@ -574,6 +574,32 @@ In one synthetic scalar iteration, samples 0, 2, 6, 8 and initial seeds 0, 6 pro
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed examples.
 
+### Entropy coding: integer CDF with a minimum width
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-cdf-min-range-still.svg" data-motion-src="../../../assets/concept-animations/codec-cdf-min-range-motion.svg" data-still-src="../../../assets/concept-animations/codec-cdf-min-range-still.svg" alt="Probabilities 0.75, 0.25 and zero become integer widths 9, 4 and 2 out of a range of 16; cumulative upper boundaries are 9, 13 and 15, leaving one unit unused." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-cdf-min-range-still.svg)
+
+The [EnCodec reference arithmetic coder](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/ac.py) builds a stable quantized CDF from model probabilities. With range $M=2^b$, alphabet size $K$, and minimum width $m\ge 2$ such that $Km\le M$, the construction (ignoring the optional probability roundoff) allocates $w_i=m+\lfloor (M-Km)p_i\rfloor$. It then takes cumulative sums $F_j=\sum_{i\le j}w_i$. Reserving a positive minimum width makes even a symbol with estimated probability zero representable. The sum can be below $M$ after flooring; the reference implementation does not force the final boundary to equal $M$.
+
+For the synthetic range 16, three symbols and minimum width 2, the remaining budget is 10. Probabilities (0.75, 0.25, 0) yield widths (9,4,2) and cumulative boundaries (9,13,15). One unit remains unused. The growing colored bars interpolate the completed widths, not actual intermediate CDFs. These parameters are chosen for illustration, not measured entropy-model probabilities or the default coder precision. Encoder and decoder must construct the same integer CDF.
+
+### Arithmetic coding: emit the common binary prefix
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-arithmetic-prefix-still.svg" data-motion-src="../../../assets/concept-animations/codec-arithmetic-prefix-motion.svg" data-still-src="../../../assets/concept-animations/codec-arithmetic-prefix-still.svg" alt="The inclusive bounds 1000 and 1011 share the two most significant bits 10; the coder emits those bits and retains bounds 00 through 11." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-arithmetic-prefix-still.svg)
+
+The reference arithmetic coder also emits matching most significant bits of its inclusive lower and upper bounds. When both bounds share a bit at position $k$, the coder emits it, subtracts its contribution $b_k2^k$ from both bounds, and decrements the bit position. It repeats until the next bits differ. This preserves the remaining interval width and removes bits that can no longer change under subsequent interval refinement.
+
+For artificial bounds $[8,11]$ represented with four bits, the first shared bit is 1, leaving $[0,3]$ in three bits; the next shared bit is 0, leaving $[0,3]$ in two bits. The stream receives 10 in that order. The moving tiles show the emission order, not physical data transmission. This is an isolated prefix-flush operation, not a complete encoding of a symbol sequence; range expansion, CDF-based refinement and final flushing are separate steps. The two bits are not a measured bitrate.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed examples.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

@@ -568,6 +568,32 @@ SoundStream 使用首批訓練樣本的分群結果初始化量化器碼本。[^
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
 
+### 熵編碼：保留最小寬度的整數 CDF
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-cdf-min-range-still.svg" data-motion-src="../../../assets/concept-animations/codec-cdf-min-range-motion.svg" data-still-src="../../../assets/concept-animations/codec-cdf-min-range-still.svg" alt="機率 0.75、0.25、0 在總範圍 16 下轉為整數寬度 9、4、2；累積上界為 9、13、15，剩餘一單位未使用。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-cdf-min-range-still.svg)
+
+[EnCodec 參考算術編碼器](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/ac.py)將模型機率轉為穩定的量化累積分布函數（CDF）。令總範圍 $M=2^b$、符號數 $K$，以及滿足 $Km\le M$ 的最小寬度 $m\ge 2$；省略選用的機率截斷時，整數寬度為 $w_i=m+\lfloor (M-Km)p_i\rfloor$，再計算累積和 $F_j=\sum_{i\le j}w_i$。保留正的最小寬度使估計機率為零的符號仍可編碼。向下取整後的總和可能小於 $M$；參考實作不強制最後的累積上界等於 $M$。
+
+人工算例使用總範圍 16、三個符號與最小寬度 2，剩餘預算為 10。機率 (0.75, 0.25, 0) 得到寬度 (9,4,2) 及累積上界 (9,13,15)，剩餘一單位未使用。逐漸填滿的色條是最終寬度的視覺插值，並非有效的中間 CDF。數值僅為示意，並非模型機率實測值或編碼器預設精度。編碼端與解碼端必須建立相同的整數 CDF。
+
+### 算術編碼：輸出共同二進位前綴
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-arithmetic-prefix-still.svg" data-motion-src="../../../assets/concept-animations/codec-arithmetic-prefix-motion.svg" data-still-src="../../../assets/concept-animations/codec-arithmetic-prefix-still.svg" alt="含端點的上下界 1000 與 1011 共享最高兩位元 10；編碼器輸出這兩個位元，保留 00 至 11 的區間。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-arithmetic-prefix-still.svg)
+
+參考算術編碼器也會輸出含端點的上下界所共享的最高有效位元。當兩界在最高位元位置 $k$ 具有相同位元時，輸出該位元，從兩界減去其貢獻 $b_k2^k$，再將位元位置減一；持續至下一位元不同為止。此操作保留剩餘區間寬度，移除後續區間縮減不再改變的位元。
+
+人工算例使用四位元表示 $[8,11]$：第一個共同位元為 1，剩下三位元的 $[0,3]$；下一個共同位元為 0，剩下兩位元的 $[0,3]$。位元串依序收到 10。移動方塊呈現輸出順序，而非實際資料傳輸。這是獨立的共同前綴輸出操作，不是完整符號序列的編碼；區間擴張、依 CDF 縮減及最終輸出是不同步驟。兩個位元並非實測位元率。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 
