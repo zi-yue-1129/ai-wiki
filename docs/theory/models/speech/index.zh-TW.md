@@ -298,6 +298,30 @@ $
 [^whisper-stft]: PyTorch. *torch.stft*. https://docs.pytorch.org/docs/stable/generated/torch.stft.html — 置中、反射填補、單邊輸出與影格數公式。
 [^whisper-encoder]: OpenAI. *Whisper 參考實作*，固定版本 `whisper/model.py` 的 `AudioEncoder`。https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py — 卷積核大小、步幅與填補。
 
+### 解碼器 KV 快取：自注意力增長、交叉注意力重用音訊
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-self-cross-cache-still.svg" data-motion-src="../../../assets/concept-animations/whisper-self-cross-cache-motion.svg" data-still-src="../../../assets/concept-animations/whisper-self-cross-cache-still.svg" alt="第一次解碼處理 P 與 A，接著逐次處理 B 和 C；自注意力快取長度由二增至三再增至四，四個交叉注意力音訊位置則維持不變。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-self-cross-cache-still.svg)
+
+對固定的編碼音訊視窗，參考實作在各解碼器層分別快取自注意力與交叉注意力的鍵和值。[^whisper-cache] 第一次呼叫處理完整初始 Token 序列，此例為 P、A。後續呼叫僅傳入最後一個 Token（B，再到 C），將其投影後的自注意力 K、V 附加至既有歷史，長度由 2 增至 3 再增至 4。交叉注意力只需投影一次編碼器特徵（此例為四個示意位置），後續重用其 K、V。查詢仍需計算，注意力仍須讀取相關快取；快取並未消除注意力運算。每格代表一個位置的向量對，而非純量或實體記憶體區塊。移動標記表示新的自注意力貢獻，不代表推論延遲。
+
+### 束搜尋：在下一個 Token 進入快取前重新索引
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-beam-cache-gather-still.svg" data-motion-src="../../../assets/concept-animations/whisper-beam-cache-gather-motion.svg" data-still-src="../../../assets/concept-animations/whisper-beam-cache-gather-still.svg" alt="原有三列自注意力快取為 P A、P B、P C；來源索引 2、0、0 取得 P C、P A、P A。虛線格 Z、X、Y 為已選出但尚未進入快取的下一個 Token。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-beam-cache-gather-still.svg)
+
+參考束搜尋解碼器在候選評分並保留非 EOT 的延伸序列後，依據選定的來源索引，沿批次／束維度擷取各層自注意力 K、V。[^whisper-cache] 假設原有三列為 P A、P B、P C，選出 P C Z、P A X、P A Y 時，來源索引為 [2, 0, 0]，取得的快取前綴依序為 P C、P A、P A：B 列被淘汰，A 列被複製。虛線格是已選出的下一個 Token，其 K、V 要到下一次解碼器呼叫才會附加。動畫呈現索引擷取，不代表實際記憶體複製時序或實測束搜尋分數。此例所有列皆屬同一音訊視窗；固定版本實作僅重新索引自注意力投影的快取，不重新索引交叉注意力音訊快取。
+
+兩圖皆為人工教學算例，並非模型實測特徵或記憶體用量。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態回退呈現完整比較。原創圖示，CC BY-SA 4.0。
+
+[^whisper-cache]: OpenAI. *Whisper 參考實作*，固定版本的 [MultiHeadAttention 與快取 hooks](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py) 以及 [PyTorchInference 與 BeamSearchDecoder](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py) — 增量解碼與束搜尋快取索引。
+
 ## 台灣與華語語音
 
 - 台語、客語、原住民族語辨識與合成：教育部、中研院、台大等計畫，以及「台灣媠聲」、意傳科技等

@@ -304,6 +304,30 @@ Both animations are constructed teaching examples, not measured model features. 
 [^whisper-stft]: PyTorch. *torch.stft*. https://docs.pytorch.org/docs/stable/generated/torch.stft.html — Centering, reflection padding, one-sided output and frame-count formula.
 [^whisper-encoder]: OpenAI. *Whisper reference implementation*, `AudioEncoder` in `whisper/model.py`, pinned revision. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py — Convolutional kernel sizes, strides and padding.
 
+### Decoder KV cache: self-attention grows, cross-attention reuses audio
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-self-cross-cache-still.svg" data-motion-src="../../../assets/concept-animations/whisper-self-cross-cache-motion.svg" data-still-src="../../../assets/concept-animations/whisper-self-cross-cache-still.svg" alt="The first decoder call processes P and A, then calls process B and C one at a time. Self-attention cache length grows from two to three to four, while four cross-attention audio positions remain unchanged." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-self-cross-cache-still.svg)
+
+For one fixed encoded audio window, the pinned implementation caches self-attention and cross-attention keys and values separately in each decoder layer.[^whisper-cache] The first call processes the entire initial token sequence, here P and A. Subsequent calls pass only the last token (B, then C); its projected self-attention K and V are appended to the cached history, growing the length from 2 to 3 to 4. Cross-attention projects the encoder features once, here four illustrative positions, and reuses their K and V in subsequent calls. Queries are still computed and attention still reads the relevant cached keys and values; caching does not eliminate attention computation. Each cell denotes a pair of vectors at one position, not a scalar or physical memory block. The moving marker represents the new self-attention contribution, not the inference latency.
+
+### Beam search: gather cache rows before the next token
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-beam-cache-gather-still.svg" data-motion-src="../../../assets/concept-animations/whisper-beam-cache-gather-motion.svg" data-still-src="../../../assets/concept-animations/whisper-beam-cache-gather-still.svg" alt="Three old self-attention cache rows contain P A, P B and P C. Source indices 2, 0, 0 gather P C, P A and P A. Dashed cells Z, X and Y are selected next tokens not yet cached." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-beam-cache-gather-still.svg)
+
+After scoring candidates and retaining non-EOT continuations, the reference beam decoder gathers each layer's self-attention K and V along the batch/beam axis using the selected source indices.[^whisper-cache] Suppose three old rows encode P A, P B and P C. Selecting continuations P C Z, P A X and P A Y gives source indices [2, 0, 0]. The gathered cached prefixes are P C, P A and P A: row B is dropped and row A is duplicated. The dashed next tokens are already selected but their K and V are not appended until the following decoder call. The animation traces this gather, not a physical copying schedule or a measured beam score. All rows in this example belong to the same audio window; the pinned implementation rearranges the self-attention projections only, not the cross-attention audio cache.
+
+Both are constructed teaching examples, not measured model features or memory usage. Use Play/Pause on MkDocs and focus the figure to scroll horizontally on narrow screens. Static fallbacks show the completed comparison. Original CC BY-SA 4.0 artwork.
+
+[^whisper-cache]: OpenAI. *Whisper reference implementation*, pinned revision: [MultiHeadAttention and cache hooks](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py) and [PyTorchInference and BeamSearchDecoder](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py) — Incremental decoding and beam cache gathering.
+
 ## Low-resource and code-switched speech
 
 Most languages and dialects lack large transcribed corpora. Code-switching (mixing languages within a sentence) and regional languages (e.g. Taiwanese Hokkien, Hakka and Indigenous languages in Taiwan) are active research areas; Whisper-style models often need fine-tuning and post-processing for them.

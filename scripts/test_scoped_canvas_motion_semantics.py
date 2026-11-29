@@ -19,6 +19,7 @@ from test_whisper_timing_motion import WhisperTimingMotion
 from test_whisper_rules_motion import WhisperRulesMotion
 from test_whisper_fallback_motion import WhisperFallbackMotion
 from test_whisper_frontend_motion import WhisperFrontendMotion
+from test_whisper_cache_motion import WhisperCacheMotion
 from test_whisper_shape_motion import WhisperShapeMotion
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +42,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 493 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 495 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
