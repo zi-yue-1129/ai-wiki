@@ -674,6 +674,32 @@ In a synthetic example, $K=3$, $N=(0,2,6)$ and $\epsilon=1$ give $\widetilde N=(
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed examples.
 
+### Dilated convolution: trace a stacked receptive field
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-dilated-stack-still.svg" data-motion-src="../../../assets/concept-animations/codec-dilated-stack-motion.svg" data-still-src="../../../assets/concept-animations/codec-dilated-stack-still.svg" alt="Output y6 depends on h2, h4 and h6; tracing their three input positions each covers x0 through x6." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-dilated-stack-still.svg)
+
+The [SEANet encoder implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/modules/seanet.py) sets the dilation of the first convolution in residual block $j$ to the dilation base raised to $j$; the second convolution is pointwise. Consider a synthetic stack of two causal stride-one three-tap layers with dilations 1 and 2, ignoring boundary padding and pointwise operations. The second layer reads $h_2,h_4,h_6$ at output index 6. Their input sets are respectively (0,1,2), (2,3,4), and (4,5,6); the union is every index from 0 to 6. The theoretical receptive-field span is $1+(3-1)(1+2)=7$.
+
+The blue links reveal the second layer's dependencies, then the green links trace the three first-layer branches. Shared inputs 2 and 4 are counted once in the receptive-field set, though each participates in two paths. These are structural dependencies, not measured activations, gradients or end-to-end latency. Two blocks are chosen for illustration, not the default number of residual layers in the reference encoder.
+
+### Codebook training: expired entries and replacement
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-dead-code-still.svg" data-motion-src="../../../assets/concept-animations/codec-dead-code-motion.svg" data-still-src="../../../assets/concept-animations/codec-dead-code-still.svg" alt="EMA counts 5, 1 and 3 are compared with threshold 2. Code B alone expires; a selected batch sample at 6 is copied into B before the following EMA update." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-dead-code-still.svg)
+
+The [EnCodec EuclideanCodebook implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) marks entries whose stored EMA counts are strictly below the expiration threshold and substitutes sampled current-batch vectors for those embedding rows. For synthetic scalar embeddings (1,4,9), counts (5,1,3), threshold 2, and batch samples (2,5,6), only B is marked. If the sample at 6 is selected for B, the replacement operation yields (1,6,9). The green dot copies the selected sample; the dashed orange circle marks B's previous position. This is not a measured training result or an illustration of a centroid moving by gradient descent.
+
+Importantly, the reference forward pass has already quantized the current batch when it calls expiration. Its replacement function writes only the embedding buffer, not the EMA counts or EMA vector sums; the subsequent EMA normalization writes the embedding buffer again in that same forward pass. The illustration therefore stops at the intermediate replacement operation, not a claim that the new vector persists after the full training update. It is also distinct from smoothing the denominator or initializing all codebook entries.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed dependency trace and intermediate replacement.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

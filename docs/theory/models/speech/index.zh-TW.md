@@ -668,6 +668,32 @@ SoundStream 使用首批訓練樣本的分群結果初始化量化器碼本。[^
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
 
+### 膨脹卷積：追蹤堆疊感受野
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-dilated-stack-still.svg" data-motion-src="../../../assets/concept-animations/codec-dilated-stack-motion.svg" data-still-src="../../../assets/concept-animations/codec-dilated-stack-still.svg" alt="輸出 y6 相依於 h2、h4、h6；追蹤每個中間位置的三個輸入後，涵蓋 x0 至 x6。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-dilated-stack-still.svg)
+
+[SEANet 編碼器實作](https://github.com/facebookresearch/encodec/blob/main/encodec/modules/seanet.py)將第 $j$ 個殘差區塊的第一個卷積膨脹率設為膨脹基底的 $j$ 次方，第二個卷積則為逐點卷積。考慮兩層因果、步幅為一、核心大小為三的人工堆疊，膨脹率分別為 1 與 2，省略邊界填補與逐點運算。第二層在輸出索引 6 讀取 $h_2,h_4,h_6$，其輸入集合分別為 (0,1,2)、(2,3,4)、(4,5,6)；聯集涵蓋 0 到 6 的全部索引。理論感受野跨度為 $1+(3-1)(1+2)=7$。
+
+藍線先揭露第二層相依關係，綠線再追蹤第一層的三個分支。共享輸入 2 與 4 在感受野集合中各只計算一次，但各參與兩條路徑。這些是結構相依關係，而非實測活化值、梯度或端到端延遲。兩個區塊為示意選擇，並非參考編碼器預設的殘差層數。
+
+### 碼本訓練：閒置項目判定與替換
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-dead-code-still.svg" data-motion-src="../../../assets/concept-animations/codec-dead-code-motion.svg" data-still-src="../../../assets/concept-animations/codec-dead-code-still.svg" alt="EMA 計數 5、1、3 與門檻 2 比較，僅 B 被標記為閒置；在後續 EMA 更新前，選取位置 6 的批次樣本複製至 B。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-dead-code-still.svg)
+
+[EnCodec EuclideanCodebook 實作](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py)將已儲存的 EMA 計數嚴格低於閒置門檻的項目標記，並以目前批次取樣的向量替換對應嵌入列。人工純量嵌入為 (1,4,9)，計數為 (5,1,3)，門檻為 2，批次樣本為 (2,5,6)，因此僅 B 被標記。若 B 選到位置 6 的樣本，替換操作的結果為 (1,6,9)。綠點表示複製選取的樣本，橘色虛線圓標記 B 的原位置；不是模型實測訓練結果，也不是質心沿梯度下降移動的過程。
+
+值得注意的是，參考實作呼叫閒置判定前，已完成目前批次的量化。替換函式僅寫入嵌入緩衝區，未重設 EMA 計數或 EMA 向量總和；同一次前向運算中的後續 EMA 正規化還會再次寫入嵌入緩衝區。因此圖示止於替換的中間狀態，不宣稱新向量會在完整訓練更新後保留。此操作亦不同於分母平滑或全碼本初始化。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完整相依追蹤與替換中間狀態。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 

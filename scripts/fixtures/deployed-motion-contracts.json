@@ -10429,6 +10429,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "codec-dilated-stack": {
+      "origins": [
+        {
+          "origin_blob": "ff3a43e7d3cd86a53930487698e5c1bfb7b5de1f",
+          "origin_commit": "53b6982ec32e2da0654a2bcf7778f1aad246a6b4",
+          "path": "docs/assets/concept-animations/codec-dilated-stack-motion.svg"
+        },
+        {
+          "origin_blob": "0a095369e20e7a68eb89da381572bd6596aa6669",
+          "origin_commit": "53b6982ec32e2da0654a2bcf7778f1aad246a6b4",
+          "path": "docs/assets/concept-animations/codec-dilated-stack-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-dead-code": {
+      "origins": [
+        {
+          "origin_blob": "56fc19d6f4c798c242eef4e0928571e55ea459a8",
+          "origin_commit": "53b6982ec32e2da0654a2bcf7778f1aad246a6b4",
+          "path": "docs/assets/concept-animations/codec-dead-code-motion.svg"
+        },
+        {
+          "origin_blob": "3a400459a76a0766ed16f0f24fa2efa4f685839f",
+          "origin_commit": "53b6982ec32e2da0654a2bcf7778f1aad246a6b4",
+          "path": "docs/assets/concept-animations/codec-dead-code-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "codec-laplace-counts": {
       "origins": [
         {
