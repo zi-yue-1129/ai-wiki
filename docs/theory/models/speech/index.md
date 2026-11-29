@@ -550,6 +550,30 @@ The short scale covers about 21.33 ms per window and advances every 5.33 ms; the
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the final states.
 
+### Quantizer dropout: nested training coverage
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-prefix-training-still.svg" data-motion-src="../../../assets/concept-animations/codec-prefix-training-motion.svg" data-still-src="../../../assets/concept-animations/codec-prefix-training-still.svg" alt="Four examples use prefix depths 1, 3, 2 and 4, so the four stages are used by 4, 3, 2 and 1 examples respectively." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-prefix-training-still.svg)
+
+SoundStream samples a prefix depth $n$ uniformly from $1,\ldots,N_q$ for each training example and executes only stages $1,\ldots,n$.[^codec-soundstream] Thus stage $i$ is active with probability $(N_q-i+1)/N_q$. This is a nested mask, not independent Bernoulli dropout of individual stages. For four synthetic examples with depths 1, 3, 2, 4, the filled cells show the active prefix; the column totals are 4, 3, 2, 1 out of 4. The illustrative draw sequence is deliberately balanced, not a sampled experiment. Early stages participate more often in expectation, but usage frequency is not a guarantee of gradient magnitude, code utilization or perceptual importance. Inference chooses the depth for the desired bitrate rather than drawing it randomly. The preceding bit-budget example concerns inference payload; this diagram concerns training coverage.
+
+### Codebook initialization: assign, then recompute centroids
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-kmeans-init-still.svg" data-motion-src="../../../assets/concept-animations/codec-kmeans-init-motion.svg" data-still-src="../../../assets/concept-animations/codec-kmeans-init-still.svg" alt="Four scalar batch samples 0, 2, 6 and 8 are assigned to initial seeds 0 and 6. The two means move to 1 and 7, reducing total squared distance from 8 to 4." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-kmeans-init-still.svg)
+
+SoundStream initializes quantizer codebooks by clustering the first training batch.[^codec-soundstream] The [EnCodec reference implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) optionally implements this with k-means: choose initial samples as seeds, assign each sample to its closest centroid by squared Euclidean distance, and replace each nonempty centroid with the mean of its assigned samples. An empty cluster retains its previous centroid in that implementation.
+
+In one synthetic scalar iteration, samples 0, 2, 6, 8 and initial seeds 0, 6 produce groups (0,2) and (6,8), whose means are 1 and 7. The sum of squared distances within these groups decreases from 8 to 4. Dashed links refer to the original assignment; the filled squares interpolate the single centroid update and the outlined squares mark the old seeds. This is one iteration, not the full initialization loop, a subsequent EMA update, or a measured model result.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed examples.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

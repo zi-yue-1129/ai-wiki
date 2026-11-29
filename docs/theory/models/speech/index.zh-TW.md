@@ -544,6 +544,30 @@ EnCodec 論文的相對特徵匹配損失比較真實音訊與重建音訊在判
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現最終狀態。
 
+### 量化器 Dropout：巢狀訓練涵蓋率
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-prefix-training-still.svg" data-motion-src="../../../assets/concept-animations/codec-prefix-training-motion.svg" data-still-src="../../../assets/concept-animations/codec-prefix-training-still.svg" alt="四個樣本使用深度 1、3、2、4 的量化器前綴，因此四級分別有 4、3、2、1 個樣本使用。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-prefix-training-still.svg)
+
+SoundStream 對每個訓練樣本從 $1,\ldots,N_q$ 均勻抽取前綴深度 $n$，僅執行第 1 至第 $n$ 級量化器。[^codec-soundstream] 因此第 $i$ 級的啟用機率為 $(N_q-i+1)/N_q$。這是巢狀遮罩，而非逐級獨立的 Bernoulli Dropout。四個人工樣本的深度依序為 1、3、2、4，填色儲存格表示啟用的前綴，各欄使用次數為 4、3、2、1（分母皆為 4）。此序列刻意涵蓋每種深度，並非隨機抽樣實驗。前級在期望上較常參與，但使用頻率不保證梯度幅度、碼本利用率或感知重要性。推論時依目標位元率選擇深度，而非隨機抽取。前面的位元預算算例關注推論資料量，本圖關注訓練涵蓋率。
+
+### 碼本初始化：先指派，再重算質心
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-kmeans-init-still.svg" data-motion-src="../../../assets/concept-animations/codec-kmeans-init-motion.svg" data-still-src="../../../assets/concept-animations/codec-kmeans-init-still.svg" alt="四個純量批次樣本 0、2、6、8 指派至初始種子 0 與 6，兩個質心移至 1 與 7，平方距離總和由 8 降至 4。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-kmeans-init-still.svg)
+
+SoundStream 使用首批訓練樣本的分群結果初始化量化器碼本。[^codec-soundstream] [EnCodec 參考實作](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py)提供選用的 k-means 初始化：以樣本作為初始種子，依平方歐氏距離將各樣本指派至最近質心，並以非空群集的樣本平均值更新質心；空群集則保留原質心。
+
+單次人工純量算例使用樣本 0、2、6、8，初始種子為 0、6，得到群集 (0,2) 與 (6,8)，平均值為 1 與 7。群集內平方距離總和從 8 降至 4。虛線連至初始指派位置，實心方塊插值呈現單次質心更新，空心方塊標記舊種子。這不是完整初始化迴圈、後續 EMA 更新或模型實測結果。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 

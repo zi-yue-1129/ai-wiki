@@ -29,6 +29,7 @@ from test_codec_gradient_motion import CodecGradientMotion
 from test_codec_training_motion import CodecTrainingMotion
 from test_codec_objectives_motion import CodecObjectivesMotion
 from test_codec_commitment_scale_motion import CodecCommitmentScaleMotion
+from test_codec_init_motion import CodecInitMotion
 from test_whisper_shape_motion import WhisperShapeMotion
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 513 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 515 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
