@@ -518,6 +518,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "codec-segment-scale": {
+      "origins": [
+        {
+          "origin_blob": "8be775961b21aa48d50f1b2cac3a57b5c7245083",
+          "origin_commit": "c3c7e0409e0833ddfdd6221c2690b0a963a4d7ca",
+          "path": "docs/assets/concept-animations/codec-segment-scale-motion.svg"
+        },
+        {
+          "origin_blob": "124b7a03cd64e3881c230c641ce62c061f6a470a",
+          "origin_commit": "c3c7e0409e0833ddfdd6221c2690b0a963a4d7ca",
+          "path": "docs/assets/concept-animations/codec-segment-scale-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-stride-trim": {
+      "origins": [
+        {
+          "origin_blob": "169dc1a1dd65d0121dd8b152483b37e030422a00",
+          "origin_commit": "c3c7e0409e0833ddfdd6221c2690b0a963a4d7ca",
+          "path": "docs/assets/concept-animations/codec-stride-trim-motion.svg"
+        },
+        {
+          "origin_blob": "1e498963d9dbec8db1614b34892f6512570fbdd8",
+          "origin_commit": "c3c7e0409e0833ddfdd6221c2690b0a963a4d7ca",
+          "path": "docs/assets/concept-animations/codec-stride-trim-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "codec-overlap-add": {
       "origins": [
         {
