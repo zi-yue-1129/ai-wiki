@@ -27,6 +27,7 @@ from test_codec_length_motion import CodecLengthMotion
 from test_codec_lm_ema_motion import CodecLmEmaMotion
 from test_codec_gradient_motion import CodecGradientMotion
 from test_codec_training_motion import CodecTrainingMotion
+from test_codec_objectives_motion import CodecObjectivesMotion
 from test_whisper_shape_motion import WhisperShapeMotion
 
 ROOT = Path(__file__).resolve().parents[1]

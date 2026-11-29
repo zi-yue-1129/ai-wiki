@@ -498,6 +498,32 @@ The artificial single-bin coefficients $3+4i$ and $3-4i$ have equal magnitude 5 
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculations.
 
+### Adversarial hinge losses: opposite targets for reconstructed audio
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-hinge-margins-still.svg" data-motion-src="../../../assets/concept-animations/codec-hinge-margins-motion.svg" data-still-src="../../../assets/concept-animations/codec-hinge-margins-still.svg" alt="Three score-loss curves: the discriminator's real hinge vanishes at scores of at least 1 and its fake hinge vanishes at scores of at most minus 1; the generator's fake hinge vanishes at scores of at least 1." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-hinge-margins-still.svg)
+
+In the EnCodec paper's training objective (Section 3.4),[^codec-encodec] a discriminator's scalar real score $s_r$ and reconstructed score $s_f$ contribute $\max(0,1-s_r)$ and $\max(0,1+s_f)$ to its hinge loss. In contrast, the generator uses $\max(0,1-s_f)$ for its adversarial term. The discriminator prefers higher real scores and lower reconstructed scores; the generator prefers higher reconstructed scores. These are unbounded scores, not probabilities. Each hinge is flat beyond its respective margin, so this term alone supplies zero score derivative in that region (the kink is nondifferentiable).
+
+The moving points independently sweep the analytical curves, including the flat regions to show where the loss stops decreasing. They are not simulated optimizer updates, simultaneous scores from a shared training step, or measured model outputs. The example uses one scalar score per branch; the full objective aggregates scores across the multi-scale discriminators.
+
+### Relative feature matching: normalize by the real activation scale
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-relative-feature-match-still.svg" data-motion-src="../../../assets/concept-animations/codec-relative-feature-match-motion.svg" data-still-src="../../../assets/concept-animations/codec-relative-feature-match-still.svg" alt="Two scalar layers have real and reconstructed activations 4 and 3, then 2 and 1. Both absolute gaps are one, but division by the corresponding real magnitude gives 0.25 and 0.50, averaging 0.375." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-relative-feature-match-still.svg)
+
+The EnCodec paper's relative feature-matching loss compares intermediate discriminator activations on real and reconstructed audio and normalizes each layer's L1 difference by its mean real activation magnitude (Equation 2).[^codec-encodec] It aggregates the relative differences across discriminator layers and scales. In a one-discriminator, two-scalar-layer example with nonzero real activations $r_l$ and reconstructed activations $f_l$, this reduces to $\frac12\sum_{l=1}^2 |r_l-f_l|/|r_l|$.
+
+The first layer has $(r_1,f_1)=(4,3)$ and the second $(r_2,f_2)=(2,1)$. Both absolute gaps are 1, but the relative gaps are $1/4=0.25$ and $1/2=0.5$, with mean $0.375$. The bars use a common activation scale, and each normalized value appears after its gap and denominator are known. This differs from comparing only final discriminator scores or weighting both absolute errors equally. During generator optimization, real features are targets and the reconstructed-feature path provides a learning signal through the discriminator to the reconstruction; this schematic does not simulate gradients, zero-denominator safeguards, or actual audio quality.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. All values are synthetic. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed examples.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

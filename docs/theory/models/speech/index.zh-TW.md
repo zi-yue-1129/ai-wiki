@@ -492,6 +492,32 @@ EnCodec 的[多尺度 STFT 判別器](https://github.com/facebookresearch/encode
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的計算。
 
+### 對抗式 Hinge 損失：重建音訊的相反目標
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-hinge-margins-still.svg" data-motion-src="../../../assets/concept-animations/codec-hinge-margins-motion.svg" data-still-src="../../../assets/concept-animations/codec-hinge-margins-still.svg" alt="三條分數與損失曲線：判別器真實分數至少為 1 時損失為零，重建分數至多為負 1 時損失為零；生成器重建分數至少為 1 時損失為零。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-hinge-margins-still.svg)
+
+EnCodec 論文第 3.4 節的訓練目標中，[^codec-encodec] 判別器的真實純量分數 $s_r$ 與重建分數 $s_f$ 分別產生 Hinge 損失 $\max(0,1-s_r)$ 和 $\max(0,1+s_f)$；生成器的對抗式損失項則採用 $\max(0,1-s_f)$。判別器偏好較高的真實分數與較低的重建分數，生成器則偏好較高的重建分數。這些分數並非機率，亦不受機率範圍限制。超過各自邊界後，Hinge 損失進入平坦區間，此損失項對分數的導數為零（轉折點不可微）。
+
+移動標記分別掃過解析曲線，包含平坦區間，以呈現損失不再下降的位置；並非模擬最佳化器更新、同一訓練步驟的同步分數或模型實測輸出。算例每條路徑僅使用一個純量分數，完整目標會彙整多尺度判別器的分數。
+
+### 相對特徵匹配：依真實活化值的尺度正規化
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-relative-feature-match-still.svg" data-motion-src="../../../assets/concept-animations/codec-relative-feature-match-motion.svg" data-still-src="../../../assets/concept-animations/codec-relative-feature-match-still.svg" alt="兩個純量層的真實與重建活化值分別為 4 與 3、2 與 1；絕對差皆為 1，但除以相對應真實幅值得 0.25 與 0.50，平均為 0.375。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-relative-feature-match-still.svg)
+
+EnCodec 論文的相對特徵匹配損失比較真實音訊與重建音訊在判別器中間層的活化值，將各層 L1 差異除以真實活化值的平均絕對幅值（式 2），[^codec-encodec] 再彙整各判別器尺度與層的相對差異。在單一判別器、兩個純量層的人工算例中，若真實活化值 $r_l$ 非零、重建活化值為 $f_l$，則簡化為 $\frac12\sum_{l=1}^2 |r_l-f_l|/|r_l|$。
+
+第一層 $(r_1,f_1)=(4,3)$，第二層 $(r_2,f_2)=(2,1)$。兩者絕對差皆為 1，相對差分別為 $1/4=0.25$ 與 $1/2=0.5$，平均為 $0.375$。長條使用相同活化值尺度，先確定差值與分母，再揭露正規化結果。這不同於只比較判別器最終分數或等權加總絕對誤差。生成器最佳化時，真實特徵作為目標，重建特徵路徑透過判別器提供學習訊號至重建端；圖示未模擬梯度、零分母處理或實際音訊品質。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。所有數值皆為人工算例。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 
