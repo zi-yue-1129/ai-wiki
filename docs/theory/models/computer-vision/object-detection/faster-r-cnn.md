@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-11-14
+last_reviewed: 2026-11-29
 tags:
   - computer vision
   - object detection
@@ -64,6 +64,17 @@ Later work addressed some of these. Feature pyramids build multi-scale features 
 
 Faster R-CNN is the standard two-stage baseline in the [Object Detection](index.md) overview. Its shared convolutional features come from the networks on the [Convolutional Networks](../../cnn/index.md) page. The regions it proposes are scored with the overlap measure described in [intersection over union](../../../evaluation/metrics/segmentation/iou.md).
 
+## Applications
+
+- **Instance segmentation.** Mask R-CNN (He et al., 2017) adds a mask-prediction branch beside the box branch of Faster R-CNN and keeps the same two-stage design. Its abstract describes the method as extending Faster R-CNN and adding only a small overhead.
+- **Detection with a fixed frame budget.** The Faster R-CNN paper reports 5 fps for its VGG-16 system and 17 fps for the ZF backbone on a GPU, with all steps included. These are the paper's own hardware figures.
+
+## Open questions
+
+- **Hand-designed components.** Anchor shapes and non-maximum suppression still encode prior knowledge about the task. Set-prediction detectors such as [DETR](detr.md) remove both, which the DETR paper presents as streamlining the pipeline (Carion et al., 2020).
+- **Joint training.** The approximate joint scheme ignores the gradient with respect to proposal coordinates, and the paper leaves exact training through them outside its scope (Ren et al., 2015).
+- **Stride and scale.** The paper names its 16-pixel total stride as coarse and expects a smaller stride to help. Feature pyramids address scale by building multi-scale features on top of this design (Lin et al., 2016).
+
 ## References
 
 ### Seminal papers
@@ -73,6 +84,9 @@ Faster R-CNN is the standard two-stage baseline in the [Object Detection](index.
 - Girshick, R. (2015). *Fast R-CNN*. arXiv. https://arxiv.org/abs/1504.08083 — The detector head that Faster R-CNN keeps. The abstract reports 9× faster training and 213× faster testing than R-CNN for VGG16.
 - Girshick, R., Donahue, J., Darrell, T. & Malik, J. (2013). *Rich feature hierarchies for accurate object detection and semantic segmentation*. arXiv. https://arxiv.org/abs/1311.2524 — The R-CNN pipeline that the two-stage line starts from, with an external proposal method.
 - Lin, T.-Y., Dollár, P., Girshick, R., He, K., Hariharan, B. & Belongie, S. (2016). *Feature Pyramid Networks for Object Detection*. arXiv. https://arxiv.org/abs/1612.03144 — Builds multi-scale feature maps on top of a Faster R-CNN system, reporting state-of-the-art single-model COCO results at the time.
+
+- He, K., Gkioxari, G., Dollár, P. & Girshick, R. (2017). *Mask R-CNN*. arXiv. https://arxiv.org/abs/1703.06870 — Extends Faster R-CNN with a parallel mask branch for instance segmentation, using the same two-stage design.
+- Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A. & Zagoruyko, S. (2020). *End-to-End Object Detection with Transformers*. arXiv. https://arxiv.org/abs/2005.12872 — The DETR set-prediction detector, which removes anchors and non-maximum suppression.
 
 ### Surveys and benchmarks
 
