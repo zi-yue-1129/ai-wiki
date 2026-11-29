@@ -10398,6 +10398,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "codec-bit-pack": {
+      "origins": [
+        {
+          "origin_blob": "6d8a888634fc1383cbca7a6fcf9cb70f3ef66832",
+          "origin_commit": "649ccd15e87fac2d44a21922052530747a1be70a",
+          "path": "docs/assets/concept-animations/codec-bit-pack-motion.svg"
+        },
+        {
+          "origin_blob": "6896459ebbcc929ed807d22cc890645a9f8757c9",
+          "origin_commit": "649ccd15e87fac2d44a21922052530747a1be70a",
+          "path": "docs/assets/concept-animations/codec-bit-pack-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-bit-unpack": {
+      "origins": [
+        {
+          "origin_blob": "ddc94f90f23ad5e8662a31fb8c4df8b74cc000f0",
+          "origin_commit": "649ccd15e87fac2d44a21922052530747a1be70a",
+          "path": "docs/assets/concept-animations/codec-bit-unpack-motion.svg"
+        },
+        {
+          "origin_blob": "4d9c27cc5ece345b1a1dd0dfc843b4ceae912e5c",
+          "origin_commit": "649ccd15e87fac2d44a21922052530747a1be70a",
+          "path": "docs/assets/concept-animations/codec-bit-unpack-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

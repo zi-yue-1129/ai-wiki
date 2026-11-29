@@ -626,6 +626,28 @@ For a separate synthetic example with $[L,H]=[0,15]$, $M=D=16$, CDF (4,8,12,16) 
 
 Both figures are original CC BY-SA 4.0 teaching visuals. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed calculations.
 
+### Fixed-width bit packing: indices cross byte boundaries
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-bit-pack-still.svg" data-motion-src="../../../assets/concept-animations/codec-bit-pack-motion.svg" data-still-src="../../../assets/concept-animations/codec-bit-pack-still.svg" alt="Three five-bit indices 21, 14, 19 contribute bits least significant first. The first eight bits form hexadecimal D5; the remaining seven bits and one zero padding bit form 4D." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-bit-pack-still.svg)
+
+The [EnCodec binary implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/binary.py) packs fixed-width codebook indices when entropy coding is disabled. A new value is shifted by the number of pending bits, and the lowest eight bits are emitted whenever at least eight are available. In this synthetic five-bit example (not a model's measured codes), pushing 21 and 14 forms integer 469 with ten pending bits; writing its low byte 0xD5 leaves two bits with value 1. Pushing 19 gives seven pending bits with value 77; flushing emits 0x4D with one zero padding bit. The colored tiles preserve each index's identity across the byte boundary. Bits within each byte are drawn least significant first; hexadecimal byte labels use standard notation. The lower row retains written bits for comparison, rather than showing the physical contents of a shrinking accumulator.
+
+### Fixed-width bit unpacking: reconstruct indices across bytes
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-bit-unpack-still.svg" data-motion-src="../../../assets/concept-animations/codec-bit-unpack-motion.svg" data-still-src="../../../assets/concept-animations/codec-bit-unpack-still.svg" alt="Two bytes D5 and 4D are grouped into three five-bit indices 21, 14 and 19, leaving the last padding bit unused." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-bit-unpack-still.svg)
+
+The inverse unpacker reads a byte whenever fewer than five bits are pending, masks the lowest five bits, and shifts the remaining bits down. From 0xD5 it extracts 21, retaining three bits with value 6. Appending 0x4D above those bits gives 622 with eleven bits pending; extracting 14 leaves six bits with value 19. Extracting 19 leaves one padding bit. The source row shows both stored bytes; each moving group corresponds to one extracted index, not a separate byte read. A real decoder must know how many code indices to recover from its framing metadata; padding is not an extra model token. This toy example has only one remaining padding bit, whereas other widths and counts can leave enough padding to produce a spurious extra index if decoded until EOF. Fixed-width packing reorganizes bits without using probabilities, unlike arithmetic coding.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed mapping.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

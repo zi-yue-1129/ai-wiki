@@ -620,6 +620,28 @@ SoundStream 使用首批訓練樣本的分群結果初始化量化器碼本。[^
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的算例。
 
+### 固定寬度位元封裝：索引跨越位元組邊界
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-bit-pack-still.svg" data-motion-src="../../../assets/concept-animations/codec-bit-pack-motion.svg" data-still-src="../../../assets/concept-animations/codec-bit-pack-still.svg" alt="三個五位元索引 21、14、19 由最低有效位元起排列；前八位元形成十六進位 D5，剩餘七位元加上一個零填補位元形成 4D。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-bit-pack-still.svg)
+
+未啟用熵編碼時，[EnCodec 二進位參考實作](https://github.com/facebookresearch/encodec/blob/main/encodec/binary.py)以固定寬度封裝碼本索引。新值左移目前待處理位元數，累積至少八位元便輸出最低八位元。人工五位元算例（非模型實測碼）先加入 21 與 14，得到十位元的整數 469；輸出低位元組 0xD5 後剩下兩位元，數值為 1。再加入 19，得到七個待處理位元，數值為 77；最終輸出 0x4D，包含一個零填補位元。色塊保留跨位元組邊界的索引來源。各位元組內由最低有效位元起排列，十六進位標籤採一般表示法。下排保留已輸出的位元供對照，而非實際逐漸清空的累加器。
+
+### 固定寬度位元解封裝：跨位元組還原索引
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-bit-unpack-still.svg" data-motion-src="../../../assets/concept-animations/codec-bit-unpack-motion.svg" data-still-src="../../../assets/concept-animations/codec-bit-unpack-still.svg" alt="兩個位元組 D5、4D 被重新分組為三個五位元索引 21、14、19，最後一個填補位元未使用。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-bit-unpack-still.svg)
+
+反向解封裝器在待處理位元少於五個時讀入位元組，以遮罩取得最低五位元，再將剩餘位元右移。由 0xD5 取出 21，剩下三位元，數值為 6；將 0x4D 接至其高位後，得到十一位元的整數 622，取出 14 後剩六位元，數值為 19；最後取出 19，剩下一個填補位元。上排顯示兩個已儲存的位元組，每組移動色塊代表一次索引取出，而非一次位元組讀取。實際解碼器須依框架中繼資料確認索引數，填補位元不是額外模型 token。本例僅剩一個填補位元，其他位元寬度與數量可能留下足以產生多餘索引的填補位元，不能單靠讀到 EOF 決定索引數。固定寬度封裝不使用機率，與算術編碼不同。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的映射。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 
