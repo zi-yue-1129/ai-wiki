@@ -350,6 +350,37 @@ The beam update uses cumulative log probability, but the pinned default final ra
 
 Both figures use constructed token sequences and scores, not measured model outputs. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed routing and ranking. Original CC BY-SA 4.0 artwork.
 
+## Neural audio codec representations
+
+### Residual vector quantization: refine the remaining error
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-residual-quantization-still.svg" data-motion-src="../../../assets/concept-animations/codec-residual-quantization-motion.svg" data-still-src="../../../assets/concept-animations/codec-residual-quantization-still.svg" alt="In a two-dimensional latent space the target (3.5, 2.5) is approximated first by (2, 2) and then by adding (1, 0). Dashed lines show the residuals (1.5, 0.5) and (0.5, 0.5)." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-residual-quantization-still.svg)
+
+A neural audio codec can transmit discrete indices instead of continuous encoder features. In residual vector quantization (RVQ), let $r_0=z$ be one encoder vector. At stage $i$, choose a codebook entry $q_i=Q_i(r_{i-1})$ by nearest-neighbor search, subtract it to form $r_i=r_{i-1}-q_i$, and reconstruct the latent using $\hat z=\sum_{i=1}^{n_q}q_i=z-r_{n_q}$. SoundStream applies this recurrence with learned codebooks.[^codec-soundstream] Unlike the preceding wav2vec 2.0 product quantizer, the stages refine the residual in the same vector space rather than concatenating independently selected groups.
+
+The synthetic target is $(3.5,2.5)$; selected entries $(2,2)$ and $(1,0)$ leave residuals $(1.5,0.5)$ and $(0.5,0.5)$ respectively. The final sum is $(3,2)$. Solid paths depict the additive reconstruction; dashed orange segments depict the error relative to the target. Only selected entries are shown, not the full codebooks or the nearest-neighbor search. The moving points show the additive contributions, not actual codec timing. A smaller latent residual in this example does not establish a particular perceptual audio-quality improvement.
+
+### Codebook prefix: changing the bit budget
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-prefix-bitrate-still.svg" data-motion-src="../../../assets/concept-animations/codec-prefix-bitrate-motion.svg" data-still-src="../../../assets/concept-animations/codec-prefix-bitrate-still.svg" alt="Three rows progressively fill the first two, four and eight codebook index slots. At 75 frames per second and 10 bits per index, the completed rows use 1.5, 3 and 6 kilobits per second." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-prefix-bitrate-still.svg)
+
+For a fixed-width representation with $n_q$ active stages, $V=1024$ entries in each codebook and latent frame rate $f$, the nominal index payload rate is $R=f n_q\log_2 V$. At 24 kHz with total encoder stride 320, $f=75$ frames per second. Thus 2, 4 and 8 stages require 20, 40 and 80 bits per frame, or 1.5, 3 and 6 kb/s. These are three supported settings of the 24 kHz EnCodec model, not its complete bandwidth list.[^codec-encodec] Colored outlines identify the chosen prefix; the cells fill in stage order and totals appear after all selected slots fill. The number 10 denotes bit width, not a codebook index value. The remaining stages are omitted, rather than replaced by transmitted zero indices.
+
+The residual sum retains the latent dimension as the number of stages changes. SoundStream trains on different prefix lengths through structured quantizer dropout to support multiple rates with one model.[^codec-soundstream] The formula excludes headers, padding, packet overhead, and possible entropy coding. The diagram is a bit-budget calculation, not measured file size or network throughput, and the animation does not simulate an actual codec stream.
+
+Both are original CC BY-SA 4.0 teaching visuals. The vector example is synthetic; the bitrate arithmetic uses documented model settings rather than measured outputs. On MkDocs use Play/Pause; focus the diagram to scroll on narrow screens. GitHub and reduced-motion users have a static fallback.
+
+[^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
+[^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
+
 ## Low-resource and code-switched speech
 
 Most languages and dialects lack large transcribed corpora. Code-switching (mixing languages within a sentence) and regional languages (e.g. Taiwanese Hokkien, Hakka and Indigenous languages in Taiwan) are active research areas; Whisper-style models often need fine-tuning and post-processing for them.
@@ -378,6 +409,9 @@ Deepfake voice scams, cloning without consent, voice actors' rights. Countermeas
 - OpenAI. *Whisper reference implementation: ApplyTimestampRules*. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py#L441 — The pinned decoder implementation of timestamp masking and group-probability comparison.
 
 - OpenAI. *Whisper reference implementation: transcribe*. https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/transcribe.py — Pinned temperature fallback and no-speech decision logic.
+
+- Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*. https://arxiv.org/abs/2107.03312 — Residual vector quantization and structured quantizer dropout for scalable audio compression.
+- Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — Neural codec architecture, variable bandwidth, and entropy coding.
 
 ## Further learning
 

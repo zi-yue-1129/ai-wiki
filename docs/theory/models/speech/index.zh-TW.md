@@ -344,6 +344,37 @@ $
 
 兩圖皆為人工 Token 序列與分數，並非模型實測輸出。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態回退呈現完成的分流及排序。原創圖示，CC BY-SA 4.0。
 
+## 神經音訊編解碼器的表徵
+
+### 殘差向量量化：逐級修正剩餘誤差
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-residual-quantization-still.svg" data-motion-src="../../../assets/concept-animations/codec-residual-quantization-motion.svg" data-still-src="../../../assets/concept-animations/codec-residual-quantization-still.svg" alt="在二維潛在空間中，目標 (3.5, 2.5) 先由 (2, 2) 近似，再加上 (1, 0)。虛線表示殘差 (1.5, 0.5) 與 (0.5, 0.5)。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-residual-quantization-still.svg)
+
+神經音訊編解碼器可傳輸離散索引，而非連續的編碼器特徵。殘差向量量化（RVQ）令單一編碼器向量 $r_0=z$，第 $i$ 級以最近鄰搜尋選取碼本項目 $q_i=Q_i(r_{i-1})$，相減得到 $r_i=r_{i-1}-q_i$，最後以 $\hat z=\sum_{i=1}^{n_q}q_i=z-r_{n_q}$ 重建潛在向量。SoundStream 以學習所得的碼本執行此遞迴。[^codec-soundstream] 與前述 wav2vec 2.0 的乘積量化不同，各級在同一向量空間修正殘差，而非串接獨立選取的分組向量。
+
+人工目標為 $(3.5,2.5)$，依序選取 $(2,2)$ 和 $(1,0)$，殘差分別為 $(1.5,0.5)$ 及 $(0.5,0.5)$，最後向量和為 $(3,2)$。實線為加法重建路徑，橘色虛線為相對目標的誤差。圖中僅呈現選中的項目，不包含完整碼本與最近鄰搜尋。移動圓點呈現加法貢獻，不代表實際編解碼時間。此例的潛在殘差變小，不代表聽感品質必然改善特定幅度。
+
+### 碼本前綴：改變位元預算
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-prefix-bitrate-still.svg" data-motion-src="../../../assets/concept-animations/codec-prefix-bitrate-motion.svg" data-still-src="../../../assets/concept-animations/codec-prefix-bitrate-still.svg" alt="三列依序填入前 2、4、8 個碼本索引位置。每秒 75 個影格、每索引 10 位元，完整列的位元率為 1.5、3、6 kb/s。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-prefix-bitrate-still.svg)
+
+若採固定寬度表示，每個碼本含 $V=1024$ 個項目，啟用 $n_q$ 級、潛在影格率為 $f$，則名義索引資料位元率為 $R=f n_q\log_2 V$。24 kHz 音訊及編碼器總步幅 320 對應每秒 75 個影格。2、4、8 級分別需要每影格 20、40、80 位元，對應 1.5、3、6 kb/s。這是 24 kHz EnCodec 模型支援的三種設定，而非所有支援的頻寬。[^codec-encodec] 彩色外框表示所選的碼本前綴，儲存格依級數填入，全部選取位置填滿後才顯示總量。格內的 10 代表位元寬度，而非碼本索引值；其餘級數直接省略，並非傳輸值為零的索引。
+
+改變級數時，殘差向量的加總仍維持相同潛在維度。SoundStream 訓練時使用結構化量化器 dropout，以不同碼本前綴長度支援同一模型的多種位元率。[^codec-soundstream] 公式不包含標頭、填補、封包額外成本與可能採用的熵編碼。圖示為位元預算計算，而非實測檔案大小或網路吞吐量，動畫亦未模擬實際編解碼串流。
+
+兩圖為原創 CC BY-SA 4.0 教學視覺。向量為人工算例；位元率使用已公開的模型設定計算，而非實測結果。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；GitHub 與減少動態效果的使用者可觀看靜態回退。
+
+[^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
+[^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
+
 ## 台灣與華語語音
 
 - 台語、客語、原住民族語辨識與合成：教育部、中研院、台大等計畫，以及「台灣媠聲」、意傳科技等

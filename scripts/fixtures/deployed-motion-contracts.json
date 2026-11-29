@@ -473,6 +473,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "codec-residual-quantization": {
+      "origins": [
+        {
+          "origin_blob": "9810c794b1c1ce6264dd135cd7f1cb12127c9574",
+          "origin_commit": "55eecc0fcbece0c40f2ac73a9841ae0f94d46549",
+          "path": "docs/assets/concept-animations/codec-residual-quantization-motion.svg"
+        },
+        {
+          "origin_blob": "b9ee22c0b2e143b3abdf15e00a675f3d97086656",
+          "origin_commit": "55eecc0fcbece0c40f2ac73a9841ae0f94d46549",
+          "path": "docs/assets/concept-animations/codec-residual-quantization-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-prefix-bitrate": {
+      "origins": [
+        {
+          "origin_blob": "1a707d77b7471f08079ab5121dd533d45f7777bb",
+          "origin_commit": "55eecc0fcbece0c40f2ac73a9841ae0f94d46549",
+          "path": "docs/assets/concept-animations/codec-prefix-bitrate-motion.svg"
+        },
+        {
+          "origin_blob": "a2ac949552bf276ed4d5227091322c4e93db5999",
+          "origin_commit": "55eecc0fcbece0c40f2ac73a9841ae0f94d46549",
+          "path": "docs/assets/concept-animations/codec-prefix-bitrate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "whisper-final-length-rank": {
       "origins": [
         {
