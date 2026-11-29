@@ -328,6 +328,28 @@ Both are constructed teaching examples, not measured model features or memory us
 
 [^whisper-cache]: OpenAI. *Whisper reference implementation*, pinned revision: [MultiHeadAttention and cache hooks](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py) and [PyTorchInference and BeamSearchDecoder](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py) — Incremental decoding and beam cache gathering.
 
+### Beam search: route EOT candidates separately
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-beam-eot-routing-still.svg" data-motion-src="../../../assets/concept-animations/whisper-beam-eot-routing-motion.svg" data-still-src="../../../assets/concept-animations/whisper-beam-eot-routing-still.svg" alt="Five leading candidates with scores minus 2.0 through minus 2.8. A EOT and B EOT enter the finished list; B X and A Y fill the two active slots. A Z is not scanned." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-beam-eot-routing-still.svg)
+
+The pinned beam decoder adds the next-token log probability to the cumulative prefix score, considers up to $B+1$ tokens from each of the $B$ active beams, then scans unique candidate sequences in descending cumulative score.[^whisper-cache] The example shows the five leading candidates for $B=2$. A EOT (−2.0) and B EOT (−2.4) enter the newly finished collection; B X (−2.2) and A Y (−2.6) fill the active slots. The scan stops when two non-EOT candidates have been saved, so A Z (−2.8) and a lower-ranked sixth candidate are not scanned. An EOT candidate does not consume an active slot. The decoder subsequently adds newly finished candidates to a persistent collection up to its capacity (rounded beam size times patience); global decoding completion is a separate condition requiring enough finished candidates for every audio item, or another loop termination condition. The animated dots show candidate routing rather than measured execution order or timing.
+
+### Final ranking: length normalization can reverse the winner
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-final-length-rank-still.svg" data-motion-src="../../../assets/concept-animations/whisper-final-length-rank-motion.svg" data-still-src="../../../assets/concept-animations/whisper-final-length-rank-still.svg" alt="A B has cumulative log probability minus 2 and length 2; C D E F has minus 3 and length 4. Division yields minus 1 and minus 0.75, reversing the preferred candidate." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/whisper-final-length-rank-still.svg)
+
+The beam update uses cumulative log probability, but the pinned default final ranker divides the cumulative score by the length of the sampled sequence after removing the initial prompt and EOT.[^whisper-cache] For two completed illustrative candidates of lengths 2 and 4, scores −2 and −3 yield normalized scores −1 and −0.75, respectively. Maximizing the raw score selects A B; maximizing the normalized score selects C D E F. The bars show absolute magnitudes on the same scale; the larger signed score (closer to zero) wins. With a supplied length-penalty exponent $\alpha$, the implementation instead divides by $((5+L)/6)^\alpha$. A normally scored EOT contributes to the cumulative numerator even though it is removed from the ranking length; if finalization appends an EOT to an unfinished beam, it does not add an EOT score. The reported average log probability uses a different denominator, $L+1$. This is a final ranking heuristic, not a guarantee of lower word error rate.
+
+Both figures use constructed token sequences and scores, not measured model outputs. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally on narrow screens. Static fallbacks show the completed routing and ranking. Original CC BY-SA 4.0 artwork.
+
 ## Low-resource and code-switched speech
 
 Most languages and dialects lack large transcribed corpora. Code-switching (mixing languages within a sentence) and regional languages (e.g. Taiwanese Hokkien, Hakka and Indigenous languages in Taiwan) are active research areas; Whisper-style models often need fine-tuning and post-processing for them.

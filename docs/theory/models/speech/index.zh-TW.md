@@ -322,6 +322,28 @@ $
 
 [^whisper-cache]: OpenAI. *Whisper 參考實作*，固定版本的 [MultiHeadAttention 與快取 hooks](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py) 以及 [PyTorchInference 與 BeamSearchDecoder](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/decoding.py) — 增量解碼與束搜尋快取索引。
 
+### 束搜尋：將 EOT 候選與持續延伸候選分流
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-beam-eot-routing-still.svg" data-motion-src="../../../assets/concept-animations/whisper-beam-eot-routing-motion.svg" data-still-src="../../../assets/concept-animations/whisper-beam-eot-routing-still.svg" alt="前五名候選的累積分數為負 2.0 至負 2.8；A EOT 與 B EOT 進入完成集合，B X 與 A Y 填滿兩個活動束的位置，A Z 未被掃描。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-beam-eot-routing-still.svg)
+
+固定版本的束搜尋解碼器將下一個 Token 的對數機率加到前綴累積分數，對 $B$ 個活動束各考慮最多 $B+1$ 個 Token，將不重複候選依累積分數由高到低掃描。[^whisper-cache] 此例為 $B=2$ 的前五名候選。A EOT（−2.0）與 B EOT（−2.4）進入本步新完成集合；B X（−2.2）與 A Y（−2.6）填滿兩個活動位置。儲存兩個非 EOT 候選後即停止掃描，故 A Z（−2.8）及排名更低的第六個候選不會被掃描。EOT 候選不占用活動束位置。解碼器再將本步完成候選加入持續保留的集合，容量為束大小乘上 patience 後取整數。整體解碼完成另有條件，須每筆音訊皆累積足夠的完成候選，或觸及其他迴圈終止條件。移動圓點呈現候選分流，並非實測執行順序或時間。
+
+### 最終排序：長度正規化可能逆轉最佳候選
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/whisper-final-length-rank-still.svg" data-motion-src="../../../assets/concept-animations/whisper-final-length-rank-motion.svg" data-still-src="../../../assets/concept-animations/whisper-final-length-rank-still.svg" alt="A B 的累積對數機率為負 2、長度為 2；C D E F 的累積對數機率為負 3、長度為 4。相除後分別為負 1 與負 0.75，逆轉最佳候選。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/whisper-final-length-rank-still.svg)
+
+束搜尋更新使用累積對數機率，但固定版本的預設最終排序器會將累積分數除以移除初始提示與 EOT 後的取樣序列長度。[^whisper-cache] 兩個人工完成候選的長度分別為 2 與 4，累積分數為 −2 與 −3，正規化分數分別為 −1 與 −0.75。最大化原始分數時選 A B；最大化正規化分數時選 C D E F。長條以相同尺度表示絕對值，帶符號分數較大（較接近零）者勝出。若指定長度懲罰指數 $\alpha$，實作改以 $((5+L)/6)^\alpha$ 為分母。正常計分的 EOT 雖不計入排序長度，仍貢獻至累積分數的分子；若最終化時為未完成束附加 EOT，則不額外加上 EOT 分數。回傳的平均對數機率另使用 $L+1$ 作分母。這是最終排序的啟發式方法，不保證字詞錯誤率更低。
+
+兩圖皆為人工 Token 序列與分數，並非模型實測輸出。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態回退呈現完成的分流及排序。原創圖示，CC BY-SA 4.0。
+
 ## 台灣與華語語音
 
 - 台語、客語、原住民族語辨識與合成：教育部、中研院、台大等計畫，以及「台灣媠聲」、意傳科技等

@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "whisper-beam-eot-routing": {
+      "origins": [
+        {
+          "origin_blob": "e5abf1281a400bbd875a6e7613b9c62674ef9fb8",
+          "origin_commit": "1f267f7493eff9aab53c8b8030d9a50f5dac81a6",
+          "path": "docs/assets/concept-animations/whisper-beam-eot-routing-motion.svg"
+        },
+        {
+          "origin_blob": "35426e36ffded8ceaf94dc257cab570a9cab3731",
+          "origin_commit": "1f267f7493eff9aab53c8b8030d9a50f5dac81a6",
+          "path": "docs/assets/concept-animations/whisper-beam-eot-routing-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "whisper-final-length-rank": {
+      "origins": [
+        {
+          "origin_blob": "a6eb4fc9b1dc310af228430e54a322f9ec9b9f97",
+          "origin_commit": "1f267f7493eff9aab53c8b8030d9a50f5dac81a6",
+          "path": "docs/assets/concept-animations/whisper-final-length-rank-motion.svg"
+        },
+        {
+          "origin_blob": "e77599fcdf7f95da6832ed04ce0f7246b92b90d9",
+          "origin_commit": "1f267f7493eff9aab53c8b8030d9a50f5dac81a6",
+          "path": "docs/assets/concept-animations/whisper-final-length-rank-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "whisper-self-cross-cache": {
       "origins": [
         {
