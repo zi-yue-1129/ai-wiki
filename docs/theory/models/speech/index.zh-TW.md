@@ -201,6 +201,32 @@ $
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現最終狀態。
 
+### 負樣本取樣：不需拒絕重抽即可跳過正樣本索引
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-negative-index-skip-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-negative-index-skip-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-negative-index-skip-still.svg" alt="四個原始抽樣值 0、1、2、3 分別映射至候選索引 0、1、3、4；正樣本索引 2 被排除。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-negative-index-skip-still.svg)
+
+在 [Fairseq 同一語句內的負樣本取樣器](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)中，考慮單一無填補的候選序列，包含 $N$ 個項目（$N>1$），正樣本的零起始索引為 $p$。從 $\{0,\ldots,N-2\}$ 均勻抽取 $u$，並令 $j=u+\mathbb{1}[u\ge p]$。此映射與正樣本以外的 $N-1$ 個索引形成雙射，因此每次抽樣取得各索引的機率皆為 $1/(N-1)$。當 $N=5$、$p=2$ 時，圖中依序揭露四種可能映射：$0\to0$、$1\to1$、$2\to3$、$3\to4$。動畫列舉可能性，而非實際依序抽樣四次；獨立抽樣可能重複取得相同索引。本例不涵蓋填補、跨語句取樣或其他候選配置。
+
+排除正樣本索引不等於排除其他索引中完全相同的量化向量；後者另由上節的碰撞遮罩處理。候選數與索引均為人工示意，並非實測值。[^wav2vec]
+
+### 特徵擷取器：縮放梯度而非特徵值
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-feature-gradient-scale-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-feature-gradient-scale-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-feature-gradient-scale-still.svg" alt="特徵值 3 從編碼器傳至損失端時保持不變；反向梯度 4 乘上 0.25 後以 1 傳回編碼器。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-feature-gradient-scale-still.svg)
+
+當正值的特徵梯度乘數不等於 1 時，Fairseq 在卷積特徵擷取器之後套用 [GradMultiply](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/grad_multiply.py)（參見[模型前向路徑](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)）。其自訂自動微分規則在前向回傳相同特徵值 $y=x$，反向則回傳 $\bar x=\alpha\bar y$，其中 $\bar y$ 為傳入梯度、$\alpha$ 為乘數。以人工數值 $x=3$、$\bar y=4$、$\alpha=0.25$ 為例，前向仍得到 $y=3$，傳回編碼器端的梯度則為 1。這是自訂反向規則，不是恆等運算的普通導數。模型在乘數為零時，改以 no-grad 執行特徵擷取器；圖中只呈現正乘數的情形。
+
+在此邊界縮放梯度不會縮放下游特徵或所有下游參數梯度。編碼器參數梯度仍涉及其自身的 Jacobian，最終最佳化器更新量也不一定與 $\alpha$ 成比例。圖中為純量教學算例，並非實測訓練軌跡或建議的乘數。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現完整映射與前向／反向數值。
+
 ## Whisper：時間戳記條件式轉錄
 
 ### 交錯產生時間戳記與文字

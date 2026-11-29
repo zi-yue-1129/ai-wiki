@@ -207,6 +207,32 @@ For a synthetic candidate set consisting of the positive, one exactly identical 
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the figure to scroll horizontally at narrow widths. The static previews show the final states.
 
+### Negative sampling: skip the positive index without rejection
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-negative-index-skip-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-negative-index-skip-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-negative-index-skip-still.svg" alt="Four raw draws 0, 1, 2 and 3 map to candidate indices 0, 1, 3 and 4; positive index 2 is excluded." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-negative-index-skip-still.svg)
+
+In the [Fairseq within-utterance sampler](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py), consider one unpadded candidate sequence with $N$ entries, $N>1$, and a positive at zero-based index $p$. Draw $u$ uniformly from $\{0,\ldots,N-2\}$ and set $j=u+\mathbb{1}[u\ge p]$. This is a bijection onto the $N-1$ indices other than $p$, so each has probability $1/(N-1)$ per draw. For $N=5$, $p=2$, the diagram reveals the four possible mappings: $0\to0$, $1\to1$, $2\to3$, $3\to4$. The animation enumerates possibilities, not four sequential random draws; independent draws may repeat an index. It does not cover padding, cross-utterance sampling or other candidate configurations.
+
+Excluding an index is not the same as excluding an identical quantized vector at another index. That separate collision mask is illustrated above. The candidate count and indices are schematic, not measurements.[^wav2vec]
+
+### Feature extractor: scale gradients without scaling features
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-feature-gradient-scale-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-feature-gradient-scale-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-feature-gradient-scale-still.svg" alt="A feature value of 3 passes unchanged from encoder to loss side; an incoming gradient of 4 is multiplied by 0.25 and returns to the encoder as 1." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-feature-gradient-scale-still.svg)
+
+Fairseq applies [GradMultiply](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/grad_multiply.py) after the convolutional feature extractor when its positive feature-gradient multiplier differs from one ([model forward path](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)). Its custom autograd forward returns the same feature value, $y=x$, but backward returns $\bar x=\alpha\bar y$, where $\bar y$ is the incoming gradient and $\alpha$ is the multiplier. With artificial $x=3$, $\bar y=4$ and $\alpha=0.25$, forward still gives $y=3$ while the gradient reaching the encoder side is $1$. This is a custom backward rule, not the ordinary derivative of an identity operation. The zero-multiplier model path instead runs the feature extractor under no-grad; the figure depicts only a positive multiplier.
+
+Scaling the gradient at this boundary does not scale the downstream features or every downstream parameter gradient. The encoder's parameter gradients also involve its own Jacobian, and its eventual optimizer update need not be proportional to $\alpha$. The figure is a scalar teaching example, not a measured training trajectory or a prescribed multiplier.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the figure to scroll horizontally at narrow widths. The static previews show the completed mappings and forward/backward values.
+
 ## Whisper: timestamp-conditioned transcription
 
 ### Interleaving timestamps and text
