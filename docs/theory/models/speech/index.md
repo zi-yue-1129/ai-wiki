@@ -279,6 +279,29 @@ The same [Fairseq model](https://github.com/facebookresearch/fairseq/blob/main/f
 
 Both figures are original CC BY-SA 4.0 artwork. All values are schematic, not model measurements. Use Play/Pause on MkDocs; focus the figure to scroll horizontally on narrow screens. Static previews show the completed zero mask and squared-feature reduction.
 
+### Equal mask counts: keep the batch rectangular
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-equal-mask-count-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-equal-mask-count-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-equal-mask-count-still.svg" alt="Two six-frame utterances initially have four and two masked positions. A0 and A3 are removed; the selected features gather into rows A1, A4 and B1, B2." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-equal-mask-count-still.svg)
+
+In the [Fairseq mask sampler](https://github.com/facebookresearch/fairseq/blob/main/fairseq/data/data_utils.py), `require_same_masks` reduces larger sets of unique mask positions to the minimum count across the batch, choosing without replacement. With raw sets $S_A=\{0,1,3,4\}$ and $S_B=\{1,2\}$, one possible retained set is $S'_A=\{1,4\}$ and $S'_B=S_B$. Both now have two masked frames. The orange outlines indicate removed mask positions, not deleted waveform samples. The lower rows show the selected context or target features; the feature dimension is omitted. On the non-XLA path, the [wav2vec 2.0 model](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) gathers masked context positions and reshapes to $(B,M,C)$. Equal per-example counts make that reshape preserve example boundaries; even a divisible total alone would not ensure this. The example assumes no additional mask dropout, external masks or padding. Mask positions need not be contiguous after subsampling. The sequential reveal is illustrative, not a prescribed sampling order.
+
+### LayerDrop: bypass a whole encoder layer during training
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-layerdrop-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-layerdrop-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-layerdrop-still.svg" alt="With scalar toy layers add one, multiply by two, and add four, training skips the middle layer and produces 2, 3, 3, 7. Evaluation executes all layers and produces 2, 3, 6, 10." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-layerdrop-still.svg)
+
+The [Fairseq wav2vec 2.0 encoder](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) draws a random number for each layer; during training it executes the layer when the draw exceeds the configured LayerDrop probability. Otherwise the entire layer is skipped and its input passes through unchanged. In ordinary full-depth evaluation all layers execute. For a toy scalar input 2 and layer functions $f_1(x)=x+1$, $f_2(x)=2x$, $f_3(x)=x+4$, a training pass skipping $f_2$ gives $2\to3\to3\to7$; evaluation gives $2\to3\to6\to10$. The layer decision is shared across the batch in this loop, not a per-token or per-channel activation mask. The example illustrates the forward control flow, not a Transformer block's actual function, inference latency, or an expectation-preserving rescaling rule.
+
+Both animations are original CC BY-SA 4.0 artwork and use constructed examples, not model measurements. Use Play/Pause on MkDocs; focus the figure to scroll on narrow screens. Static previews preserve the completed gather and both layer paths.
+
+
 ## Whisper: timestamp-conditioned transcription
 
 ### Interleaving timestamps and text

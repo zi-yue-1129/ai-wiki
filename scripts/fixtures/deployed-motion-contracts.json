@@ -10549,6 +10549,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "wav2vec-equal-mask-count": {
+      "origins": [
+        {
+          "origin_blob": "4196bf768ebc734be4e872630e53818ff46c81dc",
+          "origin_commit": "c7ce39c20bd414e0699e8392fc276079b959945d",
+          "path": "docs/assets/concept-animations/wav2vec-equal-mask-count-motion.svg"
+        },
+        {
+          "origin_blob": "f8f946d084b529505237c99d7612c1443806bb4f",
+          "origin_commit": "c7ce39c20bd414e0699e8392fc276079b959945d",
+          "path": "docs/assets/concept-animations/wav2vec-equal-mask-count-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "wav2vec-layerdrop": {
+      "origins": [
+        {
+          "origin_blob": "8635b94755ce29b9cb933ed6b006fb90864a50a7",
+          "origin_commit": "c7ce39c20bd414e0699e8392fc276079b959945d",
+          "path": "docs/assets/concept-animations/wav2vec-layerdrop-motion.svg"
+        },
+        {
+          "origin_blob": "e6b6e9f27a8b7fd73524668a4be1a60c6e620f81",
+          "origin_commit": "c7ce39c20bd414e0699e8392fc276079b959945d",
+          "path": "docs/assets/concept-animations/wav2vec-layerdrop-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "wav2vec-feature-penalty": {
       "origins": [
         {

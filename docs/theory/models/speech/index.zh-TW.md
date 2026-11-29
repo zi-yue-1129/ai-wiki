@@ -273,6 +273,29 @@ Fairseq 在最後一個有效特徵位置設置標記，透過反向累積和建
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示，數值為人工示意而非實測值。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現完成的通道歸零與平方平均結果。
 
+### 統一遮罩數量：維持批次矩形結構
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-equal-mask-count-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-equal-mask-count-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-equal-mask-count-still.svg" alt="兩個六影格語句最初分別有四個與兩個遮罩位置；移除 A0 和 A3 後，擷取的特徵形成 A1、A4 與 B1、B2 兩列。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-equal-mask-count-still.svg)
+
+[Fairseq 遮罩取樣器](https://github.com/facebookresearch/fairseq/blob/main/fairseq/data/data_utils.py) 的 `require_same_masks` 會以批次內最少的唯一遮罩位置數量為目標，對較大的集合不放回取樣。若原始集合為 $S_A=\{0,1,3,4\}$ 與 $S_B=\{1,2\}$，可能保留 $S'_A=\{1,4\}$ 與 $S'_B=S_B$，使每個語句皆有兩個遮罩影格。橘色外框代表取消遮罩的位置，而非刪除波形取樣點。下方兩列為擷取的上下文或目標特徵，省略特徵維度。在非 XLA 路徑中，[wav2vec 2.0 模型](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) 擷取遮罩位置的上下文特徵，再重塑為 $(B,M,C)$。每個樣本的遮罩數量相同，才能使此重塑保留樣本邊界；僅有總數可整除並不足夠。此算例假設沒有額外的 mask dropout、外部遮罩或填補。子取樣後的遮罩位置不必連續。逐項揭露僅為教學示意，不代表固定取樣順序。
+
+### LayerDrop：訓練時略過整個編碼器層
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-layerdrop-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-layerdrop-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-layerdrop-still.svg" alt="三個人工純量層分別加一、乘二、加四。訓練略過中間層得到 2、3、3、7；推論執行全部三層得到 2、3、6、10。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-layerdrop-still.svg)
+
+[Fairseq wav2vec 2.0 編碼器](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) 對每一層抽取亂數，訓練時若亂數大於設定的 LayerDrop 機率才執行該層，否則略過整個層並原樣傳遞輸入。一般完整深度的評估則執行所有層。以人工純量輸入 2 與層函數 $f_1(x)=x+1$、$f_2(x)=2x$、$f_3(x)=x+4$ 為例，略過 $f_2$ 的訓練路徑為 $2\to3\to3\to7$，評估路徑為 $2\to3\to6\to10$。這個迴圈中的層級決策由整個批次共用，而非逐 token 或通道的活化值遮罩。算例僅說明前向控制流程，不代表 Transformer 層的實際函數、推論延遲或保持期望值的重新縮放規則。
+
+兩圖皆為原創 CC BY-SA 4.0 教學動畫，數值為人工示意而非模型實測值。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽保留完成的擷取結果與兩條層級運算路徑。
+
+
 ## Whisper：時間戳記條件式轉錄
 
 ### 交錯產生時間戳記與文字
