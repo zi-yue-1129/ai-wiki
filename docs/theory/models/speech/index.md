@@ -233,6 +233,30 @@ Scaling the gradient at this boundary does not scale the downstream features or 
 
 Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the figure to scroll horizontally at narrow widths. The static previews show the completed mappings and forward/backward values.
 
+### Padding masks: propagate valid lengths through the feature encoder
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-padding-mask-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-padding-mask-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-padding-mask-still.svg" alt="Nine valid samples in a padded sequence of fifteen become four valid of seven convolution positions, then two valid of three; the final padding mask is 0, 0, 1." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-padding-mask-still.svg)
+
+The [Fairseq feature-length implementation](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) computes valid output lengths from the number of unpadded waveform samples. For a valid convolution with dilation one, the output length is $L'=\lfloor(L-k)/s\rfloor+1$ when the input is sufficiently long. Apply the formula at every layer rather than scaling a mask by the total stride. In the toy two-layer encoder, the batch tensor has length 15 but the utterance has only 9 valid samples, followed by right padding. With $(k,s)=(3,2)$ then $(2,2)$, the tensor lengths are $15\to7\to3$ and the valid lengths are $9\to4\to2$. The orange outline scans the windows and reveals their output positions; blue marks fully valid convolution windows, not activation magnitudes.
+
+Fairseq marks the last valid feature position and uses a reverse cumulative sum to construct the boolean padding mask: for valid length 2 and feature length 3, the marker is $(0,1,0)$, the reverse cumulative sum in the original order is $(1,1,0)$, and the complement is $(0,0,1)$. Here true means padding, not a self-supervised time mask. The grey positions are still computed by the batched convolution; their values need not be zero. The illustration assumes contiguous right padding, positive output lengths, no internal holes and no later sequence cropping. It models length bookkeeping, not the effect of normalization on feature values or a measured waveform.[^wav2vec]
+
+### Positional convolution: trim the extra position for even kernels
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-position-samepad-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-position-samepad-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-position-samepad-still.svg" alt="A sequence of four features is padded with two zeros on each side. A width-four convolution produces five positions; SamePad discards p4, retaining p0 to p3." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-position-samepad-still.svg)
+
+The standard single-layer [Fairseq positional convolution](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) uses stride one, padding $\lfloor k/2\rfloor$, and grouped channel mixing. For an even kernel $k=2m$ the raw temporal length is $T+2m-k+1=T+1$. For an odd kernel $k=2m+1$ it is $T$. The [SamePad module](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/same_pad.py) in the noncausal path removes only the rightmost output for an even kernel. In the illustration $T=4$, $k=4$, and $m=2$: five windows produce $p_0,\ldots,p_4$, then the rightmost output is discarded. The remaining four positions pass through GELU and can be added elementwise to the original feature sequence. The scan depicts temporal indices, not a trained positional embedding or a causal convolution; the channel dimension, learned weights, GELU and addition are omitted.
+
+Both figures are original CC BY-SA 4.0 artwork. The numbers are schematic, not measurements. Use Play/Pause on MkDocs; focus the figure to scroll horizontally on narrow screens. Static previews show the completed mask and trim result.
+
 ## Whisper: timestamp-conditioned transcription
 
 ### Interleaving timestamps and text

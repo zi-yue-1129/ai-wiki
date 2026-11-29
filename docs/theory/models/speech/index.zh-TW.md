@@ -227,6 +227,30 @@ $
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現完整映射與前向／反向數值。
 
+### 填補遮罩：沿特徵編碼器傳遞有效長度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-padding-mask-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-padding-mask-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-padding-mask-still.svg" alt="填補至 15 個取樣點的序列含 9 個有效取樣點，第一層卷積的 7 個位置中有 4 個有效，第二層 3 個位置中有 2 個有效；最終填補遮罩為 0、0、1。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-padding-mask-still.svg)
+
+[Fairseq 特徵長度實作](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)從波形未填補的取樣點數計算有效輸出長度。對膨脹率為 1、無卷積填補且輸入長度足夠的卷積，輸出長度為 $L'=\lfloor(L-k)/s\rfloor+1$。應逐層套用公式，而非直接依總步幅縮放遮罩。人工兩層編碼器的批次張量長度為 15，但語句只有 9 個有效取樣點，右側為填補。依序使用 $(k,s)=(3,2)$ 與 $(2,2)$，張量長度為 $15\to7\to3$，有效長度為 $9\to4\to2$。橘色外框掃描視窗後逐一揭露輸出位置；藍色表示完整有效的卷積視窗，而非活化值大小。
+
+Fairseq 在最後一個有效特徵位置設置標記，透過反向累積和建立布林填補遮罩：有效長度為 2、特徵長度為 3 時，標記為 $(0,1,0)$，反向累積和恢復原順序後為 $(1,1,0)$，取補集得到 $(0,0,1)$。此處 true 表示填補，不是自監督時間遮罩。灰色位置仍由批次卷積計算，數值不一定為零。圖中假設連續右側填補、正的輸出長度、沒有內部空洞且不考慮後續序列裁切；僅呈現長度計算，不代表正規化對特徵值的影響或實測波形。[^wav2vec]
+
+### 位置卷積：裁切偶數卷積核產生的額外位置
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-position-samepad-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-position-samepad-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-position-samepad-still.svg" alt="長度為 4 的特徵序列左右各填補兩個零，寬度為 4 的卷積產生 5 個位置；SamePad 移除 p4，保留 p0 至 p3。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-position-samepad-still.svg)
+
+標準單層 [Fairseq 位置卷積](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)採用步幅 1、填補 $\lfloor k/2\rfloor$ 與群組通道混合。偶數卷積核 $k=2m$ 的原始時間長度為 $T+2m-k+1=T+1$；奇數卷積核 $k=2m+1$ 則為 $T$。非因果路徑的 [SamePad 模組](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/same_pad.py)僅在偶數卷積核時移除最右側輸出。圖中 $T=4$、$k=4$、$m=2$，五個視窗產生 $p_0,\ldots,p_4$，再捨棄最右側輸出。剩餘四個位置經 GELU 後即可與原特徵序列逐元素相加。掃描呈現時間索引，不代表訓練後的位置嵌入或因果卷積；圖中省略通道維度、學習權重、GELU 與相加運算。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示，數值為人工示意而非實測值。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現完成的遮罩及裁切結果。
+
 ## Whisper：時間戳記條件式轉錄
 
 ### 交錯產生時間戳記與文字

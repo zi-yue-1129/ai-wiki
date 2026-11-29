@@ -10519,6 +10519,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "wav2vec-padding-mask": {
+      "origins": [
+        {
+          "origin_blob": "965338cd739ac7eccadaf1295e99b55efab6749a",
+          "origin_commit": "5412bda94df4c49ef2d1b453898f56eae3c2f15a",
+          "path": "docs/assets/concept-animations/wav2vec-padding-mask-motion.svg"
+        },
+        {
+          "origin_blob": "e33028ad16818b5645c966046219be9e9981a071",
+          "origin_commit": "5412bda94df4c49ef2d1b453898f56eae3c2f15a",
+          "path": "docs/assets/concept-animations/wav2vec-padding-mask-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "wav2vec-position-samepad": {
+      "origins": [
+        {
+          "origin_blob": "8d6e5a2c285149ae1dbbbf00bb2bd3aab17eafd5",
+          "origin_commit": "5412bda94df4c49ef2d1b453898f56eae3c2f15a",
+          "path": "docs/assets/concept-animations/wav2vec-position-samepad-motion.svg"
+        },
+        {
+          "origin_blob": "cdf0b6c19ad8a97c511643e8ac9a37f15e34621d",
+          "origin_commit": "5412bda94df4c49ef2d1b453898f56eae3c2f15a",
+          "path": "docs/assets/concept-animations/wav2vec-position-samepad-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "wav2vec-feature-gradient-scale": {
       "origins": [
         {
