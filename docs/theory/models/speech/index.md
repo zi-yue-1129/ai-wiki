@@ -448,6 +448,30 @@ Here $N=4,S=8,n=2,s=8$, so $N'=3,S'=8$ and the centroid moves from 2 to $8/3\app
 
 Both are original CC BY-SA 4.0 teaching visuals. On MkDocs use Play/Pause; focus the diagram to scroll horizontally at narrow widths. The static fallbacks show the completed calculation.
 
+### Straight-through quantization: different forward and backward rules
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-ste-gradient-still.svg" data-motion-src="../../../assets/concept-animations/codec-ste-gradient-motion.svg" data-still-src="../../../assets/concept-animations/codec-ste-gradient-still.svg" alt="Encoder value 3 is quantized to 2, giving squared loss 4. The backward gradient 4 is passed unchanged to the encoder through the straight-through estimator." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-ste-gradient-still.svg)
+
+For an isolated scalar quantizer, let $q=Q(x)$ and define $y=x+\operatorname{stop}(q-x)$, where stop denotes stop-gradient. Its forward value is $q$, but its surrogate derivative with respect to $x$ is 1. EnCodec's [VectorQuantization training path](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) uses this construction. For synthetic values $x=3,q=2$ and loss $L=y^2$, the forward loss is 4; the upstream derivative $2y=4$ is passed to $x$ unchanged. The moving signals distinguish forward values from backward derivatives. The example assumes identity projections and excludes commitment loss, EMA updates and all other loss terms. It is a surrogate gradient, not the true derivative of nearest-neighbor lookup.
+
+### RVQ: subtracting an STE output can cancel a residual gradient
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-rvq-gradient-cancellation-still.svg" data-motion-src="../../../assets/concept-animations/codec-rvq-gradient-cancellation-motion.svg" data-still-src="../../../assets/concept-animations/codec-rvq-gradient-cancellation-still.svg" alt="The forward residual is 3 minus 2, or 1. Subtracting the straight-through output gives a local derivative of 1 minus 1, or zero. Detaching the subtracted value gives 1 minus 0, or one." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/codec-rvq-gradient-cancellation-still.svg)
+
+In the same scalar setup, the residual passed to the next quantizer is $r=x-y=1$. Because the straight-through output has surrogate derivative 1, the subtraction gives $dr/dx=1-1=0$. A contrasting expression $r=x-\operatorname{stop}(y)$ has the same forward value but derivative $1-0=1$. The lower two rows compare these **local** derivatives, not the complete gradient of a codec or the direction of physical data transmission. Thus a later-stage loss propagated only through the first residual cannot reach $x$ through that path in the first case.
+
+The EnCodec [reference implementation](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) warns about its historical RVQ training-gradient issue ([issue #25](https://github.com/facebookresearch/encodec/issues/25)); the example isolates the cancellation with identity projections. It does not claim all encoder or codebook gradients are zero, or that detaching one expression is a complete validated training fix: the reconstruction sum, other loss terms and projections must be considered separately. Inference values are unchanged in this toy comparison.
+
+Both figures are original CC BY-SA 4.0 artwork. All values are synthetic, not measured model results. Use Play/Pause on MkDocs; focus the diagram to scroll horizontally at narrow widths. Static fallbacks show the completed computations.
+
 [^codec-soundstream]: Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*, section III-C. https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — See also the official model bandwidth configurations at https://github.com/facebookresearch/encodec.
 

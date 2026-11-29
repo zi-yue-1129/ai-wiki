@@ -548,6 +548,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "codec-ste-gradient": {
+      "origins": [
+        {
+          "origin_blob": "e2a67286d130dc1b96c2a9fb9d5478caecbb80ca",
+          "origin_commit": "79ea0bccd4000de9eeb7e27ba188f8bb644ef75e",
+          "path": "docs/assets/concept-animations/codec-ste-gradient-motion.svg"
+        },
+        {
+          "origin_blob": "6bd3007eccd468349a0ebe0eedb2be9a160397f3",
+          "origin_commit": "79ea0bccd4000de9eeb7e27ba188f8bb644ef75e",
+          "path": "docs/assets/concept-animations/codec-ste-gradient-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "codec-rvq-gradient-cancellation": {
+      "origins": [
+        {
+          "origin_blob": "32687200d6e1418416cd4585ba62bafbc46cb2de",
+          "origin_commit": "79ea0bccd4000de9eeb7e27ba188f8bb644ef75e",
+          "path": "docs/assets/concept-animations/codec-rvq-gradient-cancellation-motion.svg"
+        },
+        {
+          "origin_blob": "489a6beae484795a663aa6009af56e82e3f96b52",
+          "origin_commit": "79ea0bccd4000de9eeb7e27ba188f8bb644ef75e",
+          "path": "docs/assets/concept-animations/codec-rvq-gradient-cancellation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "codec-ema-centroid": {
       "origins": [
         {

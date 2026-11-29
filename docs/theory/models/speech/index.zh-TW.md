@@ -442,6 +442,30 @@ EnCodec 的選用熵模型對各碼本使用獨立的嵌入表，將嵌入向量
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完成的計算。
 
+### 直通估計器：前向與反向使用不同規則
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-ste-gradient-still.svg" data-motion-src="../../../assets/concept-animations/codec-ste-gradient-motion.svg" data-still-src="../../../assets/concept-animations/codec-ste-gradient-still.svg" alt="編碼器值 3 量化為 2，平方損失為 4；反向梯度 4 透過直通估計器原樣傳回編碼器。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-ste-gradient-still.svg)
+
+以單一純量量化器為例，令 $q=Q(x)$，定義 $y=x+\operatorname{stop}(q-x)$，其中 stop 表示停止梯度。前向數值為 $q$，但相對於 $x$ 的代理導數為 1。EnCodec 的 [VectorQuantization 訓練路徑](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) 採用此結構。人工算例 $x=3,q=2$、損失 $L=y^2$，前向損失為 4；上游導數 $2y=4$ 原樣傳回 $x$。移動訊號區分前向數值與反向導數。本例假設投影為恆等映射，省略 commitment loss、EMA 更新及其他損失項。這是代理梯度，而非最近鄰查找的真實導數。
+
+### RVQ：減去直通輸出可能抵消殘差梯度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/codec-rvq-gradient-cancellation-still.svg" data-motion-src="../../../assets/concept-animations/codec-rvq-gradient-cancellation-motion.svg" data-still-src="../../../assets/concept-animations/codec-rvq-gradient-cancellation-still.svg" alt="前向殘差為 3 減 2 等於 1。減去直通輸出的局部導數為 1 減 1 等於零；若對被減值停止梯度，則為 1 減 0 等於一。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/codec-rvq-gradient-cancellation-still.svg)
+
+在相同純量設定中，傳給下一級量化器的殘差為 $r=x-y=1$。直通輸出的代理導數為 1，因此相減得到 $dr/dx=1-1=0$。對照式 $r=x-\operatorname{stop}(y)$ 的前向值相同，但導數為 $1-0=1$。下方兩列比較的是**局部**導數，並非完整編解碼器梯度或實體資料傳輸方向。在第一種情況，後級損失若僅透過第一級殘差反向傳遞，就無法沿此路徑抵達 $x$。
+
+EnCodec [參考實作](https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py) 對歷史 RVQ 訓練梯度問題提出警告（[issue #25](https://github.com/facebookresearch/encodec/issues/25)）；本例以恆等投影單獨呈現抵消機制。不代表所有編碼器或碼本梯度皆為零，也不代表僅分離此運算即為經完整驗證的訓練修正；重建總和、其他損失項與投影仍需分別考量。此人工對照的推論數值不變。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示；所有數值皆為人工算例，非模型實測結果。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態回退呈現完整計算。
+
 [^codec-soundstream]: Zeghidour, N. 等人（2021）。*SoundStream: An End-to-End Neural Audio Codec*，第 III-C 節。https://arxiv.org/abs/2107.03312
 [^codec-encodec]: Défossez, A. 等人（2022）。*High Fidelity Neural Audio Compression*。https://arxiv.org/abs/2210.13438 — 官方模型頻寬設定另見 https://github.com/facebookresearch/encodec。
 
