@@ -62,6 +62,8 @@ TOPICS = {
     'wav2vec-gumbel-temperature': 'theory/models/speech/index',
     'wav2vec-negative-index-skip': 'theory/models/speech/index',
     'wav2vec-padding-mask': 'theory/models/speech/index',
+    'wav2vec-channel-broadcast': 'theory/models/speech/index',
+    'wav2vec-feature-penalty': 'theory/models/speech/index',
     'wav2vec-position-samepad': 'theory/models/speech/index',
     'wav2vec-feature-gradient-scale': 'theory/models/speech/index',
     'wav2vec-negative-collision': 'theory/models/speech/index',
@@ -602,6 +604,8 @@ CANONICAL_VIEWBOXES = {'codec-residual-quantization': '0 0 640 360',
  'wav2vec-gumbel-temperature': '0 0 640 360',
  'wav2vec-negative-index-skip': '0 0 640 360',
  'wav2vec-padding-mask': '0 0 640 360',
+ 'wav2vec-channel-broadcast': '0 0 640 360',
+ 'wav2vec-feature-penalty': '0 0 640 360',
  'wav2vec-position-samepad': '0 0 640 360',
  'wav2vec-feature-gradient-scale': '0 0 640 360',
  'wav2vec-negative-collision': '0 0 640 360',
@@ -1499,7 +1503,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"ctc-collapse-scan", "ctc-path-mass", "ctc-forward-lattice", "ctc-repeat-skip", "ctc-alignment-posterior", "ctc-prefix-repeat", "wav2vec-mask-target", "wav2vec-product-quantization", "wav2vec-contrastive-normalization", "wav2vec-diversity-mean", "wav2vec-window-hop", "wav2vec-mask-overlap", "wav2vec-gumbel-temperature", "wav2vec-negative-index-skip", "wav2vec-padding-mask", "wav2vec-position-samepad", "wav2vec-feature-gradient-scale", "wav2vec-negative-collision", "whisper-timestamp-interleave", "whisper-window-seek", "whisper-timestamp-rules", "whisper-timestamp-mass", "whisper-temperature-fallback", "whisper-silence-gate", "whisper-mel-projection", "whisper-log-mel-floor", "whisper-stft-centered-frames", "whisper-encoder-temporal-stride", "whisper-self-cross-cache", "whisper-beam-cache-gather", "whisper-beam-eot-routing", "whisper-final-length-rank", "codec-residual-quantization", "codec-prefix-bitrate", "codec-entropy-interval", "codec-overlap-add", "codec-segment-scale", "codec-stride-trim", "codec-lm-shift", "codec-ema-centroid", "codec-ste-gradient", "codec-rvq-gradient-cancellation", "codec-loss-balancer", "codec-complex-stft", "codec-hinge-margins", "codec-relative-feature-match", "codec-commitment-step", "codec-stft-scale-hop", "codec-prefix-training", "codec-kmeans-init", "codec-cdf-min-range", "codec-arithmetic-prefix", "codec-range-refill", "codec-decoder-search", "codec-bit-pack", "codec-bit-unpack", "codec-causal-context", "codec-laplace-counts", "codec-dilated-stack", "codec-dead-code"}:
+            if stem in {"ctc-collapse-scan", "ctc-path-mass", "ctc-forward-lattice", "ctc-repeat-skip", "ctc-alignment-posterior", "ctc-prefix-repeat", "wav2vec-mask-target", "wav2vec-product-quantization", "wav2vec-contrastive-normalization", "wav2vec-diversity-mean", "wav2vec-window-hop", "wav2vec-mask-overlap", "wav2vec-gumbel-temperature", "wav2vec-negative-index-skip", "wav2vec-padding-mask", "wav2vec-channel-broadcast", "wav2vec-feature-penalty", "wav2vec-position-samepad", "wav2vec-feature-gradient-scale", "wav2vec-negative-collision", "whisper-timestamp-interleave", "whisper-window-seek", "whisper-timestamp-rules", "whisper-timestamp-mass", "whisper-temperature-fallback", "whisper-silence-gate", "whisper-mel-projection", "whisper-log-mel-floor", "whisper-stft-centered-frames", "whisper-encoder-temporal-stride", "whisper-self-cross-cache", "whisper-beam-cache-gather", "whisper-beam-eot-routing", "whisper-final-length-rank", "codec-residual-quantization", "codec-prefix-bitrate", "codec-entropy-interval", "codec-overlap-add", "codec-segment-scale", "codec-stride-trim", "codec-lm-shift", "codec-ema-centroid", "codec-ste-gradient", "codec-rvq-gradient-cancellation", "codec-loss-balancer", "codec-complex-stft", "codec-hinge-margins", "codec-relative-feature-match", "codec-commitment-step", "codec-stft-scale-hop", "codec-prefix-training", "codec-kmeans-init", "codec-cdf-min-range", "codec-arithmetic-prefix", "codec-range-refill", "codec-decoder-search", "codec-bit-pack", "codec-bit-unpack", "codec-causal-context", "codec-laplace-counts", "codec-dilated-stack", "codec-dead-code"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 images = [img for img in MotionImages(text).images if stem in (img.get("src") or "")]
                 if not images or any(not (img.get("alt") or "").strip() for img in images):

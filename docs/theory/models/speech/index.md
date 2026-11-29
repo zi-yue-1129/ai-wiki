@@ -257,6 +257,28 @@ The standard single-layer [Fairseq positional convolution](https://github.com/fa
 
 Both figures are original CC BY-SA 4.0 artwork. The numbers are schematic, not measurements. Use Play/Pause on MkDocs; focus the figure to scroll horizontally on narrow screens. Static previews show the completed mask and trim result.
 
+### Channel masking: broadcast one mask across time
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-channel-broadcast-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-channel-broadcast-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-channel-broadcast-still.svg" alt="A four-by-four feature matrix is masked using channel flags 0, 1, 0, 1. The same two columns become zero in all four rows." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-channel-broadcast-still.svg)
+
+In the [Fairseq wav2vec 2.0 implementation](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py), a channel mask is sampled over the batch and channel axes, then expanded from $(B,C)$ through $(B,1,C)$ to $(B,T,C)$. For a fixed utterance, $x'_{tc}=0$ if channel flag $m_c=1$, and $x'_{tc}=x_{tc}$ otherwise. The toy mask $(0,1,0,1)$ zeros columns 1 and 3 (zero-based) for every time frame. The orange marker traces successive rows only to explain the broadcast; the implementation applies a tensor mask, not a time-dependent resampling loop. Unlike time masking, this operation zeros selected channels rather than replacing whole frames with a learned mask vector. The model can apply channel masking before or after time masking; the illustration isolates the channel-only operation.
+
+### Feature penalty: square before averaging
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-feature-penalty-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-feature-penalty-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-feature-penalty-still.svg" alt="Four signed activations -2, -1, 1 and 2 are squared into 4, 1, 1 and 4; their mean is 2.5." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-feature-penalty-still.svg)
+
+The same [Fairseq model](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) computes the feature penalty as the mean of squared float-converted convolutional activations, before the transpose and layer normalization: $L_f=N^{-1}\sum_i f_i^2$, with $N$ the number of elements of that tensor. In the artificial example $(-2,-1,1,2)$, the squared values are $(4,1,1,4)$ and the mean is $2.5$. Squaring first prevents signed activations from cancelling. The local gradient is $2f_i/N$, before any loss weighting or custom gradient scaling. This penalty is on activations, not parameter weight decay; the code returns it as an extra loss, whose training contribution depends on the criterion configuration. The animated reveal illustrates the reduction, not the execution order of a vectorized kernel.
+
+Both figures are original CC BY-SA 4.0 artwork. All values are schematic, not model measurements. Use Play/Pause on MkDocs; focus the figure to scroll horizontally on narrow screens. Static previews show the completed zero mask and squared-feature reduction.
+
 ## Whisper: timestamp-conditioned transcription
 
 ### Interleaving timestamps and text

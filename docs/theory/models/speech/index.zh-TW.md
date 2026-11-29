@@ -251,6 +251,28 @@ Fairseq 在最後一個有效特徵位置設置標記，透過反向累積和建
 
 兩圖皆為原創 CC BY-SA 4.0 教學圖示，數值為人工示意而非實測值。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現完成的遮罩及裁切結果。
 
+### 通道遮罩：將同一遮罩廣播至所有時間位置
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-channel-broadcast-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-channel-broadcast-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-channel-broadcast-still.svg" alt="四乘四的特徵矩陣使用通道旗標 0、1、0、1；四個時間位置的相同兩個欄位皆被設為零。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-channel-broadcast-still.svg)
+
+在 [Fairseq wav2vec 2.0 實作](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)中，通道遮罩沿批次與通道軸取樣，從 $(B,C)$ 經 $(B,1,C)$ 展開為 $(B,T,C)$。對固定語句，若通道旗標 $m_c=1$，則 $x'_{tc}=0$，否則 $x'_{tc}=x_{tc}$。人工遮罩 $(0,1,0,1)$ 使每個時間影格的第 1 與第 3 欄（從零開始編號）歸零。橘色標記逐列追蹤僅為了說明廣播；實作採用張量遮罩，而非逐時間位置重新取樣。不同於時間遮罩，此操作將選定通道設為零，而非用學習到的遮罩向量替換整個影格。模型可以在時間遮罩之前或之後執行通道遮罩；圖中僅呈現獨立的通道遮罩操作。
+
+### 特徵懲罰：先平方再平均
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-feature-penalty-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-feature-penalty-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-feature-penalty-still.svg" alt="四個帶符號活化值 -2、-1、1、2 平方後得到 4、1、1、4，平均值為 2.5。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-feature-penalty-still.svg)
+
+同一 [Fairseq 模型](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)在轉置與 Layer Normalization 前，將卷積活化值轉成浮點數後計算平方平均：$L_f=N^{-1}\sum_i f_i^2$，其中 $N$ 為該張量的元素總數。人工算例 $(-2,-1,1,2)$ 的平方值為 $(4,1,1,4)$，平均為 $2.5$。先平方可避免正負活化值互相抵銷。局部梯度為 $2f_i/N$，尚未包含損失權重或自訂梯度縮放。此懲罰作用在活化值，而非參數權重衰減；程式將它作為額外損失回傳，其訓練貢獻取決於 criterion 設定。動畫的逐項揭露是為了說明歸約，而非向量化核心的實際執行順序。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示，數值為人工示意而非實測值。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現完成的通道歸零與平方平均結果。
+
 ## Whisper：時間戳記條件式轉錄
 
 ### 交錯產生時間戳記與文字
