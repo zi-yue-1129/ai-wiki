@@ -10488,6 +10488,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "wav2vec-gumbel-temperature": {
+      "origins": [
+        {
+          "origin_blob": "71efcd8fe7fee2e4d790e30c1fb4d783f9c4c168",
+          "origin_commit": "123a8e91f06f7bdbcb0fa27497e356a91923b3ef",
+          "path": "docs/assets/concept-animations/wav2vec-gumbel-temperature-motion.svg"
+        },
+        {
+          "origin_blob": "ca95f5c163759e9b95b606f0cd08db1dfdd9abe5",
+          "origin_commit": "123a8e91f06f7bdbcb0fa27497e356a91923b3ef",
+          "path": "docs/assets/concept-animations/wav2vec-gumbel-temperature-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "wav2vec-negative-collision": {
+      "origins": [
+        {
+          "origin_blob": "066c540c43b99b21cb4285e3f227b861ae77229f",
+          "origin_commit": "123a8e91f06f7bdbcb0fa27497e356a91923b3ef",
+          "path": "docs/assets/concept-animations/wav2vec-negative-collision-motion.svg"
+        },
+        {
+          "origin_blob": "643f4f6c3612d545ae637ace8450c7c783157385",
+          "origin_commit": "123a8e91f06f7bdbcb0fa27497e356a91923b3ef",
+          "path": "docs/assets/concept-animations/wav2vec-negative-collision-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

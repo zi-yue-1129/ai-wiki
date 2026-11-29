@@ -181,6 +181,32 @@ The original method samples distinct start indices without replacement and masks
 
 Both are schematic teaching examples, not model measurements. Use Play/Pause on MkDocs and focus the diagram for horizontal scrolling; the static fallback shows the completed state. Original CC BY-SA 4.0 artwork.
 
+### Gumbel-softmax: hard selection and the soft temperature
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-gumbel-temperature-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-gumbel-temperature-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-gumbel-temperature-still.svg" alt="Fixed perturbed scores 2, 1, 0 select A at both temperatures. Soft weights change from 50.6%, 30.7%, 18.6% to 86.7%, 11.7%, 1.6%." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-gumbel-temperature-still.svg)
+
+During pre-training, the [Fairseq quantizer](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/gumbel_vector_quantizer.py) uses Gumbel-softmax with a temperature and hard selection. For one group, let $z_i=\ell_i+g_i$ be logits plus a fixed draw of Gumbel noise. The relaxed weights are $p_i=\operatorname{softmax}(z/\tau)_i$ for $\tau>0$, and the hard choice $h$ is the one-hot argmax. The straight-through construction $h-\operatorname{stopgrad}(p)+p$ uses $h$ in the forward pass but differentiates through $p$ in the backward pass.[^wav2vec]
+
+For illustrative perturbed scores (2,1,0), at temperature 2 the relaxed weights are approximately (0.5065,0.3072,0.1863); at 0.5 they are (0.8668,0.1173,0.0159). The hard output stays (1,0,0) because positive temperature scaling preserves the argmax for a fixed draw. The moving bars interpolate between these two computed endpoints; they are not a continuous temperature schedule or measured training gradients. A different noise draw can change the selected entry. The soft weights are not the categorical frequencies of hard samples, and this temperature is distinct from the contrastive logit temperature.
+
+### Contrastive candidates: mask exact positive collisions
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-negative-collision-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-negative-collision-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-negative-collision-still.svg" alt="A positive and an identical negative each have initial probability 46.8%; masking the duplicate gives probabilities 88.1%, 0%, 11.9%." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/wav2vec-negative-collision-still.svg)
+
+Different sampled time indices can produce the same quantized target vector. The [Fairseq wav2vec 2.0 prediction implementation](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py) compares each negative vector against the positive elementwise. When all coordinates are equal, it masks the corresponding negative logit (negative infinity in the standard path; a large negative sentinel in the XLA path). It does not mask all negatives with similar meanings or merely high cosine similarity.
+
+For a synthetic candidate set consisting of the positive, one exactly identical negative, and one other negative, suppose the temperature-scaled logits are (2,2,0). The unmasked probability of the positive is $e^2/(2e^2+1)\approx0.4683$. After masking the identical vector the logits become $(2,-\infty,0)$, giving $e^2/(e^2+1)\approx0.8808$ for the positive and zero for the duplicate. The remaining negative receives about 0.1192. The bar transitions are visual interpolation of the probability redistribution, not soft masking in the actual implementation. Pos, Dup and Neg denote the positive, exact duplicate and other negative. This is an artificial example, not observed collision frequency or model performance.
+
+Both figures are original CC BY-SA 4.0 teaching artwork. Use Play/Pause on MkDocs; focus the figure to scroll horizontally at narrow widths. The static previews show the final states.
+
 ## Whisper: timestamp-conditioned transcription
 
 ### Interleaving timestamps and text

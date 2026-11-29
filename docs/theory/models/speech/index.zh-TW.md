@@ -175,6 +175,32 @@ $
 
 兩圖皆為教學示意，非模型實測。MkDocs 可使用播放／暫停控制，聚焦圖形可水平捲動；靜態回退呈現完成狀態。原創圖形採 CC BY-SA 4.0 授權。
 
+### Gumbel-softmax：硬選取與軟化溫度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-gumbel-temperature-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-gumbel-temperature-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-gumbel-temperature-still.svg" alt="固定擾動分數 2、1、0 在兩個溫度下皆選取 A；軟權重由 50.6%、30.7%、18.6% 變為 86.7%、11.7%、1.6%。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-gumbel-temperature-still.svg)
+
+預訓練時，[Fairseq 量化器](https://github.com/facebookresearch/fairseq/blob/main/fairseq/modules/gumbel_vector_quantizer.py)使用帶溫度與硬選取的 Gumbel-softmax。對單一群組，令 $z_i=\ell_i+g_i$ 為 logits 加上一組固定的 Gumbel 雜訊樣本。當 $\tau>0$ 時，軟化權重為 $p_i=\operatorname{softmax}(z/\tau)_i$，硬選取 $h$ 則為 argmax 的 one-hot 向量。直通估計形式 $h-\operatorname{stopgrad}(p)+p$ 在前向運算使用 $h$，但反向運算透過 $p$ 微分。[^wav2vec]
+
+人工擾動分數 (2,1,0) 在溫度 2 時的軟權重約為 (0.5065,0.3072,0.1863)，溫度 0.5 時約為 (0.8668,0.1173,0.0159)。由於正溫度縮放不改變固定樣本的 argmax，硬輸出仍為 (1,0,0)。移動色條只在兩個已計算端點之間插值，不是連續溫度排程或實測訓練梯度。重新抽取雜訊可能改變選取項目。軟權重並非硬樣本的類別出現頻率，此溫度亦不同於對比學習的 logit 溫度。
+
+### 對比候選：遮罩與正樣本完全相同的負樣本
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/wav2vec-negative-collision-still.svg" data-motion-src="../../../assets/concept-animations/wav2vec-negative-collision-motion.svg" data-still-src="../../../assets/concept-animations/wav2vec-negative-collision-still.svg" alt="正樣本與完全相同的負樣本初始機率均為 46.8%；遮罩重複向量後，三者機率成為 88.1%、0%、11.9%。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/wav2vec-negative-collision-still.svg)
+
+不同取樣時間索引可能產生相同的量化目標向量。[Fairseq wav2vec 2.0 預測實作](https://github.com/facebookresearch/fairseq/blob/main/fairseq/models/wav2vec/wav2vec2.py)逐元素比較負樣本向量與正樣本。若所有座標完全相同，便遮罩該負樣本的 logit（一般路徑使用負無限大，XLA 路徑使用極大負值）。此操作不會遮罩所有語意相似或僅有高餘弦相似度的負樣本。
+
+人工候選集合包含正樣本、一個完全相同的負樣本及另一個負樣本，假設溫度縮放後的 logits 為 (2,2,0)。未遮罩時正樣本機率為 $e^2/(2e^2+1)\approx0.4683$；遮罩相同向量後 logits 成為 $(2,-\infty,0)$，正樣本機率為 $e^2/(e^2+1)\approx0.8808$，重複項目機率為零，其餘負樣本約為 0.1192。色條移動是機率重新分配的視覺插值，不代表實作採用軟遮罩。Pos、Dup、Neg 分別表示正樣本、完全相同的負樣本及其他負樣本。本例為人工數值，並非實測碰撞頻率或模型表現。
+
+兩圖皆為原創 CC BY-SA 4.0 教學圖示。MkDocs 可使用播放／暫停控制；窄螢幕可聚焦圖示後水平捲動。靜態預覽呈現最終狀態。
+
 ## Whisper：時間戳記條件式轉錄
 
 ### 交錯產生時間戳記與文字
