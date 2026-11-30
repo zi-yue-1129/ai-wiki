@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "astar-reopen": "theory/paradigms/symbolic-ai/search/a-star",
+    "alpha-beta-ordering": "theory/paradigms/symbolic-ai/search/alpha-beta-pruning",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',
@@ -495,7 +497,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'astar-reopen': '0 0 640 360',
+ 'alpha-beta-ordering': '0 0 640 360',
+ 'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
  'kfc-patch-second-moment': '0 0 640 360',
  'brier-murphy-decomposition': '0 0 640 360',
@@ -1034,7 +1038,7 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1125,7 +1129,7 @@ SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1485,6 +1489,8 @@ def main() -> int:
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
                     errors.append(f"{page}: missing GitHub-readable fallback link {static_path.name}")
+            elif stem in {"astar-reopen", "alpha-beta-ordering"}:
+                errors.extend(verify_source_pair(page, text, stem))
             elif stem.startswith("diffusion-policy-"):
                 errors.extend(verify_source_pair(page, text, stem))
             elif animated_path.resolve() not in linked_images:
