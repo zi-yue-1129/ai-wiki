@@ -70,6 +70,28 @@ A1、A2 支持 p，B1、B2 支持 q。矩陣儲存格表示動作配對的互斥
 
 兩圖皆為原創 CC BY-SA 4.0 教學視覺，依據下方 Blum 與 Furst（1997）的論文製作。算例與時間均為示意，並非規劃器效能實測。MkDocs 提供支援鍵盤的播放／暫停控制；偏好減少動態效果的讀者預設看到靜態預覽。窄螢幕可聚焦圖形區域或觸控水平捲動。
 
+### 教學動畫：成對相容不等於共同可達
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="三組成對目標各自通過檢查，但 A 與 B 用完兩項資源，使同一動作層的 C 無法取得資源。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-joint-goals-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-joint-goals-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-joint-goals-still.svg" alt="三組成對目標各自通過檢查，但 A 與 B 用完兩項資源，使同一動作層的 C 無法取得資源。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：成對與共同目標](../../../../assets/concept-animations/graphplan-joint-goals-still.svg)
+
+假設 A、B、C 起初皆不成立，且能新增各目標的動作只能消耗初始可用的兩項資源事實 R1 或 R2 之一（每個動作要求並刪除選定的資源，且只新增一個目標），共六個基底支持動作。每一對目標皆有兩組不互斥的支持配置，因為兩個動作可消耗不同資源。然而，在第一個後繼事實層同時支持三個目標需要三個動作，其中至少兩個會消耗相同資源，因干擾而互斥。橘色游標先掃描成對檢查，再掃描兩個可用資源位置。僅憑此層抽取失敗，不能一般化地證明整個問題無解。只有在所有支持替代方案皆失敗後，才能將該目標集合記為此層的 no-good，而非第一次選擇失敗便記錄。
+
+### 教學動畫：支持動作選擇與回溯
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="反向選擇先嘗試以 A1 支持 p、B1 支持 q，拒絕互斥組合，再將 A1 改為相容的 A2。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-support-backtrack-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-support-backtrack-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-support-backtrack-still.svg" alt="反向選擇先嘗試以 A1 支持 p、B1 支持 q，拒絕互斥組合，再將 A1 改為相容的 A2。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：支持動作回溯](../../../../assets/concept-animations/graphplan-support-backtrack-still.svg)
+
+另一個示意抽取步驟中，p 有 A1、A2 兩個候選支持動作，q 僅有 B1。A1 與 B1 互斥，A2 與 B1 則不互斥。第一次選取 A1 並遇到 B1 的衝突後，抽取程序回溯至 A2，與 B1 形成相容的候選集合。箭頭由目標指向候選支持動作（反向搜尋，而非正向效果）。此步驟只解決動作層的選擇，仍須遞迴確認這些動作的前置條件聯集能在前一事實層達成。綠色外框代表候選集合，不是完整有效的計畫。
+
+兩圖皆為原創 CC BY-SA 4.0 教學視覺，使用人工算例示意下方 Blum 與 Furst（1997）描述的反向搜尋，並非規劃器效能實測。可使用既有的鍵盤可操作播放／暫停控制；偏好減少動態效果的讀者可閱讀靜態預覽；窄螢幕可聚焦或觸控水平捲動圖形區域。
+
 ## 變體
 
 - **平行計畫**：標準 GraphPlan 找的是平行步數最少的計畫，而非動作數最少的計畫。
