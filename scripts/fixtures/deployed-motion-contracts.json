@@ -454,6 +454,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "dpll-watch-relocation": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-cdcl-backjump": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9678,6 +9688,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "dpll-watch-relocation": {
+      "origins": [
+        {
+          "origin_blob": "4f8f057dff6ebf99412b84b7b0c0961ea55232be",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-watch-relocation-motion.svg"
+        },
+        {
+          "origin_blob": "4b4c58485dea2648f409e32860915b8619519a89",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-watch-relocation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "dpll-cdcl-backjump": {
+      "origins": [
+        {
+          "origin_blob": "6485a1ae993ecd5d6282e88f4edea7fbf66687e6",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-cdcl-backjump-motion.svg"
+        },
+        {
+          "origin_blob": "0d7fbfcd88865f961c64a493a944162fe1837d98",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-cdcl-backjump-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10589,6 +10629,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "dpll-watch-relocation": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-cdcl-backjump": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
     }
   }
 }
