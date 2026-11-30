@@ -464,6 +464,16 @@
       "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
       "pr": 1291,
       "original_head": "e82cd18ac583968170292c5c9fbee682445cb5ac"
+    },
+    "resolution-factoring": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "0c8c9285df83ba9263b6799530fa83441143b10d"
+    },
+    "resolution-standardize-apart": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "0c8c9285df83ba9263b6799530fa83441143b10d"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9718,6 +9728,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "resolution-factoring": {
+      "origins": [
+        {
+          "origin_blob": "110acdd1aaa718e0d2fa78701f600b820c14037c",
+          "origin_commit": "0c8c9285df83ba9263b6799530fa83441143b10d",
+          "path": "docs/assets/concept-animations/resolution-factoring-motion.svg"
+        },
+        {
+          "origin_blob": "4b27683f01c2b362f21df92d61ca381ba1615e04",
+          "origin_commit": "0c8c9285df83ba9263b6799530fa83441143b10d",
+          "path": "docs/assets/concept-animations/resolution-factoring-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "resolution-standardize-apart": {
+      "origins": [
+        {
+          "origin_blob": "63e0d76b418d784311c876ce7bc45c138eac9527",
+          "origin_commit": "0c8c9285df83ba9263b6799530fa83441143b10d",
+          "path": "docs/assets/concept-animations/resolution-standardize-apart-motion.svg"
+        },
+        {
+          "origin_blob": "5c9cc8781200f39ee2a76af27a0e9718ddd7b275",
+          "origin_commit": "0c8c9285df83ba9263b6799530fa83441143b10d",
+          "path": "docs/assets/concept-animations/resolution-standardize-apart-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10639,6 +10679,16 @@
       "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
       "pr": 1291,
       "original_head": "e82cd18ac583968170292c5c9fbee682445cb5ac"
+    },
+    "resolution-factoring": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "0c8c9285df83ba9263b6799530fa83441143b10d"
+    },
+    "resolution-standardize-apart": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "0c8c9285df83ba9263b6799530fa83441143b10d"
     }
   }
 }

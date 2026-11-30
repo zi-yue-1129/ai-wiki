@@ -30,4 +30,20 @@ class Examples(unittest.TestCase):
         x,y=var('x'),var('y'); self.assertIsNone(unify(term('P',x,x),term('P',y,term('f',y))))
         self.assertIsNotNone(unify(term('P',x,x),term('P',y,y)))
 
+
+    def test_factoring(self):
+        x,a=var('x'),term('a')
+        clause=(term('P',x),term('P',a),term('Q',x))
+        s=unify(clause[0],clause[1]); self.assertEqual(s,{x:a})
+        self.assertEqual({subst(t,s) for t in clause},{term('P',a),term('Q',a)})
+
+    def test_standardize_apart(self):
+        x,y=var('x'),var('y')
+        left,right=term('P',x),term('P',term('f',x))
+        self.assertIsNone(unify(left,right))
+        renamed=subst(right,{x:y})
+        s=unify(left,renamed); self.assertEqual(s,{x:term('f',y)})
+        self.assertEqual(subst(left,s),subst(renamed,s))
+        self.assertEqual([subst(t,s) for t in (term('Q',x),subst(term('R',x),{x:y}))],[term('Q',term('f',y)),term('R',y)])
+
 if __name__=='__main__': unittest.main()
