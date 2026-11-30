@@ -50,7 +50,7 @@ On the MkDocs site, use the animation's **Play/Pause** control (including keyboa
 
 [GitHub static preview](../../../../assets/concept-animations/astar-reopen-still.svg)
 
-Consider the directed graph with positive edge costs \(S\to A=3,\ S\to B=1,\ B\to A=1,\ A\to G=3\). The heuristic is \(h(S)=h(A)=h(G)=0,\ h(B)=4\). It never overestimates the remaining cost, but violates consistency on \(B\to A\), since \(4>1+0\).
+Consider the directed graph with positive edge costs \(S\to A=3\), \(S\to B=1\), \(B\to A=1\), and \(A\to G=3\). The heuristic is \(h(S)=h(A)=h(G)=0\) and \(h(B)=4\). It never overestimates the remaining cost, but violates consistency on \(B\to A\), since \(4>1+0\).
 
 After popping S, A is popped with \(f=3\) and G is inserted with \(f=6\). B is then popped with \(f=5\), discovering a cheaper route to A with \(g=2\). The moving marker shows this relaxation; A must be reopened and its outgoing edge relaxed again. The right-hand trace shows the popped node and the OPEN queue's resulting f-scores. G is finally popped at cost **5**, along S → B → A → G. If the implementation discards all improvements to CLOSED nodes, it returns **6** instead. This is a graph-search counterexample, not a contradiction of A* optimality with a correct reopening policy. See Dechter and Pearl (1985) in the existing References.
 

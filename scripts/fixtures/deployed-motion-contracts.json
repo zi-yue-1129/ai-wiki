@@ -1,5 +1,15 @@
 {
   "alt": {
+    "astar-reopen": {
+      "original_head": "b971c2e1c605fc6688ddcc3333e80918a70df86a",
+      "page": "docs/theory/paradigms/symbolic-ai/search/a-star.md",
+      "pr": 1285
+    },
+    "alpha-beta-ordering": {
+      "original_head": "b971c2e1c605fc6688ddcc3333e80918a70df86a",
+      "page": "docs/theory/paradigms/symbolic-ai/search/alpha-beta-pruning.md",
+      "pr": 1285
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
@@ -9995,6 +10005,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "astar-reopen": {
+      "original_head": "b971c2e1c605fc6688ddcc3333e80918a70df86a",
+      "page": "docs/theory/paradigms/symbolic-ai/search/a-star.md",
+      "pr": 1285
+    },
+    "alpha-beta-ordering": {
+      "original_head": "b971c2e1c605fc6688ddcc3333e80918a70df86a",
+      "page": "docs/theory/paradigms/symbolic-ai/search/alpha-beta-pruning.md",
+      "pr": 1285
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
