@@ -1,5 +1,15 @@
 {
   "alt": {
+    "htn-state-dependent-guard": {
+      "original_head": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
+    "htn-partial-order": {
+      "original_head": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
     "htn-ordered-decomposition": {
       "original_head": "69e42ae416490bda517073f8f0e9dc486c421eb5",
       "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
@@ -468,6 +478,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "htn-state-dependent-guard": {
+      "origins": [
+        {
+          "origin_blob": "6fb2a475384e6e6db0002f20143c943a02323ce9",
+          "origin_commit": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+          "path": "docs/assets/concept-animations/htn-state-dependent-guard-motion.svg"
+        },
+        {
+          "origin_blob": "1f11219357116c6c0e85aefd71c4bf4fcb3acc78",
+          "origin_commit": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+          "path": "docs/assets/concept-animations/htn-state-dependent-guard-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "htn-partial-order": {
+      "origins": [
+        {
+          "origin_blob": "e516fcb17bb0083a65e7bd41fddb78384e68fb9e",
+          "origin_commit": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+          "path": "docs/assets/concept-animations/htn-partial-order-motion.svg"
+        },
+        {
+          "origin_blob": "4971512eca06be820bd8e30bb373de81d2f24f09",
+          "origin_commit": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+          "path": "docs/assets/concept-animations/htn-partial-order-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "htn-ordered-decomposition": {
       "origins": [
         {
@@ -10005,6 +10045,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "htn-state-dependent-guard": {
+      "original_head": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
+    "htn-partial-order": {
+      "original_head": "be2364d0b82a0959ed41b93f583a70e974aec06e",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
     "htn-ordered-decomposition": {
       "original_head": "69e42ae416490bda517073f8f0e9dc486c421eb5",
       "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
