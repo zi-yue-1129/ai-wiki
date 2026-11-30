@@ -102,6 +102,32 @@ Reuse the learned clause $\neg A\lor\neg B$ from the conflict analysis above. Su
 
 These original **CC BY-SA 4.0** animations use schematic logical examples, not measured solver traces. On MkDocs use Play/Pause or keyboard activation; reduced-motion mode and GitHub show the complete still. On narrow screens focus the diagram and scroll horizontally.
 
+### Animated walkthrough: an implied first UIP
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="Scrollable SAT teaching diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-first-uip-still.svg" data-still-src="../../../../assets/concept-animations/dpll-first-uip-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-first-uip-motion.svg" alt="B at level 3 implies U, which leads to C and D; A also supports C. A cut after U learns not A or not U, then backjumps to level 1." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Static first-UIP cut preview](../../../../assets/concept-animations/dpll-first-uip-still.svg)
+
+Consider $(\neg B\lor U)$, $(\neg A\lor\neg U\lor C)$, $(\neg U\lor D)$ and $(\neg C\lor\neg D)$. Decide A true at level 1, an unrelated X at level 2 (not shown), and B true at level 3. B forces U; U together with A forces C, and U forces D. If C and D are enqueued before their consequences are processed, the final clause conflicts. Unlike the preceding example, the first unique implication point (UIP) is an **implied** literal U, not the decision B: all paths from B to the conflict pass through U, and neither C nor D alone has this property.
+
+Resolve the conflict with D's reason to obtain $\neg C\lor\neg U$, then with C's reason to obtain $\neg A\lor\neg U$. The dashed cut separates A and U from the conflict side. There is exactly one current-level literal in the learned clause, so first-UIP analysis stops without resolving U's reason. Backjump to level 1; A remains true, making the learned clause assert U false (which subsequently also forces B false). This is an illustrative conflict analysis, following the conflict-learning framework of Marques-Silva and Sakallah (1999) and Chaff (2001), cited below.
+
+### Animated walkthrough: root-level contradiction
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="Scrollable SAT teaching diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-root-conflict-still.svg" data-still-src="../../../../assets/concept-animations/dpll-root-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-root-conflict-motion.svg" alt="Root units A and not B falsify not A or B. Two resolution steps derive not A and then the empty clause, proving UNSAT." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Static root-conflict proof preview](../../../../assets/concept-animations/dpll-root-conflict-still.svg)
+
+For $A\land(\neg A\lor B)\land\neg B$, the original unit clauses force A true and B false at decision level 0. The middle clause is false without any decision. Unlike a conflict above level 0, no alternative decision can remove this contradiction. A complete SAT solver can return UNSAT here.
+
+For an explicit resolution certificate, resolve $(\neg A\lor B)$ with $\neg B$ on B to derive $\neg A$, then resolve with A to derive the empty clause $\square$. The animation shows this small proof, rather than claiming that every solver constructs or emits the same proof trace (see Robinson, 1965, below).
+
+Both illustrations are original **CC BY-SA 4.0** hand-constructed logical examples, not measured solver traces. On MkDocs use Play/Pause or keyboard activation; reduced-motion mode and GitHub show the complete still. On narrow screens focus the diagram and scroll horizontally.
+
 ## Results and limits
 
 - The procedure is complete and terminates, since the search tree is finite.

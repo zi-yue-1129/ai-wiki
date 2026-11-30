@@ -91,6 +91,32 @@ MkDocs 網站可使用**播放／暫停**或鍵盤控制；GitHub 讀者可開�
 
 兩項原創 **CC BY-SA 4.0** 動畫使用人工邏輯算例，並非求解器實測軌跡。MkDocs 支援播放／暫停及鍵盤操作；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
 
+### 動態解說：由蘊涵產生的第一個 UIP
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-first-uip-still.svg" data-still-src="../../../../assets/concept-animations/dpll-first-uip-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-first-uip-motion.svg" alt="層級 3 的 B 蘊涵 U，U 再導向 C 與 D；A 亦支持 C。在 U 後切割衝突圖，學得非 A 或非 U，再跳回層級 1。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[第一個 UIP 切割靜態預覽](../../../../assets/concept-animations/dpll-first-uip-still.svg)
+
+考慮 $(\neg B\lor U)$、$(\neg A\lor\neg U\lor C)$、$(\neg U\lor D)$ 與 $(\neg C\lor\neg D)$。在層級 1 決定 A 為真，層級 2 指派無關的 X（圖中省略），層級 3 決定 B 為真。B 迫使 U 為真；U 與 A 共同迫使 C 為真，U 也迫使 D 為真。若先將 C、D 加入佇列再處理其後果，最後一個子句即產生衝突。與前例不同，第一個唯一蘊涵點（first UIP）是**由蘊涵產生的文字 U**，並非決策 B：從 B 到衝突的所有路徑都經過 U，但 C 或 D 各自都不具備此性質。
+
+將衝突子句與 D 的原因子句歸結得到 $\neg C\lor\neg U$，再與 C 的原因子句歸結得到 $\neg A\lor\neg U$。虛線切割將 A 與 U 留在原因側；學得子句恰有一個目前層級的文字，因此 first-UIP 分析停止，不必再歸結 U 的原因。跳回層級 1 後 A 仍為真，學得子句迫使 U 為假（後續也迫使 B 為假）。此為人工衝突分析算例，依循下方 Marques-Silva 與 Sakallah（1999）及 Chaff（2001）的衝突學習架構。
+
+### 動態解說：根層級矛盾
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-root-conflict-still.svg" data-still-src="../../../../assets/concept-animations/dpll-root-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-root-conflict-motion.svg" alt="根層級單位子句 A 與非 B 使非 A 或 B 為假；兩次歸結推得非 A 與空子句，證明不可滿足。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[根層級衝突證明靜態預覽](../../../../assets/concept-animations/dpll-root-conflict-still.svg)
+
+對 $A\land(\neg A\lor B)\land\neg B$ 而言，原始單位子句在決策層級 0 迫使 A 為真且 B 為假。不需任何決策，中間子句就已為假。不同於正層級的衝突，沒有其他決策可解除此矛盾，完整 SAT 求解器可以在此回傳 UNSAT。
+
+若要給出明確的歸結證明，先將 $(\neg A\lor B)$ 與 $\neg B$ 對 B 歸結得到 $\neg A$，再與 A 歸結得到空子句 $\square$。動畫呈現這個小型證明，不表示每個求解器都會建立或輸出相同的證明軌跡（見下方 Robinson，1965）。
+
+兩項動畫為原創 **CC BY-SA 4.0** 人工邏輯算例，並非求解器實測軌跡。MkDocs 支援播放／暫停與鍵盤操作；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
+
 ## 結果與限制
 
 - 由於搜尋樹是有限的，此程序是完備的，並且一定會終止。
