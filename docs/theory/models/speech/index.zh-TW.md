@@ -145,6 +145,28 @@ $
 
 兩圖皆為原創 CC BY-SA 4.0 教學動畫，使用人工機率或損失，而非模型實測值。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態預覽保留最終計算結果。
 
+### 強制對齊：最大化單一路徑而非加總所有路徑
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-max-sum-alignment-still.svg" data-motion-src="../../../assets/concept-animations/ctc-max-sum-alignment-motion.svg" data-still-src="../../../assets/concept-animations/ctc-max-sum-alignment-still.svg" alt="目標 A 的六條相容路徑依序更新最大值與總和；blank、A、blank 的最大質量為 0.336，總質量為 0.832。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/ctc-max-sum-alignment-still.svg)
+
+給定轉錄序列，最大機率的強制對齊選出一條相容影格路徑，而 CTC 訓練加總所有相容路徑的機率。[^ctc] 假設三個影格輸出 A 的機率依序為 0.2、0.7、0.4（剩餘機率為 blank），圖中六條相容路徑依序貢獻 0.036、0.084、0.056、0.096、0.336、0.224。最佳路徑為 blank、A、blank，質量 0.336；轉錄序列總機率為 0.832。即使最佳路徑也只占條件式對齊機率質量約 40.4%。左側長條使用共同的獨立比例尺，右側兩條長條則共享機率比例尺。每項貢獻揭露後長條增長，數字於增長結束時更新。列舉僅用於說明差異，並非有效率的實作；可在 CTC 狀態圖上以最大乘積動態規劃保留回溯指標，而非加總前驅，求得最佳路徑。參見 [TorchAudio 強制對齊教學](https://docs.pytorch.org/audio/2.7.0/tutorials/forced_alignment_tutorial.html) 的格狀圖與回溯算例。最佳路徑不同於訓練損失所使用的軟性後驗分布，且以已給定的轉錄為條件，不是無約束解碼。
+
+### 有效輸入長度：從 CTC 目標排除填補影格
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-input-length-mask-still.svg" data-motion-src="../../../assets/concept-animations/ctc-input-length-mask-motion.svg" data-still-src="../../../assets/concept-animations/ctc-input-length-mask-still.svg" alt="兩筆批次樣本填補至三個影格，有效長度分別為二與三；CTC 損失為 0.4463、0.3740，第三影格 A logit 梯度為零與 −0.0419。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/ctc-input-length-mask-still.svg)
+
+[PyTorch CTCLoss API](https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html) 接受逐樣本的 `input_lengths`，排除尾端填補影格。此長度為 CTC 輸入端的有效長度（經編碼器降採樣後），而非原始波形取樣點數。假設兩筆樣本皆儲存三個影格，目標為 A，每個影格的 blank/A 機率為 0.6/0.4。有效長度為二與三時，相容質量分別為 0.64 與 0.688，損失約為 0.4463 與 0.3740。綠色掃描線在各自的有效邊界停止。未歸約損失對第三影格 A logit 的直接梯度，在短樣本為零，在長樣本為 $0.4-0.304/0.688\approx-0.0419$。填補影格被排除，而非視為必須輸出 blank。此結論針對 CTC 輸入 logits，並不保證前端編碼器的填補位置無法透過其他運算影響有效影格。
+
+兩圖皆為原創 CC BY-SA 4.0 教學動畫，使用人工機率而非模型實測值。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態預覽保留最終計算。
+
 ## 自監督語音表徵：wav2vec 2.0
 
 ### 遮罩上下文與未遮罩目標

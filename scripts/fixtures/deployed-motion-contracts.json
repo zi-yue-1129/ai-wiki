@@ -10728,6 +10728,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "ctc-max-sum-alignment": {
+      "origins": [
+        {
+          "origin_blob": "c7e08edba27069e7bb64f445d59a465736adb20e",
+          "origin_commit": "0dedd4f7b4dcccd1064f2008c2d00bb0026ae6b1",
+          "path": "docs/assets/concept-animations/ctc-max-sum-alignment-motion.svg"
+        },
+        {
+          "origin_blob": "e6a00344b1a1b33a80dc1b7aec06a86e556b367a",
+          "origin_commit": "0dedd4f7b4dcccd1064f2008c2d00bb0026ae6b1",
+          "path": "docs/assets/concept-animations/ctc-max-sum-alignment-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ctc-input-length-mask": {
+      "origins": [
+        {
+          "origin_blob": "a10a888ac50c4db82f6e3fb4cf1c2fff5b2af55c",
+          "origin_commit": "0dedd4f7b4dcccd1064f2008c2d00bb0026ae6b1",
+          "path": "docs/assets/concept-animations/ctc-input-length-mask-motion.svg"
+        },
+        {
+          "origin_blob": "43d12fe70047642ed5480c6a6ee4479fbde7d4b3",
+          "origin_commit": "0dedd4f7b4dcccd1064f2008c2d00bb0026ae6b1",
+          "path": "docs/assets/concept-animations/ctc-input-length-mask-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

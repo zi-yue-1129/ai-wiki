@@ -151,6 +151,28 @@ For positive target lengths $U_b$ and per-sample negative log-likelihoods $L_b$,
 
 Both animations use artificial probabilities or losses, not model measurements. Original CC BY-SA 4.0 artwork; use the site's Play/Pause control and focus the diagram to scroll horizontally on narrow screens. Static previews preserve the final calculations.
 
+### Forced alignment: maximize a path instead of summing all paths
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-max-sum-alignment-still.svg" data-motion-src="../../../assets/concept-animations/ctc-max-sum-alignment-motion.svg" data-still-src="../../../assets/concept-animations/ctc-max-sum-alignment-still.svg" alt="Six compatible paths for target A enter a running maximum and sum. The maximum is 0.336 for blank A blank, but the total mass is 0.832." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/ctc-max-sum-alignment-still.svg)
+
+For a fixed transcript, a maximum-probability forced alignment chooses one compatible frame path, whereas CTC training sums the probabilities of all compatible paths.[^ctc] With probabilities of A equal to 0.2, 0.7 and 0.4 at the three frames (the remaining probability is blank), the six compatible paths for A contribute 0.036, 0.084, 0.056, 0.096, 0.336 and 0.224 in the displayed order. The best path is blank, A, blank with mass 0.336; the transcript probability is 0.832. Even the best alignment accounts for only about 40.4% of the conditional alignment mass. The left bars use their own common scale; both right bars share a probability scale. The bars grow after each contribution is revealed; the numbers update at the end of each growth. The enumeration illustrates the distinction, not an efficient implementation: a max-product dynamic program over the CTC state graph can recover a best path by keeping backpointers instead of summing predecessors. See the [TorchAudio forced alignment tutorial](https://docs.pytorch.org/audio/2.7.0/tutorials/forced_alignment_tutorial.html) for a trellis/backtracking example. A best path is not the soft posterior used by the training loss and is conditional on the supplied transcript, not unconstrained decoding.
+
+### Valid input lengths: exclude padded frames from the CTC objective
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-input-length-mask-still.svg" data-motion-src="../../../assets/concept-animations/ctc-input-length-mask-motion.svg" data-still-src="../../../assets/concept-animations/ctc-input-length-mask-still.svg" alt="Two batch items padded to three frames have valid lengths two and three. Their CTC losses are 0.4463 and 0.3740, with third-frame A logit gradients zero and minus 0.0419." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/ctc-input-length-mask-still.svg)
+
+The [PyTorch CTCLoss API](https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html) accepts per-sample `input_lengths` to exclude trailing padded frames. These are lengths at the CTC input (after any encoder subsampling), not raw waveform sample counts. Consider two batch items both stored with three frames, target A, and blank/A probabilities 0.6/0.4 at every frame. For valid lengths two and three, the compatible masses are 0.64 and 0.688, with losses approximately 0.4463 and 0.3740. The green scan stops at each valid boundary. The direct gradient of the unreduced loss with respect to the third-frame A logit is zero for the short item, but $0.4-0.304/0.688\approx-0.0419$ for the long item. Padding is excluded, not treated as an obligatory blank emission. This statement concerns the CTC input logits; it does not guarantee that earlier encoder activations at padded positions cannot influence valid frames through other operations.
+
+Both diagrams use constructed probabilities, not model measurements. Original CC BY-SA 4.0 artwork; use Play/Pause on MkDocs and focus the diagram to scroll on narrow screens. Static previews preserve the final calculations.
+
 ## Self-supervised speech representations: wav2vec 2.0
 
 ### Masked context and unmasked targets
@@ -924,6 +946,8 @@ Deepfake voice scams, cloning without consent, voice actors' rights. Countermeas
 
 - PyTorch. *CTCLoss API*. https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.CTCLoss.html — Reduction semantics, input lengths and zeroing infinite losses.
 - PyTorch. *CTC loss CPU reference implementation*. https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/LossCTC.cpp — Log-space forward and backward computation for numerical stability.
+
+- Hira, M. *Forced Alignment with Wav2Vec2*. TorchAudio 2.7 tutorial. https://docs.pytorch.org/audio/2.7.0/tutorials/forced_alignment_tutorial.html — Trellis construction and backtracking for a transcript-conditioned alignment.
 
 ## Further learning
 
