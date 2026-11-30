@@ -431,6 +431,8 @@ TOPICS = {
     "dpll-backtrack": "theory/paradigms/symbolic-ai/theorem-proving/dpll",
     "dpll-watch-relocation": "theory/paradigms/symbolic-ai/theorem-proving/dpll",
     "dpll-cdcl-backjump": "theory/paradigms/symbolic-ai/theorem-proving/dpll",
+    "dpll-propagation-queue": "theory/paradigms/symbolic-ai/theorem-proving/dpll",
+    "dpll-restart-memory": "theory/paradigms/symbolic-ai/theorem-proving/dpll",
     "hmm-forward-sum-product": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
     "hmm-filter-smooth": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
     "hmm-pairwise-posterior": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
@@ -617,6 +619,8 @@ CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'dpll-backtrack': '0 0 640 360',
  'dpll-watch-relocation': '0 0 640 360',
  'dpll-cdcl-backjump': '0 0 640 360',
+ 'dpll-propagation-queue': '0 0 640 360',
+ 'dpll-restart-memory': '0 0 640 360',
  'dpo-preference-margin': '0 0 760 420',
  'dpr-dot-product-sweep': '0 0 640 360',
  'dqn-target-sync': '0 0 640 360',
@@ -1038,7 +1042,7 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'dpll-watch-relocation', 'dpll-cdcl-backjump', 'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'dpll-watch-relocation', 'dpll-cdcl-backjump', 'dpll-propagation-queue', 'dpll-restart-memory', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1129,7 +1133,7 @@ SOURCE_ALT_CONTRACT_STEMS = {'dpll-watch-relocation', 'dpll-cdcl-backjump', 'a3c
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'dpll-watch-relocation', 'dpll-cdcl-backjump', 'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'dpll-watch-relocation', 'dpll-cdcl-backjump', 'dpll-propagation-queue', 'dpll-restart-memory', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1385,7 +1389,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"dpll-watch-relocation", "dpll-cdcl-backjump"}:
+            elif stem in {"dpll-watch-relocation", "dpll-cdcl-backjump", "dpll-propagation-queue", "dpll-restart-memory"}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum"}:
                 errors.extend(verify_source_pair(page, text, stem))

@@ -69,6 +69,28 @@ MkDocs 網站可使用**播放／暫停**或鍵盤控制；GitHub 讀者可開�
 
 兩項動畫為原創 **CC BY-SA 4.0** 人工邏輯算例，非實際求解器軌跡或效能量測。MkDocs 支援播放／暫停（含鍵盤操作）；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
 
+### 動態解說：傳播佇列與指派軌跡
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-propagation-queue-still.svg" data-still-src="../../../../assets/concept-animations/dpll-propagation-queue-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-propagation-queue-motion.svg" alt="A 為真後迫使 B 為真，B 再迫使 C 為真；佇列頭指標沿指派軌跡前進至末端。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[傳播佇列靜態預覽](../../../../assets/concept-animations/dpll-propagation-queue-still.svg)
+
+考慮子句 $(\neg A\lor B)$ 與 $(\neg B\lor C)$，在層級 1 決定 A 為真。指派軌跡（trail）依序儲存已指派的文字，佇列頭指標則分隔已處理與待處理的指派。處理 A 時檢查包含已為假的文字 $\neg A$ 的子句，迫使 B 為真並將 B 附加至指派軌跡。處理 B 迫使 C 為真；處理 C 不會新增指派。指標抵達軌跡末端，表示單位傳播達到無衝突的固定點。三個指派均保留於層級 1，指標前進不代表撤銷指派。在監視文字實作中，只須處理相關的監視清單；若發現衝突，則提前終止本次傳播。
+
+### 動態解說：重新啟動與保留學得子句
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-restart-memory-still.svg" data-still-src="../../../../assets/concept-animations/dpll-restart-memory-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-restart-memory-motion.svg" alt="重新啟動撤銷原本正層級的 A、B、X 指派，保留學得子句非 A 或非 B；再次決定 A 為真即迫使 B 為假。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[重新啟動靜態預覽](../../../../assets/concept-animations/dpll-restart-memory-still.svg)
+
+沿用前述衝突分析學得的子句 $\neg A\lor\neg B$。假設目前軌跡包含層級 1 的 A 為真、B 為假，以及層級 2 的無關變數 X 為真。完整重新啟動會回溯至決策層級 0，撤銷所有正層級指派。本例沒有根層級蘊涵，因此根軌跡為空。保留的學得子句不會隨指派軌跡被撤銷：再次選擇 A 為真時，立即迫使 B 為假。實務上根層級指派仍保留，學得子句可能因獨立的子句資料庫縮減策略而移除，新的決策亦不必重複先前順序。因此重新啟動不等於遺忘全部搜尋資訊（見下方 Moskewicz 等人，2001）。
+
+兩項原創 **CC BY-SA 4.0** 動畫使用人工邏輯算例，並非求解器實測軌跡。MkDocs 支援播放／暫停及鍵盤操作；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
+
 ## 結果與限制
 
 - 由於搜尋樹是有限的，此程序是完備的，並且一定會終止。

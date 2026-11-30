@@ -80,6 +80,28 @@ Resolving the conflicting clause with C's reason gives $\neg B\lor\neg D$. Resol
 
 Both animations are original **CC BY-SA 4.0** illustrations of hand-constructed logical examples, not solver traces or performance measurements. On MkDocs use Play/Pause (including keyboard activation); reduced-motion mode and GitHub show the complete still. On narrow screens focus the diagram and scroll horizontally.
 
+### Animated walkthrough: propagation queue and trail
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="Scrollable SAT teaching diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-propagation-queue-still.svg" data-still-src="../../../../assets/concept-animations/dpll-propagation-queue-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-propagation-queue-motion.svg" alt="A true triggers B true, then B triggers C true. The queue head moves through the trail to its end." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Static propagation queue preview](../../../../assets/concept-animations/dpll-propagation-queue-still.svg)
+
+For clauses $(\neg A\lor B)$ and $(\neg B\lor C)$, decide A true at level 1. A trail stores assigned literals in order, and a queue head separates processed assignments from pending ones. Processing A checks the clause containing its now-false literal $\neg A$, forcing B true and appending B to the trail. Processing B forces C true; processing C adds nothing. The head reaches the end of the trail: unit propagation has reached a conflict-free fixed point. All three assignments remain on the trail at level 1; advancing the head does not undo them. In a watched-literal implementation only relevant watch lists need processing. A conflict would instead terminate this propagation pass.
+
+### Animated walkthrough: restart with retained learned clause
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="Scrollable SAT teaching diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-restart-memory-still.svg" data-still-src="../../../../assets/concept-animations/dpll-restart-memory-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-restart-memory-motion.svg" alt="A restart discards the previous positive-level assignments A, B and X, keeps the learned clause not A or not B, and a new decision A forces B false." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Static restart preview](../../../../assets/concept-animations/dpll-restart-memory-still.svg)
+
+Reuse the learned clause $\neg A\lor\neg B$ from the conflict analysis above. Suppose the current trail contains A true and B false at level 1, and the unrelated X true at level 2. A full restart backtracks to decision level 0, discarding the positive-level assignments. The root trail is empty in this example because there are no root-level implications. A retained learned clause is not discarded with the trail: choosing A true again forces B false immediately. In practice root-level assignments remain, learned clauses may be removed by separate database-reduction policies, and the next decisions need not repeat the old ones. This is why a restart is not equivalent to forgetting all earlier search information (Moskewicz et al., 2001, below).
+
+These original **CC BY-SA 4.0** animations use schematic logical examples, not measured solver traces. On MkDocs use Play/Pause or keyboard activation; reduced-motion mode and GitHub show the complete still. On narrow screens focus the diagram and scroll horizontally.
+
 ## Results and limits
 
 - The procedure is complete and terminates, since the search tree is finite.
