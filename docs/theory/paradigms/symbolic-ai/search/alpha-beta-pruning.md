@@ -44,6 +44,20 @@ Read the game tree **left to right**, with depth-first evaluation. The left MIN 
 
 On MkDocs, **Play/Pause** controls the eight-second animation. GitHub readers can open the static overview. This is an original **CC BY-SA 4.0** illustration of the standard alpha–beta procedure described by Knuth and Moore (1975), already cited below.
 
+### Animated comparison: ordering changes the work, not the answer
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/alpha-beta-ordering-still.svg" data-still-src="../../../../assets/concept-animations/alpha-beta-ordering-still.svg" data-motion-src="../../../../assets/concept-animations/alpha-beta-ordering-motion.svg" alt="Two orders of the same MAX tree with three MIN groups: strong-first evaluates five leaves while weak-first evaluates nine; both return seven." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/alpha-beta-ordering-still.svg)
+
+The root is MAX; its three MIN children have leaves A = (7, 8, 9), B = (2, 4, 6), and C = (3, 5, 6). The order inside every group is unchanged. In the upper trace, A is evaluated first, raising root \(\alpha\) to 7. B's first leaf gives \(\beta=2\) and C's first gives \(\beta=3\); each is already at most 7, so the remaining leaves are skipped (orange crosses, not evaluated values). Only **5 of 9** leaves are evaluated.
+
+The lower trace orders the root's children B → C → A. The root lower bound grows from 2 to 3 to 7; no cutoff occurs before the last leaf of any group. It evaluates **9 of 9** leaves. Both runs return the same exact minimax value, 7. The animation aligns the group slots for comparison, not wall-clock runtime; crossed slots represent skipped work. This example instantiates the standard alpha-beta procedure of Knuth and Moore (1975), cited below.
+
+On MkDocs, use **Play/Pause** (keyboard Enter/Space supported) for the 12-second loop; on narrow screens, focus and scroll the figure horizontally. Reduced-motion users receive the same still fallback. All values are illustrative, not measured model or search performance. Original **CC BY-SA 4.0** teaching visual.
+
 ## Variants
 
 - **Iterative deepening with alpha–beta** searches to increasing depths and reuses move-ordering information from shallower searches.

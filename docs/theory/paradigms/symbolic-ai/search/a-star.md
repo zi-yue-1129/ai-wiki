@@ -15,7 +15,7 @@ aliases:
 
 # A\* Search
 
-A\* is a best-first search algorithm that orders nodes by \(f(n)=g(n)+h(n)\), the cost so far plus an estimate of the cost remaining. With an admissible heuristic it returns an optimal path. Part of [Search algorithms](index.md).
+A\* is a best-first search algorithm that orders nodes by \(f(n)=g(n)+h(n)\), the cost so far plus an estimate of the cost remaining. With an admissible heuristic it returns an optimal path when graph search permits reopening on cost improvements. Part of [Search algorithms](index.md).
 
 ## Overview
 
@@ -25,12 +25,12 @@ Uniform-cost search finds optimal paths but ignores the goal, so it expands many
 
 - **\(g(n)\)**: the cost of the cheapest path found so far from the start to node \(n\).
 - **\(h(n)\)**: a heuristic estimate of the cost from \(n\) to the goal.
-- **Admissibility**: \(h(n)\le h^*(n)\) for the true optimal remaining cost \(h^*(n)\). It guarantees that A\* never misses a better path.
+- **Admissibility**: \(h(n)\le h^*(n)\) for the true optimal remaining cost \(h^*(n)\). For graph search, optimality also requires handling improved paths to previously expanded nodes.
 - **Consistency**: \(h(n)\le c(n,n')+h(n')\) for every edge. A consistent heuristic is admissible, and it guarantees that each node is expanded at most once.
 
 ## How it works
 
-A\* keeps a priority queue of frontier nodes ordered by \(f\). It repeatedly removes the node with the lowest \(f\), expands it, and updates the \(g\) value of each successor if a cheaper path is found. It stops when the goal is removed from the queue. Hart et al. (1968) showed that with an admissible heuristic the first goal found is optimal. When \(h\equiv 0\), A\* reduces to uniform-cost search, and when \(h\) is only a guess, it is no longer guaranteed to be optimal.
+A\* keeps a priority queue of frontier nodes ordered by \(f\). It repeatedly removes the node with the lowest \(f\), expands it, and updates the \(g\) value of each successor if a cheaper path is found. It stops when the goal is removed from the queue. With an admissible heuristic, nonnegative edge costs, and h(goal) = 0, the goal popped from OPEN is optimal on a finite graph if improvements to CLOSED nodes reopen them. When \(h\equiv 0\), A\* reduces to uniform-cost search, and when \(h\) is only a guess, it is no longer guaranteed to be optimal.
 
 ### Animated walkthrough: frontier priority and the goal pop
 
@@ -42,6 +42,20 @@ The four phases show **S** entering OPEN with \(f=0+5=5\); expanding S to enqueu
 
 On the MkDocs site, use the animation's **Play/Pause** control (including keyboard activation); GitHub readers can open the static final-state diagram. This original **CC BY-SA 4.0** teaching visual follows the A\* procedure in Hart, Nilsson and Raphael (1968), cited below.
 
+### Animated counterexample: reopening a closed node
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/astar-reopen-still.svg" data-still-src="../../../../assets/concept-animations/astar-reopen-still.svg" data-motion-src="../../../../assets/concept-animations/astar-reopen-motion.svg" alt="A-star with admissible but inconsistent heuristic reopens A at lower cost and reaches G with cost five rather than six." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/astar-reopen-still.svg)
+
+Consider the directed graph with positive edge costs \(S\to A=3,\ S\to B=1,\ B\to A=1,\ A\to G=3\). The heuristic is \(h(S)=h(A)=h(G)=0,\ h(B)=4\). It never overestimates the remaining cost, but violates consistency on \(B\to A\), since \(4>1+0\).
+
+After popping S, A is popped with \(f=3\) and G is inserted with \(f=6\). B is then popped with \(f=5\), discovering a cheaper route to A with \(g=2\). The moving marker shows this relaxation; A must be reopened and its outgoing edge relaxed again. The right-hand trace shows the popped node and the OPEN queue's resulting f-scores. G is finally popped at cost **5**, along S → B → A → G. If the implementation discards all improvements to CLOSED nodes, it returns **6** instead. This is a graph-search counterexample, not a contradiction of A* optimality with a correct reopening policy. See Dechter and Pearl (1985) in the existing References.
+
+On MkDocs, use **Play/Pause** (keyboard Enter/Space supported) for the 12-second loop; on narrow screens, focus and scroll the figure horizontally. Reduced-motion users receive the same still fallback. All values are illustrative, not measured model or search performance. Original **CC BY-SA 4.0** teaching visual.
+
 ## Variants
 
 - **Weighted A\*** uses \(f=g+w\,h\) with \(w>1\). It expands fewer nodes, but the path can be up to \(w\) times the optimal cost.
@@ -50,7 +64,7 @@ On the MkDocs site, use the animation's **Play/Pause** control (including keyboa
 
 ## Results and limits
 
-- With an admissible heuristic, A\* is optimal, and with a consistent one it is also optimally efficient among algorithms that use the same heuristic (Dechter & Pearl, 1985).
+- With an admissible heuristic and reopening when needed, A\* is optimal, and with a consistent one it is also optimally efficient among algorithms that use the same heuristic (Dechter & Pearl, 1985).
 - Its memory use is the main limit. It stores the whole frontier, so the memory grows exponentially with depth in the worst case.
 - The quality of \(h\) determines the speed. A weak heuristic makes A\* behave like uniform-cost search.
 - Finding a good heuristic for a new problem is usually the hardest part of applying A\*.

@@ -33,6 +33,20 @@ translation_reviewed: 2026-11-04
 
 在 MkDocs 可透過**播放／暫停**控制八秒動畫；GitHub 讀者可開啟靜態概覽。此原創圖以 **CC BY-SA 4.0** 授權，依據下方既有的 Knuth 與 Moore（1975）文獻說明標準 α–β 程序。
 
+### 動態比較：排序改變運算量，不改變答案
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/alpha-beta-ordering-still.svg" data-still-src="../../../../assets/concept-animations/alpha-beta-ordering-still.svg" data-motion-src="../../../../assets/concept-animations/alpha-beta-ordering-motion.svg" alt="同一棵 MAX 樹有三組 MIN 子節點；強分支優先只評估五個葉節點，弱分支優先評估九個，兩者皆回傳七。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/alpha-beta-ordering-still.svg)
+
+根節點為 MAX，三個 MIN 子節點的葉值分別為 A = (7, 8, 9)、B = (2, 4, 6)、C = (3, 5, 6)，各組內部的搜尋順序固定。上方先評估 A，使根節點的 \(\alpha\) 提高到 7。B 的第一個葉節點使 \(\beta=2\)，C 的第一個使 \(\beta=3\)，皆已不大於 7，因此略過其餘葉節點（橘色叉號，並非已評估的數值），只評估 **5/9** 個葉節點。
+
+下方依 B → C → A 搜尋。根節點的下界依序由 2 增為 3、7；每組的最後一個葉節點之前皆未發生截斷，必須評估 **9/9** 個葉節點。兩次搜尋仍得到完全相同的極小極大值 7。動畫對齊各組欄位以利比較，不表示實際執行時間；叉號代表省略的運算。此算例依據下方既有 Knuth 與 Moore（1975）的標準 α–β 程序。
+
+MkDocs 網站可透過**播放／暫停**（支援鍵盤 Enter／Space）控制 12 秒循環動畫；窄螢幕可聚焦圖形區域並水平捲動。減少動態效果偏好使用相同靜態回退圖。數值皆為教學算例，非模型或搜尋效能實測。原創 **CC BY-SA 4.0** 教學視覺。
+
 ## 變體
 
 - **含迭代加深的 α–β** 逐步加深搜尋深度，並重用較淺搜尋得到的走法排序資訊。
