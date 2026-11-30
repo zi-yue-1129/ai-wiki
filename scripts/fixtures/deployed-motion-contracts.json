@@ -1,5 +1,15 @@
 {
   "alt": {
+    "htn-ordered-decomposition": {
+      "original_head": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
+    "htn-method-backtrack": {
+      "original_head": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
@@ -458,6 +468,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "htn-ordered-decomposition": {
+      "origins": [
+        {
+          "origin_blob": "458ebe45eade4fa57bb069c89e51c5f8ff5dde1a",
+          "origin_commit": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+          "path": "docs/assets/concept-animations/htn-ordered-decomposition-motion.svg"
+        },
+        {
+          "origin_blob": "f10f4637b40bb746cc1fa5badb33b2f6372e902b",
+          "origin_commit": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+          "path": "docs/assets/concept-animations/htn-ordered-decomposition-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "htn-method-backtrack": {
+      "origins": [
+        {
+          "origin_blob": "e0c71b9266e28ef98705a8e70f69804a25655176",
+          "origin_commit": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+          "path": "docs/assets/concept-animations/htn-method-backtrack-motion.svg"
+        },
+        {
+          "origin_blob": "12ce44ca4b11cb5f729a6c64f60e1fc4c7f9c2ae",
+          "origin_commit": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+          "path": "docs/assets/concept-animations/htn-method-backtrack-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
@@ -9965,6 +10005,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "htn-ordered-decomposition": {
+      "original_head": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
+    "htn-method-backtrack": {
+      "original_head": "69e42ae416490bda517073f8f0e9dc486c421eb5",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/htn.md",
+      "pr": 1286
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
