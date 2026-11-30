@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-11-18
+last_reviewed: 2026-11-30
 related:
   - theory/models/agents
 tags:
@@ -23,6 +23,13 @@ This page is one of the named methods behind the sequential-pipeline pattern in 
 ## Overview
 
 Software development suits a pipeline because the work already divides into stages with recognisable outputs: a requirement, a design, a plan, code and tests. MetaGPT takes that division from human practice and gives each stage to one agent. The paper's central claim is that structured intermediate documents stop errors from accumulating along the chain.
+
+## Key methods
+
+Two landmark methods in this section differ in how their agents coordinate:
+
+- [MetaGPT](metagpt.md): fixed software-company roles that pass structured documents along a pipeline.
+- [AutoGen](autogen.md): agents that coordinate through a conversation of messages, with no fixed role sequence.
 
 ## Problem
 
@@ -58,7 +65,7 @@ Step 5 is where executable feedback enters. The authors remove it in an ablation
 
 On HumanEval (164 tasks) and MBPP, measured with Pass@1, MetaGPT scored 85.9% and 87.7%. Without executable feedback it scored 81.7% and 82.3%, so feedback added 4.2 and 5.4 points. The paper reports higher figures than the code models in its comparison.
 
-The margin over a strong single model is smaller. The authors' own single-agent GPT-4 runs on HumanEval scored 72.4% with a direct API call, and 80.0% to 81.2% with an added system prompt or better answer parsing. Much of the gap to earlier systems therefore depends on how the baseline is run.
+The margin over a strong baseline is smaller. The appendix (Table 7) reports GPT-4 averages on HumanEval of 0.724 for a direct API call, 0.800 with an added system prompt and 0.812 with regex parsing of the response. The paper's own reference point for GPT-4 is the 67.0% HumanEval score that OpenAI reports (Figure 4). Much of the gap to earlier systems therefore depends on how each baseline is run.
 
 On the paper's SoftwareDev comparison, MetaGPT scored 3.75 on executability against 2.25 for ChatDev, and its human revision cost was 0.83 against 2.5. It also used more tokens: 31,255 against 19,292.
 
