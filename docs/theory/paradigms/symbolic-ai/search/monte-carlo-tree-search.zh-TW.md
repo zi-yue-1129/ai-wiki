@@ -56,6 +56,26 @@ translation_reviewed: 2026-11-04
 - **RAVE**（快速動作價值估計）在樹上不同位置出現的相同著法之間共享統計量。它曾被用來加速圍棋程式早期的學習（Gelly 與 Silver，2011）。
 - **學得的策略與價值**：AlphaGo 以神經網路引導選擇，並與模擬一同估計價值（Silver 等人，2016）。AlphaGo Zero 之後僅從自我對弈學習，未使用人類棋譜（Silver 等人，2017）。
 
+### RAVE：更新 AMAF（將所有著法視為第一步）統計量
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-amaf-update-still.svg" data-still-src="../../../../assets/concept-animations/mcts-amaf-update-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-amaf-update-motion.svg" alt="玩家一走 A、玩家二走 B，玩家一再走 C；直接 MC 只更新 A，AMAF 更新 A 和 C。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-amaf-update-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用網站播放／暫停控制或靜態預覽。在此輪流行動的示意遊戲中，A、B、C 均是根節點玩家一的合法候選動作。模擬依序執行 A（玩家一）、B（玩家二）、C（玩家一），玩家一獲勝（回饋 1）。根節點的直接蒙地卡羅（MC）更新僅計入第一步 A；AMAF 估計也計入 C，即使 C 並非第一步。B 是對手的著法，不能計入玩家一的動作統計。每個 +1 代表對應計數與累積獲勝回饋均增加 1；0 代表沒有增量，而非落敗。此算例假設各著法不重複且均為根節點合法動作，示範特定節點後的模擬序列如何共享資訊，而非跨任意無關狀態共享。動作順序重要時，AMAF 估計可能有偏差。參見 Gelly 與 Silver（2011）第 4.1–4.2 節。
+
+### MC–RAVE：混合直接估計與 AMAF 估計
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-rave-mixture-still.svg" data-still-src="../../../../assets/concept-animations/mcts-rave-mixture-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-rave-mixture-motion.svg" alt="兩個價值估計隨 AMAF 權重線性變化，A 與 B 在權重 4/7 時相等。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-rave-mixture-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停控制或靜態預覽。MC–RAVE 以介於零與一之間的 beta 權重混合直接平均值 Q 與 AMAF 平均值，參見 Gelly 與 Silver（2011）公式 12。此處 A 的直接／AMAF 平均值為 0.25／0.75，B 為 0.65／0.45。beta = 0 時偏好 B，beta = 1 時偏好 A，beta = 4/7 時兩個混合估計相等。橘色游標掃過權重，而非實際訓練時間：實務的權重排程可為各動作指定不同權重，通常會隨直接證據增加而降低 AMAF 的影響。此處只比較價值估計，不包含探索加成，也不保證對弈表現改善。數值均為人工示意，並非模型實測值。
+
 ## 結果與限制
 
 - MCTS 不需要人工撰寫的評估函數，增加迭代次數有助於改善估計，但有限預算下的表現不保證單調改善。

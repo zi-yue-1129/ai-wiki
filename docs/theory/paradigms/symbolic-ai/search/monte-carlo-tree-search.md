@@ -68,6 +68,26 @@ For the complete selection–expansion–evaluation–backup cycle and learned e
 - **RAVE** (rapid action value estimation) shares statistics between moves that appear at different points in the tree. It was used to speed up early learning in Go programs (Gelly & Silver, 2011).
 - **Learned policies and values**: AlphaGo used neural networks to guide selection and to estimate values alongside rollouts (Silver et al., 2016). AlphaGo Zero later trained from self-play without human game records (Silver et al., 2017).
 
+### RAVE: update all-moves-as-first (AMAF) statistics
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-amaf-update-still.svg" data-still-src="../../../../assets/concept-animations/mcts-amaf-update-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-amaf-update-motion.svg" alt="Player one plays A, player two plays B, then player one plays C. Direct MC credits A only; AMAF credits A and C." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-amaf-update-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use the site Play/Pause control or the static preview. In this illustrative alternating-turn game, A, B and C are legal candidate actions for player one at the root; the rollout plays A (player one), B (player two), then C (player one), and player one wins (reward 1). The direct Monte Carlo (MC) update at the root credits only the first action A. The all-moves-as-first (AMAF) estimate additionally credits C, even though C was not the first action. B is an opponent move, not player one's action. Each +1 denotes an increment of both the corresponding count and cumulative win reward; 0 means no increment, not a loss. This example assumes distinct moves, all legal at the root. It illustrates sharing within the rollout suffix from a particular node, not across arbitrary unrelated states. AMAF is biased when action order matters. See Gelly and Silver (2011), sections 4.1–4.2.
+
+### MC–RAVE: mix direct and AMAF estimates
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-rave-mixture-still.svg" data-still-src="../../../../assets/concept-animations/mcts-rave-mixture-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-rave-mixture-motion.svg" alt="Two value estimates change linearly with AMAF weight; A and B cross at weight four sevenths." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-rave-mixture-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. MC–RAVE combines the direct mean Q and AMAF mean with weight beta between zero and one, as in Gelly and Silver (2011), equation 12. Here A has direct/AMAF means 0.25/0.75 and B has 0.65/0.45. At beta = 0, B is preferred; at beta = 1, A is preferred. The interpolated estimates are equal at beta = 4/7. The orange cursor sweeps the weight, not actual training time: practical schedules can assign different weights to different actions and generally reduce the AMAF influence as direct evidence grows. This is a comparison of value estimates only, not an exploration bonus or a guarantee of improved play. The numbers are constructed, not measured model results.
+
 ## Results and limits
 
 - MCTS works without a hand-written evaluation function, and additional iterations can improve estimates, though finite-budget performance need not improve monotonically.
