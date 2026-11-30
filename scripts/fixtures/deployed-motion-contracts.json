@@ -1,5 +1,15 @@
 {
   "alt": {
+    "mcts-perspective-backup": {
+      "original_head": "be28f47fd6248be8a1d0b40caa62115518758c45",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
+    "mcts-uct-reselection": {
+      "original_head": "be28f47fd6248be8a1d0b40caa62115518758c45",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
     "astar-reopen": {
       "original_head": "b971c2e1c605fc6688ddcc3333e80918a70df86a",
       "page": "docs/theory/paradigms/symbolic-ai/search/a-star.md",
@@ -468,6 +478,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "mcts-perspective-backup": {
+      "origins": [
+        {
+          "origin_blob": "ebf0757e6fd9f3b532afbdc536dd2755b9a4ee52",
+          "origin_commit": "be28f47fd6248be8a1d0b40caa62115518758c45",
+          "path": "docs/assets/concept-animations/mcts-perspective-backup-motion.svg"
+        },
+        {
+          "origin_blob": "3d226b28fc5bf6790ed27d306c860674842a25fe",
+          "origin_commit": "be28f47fd6248be8a1d0b40caa62115518758c45",
+          "path": "docs/assets/concept-animations/mcts-perspective-backup-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mcts-uct-reselection": {
+      "origins": [
+        {
+          "origin_blob": "5151b2147e1b4c08e843e711241821b069958226",
+          "origin_commit": "be28f47fd6248be8a1d0b40caa62115518758c45",
+          "path": "docs/assets/concept-animations/mcts-uct-reselection-motion.svg"
+        },
+        {
+          "origin_blob": "cbc6d6710cc804723191a7b906a2396ff86a021f",
+          "origin_commit": "be28f47fd6248be8a1d0b40caa62115518758c45",
+          "path": "docs/assets/concept-animations/mcts-uct-reselection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "astar-reopen": {
       "origins": [
         {
@@ -10005,6 +10045,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "mcts-perspective-backup": {
+      "original_head": "be28f47fd6248be8a1d0b40caa62115518758c45",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
+    "mcts-uct-reselection": {
+      "original_head": "be28f47fd6248be8a1d0b40caa62115518758c45",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
     "astar-reopen": {
       "original_head": "b971c2e1c605fc6688ddcc3333e80918a70df86a",
       "page": "docs/theory/paradigms/symbolic-ai/search/a-star.md",

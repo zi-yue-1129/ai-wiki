@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "mcts-uct-reselection": "theory/paradigms/symbolic-ai/search/monte-carlo-tree-search",
+    "mcts-perspective-backup": "theory/paradigms/symbolic-ai/search/monte-carlo-tree-search",
     "astar-reopen": "theory/paradigms/symbolic-ai/search/a-star",
     "alpha-beta-ordering": "theory/paradigms/symbolic-ai/search/alpha-beta-pruning",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'astar-reopen': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'mcts-uct-reselection': '0 0 640 360',
+ 'mcts-perspective-backup': '0 0 640 360',
+ 'astar-reopen': '0 0 640 360',
  'alpha-beta-ordering': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1038,7 +1042,7 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'mcts-uct-reselection', 'mcts-perspective-backup', 'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1129,7 +1133,7 @@ SOURCE_ALT_CONTRACT_STEMS = {'astar-reopen', 'alpha-beta-ordering', 'a3c-async-g
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'mcts-uct-reselection', 'mcts-perspective-backup', 'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1489,7 +1493,7 @@ def main() -> int:
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
                     errors.append(f"{page}: missing GitHub-readable fallback link {static_path.name}")
-            elif stem in {"astar-reopen", "alpha-beta-ordering"}:
+            elif stem in {"astar-reopen", "alpha-beta-ordering", "mcts-uct-reselection", "mcts-perspective-backup"}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem.startswith("diffusion-policy-"):
                 errors.extend(verify_source_pair(page, text, stem))
