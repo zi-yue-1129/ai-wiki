@@ -454,6 +454,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "resolution-unification": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "e82cd18ac583968170292c5c9fbee682445cb5ac"
+    },
+    "resolution-occurs-check": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "e82cd18ac583968170292c5c9fbee682445cb5ac"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9678,6 +9688,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "resolution-unification": {
+      "origins": [
+        {
+          "origin_blob": "ac8f9f99f5bccb3b6c94b03feacb1ec8d400346c",
+          "origin_commit": "e82cd18ac583968170292c5c9fbee682445cb5ac",
+          "path": "docs/assets/concept-animations/resolution-unification-motion.svg"
+        },
+        {
+          "origin_blob": "4dabea0f8bf9020248cb923cd25736698457a5bb",
+          "origin_commit": "e82cd18ac583968170292c5c9fbee682445cb5ac",
+          "path": "docs/assets/concept-animations/resolution-unification-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "resolution-occurs-check": {
+      "origins": [
+        {
+          "origin_blob": "f929273f45329e29317c2b460f78dcbf42798f72",
+          "origin_commit": "e82cd18ac583968170292c5c9fbee682445cb5ac",
+          "path": "docs/assets/concept-animations/resolution-occurs-check-motion.svg"
+        },
+        {
+          "origin_blob": "f4bb849fcbc8a7ea7b31e7eddfe7c25f3f6b8be9",
+          "origin_commit": "e82cd18ac583968170292c5c9fbee682445cb5ac",
+          "path": "docs/assets/concept-animations/resolution-occurs-check-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10589,6 +10629,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "resolution-unification": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "e82cd18ac583968170292c5c9fbee682445cb5ac"
+    },
+    "resolution-occurs-check": {
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/resolution.md",
+      "pr": 1291,
+      "original_head": "e82cd18ac583968170292c5c9fbee682445cb5ac"
     }
   }
 }
