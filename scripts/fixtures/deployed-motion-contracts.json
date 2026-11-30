@@ -1,5 +1,15 @@
 {
   "alt": {
+    "strips-delete-relaxation": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "7e4c29f8dab891096cd9b673b69717e79282dfa7"
+    },
+    "strips-regression-filter": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "7e4c29f8dab891096cd9b673b69717e79282dfa7"
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
@@ -458,6 +468,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "strips-delete-relaxation": {
+      "origins": [
+        {
+          "origin_blob": "d213a86a7fca847af085894b56ea0a505b8986ad",
+          "origin_commit": "7e4c29f8dab891096cd9b673b69717e79282dfa7",
+          "path": "docs/assets/concept-animations/strips-delete-relaxation-motion.svg"
+        },
+        {
+          "origin_blob": "b86feb7f60e16e6743d091a0892dbca7f7bbafc7",
+          "origin_commit": "7e4c29f8dab891096cd9b673b69717e79282dfa7",
+          "path": "docs/assets/concept-animations/strips-delete-relaxation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "strips-regression-filter": {
+      "origins": [
+        {
+          "origin_blob": "4fb61855fc3dec0487eabf40efc0a5feca840ce5",
+          "origin_commit": "7e4c29f8dab891096cd9b673b69717e79282dfa7",
+          "path": "docs/assets/concept-animations/strips-regression-filter-motion.svg"
+        },
+        {
+          "origin_blob": "b1bea30d2faa6f9a190b69afe472d41f6a236aaf",
+          "origin_commit": "7e4c29f8dab891096cd9b673b69717e79282dfa7",
+          "path": "docs/assets/concept-animations/strips-regression-filter-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
@@ -9965,6 +10005,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "strips-delete-relaxation": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "7e4c29f8dab891096cd9b673b69717e79282dfa7"
+    },
+    "strips-regression-filter": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "7e4c29f8dab891096cd9b673b69717e79282dfa7"
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
