@@ -40,6 +40,28 @@ Each iteration starts at the root and does four things:
 
 After the budget of iterations, the move with the most visits, or the highest mean, is chosen. Coulom (2007) compares different backup operators, the rules for combining child results into a parent's value, in Go programs.
 
+### UCT: recompute the scores after a rollout
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-uct-reselection-still.svg" data-still-src="../../../../assets/concept-animations/mcts-uct-reselection-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-uct-reselection-motion.svg" alt="UCT scores for A and B before and after B receives a zero reward; the preferred child changes from B to A." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-uct-reselection-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use the site Play/Pause control or the static preview above. The blue segment is the empirical mean and the teal segment is the exploration bonus. In this single-agent example the parent has 10 visits, A has 6 total reward over 8 visits, and B has 1 over 2 visits. Set the exploration coefficient to 1. The initial scores are A = 1.286 and B = 1.573, so select B despite its lower empirical mean. A rollout returns zero; the parent now has 11 visits and B has 3, with total reward unchanged. Recompute **both** scores: A = 1.297 and B = 1.227. A is now preferred. The growing bars reveal the recomputed terms, not intermediate fractional visit counts. A's bonus increases slightly because the parent count grows even though A was not sampled. These illustrative scores are not probabilities or measured model results. Unvisited children require separate handling before applying the finite-count formula (e.g. expand them first). See Kocsis and Szepesvári (2006) and Auer et al. (2002) in References.
+
+### Backup: whose return is stored?
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-perspective-backup-still.svg" data-still-src="../../../../assets/concept-animations/mcts-perspective-backup-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-perspective-backup-motion.svg" alt="A player-one win is backed up from leaf to root; the signed return is positive for player one and negative for player two, and all three visit counts increase." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-perspective-backup-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. In this alternating-turn, two-player zero-sum example, each node stores cumulative return W from the perspective of the player to move there, plus visits N. A leaf evaluation or rollout is +1 for player one. The marker moves from leaf to root, updating the leaf (0/0 to 1/1), the opponent node (−1/2 to −2/3), and the root (2/4 to 3/5). Here W/N in the figure denotes the pair of statistics, not a computed ratio when N is zero. For visited nodes the mean is W divided by N. For this convention, a parent comparing an opponent child uses the negative of that child's mean in the exploitation term, not the child's mean directly. An alternative convention stores returns from one fixed player's perspective and chooses max or min accordingly. Do not mix the two conventions. The example assumes no intermediate reward or discount and is schematic, not a benchmark. See the backup discussion in Browne et al. (2012) in References.
+
+For the complete selection–expansion–evaluation–backup cycle and learned evaluators, see [MCTS and self-play](../../reinforcement-learning/mcts-and-self-play/index.md).
+
 ## Variants
 
 - **UCT** is the standard selection rule, and most MCTS implementations use it.
@@ -48,7 +70,7 @@ After the budget of iterations, the move with the most visits, or the highest me
 
 ## Results and limits
 
-- MCTS works without a hand-written evaluation function, and it improves steadily with more iterations.
+- MCTS works without a hand-written evaluation function, and additional iterations can improve estimates, though finite-budget performance need not improve monotonically.
 - Random playouts can be misleading in games where a single move decides the outcome, so the simulation policy matters.
 - The method needs many iterations for accurate estimates, which makes it expensive in time-limited settings.
 - Browne et al. (2012) survey the variants and their behaviour across games.

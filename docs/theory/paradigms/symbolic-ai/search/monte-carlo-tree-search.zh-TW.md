@@ -28,6 +28,28 @@ translation_reviewed: 2026-11-04
 
 完成預定次數的迭代後，選擇造訪次數最多（或平均結果最高）的著法。Coulom（2007）比較了不同的回傳運算子，也就是把子節點結果合併為父節點價值的規則，並應用於圍棋程式。
 
+### UCT：模擬後重新計算分數
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-uct-reselection-still.svg" data-still-src="../../../../assets/concept-animations/mcts-uct-reselection-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-uct-reselection-motion.svg" alt="比較 B 獲得零回饋前後 A 與 B 的 UCT 分數，優先選擇的子節點由 B 改為 A。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-uct-reselection-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用網站的播放／暫停控制，或上方靜態預覽。藍色為經驗平均值，青綠色為探索加成。此單一代理人算例中，父節點造訪 10 次，A 的累積回饋為 6、造訪 8 次，B 的累積回饋為 1、造訪 2 次。探索係數設為 1。初始分數 A = 1.286、B = 1.573，因此即使 B 的經驗平均值較低，仍優先選擇 B。模擬回傳零回饋後，父節點造訪次數變為 11、B 變為 3，累積回饋不變。重新計算**兩個**子節點的分數：A = 1.297、B = 1.227，此時改選 A。長條增長代表重新計算後的各項分數逐步揭露，並非造訪次數存在小數。A 雖未被取樣，父節點造訪次數增加仍使 A 的探索加成略增。這些是示意分數，不是機率或模型實測值。尚未造訪的子節點需在套用有限造訪次數公式前另行處理（例如優先擴展）。參見參考文獻中的 Kocsis 與 Szepesvári（2006）及 Auer 等人（2002）。
+
+### 回傳：應儲存誰的回報？
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-perspective-backup-still.svg" data-still-src="../../../../assets/concept-animations/mcts-perspective-backup-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-perspective-backup-motion.svg" alt="玩家一獲勝後，回報由葉節點向根節點傳遞；玩家一收到正回報、玩家二收到負回報，三個節點的造訪次數皆增加。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-perspective-backup-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停控制或靜態預覽。此算例為輪流行動的雙人零和遊戲，各節點從該節點當前行動玩家的視角儲存累積回報 W，以及造訪次數 N。葉節點評估或模擬結果對玩家一為 +1。標記由葉節點移至根節點，依序更新葉節點（0/0 變為 1/1）、對手節點（−1/2 變為 −2/3）與根節點（2/4 變為 3/5）。圖中的 W/N 是兩項統計量的配對，而非在 N 為零時執行除法；對已造訪節點，平均回報為 W 除以 N。採用此慣例時，父節點評估對手子節點，利用項應取子節點平均值的負值，而不是直接使用該平均值。另一種慣例是固定從某位玩家的視角儲存回報，再依行動者取最大值或最小值；兩種慣例不可混用。此示意算例不含中途回饋或折扣，並非效能測量。參見參考文獻中的 Browne 等人（2012）對回傳運算的討論。
+
+完整選擇、擴展、評估與回傳週期，以及學得的評估器，請見[蒙地卡羅樹搜尋與自我對弈](../../reinforcement-learning/mcts-and-self-play/index.md)。
+
 ## 變體
 
 - **UCT** 是標準的選擇規則，大多數 MCTS 實作都採用。
@@ -36,7 +58,7 @@ translation_reviewed: 2026-11-04
 
 ## 結果與限制
 
-- MCTS 不需要人工撰寫的評估函數，且隨著迭代次數增加而穩定改進。
+- MCTS 不需要人工撰寫的評估函數，增加迭代次數有助於改善估計，但有限預算下的表現不保證單調改善。
 - 在單一著法就能決定勝負的遊戲中，隨機模擬可能誤導判斷，因此模擬策略很重要。
 - 要得到準確估計需要許多次迭代，在時間有限的情況下成本很高。
 - Browne 等人（2012）綜述了各種變體及其在不同遊戲中的表現。
