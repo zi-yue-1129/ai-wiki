@@ -92,6 +92,28 @@ A1、A2 支持 p，B1、B2 支持 q。矩陣儲存格表示動作配對的互斥
 
 兩圖皆為原創 CC BY-SA 4.0 教學視覺，使用人工算例示意下方 Blum 與 Furst（1997）描述的反向搜尋，並非規劃器效能實測。可使用既有的鍵盤可操作播放／暫停控制；偏好減少動態效果的讀者可閱讀靜態預覽；窄螢幕可聚焦或觸控水平捲動圖形區域。
 
+### 教學動畫：依事實層索引的失敗目標集合快取
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="F1 的目標集合 A、B、C 經完整搜尋失敗後存入快取；重複的 F1 查詢可剪枝，F3 則是不同索引，若通過其他檢查仍須搜尋。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-nogood-cache-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" alt="F1 的目標集合 A、B、C 經完整搜尋失敗後存入快取；重複的 F1 查詢可剪枝，F3 則是不同索引，若通過其他檢查仍須搜尋。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：失敗目標集合快取](../../../../assets/concept-animations/graphplan-nogood-cache-still.svg)
+
+在 F1 的某個目標集合經窮盡搜尋確認不可達後，GraphPlan 記錄（F1、{A, B, C}）這個配對。另一分支若再次要求 F1 的同一集合，即可直接回溯。若在 F3 要求相同目標集合，則不符合此索引；若通過通常的事實存在與互斥檢查，仍須搜尋。快取未命中並不是可達性證明。本例獨立示意精確索引查詢規則，並未主張前述資源算例到了 F3 即有解。Blum 與 Furst（1997）第 3.2.1 節描述了這種依層記憶化。
+
+### 教學動畫：共享前置條件的目標回歸
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="反向箭頭為 p、q 選取 A、B，再追蹤至前一事實層的共享前置條件 v 與不同前置條件 u、w。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-goal-regression-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" alt="反向箭頭為 p、q 選取 A、B，再追蹤至前一事實層的共享前置條件 v 與不同前置條件 u、w。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：共享前置條件的回歸](../../../../assets/concept-animations/graphplan-goal-regression-still.svg)
+
+假設已選取的不互斥動作 A、B 分別新增 p、q，並要求集合 {u, v}、{v, w}，且兩者皆不刪除對方的前置條件或新增效果。前一層的目標集合是聯集 {u, v, w}，並非四個元素的多重集合：兩個動作要求的是同一個事實 v。動畫反向追蹤依賴並標示共享事實，但不代表三個事實已可共同達成；仍須遞迴抽取以確認其合取可達，失敗時重新考慮所選動作集合。參見 Blum 與 Furst（1997）第 3.2 節。
+
+兩圖皆為原創 CC BY-SA 4.0 示意，並非規劃器效能實測。MkDocs 提供鍵盤可操作的播放／暫停控制；偏好減少動態效果的讀者預設看到靜態預覽。窄螢幕可聚焦或觸控水平捲動圖形區域。
+
 ## 變體
 
 - **平行計畫**：標準 GraphPlan 找的是平行步數最少的計畫，而非動作數最少的計畫。

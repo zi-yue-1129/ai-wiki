@@ -103,6 +103,28 @@ For a different schematic extraction step, p has two candidate achievers A1 and 
 
 These two original CC BY-SA 4.0 figures use synthetic examples based on the backward search described by Blum and Furst (1997), cited below; they are not measured planner performance. Use the existing keyboard-accessible Play/Pause control, or the static preview for reduced motion; focus or swipe the figure region to scroll horizontally.
 
+### Animated walkthrough: layer-specific no-good cache
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="The failed goal set A, B, C at F1 is stored and prunes a repeated F1 query; F3 is a separate cache key and must be searched if otherwise eligible." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-nogood-cache-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" alt="The failed goal set A, B, C at F1 is stored and prunes a repeated F1 query; F3 is a separate cache key and must be searched if otherwise eligible." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: no-good cache](../../../../assets/concept-animations/graphplan-nogood-cache-still.svg)
+
+After exhaustive failure for a set of goals at F1, GraphPlan records the pair (F1, {A, B, C}). A later branch requesting the same set at F1 can backtrack immediately. The same goal set requested at F3 does not match that key: if the ordinary presence and mutex checks pass, search is still required. A cache miss is not a proof of feasibility. This example isolates the exact-key lookup rule; it does not assert that the earlier resource example becomes solvable at F3. Blum and Furst (1997), Section 3.2.1, describe this layer-specific memoization.
+
+### Animated walkthrough: regress a shared precondition
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="Backward arrows select A and B for p and q, then trace their preconditions to a single shared v and distinct u and w at the preceding fact layer." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-goal-regression-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" alt="Backward arrows select A and B for p and q, then trace their preconditions to a single shared v and distinct u and w at the preceding fact layer." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: shared precondition regression](../../../../assets/concept-animations/graphplan-goal-regression-still.svg)
+
+Suppose the selected non-mutex actions A and B add p and q, respectively, and require the sets {u, v} and {v, w}. Neither action deletes a precondition or add-effect of the other. The earlier goal set is the union {u, v, w}, not a four-element multiset: both actions require the same proposition v. The animation traces the dependencies backward and highlights the shared fact. It does not show that these three facts are jointly reachable: recursive extraction must establish their conjunction, and failure requires reconsidering the selected action set. See Blum and Furst (1997), Section 3.2.
+
+Both original CC BY-SA 4.0 figures are schematic, not measured planner performance. Use the keyboard-accessible Play/Pause control on MkDocs; reduced-motion users initially see the static preview. Focus or swipe the figure region to scroll horizontally on narrow screens.
+
 ## Variants
 
 - **Parallel plans**: the standard GraphPlan finds a plan with the fewest parallel steps, not the fewest actions.
