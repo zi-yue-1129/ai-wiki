@@ -15,6 +15,10 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'htn-state-dependent-guard': 'theory/paradigms/symbolic-ai/planning/htn',
+    'htn-partial-order': 'theory/paradigms/symbolic-ai/planning/htn',
+    'htn-ordered-decomposition': 'theory/paradigms/symbolic-ai/planning/htn',
+    'htn-method-backtrack': 'theory/paradigms/symbolic-ai/planning/htn',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',
@@ -495,7 +499,11 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'htn-state-dependent-guard': '0 0 640 360',
+ 'htn-partial-order': '0 0 640 360',
+ 'htn-ordered-decomposition': '0 0 640 360',
+ 'htn-method-backtrack': '0 0 640 360',
+ 'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
  'kfc-patch-second-moment': '0 0 640 360',
  'brier-murphy-decomposition': '0 0 640 360',
@@ -1034,7 +1042,11 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'htn-state-dependent-guard',
+ 'htn-partial-order',
+ 'htn-ordered-decomposition',
+ 'htn-method-backtrack',
+ 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1125,7 +1137,11 @@ SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'htn-state-dependent-guard',
+ 'htn-partial-order',
+ 'htn-ordered-decomposition',
+ 'htn-method-backtrack',
+ 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1475,7 +1491,7 @@ def main() -> int:
             elif stem in {"layernorm-feature-shift", "seq2seq-context-handoff", "flashattention-online-rescale", "flashattention-exact-merge", "flashattention-causal-tiles", "flashattention-backward-remat", "flashattention2-query-parallel", "flashattention3-load-compute-pipeline"}:
 
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"dnn-output-stationary-traffic", "dnn-sliding-window-reuse"}:
+            elif stem in {"dnn-output-stationary-traffic", "dnn-sliding-window-reuse", "htn-ordered-decomposition", "htn-method-backtrack", "htn-state-dependent-guard", "htn-partial-order"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

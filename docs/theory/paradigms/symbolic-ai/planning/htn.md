@@ -31,11 +31,53 @@ Classical planners such as those in [STRIPS](strips.md) search over states using
 
 ## How it works
 
-The planner keeps a list of pending tasks. It takes the first compound task and chooses a method whose conditions hold in the current state. It replaces the task with the method's subtasks and continues. When only primitive tasks remain, the planner checks their preconditions along the sequence. If a check fails, it backtracks and tries another method.
+In a totally ordered forward-state HTN planner, the first pending task determines the next operation. If it is compound, choose an applicable method in the current hypothetical state and replace that task with its ordered subtasks. If it is primitive, check its preconditions, apply its effects to the hypothetical state, append the action to the tentative plan and remove the task. Continue until no tasks remain. If a branch fails, restore its choice point and try another applicable alternative. Method selection and primitive state transitions are therefore interleaved, not two separate phases.
 
 As a schematic example, a task "transport a package from A to C" could have one method that drives directly, with subtasks load, drive from A to C and unload. A second method, used when the direct route is closed, could split the task into a transport from A to B and a transport from B to C. The planner picks whichever method applies.
 
-Some HTN planners decompose tasks in a fixed order, which makes it easy to check the state during decomposition. SHOP2 is one such ordered planner (Nau et al., 2003). Others allow partially ordered task networks, which is more flexible but harder to search.
+SHOP2 plans actions in the order in which they will be executed, but its task networks may be partially ordered (Nau et al., 2003, sections 3.1.3 and 3.2). In a partial order, choose a task with no remaining predecessor. For example, Pack and Label may occur in either order if both must precede Dispatch: Pack → Label → Dispatch and Label → Pack → Dispatch satisfy those ordering constraints. Each action's state preconditions must still be checked; precedence alone does not guarantee executability or imply parallel execution.
+
+### Animated walkthrough: ordered task refinement
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="Ordered task refinement: horizontally scrollable diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-ordered-decomposition-still.svg" data-motion-src="../../../../assets/concept-animations/htn-ordered-decomposition-motion.svg" data-still-src="../../../../assets/concept-animations/htn-ordered-decomposition-still.svg" alt="Deliver expands into Load, Travel and Unload; Travel expands into Drive AB and Drive BC, retaining the primitive tasks and their order." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../../assets/concept-animations/htn-ordered-decomposition-still.svg)
+
+The blue trace follows the two compound-task replacements: **Deliver** becomes the ordered list Load, Travel, Unload, then **Travel** becomes Drive AB, Drive BC. Green boxes are primitive tasks, and dashed connectors show primitive tasks retained across the two representations. The resulting sequence is Load → Drive AB → Drive BC → Unload. In a totally ordered, SHOP2-style special case, the planner processes primitive actions in plan order and updates the hypothetical state before checking subsequent method or action conditions. This diagram shows the decomposition structure, not a claim that all method conditions are checked before any primitive action. A method specifies permitted refinements; it is not itself an executable action. For a concrete state-dependent variant of the illustration, suppose the Travel method requires the package to be loaded. Its guard is false initially at A, becomes true after simulating Load, and is checked when Travel reaches the front of the pending tasks. Rejecting Travel before simulating Load would incorrectly prune the valid refinement.
+
+### Animated walkthrough: state-dependent method guard
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="State-dependent method guard: horizontally scrollable diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-state-dependent-guard-still.svg" data-motion-src="../../../../assets/concept-animations/htn-state-dependent-guard-motion.svg" data-still-src="../../../../assets/concept-animations/htn-state-dependent-guard-still.svg" alt="The package starts outside the truck, so Travel's loaded-cargo guard is false. Load changes the hypothetical state, the guard becomes true, and Travel refines into Drive AB followed by Drive BC." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../../assets/concept-animations/htn-state-dependent-guard-still.svg)
+
+Follow the trace from the counterfactual early guard check to Load's state update and then the applicable method. Travel is a compound task, not an additional primitive action in the returned plan. The false guard is shown for comparison: an ordered planner does not actually attempt Travel before processing the preceding Load.
+
+### Animated walkthrough: partial-order linearizations
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="Partial-order linearizations: horizontally scrollable diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-partial-order-still.svg" data-motion-src="../../../../assets/concept-animations/htn-partial-order-motion.svg" data-still-src="../../../../assets/concept-animations/htn-partial-order-still.svg" alt="Pack and Label each precede Dispatch, with no precedence constraint between Pack and Label. Two sequential orders are traced in turn." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../../assets/concept-animations/htn-partial-order-still.svg)
+
+The two incoming arrows are independent precedence constraints, not alternative branches. The first two tasks are both initially eligible by precedence; Dispatch is eligible only after both. Follow the two alternative linearizations below the graph. These are candidate sequential schedules, not a claim that every state precondition holds.
+
+### Animated walkthrough: method backtracking and state restoration
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="Method backtracking: horizontally scrollable diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-method-backtrack-still.svg" data-motion-src="../../../../assets/concept-animations/htn-method-backtrack-motion.svg" data-still-src="../../../../assets/concept-animations/htn-method-backtrack-still.svg" alt="A tentative load is followed by a blocked direct route; rollback restores the empty truck at A before the alternative detour method delivers the package at C." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../../assets/concept-animations/htn-method-backtrack-still.svg)
+
+Assume the truck and package start at A; roads AB and BC are open, AC is closed. The first method M1, whose guard does not test AC, proposes Load, Drive AC, Unload. Load succeeds in the hypothetical state, but Drive AC fails its precondition. The orange trace restores the checkpoint (truck and package at A, truck empty) and discards the tentative plan prefix. Method M2 then succeeds with Load, Drive AB, Drive BC, Unload. The middle green box groups the three pre-unloading actions for readability. Without restoring the hypothetical state, the second Load could fail incorrectly because the package is already marked as loaded. This is **search backtracking**, not physical unloading or reversing an executed robot action.
+
+All four animations are original **CC BY-SA 4.0** teaching illustrations based on ordered HTN planning in Nau et al. (2003), already cited below. All states and routes are schematic, not measured planner performance. On MkDocs, the keyboard-accessible **Play/Pause** control switches between the motion and the complete static explanation; reduced-motion readers receive the static version initially. On narrow screens, swipe within each figure or focus its region and use the Left/Right arrow keys; the playback button remains visible while panning.
 
 ## Key methods
 

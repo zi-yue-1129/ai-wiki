@@ -19,11 +19,53 @@ translation_reviewed: 2026-11-04
 
 ## 運作方式
 
-規劃器維護一個待處理的任務清單。它取出第一個複合任務，並選擇一個在目前狀態下條件成立的方法。它把該任務替換為方法的子任務，然後繼續。當只剩基本任務時，規劃器沿著順序檢查它們的前置條件。若檢查失敗，就回溯並嘗試另一個方法。
+在採用前向狀態搜尋的全序 HTN 規劃器中，由待處理清單的第一個任務決定下一步操作。若為複合任務，選擇在目前假設狀態中適用的方法，並以其有序子任務替換該任務。若為基本任務，檢查前置條件、將效果套用至假設狀態、將動作加入試探性計畫，並移除該任務。持續處理直到清單為空。若分支失敗，還原選擇點並嘗試其他適用的替代方案。因此，方法選擇與基本動作的狀態轉移是交錯進行的，而非兩個分離的階段。
 
 作為示意例子，「把包裹從 A 運到 C」這個任務可以有一個直接開車的方法，其子任務為裝貨、從 A 開到 C、卸貨。第二個方法在直達路線封閉時使用，可把任務拆成從 A 到 B 的運送，與從 B 到 C 的運送。規劃器會選擇適用的方法。
 
-有些 HTN 規劃器以固定順序分解任務，這使得在分解過程中檢查狀態變得容易。SHOP2 是這類有序規劃器之一（Nau 等人，2003）。其他規劃器允許偏序的任務網路，較為彈性，但搜尋較困難。
+SHOP2 依動作日後的執行順序進行規劃，但其任務網路可以是偏序的（Nau 等人，2003，第 3.1.3、3.2 節）。在偏序中，選擇一個沒有尚未完成之前驅任務的任務。例如，若 Pack 與 Label 都必須先於 Dispatch，則 Pack → Label → Dispatch 與 Label → Pack → Dispatch 皆滿足順序限制。仍須檢查各動作的狀態前置條件；順序限制本身不保證可執行性，也不代表動作並行執行。
+
+### 教學動畫：有序任務分解
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="有序任務分解：可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-ordered-decomposition-still.svg" data-motion-src="../../../../assets/concept-animations/htn-ordered-decomposition-motion.svg" data-still-src="../../../../assets/concept-animations/htn-ordered-decomposition-still.svg" alt="Deliver 分解為 Load、Travel、Unload，Travel 再分解為 Drive AB 與 Drive BC，保留基本任務及其順序。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可直接閱讀的靜態預覽](../../../../assets/concept-animations/htn-ordered-decomposition-still.svg)
+
+藍色軌跡依序呈現兩次複合任務替換：**Deliver** 先分解為有序清單 Load、Travel、Unload，再將 **Travel** 分解為 Drive AB、Drive BC。綠色方框代表基本任務，虛線表示兩種任務表示中保留的基本任務。最終序列為 Load → Drive AB → Drive BC → Unload。在 SHOP2 式的全序特例中，規劃器依計畫順序處理基本動作、更新假設狀態，再檢查後續方法或動作的條件。本圖呈現分解結構，並不表示所有方法條件都在執行任何基本動作之前檢查。方法指定允許的任務細化方式，本身不是可執行的動作。作為本圖的狀態相依變體，假設 Travel 方法要求包裹已裝載，其適用條件在 A 地的初始狀態不成立，模擬 Load 後才成立，並在 Travel 抵達待處理清單最前端時檢查。若在模擬 Load 之前就拒絕 Travel，會錯誤剪除可行的細化方式。
+
+### 教學動畫：狀態相依的方法適用條件
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="狀態相依的方法適用條件：可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-state-dependent-guard-still.svg" data-motion-src="../../../../assets/concept-animations/htn-state-dependent-guard-motion.svg" data-still-src="../../../../assets/concept-animations/htn-state-dependent-guard-still.svg" alt="包裹初始位於卡車外，Travel 的已裝載條件不成立。Load 更新假設狀態後條件成立，Travel 細化為先 Drive AB 再 Drive BC。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可直接閱讀的靜態預覽](../../../../assets/concept-animations/htn-state-dependent-guard-still.svg)
+
+沿著動畫軌跡，從假設過早檢查的結果，觀察 Load 的狀態更新，再到適用的方法。Travel 是複合任務，不是回傳計畫中的額外基本動作。圖中的條件不成立僅供對照：有序規劃器不會在處理前面的 Load 之前嘗試 Travel。
+
+### 教學動畫：偏序任務的線性化
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="偏序任務線性化：可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-partial-order-still.svg" data-motion-src="../../../../assets/concept-animations/htn-partial-order-motion.svg" data-still-src="../../../../assets/concept-animations/htn-partial-order-still.svg" alt="Pack 與 Label 均須先於 Dispatch，兩者之間沒有順序限制；動畫依序呈現兩種線性化順序。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可直接閱讀的靜態預覽](../../../../assets/concept-animations/htn-partial-order-still.svg)
+
+兩條指向 Dispatch 的箭頭是各自成立的順序限制，而非擇一分支。初始的兩個任務都符合順序要求，Dispatch 則必須等兩者完成後才符合要求。觀察圖下方的兩種線性化。這些是候選循序安排，並不保證各動作的狀態前置條件均成立。
+
+### 教學動畫：方法回溯與狀態還原
+
+<div class="reviewed-motion-scroll htn-motion-scroll" role="region" tabindex="0" aria-label="方法回溯：可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-method-backtrack-still.svg" data-motion-src="../../../../assets/concept-animations/htn-method-backtrack-motion.svg" data-still-src="../../../../assets/concept-animations/htn-method-backtrack-still.svg" alt="試探性裝貨後發現直達路線阻斷，回溯還原 A 地的空車狀態，再以替代繞行方法將包裹送至 C。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可直接閱讀的靜態預覽](../../../../assets/concept-animations/htn-method-backtrack-still.svg)
+
+假設卡車與包裹都在 A，AB、BC 道路開放，AC 封閉。第一個方法 M1 的適用條件未檢查 AC，提出 Load、Drive AC、Unload。Load 在假設狀態中成功，但 Drive AC 的前置條件不成立。橘色軌跡表示還原搜尋檢查點（卡車和包裹在 A、卡車為空）並捨棄試探性的計畫前綴。接著方法 M2 以 Load、Drive AB、Drive BC、Unload 成功送達。中間綠色方框為易讀性合併卸貨前的三個動作。若不還原假設狀態，第二次 Load 可能因包裹已標記為裝載而錯誤失敗。這是**搜尋回溯**，不是實際卸貨或逆轉已執行的機器人動作。
+
+四圖皆為原創 **CC BY-SA 4.0** 教學視覺，依據下方既有 Nau 等人（2003）的有序 HTN 規劃文獻。狀態與路線皆為人工示意，非規劃器效能實測。MkDocs 網站可用支援鍵盤的**播放／暫停**控制切換動態與完整靜態解說；偏好減少動態效果的讀者會先看到靜態版本。 在窄螢幕上，可在各圖內水平滑動，或將焦點移至圖的區域後使用左右方向鍵；平移時仍可操作播放按鈕。
 
 ## 主要方法
 
