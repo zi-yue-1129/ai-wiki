@@ -31,11 +31,11 @@ Classical planners such as those in [STRIPS](strips.md) search over states using
 
 ## How it works
 
-The planner keeps a list of pending tasks. It takes the first compound task and chooses a method whose conditions hold in the current state. It replaces the task with the method's subtasks and continues. When only primitive tasks remain, the planner checks their preconditions along the sequence. If a check fails, it backtracks and tries another method.
+In a totally ordered forward-state HTN planner, the first pending task determines the next operation. If it is compound, choose an applicable method in the current hypothetical state and replace that task with its ordered subtasks. If it is primitive, check its preconditions, apply its effects to the hypothetical state, append the action to the tentative plan and remove the task. Continue until no tasks remain. If a branch fails, restore its choice point and try another applicable alternative. Method selection and primitive state transitions are therefore interleaved, not two separate phases.
 
 As a schematic example, a task "transport a package from A to C" could have one method that drives directly, with subtasks load, drive from A to C and unload. A second method, used when the direct route is closed, could split the task into a transport from A to B and a transport from B to C. The planner picks whichever method applies.
 
-Some HTN planners decompose tasks in a fixed order, which makes it easy to check the state during decomposition. SHOP2 is one such ordered planner (Nau et al., 2003). Others allow partially ordered task networks, which is more flexible but harder to search.
+SHOP2 plans actions in the order in which they will be executed, but its task networks may be partially ordered (Nau et al., 2003, sections 3.1.3 and 3.2). In a partial order, choose a task with no remaining predecessor. For example, Pack and Label may occur in either order if both must precede Dispatch: Pack → Label → Dispatch and Label → Pack → Dispatch satisfy those ordering constraints. Each action's state preconditions must still be checked; precedence alone does not guarantee executability or imply parallel execution.
 
 ### Animated walkthrough: ordered task refinement
 
@@ -43,7 +43,7 @@ Some HTN planners decompose tasks in a fixed order, which makes it easy to check
 
 [GitHub-readable static preview](../../../../assets/concept-animations/htn-ordered-decomposition-still.svg)
 
-The blue trace follows the two compound-task replacements: **Deliver** becomes the ordered list Load, Travel, Unload, then **Travel** becomes Drive AB, Drive BC. Green boxes are primitive tasks, and dashed connectors show primitive tasks retained across the two representations. The resulting sequence is Load → Drive AB → Drive BC → Unload. In a totally ordered, SHOP2-style special case, the planner processes primitive actions in plan order and updates the hypothetical state before checking subsequent method or action conditions. This diagram shows the decomposition structure, not a claim that all method conditions are checked before any primitive action. A method specifies permitted refinements; it is not itself an executable action.
+The blue trace follows the two compound-task replacements: **Deliver** becomes the ordered list Load, Travel, Unload, then **Travel** becomes Drive AB, Drive BC. Green boxes are primitive tasks, and dashed connectors show primitive tasks retained across the two representations. The resulting sequence is Load → Drive AB → Drive BC → Unload. In a totally ordered, SHOP2-style special case, the planner processes primitive actions in plan order and updates the hypothetical state before checking subsequent method or action conditions. This diagram shows the decomposition structure, not a claim that all method conditions are checked before any primitive action. A method specifies permitted refinements; it is not itself an executable action. For a concrete state-dependent variant of the illustration, suppose the Travel method requires the package to be loaded. Its guard is false initially at A, becomes true after simulating Load, and is checked when Travel reaches the front of the pending tasks. Rejecting Travel before simulating Load would incorrectly prune the valid refinement.
 
 ### Animated walkthrough: method backtracking and state restoration
 
