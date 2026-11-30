@@ -1,5 +1,15 @@
 {
   "alt": {
+    "strips-ff-relaxed-extraction": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "52f36d76bd66f43445fa2c0586edba0c8b7b7626"
+    },
+    "strips-ff-helpful-actions": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "52f36d76bd66f43445fa2c0586edba0c8b7b7626"
+    },
     "strips-relaxed-cost-propagation": {
       "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
       "pr": 1288,
@@ -478,6 +488,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "strips-ff-relaxed-extraction": {
+      "origins": [
+        {
+          "origin_blob": "106775e303f6e37d7b8e2d4bb3592947ad908840",
+          "origin_commit": "52f36d76bd66f43445fa2c0586edba0c8b7b7626",
+          "path": "docs/assets/concept-animations/strips-ff-relaxed-extraction-motion.svg"
+        },
+        {
+          "origin_blob": "2227de31f431d21295ccb20ffe567423cc8ebbc1",
+          "origin_commit": "52f36d76bd66f43445fa2c0586edba0c8b7b7626",
+          "path": "docs/assets/concept-animations/strips-ff-relaxed-extraction-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "strips-ff-helpful-actions": {
+      "origins": [
+        {
+          "origin_blob": "f00d8801fa353094dfe091d62b6a0d85cbe01876",
+          "origin_commit": "52f36d76bd66f43445fa2c0586edba0c8b7b7626",
+          "path": "docs/assets/concept-animations/strips-ff-helpful-actions-motion.svg"
+        },
+        {
+          "origin_blob": "2169b9108b5622776a9eec2776596862976c01de",
+          "origin_commit": "52f36d76bd66f43445fa2c0586edba0c8b7b7626",
+          "path": "docs/assets/concept-animations/strips-ff-helpful-actions-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "strips-relaxed-cost-propagation": {
       "origins": [
         {
@@ -10045,6 +10085,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "strips-ff-relaxed-extraction": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "52f36d76bd66f43445fa2c0586edba0c8b7b7626"
+    },
+    "strips-ff-helpful-actions": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "52f36d76bd66f43445fa2c0586edba0c8b7b7626"
+    },
     "strips-relaxed-cost-propagation": {
       "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
       "pr": 1288,
