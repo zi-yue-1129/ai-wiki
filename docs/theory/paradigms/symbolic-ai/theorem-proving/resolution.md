@@ -37,7 +37,7 @@ From clauses \(C_1 = A\lor L\) and \(C_2 = B\lor\neg L'\), where \(\sigma\) is t
 (A\lor B)\sigma.
 \]
 
-Starting from the clauses of the axioms and the negated goal, the prover repeatedly adds resolvents. The proof succeeds when the empty clause is derived. A strategy controls which pairs to resolve. Set-of-support restricts resolution to pairs that involve the negated goal, and linear resolution extends the most recent clause. Both keep the search focused while preserving completeness.
+Starting from the clauses of the axioms and the negated goal, the prover repeatedly adds resolvents. The proof succeeds when the empty clause is derived. A strategy controls which pairs to resolve. Set-of-support requires at least one parent to belong to the support set (initially usually the negated goal, then also its descendants); its usual completeness result assumes the clauses outside that set are satisfiable. Linear resolution uses the previous resolvent as one parent. First-order refutation completeness requires suitable search conditions and factoring (or Robinson's rule incorporating factors), rather than arbitrary repeated binary resolution.
 
 **Example.** Take the clauses \(\neg p\lor q\) and \(p\), together with the negated goal \(\neg q\). Resolving the first two on \(p\) gives \(q\), and resolving \(q\) with \(\neg q\) gives the empty clause, so the goal \(q\) is proved. This schematic example is not from a particular system.
 
@@ -64,6 +64,30 @@ Each row takes **two parent clauses** on the left and produces a **resolvent** o
 This is a **hand-constructed propositional proof**, not a prover execution, benchmark or demonstration of first-order unification. On narrow screens, focus and scroll the diagram horizontally rather than shrinking its labels.
 
 On MkDocs use **Play/Pause** (mouse or keyboard); reduced-motion mode and GitHub display the complete static refutation. Original **CC BY-SA 4.0** illustration of Robinson's resolution rule (1965), cited below.
+
+### Animated walkthrough: first-order unification and resolution
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="Scrollable first-order resolution diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-unification-still.svg" data-still-src="../../../../assets/concept-animations/resolution-unification-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-unification-motion.svg" alt="Match the arguments of P(x,f(y)) and P(a,f(b)), bind x to a and y to b, and apply the substitution to obtain Q(a) or R(b)." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Complete static preview](../../../../assets/concept-animations/resolution-unification-still.svg)
+
+Take $P(x,f(y))\lor Q(x)$ and $\neg P(a,f(b))\lor R(b)$, where $a,b$ are constants, $f$ is a unary function symbol, and $x,y$ are variables. In general, rename variables in different parent clauses apart before matching. The complementary atoms generate the simultaneous equations $x=a$ and $f(y)=f(b)$; decomposing the second yields $y=b$. The most general unifier (MGU) is $\sigma=\{x\mapsto a,y\mapsto b\}$.
+
+Apply $\sigma$ to the **whole** parent clauses, not merely the selected literals. Remove the now-complementary $P$ literals and retain $Q(a)\lor R(b)$. The result is a logical consequence of the parents, not a claim that either disjunct is individually true.
+
+### Animated walkthrough: the occurs check
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="Scrollable first-order resolution diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-occurs-check-still.svg" data-still-src="../../../../assets/concept-animations/resolution-occurs-check-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-occurs-check-motion.svg" alt="Matching P(x,x) and P(y,f(y)) gives x equals y and x equals f(y); substitution exposes y equals f(y), rejected by the occurs check." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Complete static preview](../../../../assets/concept-animations/resolution-occurs-check-still.svg)
+
+For the complementary unit clauses $P(x,x)$ and $\neg P(y,f(y))$, the argument equations are $x=y$ and $x=f(y)$. Substituting $x\mapsto y$ into the second yields $y=f(y)$. The occurs check rejects this binding: a finite syntactic term cannot equal a proper term containing itself. This is a failure of first-order syntactic unification, not a proof of unsatisfiability or a statement about the interpretation of equality in an arbitrary model. In contrast, replacing the second atom with $P(y,y)$ permits the unifier $\{x\mapsto y\}$.
+
+The two hand-constructed examples illustrate Robinson's unification and resolution rule (1965, cited below); they are not measurements or execution traces of a theorem prover. On MkDocs use Play/Pause (mouse or keyboard); on narrow screens focus the diagram and scroll horizontally. Reduced-motion mode and GitHub provide complete static fallbacks. Original illustrations, **CC BY-SA 4.0**.
 
 ## Variants
 
