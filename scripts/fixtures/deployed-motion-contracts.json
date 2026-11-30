@@ -474,6 +474,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "mcts-amaf-update": {
+      "original_head": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
+    "mcts-rave-mixture": {
+      "original_head": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9758,6 +9768,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "mcts-amaf-update": {
+      "origins": [
+        {
+          "origin_blob": "2a2bd24f14d0c61874d6f6057b3ee63e49f5eb4b",
+          "origin_commit": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+          "path": "docs/assets/concept-animations/mcts-amaf-update-motion.svg"
+        },
+        {
+          "origin_blob": "30a46ea6014592918818e48954f768020518c2f1",
+          "origin_commit": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+          "path": "docs/assets/concept-animations/mcts-amaf-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mcts-rave-mixture": {
+      "origins": [
+        {
+          "origin_blob": "4548547f036d15fca81110f4a44edee7d38c8598",
+          "origin_commit": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+          "path": "docs/assets/concept-animations/mcts-rave-mixture-motion.svg"
+        },
+        {
+          "origin_blob": "a972c5ac79e275eb76f69a0cb7c056fc2282d133",
+          "origin_commit": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+          "path": "docs/assets/concept-animations/mcts-rave-mixture-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10689,6 +10729,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "mcts-amaf-update": {
+      "original_head": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
+    "mcts-rave-mixture": {
+      "original_head": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
     }
   }
 }
