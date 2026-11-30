@@ -62,6 +62,16 @@ After the budget of iterations, the move with the most visits, or the highest me
 
 For the complete selection–expansion–evaluation–backup cycle and learned evaluators, see [MCTS and self-play](../../reinforcement-learning/mcts-and-self-play/index.md).
 
+### Final action: most visits versus highest mean
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-final-child-still.svg" data-still-src="../../../../assets/concept-animations/mcts-final-child-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-final-child-motion.svg" alt="A has eight visits and mean 0.625. B starts with mean 1, then two zero returns reduce it to 0.5. The visit-count recommendation stays A while the highest-mean recommendation changes from B to A." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-final-child-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. The robust-child rule selects the most visited root action; the max-child rule selects the highest empirical mean (Browne et al., 2012, section 3.1). Both are final decision criteria, not the exploration rule used inside the tree. In this illustrative single-agent example A has W = 5 and N = 8; B starts at W = 2 and N = 2. Two additional zero-return samples of B (orange markers) change its mean from 1 to 2/3 and then 1/2, while A remains at 5/8. The most visited action stays A; the highest-mean action changes from B to A only after the second zero. These are hypothetical samples, not a claimed UCT selection trace or a guarantee that either final rule is optimal. The static preview shows the initial disagreement.
+
 ## Variants
 
 - **UCT** is the standard selection rule, and most MCTS implementations use it.
@@ -87,6 +97,16 @@ For the complete selection–expansion–evaluation–backup cycle and learned e
 [GitHub static preview](../../../../assets/concept-animations/mcts-rave-mixture-still.svg)
 
 *Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. MC–RAVE combines the direct mean Q and AMAF mean with weight beta between zero and one, as in Gelly and Silver (2011), equation 12. Here A has direct/AMAF means 0.25/0.75 and B has 0.65/0.45. At beta = 0, B is preferred; at beta = 1, A is preferred. The interpolated estimates are equal at beta = 4/7. The orange cursor sweeps the weight, not actual training time: practical schedules can assign different weights to different actions and generally reduce the AMAF influence as direct evidence grows. This is a comparison of value estimates only, not an exploration bonus or a guarantee of improved play. The numbers are constructed, not measured model results.
+
+### Progressive widening: allocate actions gradually
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-progressive-widening-still.svg" data-still-src="../../../../assets/concept-animations/mcts-progressive-widening-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-progressive-widening-motion.svg" alt="The action cap grows as a staircase at visits 1, 4, 9 and 16; four candidate actions become available one by one." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-progressive-widening-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. For a large or continuous action space, a common widening rule limits the number of stored actions to a sublinear power of the visit count (Moerland et al., 2018, section 3.1). The illustrative integer cap is floor(sqrt(N)) for N at least one. At 1, 4, 9 and 16 completed visits the cap becomes 1, 2, 3 and 4. The orange cursor scans the cap; the cards depict newly permitted action slots, assuming the cap is filled immediately. Between thresholds, search can revisit existing actions instead of introducing a new action each iteration. Implementations may differ in rounding and initialization at zero visits. This is action widening only; double progressive widening also limits sampled successor states in stochastic environments. The counts are schematic, not measured model results.
 
 ## Results and limits
 
@@ -116,6 +136,8 @@ For the complete selection–expansion–evaluation–backup cycle and learned e
 - Auer, P., Cesa-Bianchi, N. & Fischer, P. (2002). Finite-time analysis of the multiarmed bandit problem. *Machine Learning* 47(2–3), 235–256. https://doi.org/10.1023/A:1013689704352 — Gives the UCB1 bound that the selection rule depends on.
 - Gelly, S. & Silver, D. (2011). Monte-Carlo tree search and rapid action value estimation in computer Go. *Artificial Intelligence* 175, 1856–1875. https://doi.org/10.1016/j.artint.2011.03.007 — Introduces RAVE, which shares statistics between moves across the tree, and reports its use in Go.
 - Silver, D. et al. (2017). Mastering the game of Go without human knowledge. *Nature* 550, 354–359. https://doi.org/10.1038/nature24270 — Trains a Go program from self-play alone, combining a neural network with tree search.
+
+- Moerland, T. M., Broekens, J., Plaat, A. & Jonker, C. M. (2018). A0C: Alpha Zero in Continuous Action Space. arXiv. https://arxiv.org/abs/1805.09613 — Explains progressive widening for continuous actions in section 3.1.
 
 ### Surveys and textbooks
 

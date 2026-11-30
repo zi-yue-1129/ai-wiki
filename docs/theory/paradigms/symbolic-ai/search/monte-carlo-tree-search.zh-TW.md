@@ -50,6 +50,16 @@ translation_reviewed: 2026-11-04
 
 完整選擇、擴展、評估與回傳週期，以及學得的評估器，請見[蒙地卡羅樹搜尋與自我對弈](../../reinforcement-learning/mcts-and-self-play/index.md)。
 
+### 最終動作：造訪次數最多或平均回報最高
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-final-child-still.svg" data-still-src="../../../../assets/concept-animations/mcts-final-child-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-final-child-motion.svg" alt="A 造訪八次且平均回報為 0.625。B 初始平均回報為 1，兩次零回報後降至 0.5；造訪次數規則始終選 A，平均回報規則由 B 改選 A。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-final-child-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停或靜態預覽。Robust-child 規則選擇根節點造訪次數最多的動作，max-child 規則選擇經驗平均回報最高的動作（Browne 等人，2012，第 3.1 節）。兩者都是最終決策準則，而非樹內的探索規則。此單一代理人示意算例中，A 的 W = 5、N = 8，B 初始 W = 2、N = 2。B 的兩次額外零回報取樣（橘色標記），使其平均回報由 1 降至 2/3，再降至 1/2；A 維持 5/8。造訪次數最多的動作始終為 A，平均回報最高的動作則在第二次零回報後由 B 改為 A。此為假設的取樣序列，並非實際 UCT 選擇軌跡，也不保證任一最終準則必然最佳。靜態預覽呈現初始分歧。
+
 ## 變體
 
 - **UCT** 是標準的選擇規則，大多數 MCTS 實作都採用。
@@ -75,6 +85,16 @@ translation_reviewed: 2026-11-04
 [GitHub 靜態預覽](../../../../assets/concept-animations/mcts-rave-mixture-still.svg)
 
 *原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停控制或靜態預覽。MC–RAVE 以介於零與一之間的 beta 權重混合直接平均值 Q 與 AMAF 平均值，參見 Gelly 與 Silver（2011）公式 12。此處 A 的直接／AMAF 平均值為 0.25／0.75，B 為 0.65／0.45。beta = 0 時偏好 B，beta = 1 時偏好 A，beta = 4/7 時兩個混合估計相等。橘色游標掃過權重，而非實際訓練時間：實務的權重排程可為各動作指定不同權重，通常會隨直接證據增加而降低 AMAF 的影響。此處只比較價值估計，不包含探索加成，也不保證對弈表現改善。數值均為人工示意，並非模型實測值。
+
+### 漸進式擴寬：逐步增加候選動作
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-progressive-widening-still.svg" data-still-src="../../../../assets/concept-animations/mcts-progressive-widening-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-progressive-widening-motion.svg" alt="動作數量上限在造訪次數 1、4、9、16 時呈階梯狀增加，四個候選動作依序開放。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-progressive-widening-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停或靜態預覽。對大型或連續動作空間，常見的擴寬規則以造訪次數的次線性冪次限制儲存的動作數量（Moerland 等人，2018，第 3.1 節）。此處整數上限為 floor(sqrt(N))，且 N 至少為 1。完成造訪 1、4、9、16 次時，上限分別為 1、2、3、4。橘色游標掃過上限曲線；卡片表示新開放的動作名額，假設名額立即填滿。兩個門檻之間，搜尋可以重訪既有動作，而不必每次新增動作。實作在取整與零次造訪的初始化方式可能不同。此處僅示範動作擴寬；雙重漸進式擴寬也會限制隨機環境的取樣後繼狀態數量。數值是人工示意，並非模型實測值。
 
 ## 結果與限制
 
@@ -104,6 +124,8 @@ translation_reviewed: 2026-11-04
 - Auer, P., Cesa-Bianchi, N. & Fischer, P. (2002). Finite-time analysis of the multiarmed bandit problem. *Machine Learning* 47(2–3), 235–256. https://doi.org/10.1023/A:1013689704352 — 給出選擇規則所依據的 UCB1 界限。
 - Gelly, S. & Silver, D. (2011). Monte-Carlo tree search and rapid action value estimation in computer Go. *Artificial Intelligence* 175, 1856–1875. https://doi.org/10.1016/j.artint.2011.03.007 — 提出 RAVE，在樹上的不同位置之間共享著法統計量，並報告其在圍棋中的使用。
 - Silver, D. et al. (2017). Mastering the game of Go without human knowledge. *Nature* 550, 354–359. https://doi.org/10.1038/nature24270 — 僅透過自我對弈訓練圍棋程式，結合神經網路與樹搜尋。
+
+- Moerland, T. M., Broekens, J., Plaat, A. & Jonker, C. M. (2018). A0C: Alpha Zero in Continuous Action Space. arXiv. https://arxiv.org/abs/1805.09613 — 第 3.1 節說明連續動作空間的漸進式擴寬。
 
 ### 綜述與教科書
 
