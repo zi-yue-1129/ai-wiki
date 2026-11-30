@@ -112,6 +112,28 @@ In this unit-cost example S is initially true, Prep adds P, and two separate act
 
 Both original CC BY-SA 4.0 illustrations use synthetic costs and timings, not measured performance. Use the keyboard-accessible Play/Pause control on MkDocs; reduced-motion users initially see the static summary. Focus or swipe the figure region on narrow screens.
 
+### Animated walkthrough: FF relaxed-plan extraction
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="Backward extraction selects Make Q and Make R for the two goals, merges their common prerequisite P and selects Prep once, yielding three actions." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-ff-relaxed-extraction-still.svg" data-motion-src="../../../../assets/concept-animations/strips-ff-relaxed-extraction-motion.svg" data-still-src="../../../../assets/concept-animations/strips-ff-relaxed-extraction-still.svg" alt="Backward extraction selects Make Q and Make R for the two goals, merges their common prerequisite P and selects Prep once, yielding three actions." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: relaxed-plan extraction](../../../../assets/concept-animations/strips-ff-relaxed-extraction-still.svg)
+
+In the same unit-cost task, the relaxed planning graph first reaches P at fact layer F1 and Q and R at F2. Extract a plan backwards: select Make Q and Make R at A1, merge their prerequisites into the single subgoal P at F1, and select Prep at A0 (its prerequisite S is already true at F0, omitted from the figure). Arrows show extraction, not execution. Executing Prep before both goal actions reaches the relaxed goal. The FF estimate counts the extracted non-persistence action occurrences, so $h_{FF}=3$ here. It need not equal the optimal relaxed cost in general, and is not generally admissible.[^ff-planning]
+
+### Animated walkthrough: helpful action filtering
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="Prep A and Prep B are applicable and add P; Inspect is applicable but adds X; Finish is not applicable. Two of the three applicable actions are helpful." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-ff-helpful-actions-still.svg" data-motion-src="../../../../assets/concept-animations/strips-ff-helpful-actions-motion.svg" data-still-src="../../../../assets/concept-animations/strips-ff-helpful-actions-still.svg" alt="Prep A and Prep B are applicable and add P; Inspect is applicable but adds X; Finish is not applicable. Two of the three applicable actions are helpful." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: helpful action filtering](../../../../assets/concept-animations/strips-ff-helpful-actions-still.svg)
+
+In a second task with initial fact S and goal G, Prep A and Prep B each require S and add P; Inspect requires S and adds X; Finish requires P and adds G. Suppose extraction selects Prep A and Finish, so the first-layer subgoal set is $G_1=\{P\}$. FF marks any applicable action whose add list intersects $G_1$ as helpful, not merely the selected action. Both preparations qualify; Inspect does not, and Finish cannot yet be applied. Helpful-action pruning can discard necessary real-world alternatives in other tasks; FF disables it during the fallback best-first search.[^ff-planning]
+
+Both figures are original CC BY-SA 4.0 illustrations with invented facts and timings, not planner benchmarks. On MkDocs use keyboard-accessible Play/Pause; reduced-motion users initially see the still. Focus or swipe the figure region on narrow screens.
+
 ## Variants
 
 - **Propositional STRIPS** uses ground facts only. It is the simplest form.
@@ -140,6 +162,8 @@ Both original CC BY-SA 4.0 illustrations use synthetic costs and timings, not me
 
 ### Seminal papers
 
+- Hoffmann, J. & Nebel, B. (2001). The FF planning system: Fast plan generation through heuristic search. *Journal of Artificial Intelligence Research* 14, 253–302. https://arxiv.org/abs/1106.0675 — Describes relaxed-plan extraction and helpful-action pruning (Sections 4 and 6.1).
+
 - Fikes, R. E. & Nilsson, N. J. (1971). STRIPS: A new approach to the application of theorem proving to problem solving. *Artificial Intelligence* 2(3–4), 189–208. https://doi.org/10.1016/0004-3702(71)90010-5 — Introduces the STRIPS representation and its planner.
 - Bonet, B. & Geffner, H. (2001). Planning as heuristic search. *Artificial Intelligence* 129(1–2), 5–33. https://doi.org/10.1016/S0004-3702(01)00108-4 — Shows how heuristics for STRIPS-style problems can be computed from relaxed problems.
 - Blum, A. L. & Furst, M. L. (1997). Fast planning through planning graph analysis. *Artificial Intelligence* 90(1–2), 281–300. https://doi.org/10.1016/S0004-3702(96)00047-1 — Plans for STRIPS-style problems with a planning graph, as an alternative to forward search.
@@ -150,3 +174,5 @@ Both original CC BY-SA 4.0 illustrations use synthetic costs and timings, not me
 - Helmert, M. (2006). The Fast Downward planning system. *Journal of Artificial Intelligence Research* 26, 191–246. https://doi.org/10.1613/jair.1705 — Planner for STRIPS-style and PDDL problems, built on heuristic search.
 - Russell, S. & Norvig, P. *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. http://aima.cs.berkeley.edu/ — Textbook account of STRIPS actions and the planning problem.
 - Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. (1998). Planning and acting in partially observable stochastic domains. *Artificial Intelligence* 101(1–2), 99–134. https://doi.org/10.1016/S0004-3702(98)00023-X — Shows what changes when STRIPS-style actions must be planned under partial observability.
+
+[^ff-planning]: Hoffmann & Nebel (2001), §§4, 6.1. https://arxiv.org/abs/1106.0675

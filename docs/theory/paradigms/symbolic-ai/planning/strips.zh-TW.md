@@ -101,6 +101,28 @@ Bonet 與 Geffner（2001，第 4 節，見下方參考文獻）描述最大值�
 
 兩圖皆為原創 CC BY-SA 4.0 教學視覺；成本及動畫時間均為人工示例，非效能實測。MkDocs 可使用支援鍵盤的播放／暫停控制；偏好減少動態效果時先顯示靜態摘要。窄螢幕可聚焦圖形區域或水平滑動。
 
+### 教學動畫：FF 鬆弛計畫抽取
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="反向抽取為兩個目標選取 Make Q 與 Make R，合併共用前置條件 P，再選取一次 Prep，共三個動作。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-ff-relaxed-extraction-still.svg" data-motion-src="../../../../assets/concept-animations/strips-ff-relaxed-extraction-motion.svg" data-still-src="../../../../assets/concept-animations/strips-ff-relaxed-extraction-still.svg" alt="反向抽取為兩個目標選取 Make Q 與 Make R，合併共用前置條件 P，再選取一次 Prep，共三個動作。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：鬆弛計畫抽取](../../../../assets/concept-animations/strips-ff-relaxed-extraction-still.svg)
+
+沿用前述單位成本算例，鬆弛規劃圖在事實層 F1 首次達成 P，在 F2 達成 Q 與 R。反向抽取計畫：於 A1 選取 Make Q 與 Make R，將共用前置條件合併為 F1 的單一子目標 P，於 A0 選取 Prep（其前置條件 S 已於 F0 成立，圖中省略）。箭頭表示抽取方向而非執行方向。先執行 Prep，再執行兩個目標動作，即可達成鬆弛目標。FF 啟發值計算所抽取的非持續動作出現次數，因此本例 $h_{FF}=3$；一般不必等於最優鬆弛成本，且不保證可容許性。[^ff-planning]
+
+### 教學動畫：有助益動作篩選
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="Prep A 與 Prep B 可套用且新增 P；Inspect 可套用但新增 X；Finish 不可套用。三個可套用動作中有兩個符合有助益條件。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-ff-helpful-actions-still.svg" data-motion-src="../../../../assets/concept-animations/strips-ff-helpful-actions-motion.svg" data-still-src="../../../../assets/concept-animations/strips-ff-helpful-actions-still.svg" alt="Prep A 與 Prep B 可套用且新增 P；Inspect 可套用但新增 X；Finish 不可套用。三個可套用動作中有兩個符合有助益條件。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：有助益動作篩選](../../../../assets/concept-animations/strips-ff-helpful-actions-still.svg)
+
+另一算例的初始事實為 S、目標為 G；Prep A 與 Prep B 均要求 S 並新增 P，Inspect 要求 S 並新增 X，Finish 要求 P 並新增 G。假設抽取選取 Prep A 與 Finish，第一層子目標集合為 $G_1=\{P\}$。FF 將新增列表與 $G_1$ 有交集的所有可套用動作標示為有助益動作，而不只限於抽取時選中的動作。兩個準備動作均符合；Inspect 不符合，而 Finish 尚不可套用。此剪枝可能在其他任務中排除真實問題所需的替代動作；FF 在回退至最佳優先搜尋時停用此剪枝。[^ff-planning]
+
+兩圖皆為原創 CC BY-SA 4.0 教學視覺，事實與時間均為人工示例，並非規劃器基準測試。MkDocs 可使用支援鍵盤的播放／暫停控制；偏好減少動態效果時先顯示靜態摘要。窄螢幕可聚焦圖形區域或水平滑動。
+
 ## 變體
 
 - **命題式 STRIPS** 只使用基底事實，是最簡單的形式。
@@ -129,6 +151,8 @@ Bonet 與 Geffner（2001，第 4 節，見下方參考文獻）描述最大值�
 
 ### 奠基性論文
 
+- Hoffmann, J. & Nebel, B. (2001). The FF planning system: Fast plan generation through heuristic search. *Journal of Artificial Intelligence Research* 14, 253–302. https://arxiv.org/abs/1106.0675 — 說明鬆弛計畫抽取與有助益動作剪枝（第 4 與 6.1 節）。
+
 - Fikes, R. E. & Nilsson, N. J. (1971). STRIPS: A new approach to the application of theorem proving to problem solving. *Artificial Intelligence* 2(3–4), 189–208. https://doi.org/10.1016/0004-3702(71)90010-5 — 提出 STRIPS 表示法及其規劃器。
 - Bonet, B. & Geffner, H. (2001). Planning as heuristic search. *Artificial Intelligence* 129(1–2), 5–33. https://doi.org/10.1016/S0004-3702(01)00108-4 — 說明如何由鬆弛問題計算 STRIPS 式問題的啟發式。
 - Blum, A. L. & Furst, M. L. (1997). Fast planning through planning graph analysis. *Artificial Intelligence* 90(1–2), 281–300. https://doi.org/10.1016/S0004-3702(96)00047-1 — 以規劃圖為 STRIPS 式問題規劃，作為前向搜尋的替代方案。
@@ -139,3 +163,5 @@ Bonet 與 Geffner（2001，第 4 節，見下方參考文獻）描述最大值�
 - Helmert, M. (2006). The Fast Downward planning system. *Journal of Artificial Intelligence Research* 26, 191–246. https://doi.org/10.1613/jair.1705 — 處理 STRIPS 式與 PDDL 問題的規劃器，建立於啟發式搜尋之上。
 - Russell, S. & Norvig, P. *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. http://aima.cs.berkeley.edu/ — 教科書對 STRIPS 動作與規劃問題的說明。
 - Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. (1998). Planning and acting in partially observable stochastic domains. *Artificial Intelligence* 101(1–2), 99–134. https://doi.org/10.1016/S0004-3702(98)00023-X — 說明 STRIPS 式動作在部分可觀測下規劃時會有哪些改變。
+
+[^ff-planning]: Hoffmann & Nebel (2001), §§4, 6.1. https://arxiv.org/abs/1106.0675
