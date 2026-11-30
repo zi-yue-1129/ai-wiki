@@ -13,7 +13,7 @@ DPLL 程序判定一個合取範式的命題公式是否可滿足。它以回溯
 ## 關鍵概念
 
 - **合取範式（CNF）**：子句的合取，每個子句是文字的析取。每個子句都是一項約束。
-- **單位子句**：只剩一個未指派文字的子句。它迫使該文字為真。
+- **單位子句**：恰有一個未指派文字且其餘文字皆為假的子句。它迫使該文字為真。
 - **單位傳播**：反覆指派被迫的文字並化簡子句。出現衝突（空子句）即表示目前的指派失敗。
 - **純文字**：在剩餘子句中只以單一符號出現的文字。把它設為真不會失去可滿足性。
 
@@ -41,7 +41,33 @@ MkDocs 網站可使用**播放／暫停**或鍵盤控制；GitHub 讀者可開�
 
 - **衝突驅動的子句學習（CDCL）**分析每個衝突，學得一個能防止同樣衝突的新子句，並直接跳回（Marques-Silva 與 Sakallah，1999；Moskewicz 等人，2001）。現代 SAT 求解器即建立在其上。
 - **重新啟動**會捨棄搜尋樹，帶著學得的資訊重新開始，有助於應付重尾的搜尋時間。
-- **監視文字**是一種資料結構，每個子句只檢查兩個文字，使單位傳播變得很快（Moskewicz 等人，2001）。
+- **監視文字**是一種資料結構，監視每個非單位子句的兩個文字，以加速單位傳播（Moskewicz 等人，2001）。
+
+### 動態解說：雙監視文字的移動
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-watch-relocation-still.svg" data-still-src="../../../../assets/concept-animations/dpll-watch-relocation-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-watch-relocation-motion.svg" alt="起初監視 A 與 B；A 為假後將其監視移至 C。B 隨後為假，使 C 被迫為真。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[監視文字移動靜態預覽](../../../../assets/concept-animations/dpll-watch-relocation-still.svg)
+
+以示意子句 $A\lor B\lor C$ 為例，起初監視 A 與 B。當決策或蘊涵使 A 為假，求解器檢查此子句；由於 C 不為假，因此將 A 的監視移至 C，保留對 B 的監視。當 B 隨後為假，已沒有其他不為假的替代文字，而另一個監視文字 C 尚未指派：此子句成為單位子句，迫使 C 為真。若另一個監視文字已為真，為假的監視文字可以保留。箭頭先表示監視位置移動，再表示單位傳播，並非改變子句本身。
+
+一般而言，當監視文字變為假時，若另一個監視文字已為真即可略過此子句；否則搜尋不為假的替代文字。找不到時，由另一個監視文字判斷是單位傳播還是衝突。此機制避免重新檢查無關子句，並不代表完全無須檢查子句中的其他文字。此技術見下方 Moskewicz 等人（2001）的文獻。
+
+### 動態解說：衝突學習與非時序回溯
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg" data-still-src="../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-cdcl-backjump-motion.svg" alt="層級 1 的 A 與層級 3 的 B 蘊涵 D；B 蘊涵 C，C 與 D 造成衝突。歸結原因子句學得非 A 或非 B，跳回層級 1 並迫使 B 為假。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[衝突分析靜態預覽](../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg)
+
+考慮子句 $(\neg B\lor C)$、$(\neg A\lor\neg B\lor D)$ 與 $(\neg C\lor\neg D)$。在決策層級 1 指派 A 為真，在層級 2 指派無關的 X 為真（圖中省略），在層級 3 指派 B 為真。一種可能的傳播順序會先將 C 與 D 的真值加入待處理佇列，再處理其後果；最後一個子句因而產生衝突。移動標記先沿蘊涵邊傳播，再反向追溯原因。
+
+將衝突子句與 C 的原因子句歸結，得到 $\neg B\lor\neg D$；再與 D 的原因子句歸結，得到 $\neg A\lor\neg B$。B 是此例的第一個唯一蘊涵點（first UIP），學得的子句恰有一個文字位於層級 3。求解器直接跳回層級 1（撤銷 X、B、C、D 的較高層級指派）；A 仍為真，因此學得的子句成為單位子句，立即迫使 B 在層級 1 為假。學得子句是原公式的邏輯後果，而非任意禁止決策。衝突分析與非時序回溯見下方 Marques-Silva 與 Sakallah（1999）的文獻。
+
+兩項動畫為原創 **CC BY-SA 4.0** 人工邏輯算例，非實際求解器軌跡或效能量測。MkDocs 支援播放／暫停（含鍵盤操作）；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
 
 ## 結果與限制
 

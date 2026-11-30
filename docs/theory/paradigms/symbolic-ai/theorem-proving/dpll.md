@@ -24,7 +24,7 @@ Satisfiability (SAT) is the basic decision problem of propositional logic, and m
 ## Key concepts
 
 - **Conjunctive normal form (CNF)**: a conjunction of clauses, each a disjunction of literals. Each clause is a constraint.
-- **Unit clause**: a clause with a single unassigned literal. It forces that literal to be true.
+- **Unit clause**: a clause with exactly one unassigned literal and all other literals false. It forces that literal to be true.
 - **Unit propagation**: repeatedly assigning forced literals and simplifying the clauses. A conflict, an empty clause, signals that the current assignment fails.
 - **Pure literal**: a literal that appears with only one sign in the remaining clauses. It can be set to true without losing satisfiability.
 
@@ -52,7 +52,33 @@ On MkDocs, use **Play/Pause** or keyboard activation; GitHub readers can open th
 
 - **Conflict-driven clause learning (CDCL)** analyses each conflict, learns a new clause that prevents the same conflict, and backjumps (Marques-Silva & Sakallah, 1999; Moskewicz et al., 2001). Modern SAT solvers are built on it.
 - **Restarts** discard the search tree and start again with learned information, which helps against heavy-tailed search times.
-- **Watched literals** is a data structure that makes unit propagation fast by inspecting only two literals per clause (Moskewicz et al., 2001).
+- **Watched literals** is a data structure that accelerates unit propagation by monitoring two literals per non-unit clause (Moskewicz et al., 2001).
+
+### Animated walkthrough: two-watched-literal relocation
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="Scrollable SAT teaching diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-watch-relocation-still.svg" data-still-src="../../../../assets/concept-animations/dpll-watch-relocation-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-watch-relocation-motion.svg" alt="Watches start on A and B; after A becomes false, its watch moves to C. B then becomes false and C is forced true." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Static watch relocation preview](../../../../assets/concept-animations/dpll-watch-relocation-still.svg)
+
+For the illustrative clause $A\lor B\lor C$, start with A and B watched. A decision or implication setting A false triggers inspection of this clause. C is not false, so the watch on A moves to C, leaving B watched. When B subsequently becomes false, no other non-false replacement exists and the remaining watched literal C is unassigned: the clause is unit, forcing C true. A false watched literal can remain watched when the other watch is true. The arrows show watch relocation followed by unit propagation, not a change in the clause itself.
+
+In general, when a watched literal becomes false, the solver can skip a clause if its other watch is already true; otherwise it searches for a non-false replacement. If none exists, the other watch determines whether to propagate a unit or report a conflict. Watches avoid revisiting unrelated clauses, not all inspections of their remaining literals. This is the technique described by Moskewicz et al. (2001), cited below.
+
+### Animated walkthrough: conflict learning and backjumping
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="Scrollable SAT teaching diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg" data-still-src="../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-cdcl-backjump-motion.svg" alt="A at level 1 and B at level 3 imply D; B implies C. C and D conflict; resolving their reasons learns not A or not B, backjumps to level 1 and forces B false." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Static conflict analysis preview](../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg)
+
+Consider the clauses $(\neg B\lor C)$, $(\neg A\lor\neg B\lor D)$ and $(\neg C\lor\neg D)$. Decide A true at level 1, an unrelated X true at level 2 (not drawn), and B true at level 3. One possible propagation order enqueues C and D as true before processing their consequences; the last clause then conflicts. The animated markers trace the implication edges and then their causes in reverse.
+
+Resolving the conflicting clause with C's reason gives $\neg B\lor\neg D$. Resolving with D's reason gives $\neg A\lor\neg B$. B is the first unique implication point in this example and the learned clause has exactly one literal at level 3. The solver backjumps to level 1 (discarding X, B, C and D's higher-level assignments); A remains true, so the learned clause is unit and immediately forces B false at level 1. The learned clause is entailed by the original formula, not an arbitrary ban on a decision. Conflict analysis and non-chronological backtracking are described by Marques-Silva and Sakallah (1999), cited below.
+
+Both animations are original **CC BY-SA 4.0** illustrations of hand-constructed logical examples, not solver traces or performance measurements. On MkDocs use Play/Pause (including keyboard activation); reduced-motion mode and GitHub show the complete still. On narrow screens focus the diagram and scroll horizontally.
 
 ## Results and limits
 

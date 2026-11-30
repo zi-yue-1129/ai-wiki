@@ -183,3 +183,8 @@
 /* Only SAC/DPO native 760px figures: no generic 640px centered-host overhang. */
 .sac-dpo-motion-scroll > .sac-dpo-motion-frame { width:760px; min-width:760px; max-width:none; margin:0 auto; }
 .sac-dpo-motion-frame > .concept-motion-player { width:760px; max-width:none; margin:.5rem 0 1rem; }
+
+/* SAT diagrams: keep native text size inside a focusable local scroll region. */
+.dpll-source-scroll .concept-motion-player {width:640px;min-width:640px;max-width:none;margin:0;}
+.dpll-source-scroll .concept-motion-controls {position:sticky;left:0;width:max-content;max-width:100%;}
+.dpll-source-scroll:focus-visible {outline:2px solid var(--md-accent-fg-color);outline-offset:2px;}
