@@ -9,6 +9,31 @@ import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 import verify_concept_motion as v
+from test_ctc_motion import CTCMotion
+from test_ctc_forward_motion import CTCForwardMotion
+from test_ctc_posterior_motion import CTCPosteriorMotion
+from test_wav2vec_motion import Wav2vecMotion
+from test_wav2vec_objective_motion import Wav2vecObjectiveMotion
+from test_wav2vec_span_motion import Wav2vecSpanMotion
+from test_whisper_timing_motion import WhisperTimingMotion
+from test_whisper_rules_motion import WhisperRulesMotion
+from test_whisper_fallback_motion import WhisperFallbackMotion
+from test_whisper_frontend_motion import WhisperFrontendMotion
+from test_whisper_cache_motion import WhisperCacheMotion
+from test_whisper_rank_motion import WhisperRankMotion
+from test_codec_motion import CodecMotion
+from test_codec_stream_motion import CodecStreamMotion
+from test_codec_length_motion import CodecLengthMotion
+from test_codec_lm_ema_motion import CodecLmEmaMotion
+from test_codec_gradient_motion import CodecGradientMotion
+from test_codec_training_motion import CodecTrainingMotion
+from test_codec_objectives_motion import CodecObjectivesMotion
+from test_codec_commitment_scale_motion import CodecCommitmentScaleMotion
+from test_codec_init_motion import CodecInitMotion
+from test_codec_cdf_motion import CodecCDFMotion
+from test_codec_decoder_motion import CodecDecoderMotion
+from test_codec_context_motion import CodecContextMotion
+from test_whisper_shape_motion import WhisperShapeMotion
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'docs/assets/concept-animations'
@@ -30,7 +55,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 543 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
