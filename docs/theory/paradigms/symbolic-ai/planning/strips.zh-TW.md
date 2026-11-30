@@ -147,6 +147,8 @@ Bonet 與 Geffner（2001，第 4 節，見下方參考文獻）描述最大值�
 - 把 STRIPS 擴展到不確定性、數值與時間，只在某些情況下能保持可處理性。
 - 從觀察中自動學得動作模型，使表示法不必手工撰寫，目前仍難以可靠地做到。
 
+[^ff-planning]: Hoffmann & Nebel (2001), §§4, 6.1. https://arxiv.org/abs/1106.0675 — 第 4 節說明鬆弛計畫抽取；第 6.1 節定義有助益動作。
+
 ## 參考文獻
 
 ### 奠基性論文
@@ -163,5 +165,3 @@ Bonet 與 Geffner（2001，第 4 節，見下方參考文獻）描述最大值�
 - Helmert, M. (2006). The Fast Downward planning system. *Journal of Artificial Intelligence Research* 26, 191–246. https://doi.org/10.1613/jair.1705 — 處理 STRIPS 式與 PDDL 問題的規劃器，建立於啟發式搜尋之上。
 - Russell, S. & Norvig, P. *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. http://aima.cs.berkeley.edu/ — 教科書對 STRIPS 動作與規劃問題的說明。
 - Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. (1998). Planning and acting in partially observable stochastic domains. *Artificial Intelligence* 101(1–2), 99–134. https://doi.org/10.1016/S0004-3702(98)00023-X — 說明 STRIPS 式動作在部分可觀測下規劃時會有哪些改變。
-
-[^ff-planning]: Hoffmann & Nebel (2001), §§4, 6.1. https://arxiv.org/abs/1106.0675

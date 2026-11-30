@@ -158,6 +158,8 @@ Both figures are original CC BY-SA 4.0 illustrations with invented facts and tim
 - Extending STRIPS to uncertainty, numbers and time keeps the representation tractable only in some cases.
 - Automatically learning action models from observations, so that the representation does not have to be written by hand, is still hard to do reliably.
 
+[^ff-planning]: Hoffmann & Nebel (2001), §§4, 6.1. https://arxiv.org/abs/1106.0675 — Section 4 explains relaxed plan extraction; Section 6.1 defines helpful actions.
+
 ## References
 
 ### Seminal papers
@@ -174,5 +176,3 @@ Both figures are original CC BY-SA 4.0 illustrations with invented facts and tim
 - Helmert, M. (2006). The Fast Downward planning system. *Journal of Artificial Intelligence Research* 26, 191–246. https://doi.org/10.1613/jair.1705 — Planner for STRIPS-style and PDDL problems, built on heuristic search.
 - Russell, S. & Norvig, P. *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. http://aima.cs.berkeley.edu/ — Textbook account of STRIPS actions and the planning problem.
 - Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. (1998). Planning and acting in partially observable stochastic domains. *Artificial Intelligence* 101(1–2), 99–134. https://doi.org/10.1016/S0004-3702(98)00023-X — Shows what changes when STRIPS-style actions must be planned under partial observability.
-
-[^ff-planning]: Hoffmann & Nebel (2001), §§4, 6.1. https://arxiv.org/abs/1106.0675
