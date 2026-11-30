@@ -10668,6 +10668,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "ctc-logsumexp-step": {
+      "origins": [
+        {
+          "origin_blob": "4d774e58342f47b99f4f6ae3109d2e226ee1c7df",
+          "origin_commit": "963a608c013a40d65cf2bdf752516efca32d1d12",
+          "path": "docs/assets/concept-animations/ctc-logsumexp-step-motion.svg"
+        },
+        {
+          "origin_blob": "584600c5d9b8fd47c9067352ef21f5ed3d01aa1e",
+          "origin_commit": "963a608c013a40d65cf2bdf752516efca32d1d12",
+          "path": "docs/assets/concept-animations/ctc-logsumexp-step-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ctc-beam-pruning": {
+      "origins": [
+        {
+          "origin_blob": "0e443f0a4aded7eb3581cc38ebfe4aad0803f450",
+          "origin_commit": "963a608c013a40d65cf2bdf752516efca32d1d12",
+          "path": "docs/assets/concept-animations/ctc-beam-pruning-motion.svg"
+        },
+        {
+          "origin_blob": "b1d71dd4e84fd675c41bc06788cdad295d279b36",
+          "origin_commit": "963a608c013a40d65cf2bdf752516efca32d1d12",
+          "path": "docs/assets/concept-animations/ctc-beam-pruning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

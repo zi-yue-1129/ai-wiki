@@ -107,6 +107,28 @@ These are constructed examples, not recognizer measurements. On MkDocs use Play/
 
 [^ctc]: Graves, A., Fernández, S., Gomez, F. & Schmidhuber, J. (2006). Connectionist temporal classification. ICML, section 3.1 and 4.1. https://doi.org/10.1145/1143844.1143891
 
+### Log-space forward update: avoid probability underflow
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-logsumexp-step-still.svg" data-motion-src="../../../assets/concept-animations/ctc-logsumexp-step-motion.svg" data-still-src="../../../assets/concept-animations/ctc-logsumexp-step-still.svg" alt="Log predecessor masses minus 1000 and minus 1002 are shifted to zero and minus two; stable summation and log emission give minus 1000.873." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/ctc-logsumexp-step-still.svg)
+
+For numerical stability, the [PyTorch CPU CTC implementation](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/LossCTC.cpp) evaluates the forward recurrence in log space. With two allowed predecessor log masses $a,b$ and current emission log probability $q$, the updated log mass is $q+m+\log(\exp(a-m)+\exp(b-m))$, where $m=\max(a,b)$. For a constructed $a=-1000,b=-1002,q=-1$, direct exponentiation underflows to zero in binary64, but the shifted exponentials are $1$ and approximately $0.1353$. The predecessor log-sum is approximately $-999.8731$; adding the emission gives $-1000.8731$. The animation reveals the shifted terms before restoring the maximum and applying the emission. When every allowed predecessor has log mass $-\infty$, the result remains $-\infty$; handle this case before subtracting the maximum. This is a numerical implementation of summing compatible paths, not a change to the CTC objective or the only valid stabilization method.
+
+### Prefix beam pruning: discarded mass cannot return
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-beam-pruning-still.svg" data-motion-src="../../../assets/concept-animations/ctc-beam-pruning-motion.svg" data-still-src="../../../assets/concept-animations/ctc-beam-pruning-still.svg" alt="Width one discards A after frame one, leaving candidate masses 0.33 for empty and 0.22 for A at frame two; width two accumulates 0.67 for A and returns A." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/ctc-beam-pruning-still.svg)
+
+Consider acoustic-only prefix search with alphabet consisting of blank and A, no language model or length bonus.[^ctc-prefix] The blank probabilities are 0.55 and 0.60 at frames one and two. With width one, the first-frame prefix A (mass 0.45) is pruned; extending the empty prefix yields empty with mass $0.55\times0.60=0.33$ and A with mass $0.55\times0.40=0.22$. Their total mass before the second pruning is 0.55, so empty wins. With width two, both first-frame prefixes survive; the colored segments for A at frame two accumulate 0.22 (blank then A), 0.27 (A then blank) and 0.18 (A then A). Thus A wins with mass 0.67 versus empty at 0.33. The displayed mass totals refer to candidates before final pruning, not a renormalized distribution. Width two is exact for this tiny example, not a universal guarantee; a larger beam retains more candidates but may still discard probability mass. Unlike greedy decoding, the prefix search merges compatible extensions before pruning.
+
+Both animations are original CC BY-SA 4.0 artwork with constructed numbers, not model measurements. Use Play/Pause on MkDocs and focus the diagram to scroll horizontally on narrow screens. The static previews retain the completed computation and both beam outcomes.
+
 ## Self-supervised speech representations: wav2vec 2.0
 
 ### Masked context and unmasked targets
@@ -877,6 +899,8 @@ Deepfake voice scams, cloning without consent, voice actors' rights. Countermeas
 
 - Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*. https://arxiv.org/abs/2107.03312 — Residual vector quantization and structured quantizer dropout for scalable audio compression.
 - Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — Neural codec architecture, variable bandwidth, and entropy coding.
+
+- PyTorch. *CTC loss CPU reference implementation*. https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/LossCTC.cpp — Log-space forward and backward computation for numerical stability.
 
 ## Further learning
 

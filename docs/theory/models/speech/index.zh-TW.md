@@ -101,6 +101,28 @@ $
 
 [^ctc]: Graves, A., Fernández, S., Gomez, F. & Schmidhuber, J. (2006). Connectionist temporal classification. ICML，第 3.1 與 4.1 節。https://doi.org/10.1145/1143844.1143891
 
+### 對數空間前向更新：避免機率下溢
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-logsumexp-step-still.svg" data-motion-src="../../../assets/concept-animations/ctc-logsumexp-step-motion.svg" data-still-src="../../../assets/concept-animations/ctc-logsumexp-step-still.svg" alt="前驅對數質量負 1000 與負 1002 平移為 0 與負 2；穩定加總及加上發射對數機率後得到負 1000.873。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/ctc-logsumexp-step-still.svg)
+
+[PyTorch CPU CTC 實作](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/LossCTC.cpp) 在對數空間計算前向遞迴以提高數值穩定性。令兩個允許的前驅對數質量為 $a,b$，目前發射對數機率為 $q$，更新結果為 $q+m+\log(\exp(a-m)+\exp(b-m))$，其中 $m=\max(a,b)$。人工算例 $a=-1000,b=-1002,q=-1$ 中，直接取指數在 binary64 會下溢為零，但平移後的指數為 1 與約 0.1353；前驅的對數加總約為 $-999.8731$，加上發射項後約為 $-1000.8731$。動畫先揭露平移後的各項，再加回最大值並套用發射項。若所有允許的前驅對數質量皆為 $-\infty$，結果仍為 $-\infty$，須在減去最大值前處理此情況。此方法是相容路徑加總的數值實作，而非改變 CTC 目標，亦非唯一的穩定化方法。
+
+### 前綴束搜尋剪枝：遭捨棄的機率質量不會回復
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-beam-pruning-still.svg" data-motion-src="../../../assets/concept-animations/ctc-beam-pruning-motion.svg" data-still-src="../../../assets/concept-animations/ctc-beam-pruning-still.svg" alt="束寬一在第一影格捨棄 A，第二影格空前綴與 A 的質量為 0.33 與 0.22；束寬二將 A 累加至 0.67，選出 A。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/ctc-beam-pruning-still.svg)
+
+考慮只有 blank 與 A 的純聲學前綴搜尋，不使用語言模型或長度獎勵。[^ctc-prefix] 第一、二影格的 blank 機率分別為 0.55 與 0.60。束寬為一時，第一影格的 A 前綴（質量 0.45）被剪除；延伸空前綴得到質量 $0.55\times0.60=0.33$ 的空前綴及質量 $0.55\times0.40=0.22$ 的 A。第二次剪枝前的總質量為 0.55，因此空前綴勝出。束寬為二時，第一影格的兩個前綴皆保留；第二影格 A 的色條依序累加 0.22（blank、A）、0.27（A、blank）與 0.18（A、A）。因此 A 以 0.67 勝過空前綴的 0.33。圖中總質量是最後剪枝前的候選總和，並非重新正規化的分布。束寬二僅在此微型算例為精確結果；較大的束寬保留更多候選，但仍可能捨棄機率質量。前綴搜尋與貪婪解碼不同，先合併相容的延伸貢獻再剪枝。
+
+兩圖皆為原創 CC BY-SA 4.0 教學動畫，數值為人工示意而非模型實測值。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動。靜態預覽保留完整計算與兩種束寬的結果。
+
 ## 自監督語音表徵：wav2vec 2.0
 
 ### 遮罩上下文與未遮罩目標
