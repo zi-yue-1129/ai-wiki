@@ -1,5 +1,15 @@
 {
   "alt": {
+    "graphplan-support-backtrack": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-joint-goals": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
     "graphplan-competing-needs": {
       "original_head": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
       "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
@@ -468,6 +478,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "graphplan-support-backtrack": {
+      "origins": [
+        {
+          "origin_blob": "0f8cf5f2260b8c9fe62fd1b14099082958d6b61b",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-support-backtrack-motion.svg"
+        },
+        {
+          "origin_blob": "6f32afa4d0089091f6a83ae3bdfb55fca5367a4c",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-support-backtrack-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "graphplan-joint-goals": {
+      "origins": [
+        {
+          "origin_blob": "6ef7349fca398fdadb3e66bdfe72e332a68a13ac",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-joint-goals-motion.svg"
+        },
+        {
+          "origin_blob": "19800843459e95727754667b01dae05039798fa8",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-joint-goals-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "graphplan-competing-needs": {
       "origins": [
         {
@@ -10005,6 +10045,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "graphplan-support-backtrack": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-joint-goals": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
     "graphplan-competing-needs": {
       "original_head": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
       "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",

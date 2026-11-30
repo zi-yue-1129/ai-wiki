@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'graphplan-joint-goals': 'theory/paradigms/symbolic-ai/planning/graphplan',
+    'graphplan-support-backtrack': 'theory/paradigms/symbolic-ai/planning/graphplan',
     'graphplan-competing-needs': 'theory/paradigms/symbolic-ai/planning/graphplan',
     'graphplan-inconsistent-support': 'theory/paradigms/symbolic-ai/planning/graphplan',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'graphplan-competing-needs': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'graphplan-joint-goals': '0 0 640 360',
+ 'graphplan-support-backtrack': '0 0 640 360',
+ 'graphplan-competing-needs': '0 0 640 360',
  'graphplan-inconsistent-support': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1038,7 +1042,9 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'graphplan-competing-needs',
+SOURCE_ALT_CONTRACT_STEMS = {'graphplan-joint-goals',
+ 'graphplan-support-backtrack',
+ 'graphplan-competing-needs',
  'graphplan-inconsistent-support',
  'a3c-async-gradient',
  'a3c-nstep-return',
@@ -1131,7 +1137,9 @@ SOURCE_ALT_CONTRACT_STEMS = {'graphplan-competing-needs',
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'graphplan-competing-needs',
+STATIC_PREVIEW_LINK_STEMS = {'graphplan-joint-goals',
+ 'graphplan-support-backtrack',
+ 'graphplan-competing-needs',
  'graphplan-inconsistent-support',
  'a3c-async-gradient',
  'a3c-nstep-return',
@@ -1483,7 +1491,7 @@ def main() -> int:
             elif stem in {"layernorm-feature-shift", "seq2seq-context-handoff", "flashattention-online-rescale", "flashattention-exact-merge", "flashattention-causal-tiles", "flashattention-backward-remat", "flashattention2-query-parallel", "flashattention3-load-compute-pipeline"}:
 
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"dnn-output-stationary-traffic", "dnn-sliding-window-reuse", "graphplan-competing-needs", "graphplan-inconsistent-support"}:
+            elif stem in {"dnn-output-stationary-traffic", "dnn-sliding-window-reuse", "graphplan-competing-needs", "graphplan-inconsistent-support", "graphplan-joint-goals", "graphplan-support-backtrack"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
