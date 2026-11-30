@@ -60,6 +60,26 @@ translation_reviewed: 2026-11-04
 
 *原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停或靜態預覽。Robust-child 規則選擇根節點造訪次數最多的動作，max-child 規則選擇經驗平均回報最高的動作（Browne 等人，2012，第 3.1 節）。兩者都是最終決策準則，而非樹內的探索規則。此單一代理人示意算例中，A 的 W = 5、N = 8，B 初始 W = 2、N = 2。B 的兩次額外零回報取樣（橘色標記），使其平均回報由 1 降至 2/3，再降至 1/2；A 維持 5/8。造訪次數最多的動作始終為 A，平均回報最高的動作則在第二次零回報後由 B 改為 A。此為假設的取樣序列，並非實際 UCT 選擇軌跡，也不保證任一最終準則必然最佳。靜態預覽呈現初始分歧。
 
+### 隨機結果：取樣環境，而非挑選最佳結果
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-chance-sampling-still.svg" data-still-src="../../../../assets/concept-animations/mcts-chance-sampling-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-chance-sampling-motion.svg" alt="固定動作以 0.75 機率得到回饋 0、以 0.25 機率得到回饋 4，四次取樣後的平均依序為 0、0、1.33、1。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-chance-sampling-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停或靜態預覽。數值為人工示意，並非模型實測值。 在隨機單一代理人 MDP 中，UCT 選擇的是**動作**，接著由環境模型取樣後繼狀態與回饋，而非對隨機結果取最大值。假設固定動作以 0.75 機率得到終止回饋 0、以 0.25 機率得到 4，期望回報為 1 而非 4。橘色標記依序呈現一組人工獨立取樣：0、0、4、0。平均值依序為 0、0、4/3、1。最後的估計恰好等於期望值，有限取樣並不保證如此。長條尺度為 0–4。若已知機率，此單步算例也可直接計算加權期望。參見參考文獻 Kocsis 與 Szepesvári（2006）。
+
+### 折扣回傳：不同深度的回報不同
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-discounted-backup-still.svg" data-still-src="../../../../assets/concept-animations/mcts-discounted-backup-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-discounted-backup-motion.svg" alt="回饋 1、2、6 與折扣 0.5，從右向左累積得到回報 6、5、3.5。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/mcts-discounted-backup-still.svg)
+
+*原創教學動畫（CC BY-SA 4.0）。* 可使用播放／暫停或靜態預覽。數值為人工示意，並非模型實測值。 對具有中間回饋的單一代理人軌跡，第 t 層的回報以 $G_t=r_{t+1}+\gamma G_{t+1}$ 反向計算。假設三次轉移的回饋為 1、2、6，折扣為 0.5，終止狀態的後續價值為 0。從最後一次轉移開始，回報依序為 6、2 + 0.5 × 6 = 5、1 + 0.5 × 5 = 3.5。橘色標記反向移動；各造訪的狀態動作對可將自身的回報加入累積統計量，並將計數增加一次。此情境不能將相同的未折扣終止回饋加到每個節點。本算例假設軌跡終止且沒有對手；截斷搜尋則可從葉節點估計值進行 bootstrap。參見參考文獻 Kocsis 與 Szepesvári（2006）。
+
 ## 變體
 
 - **UCT** 是標準的選擇規則，大多數 MCTS 實作都採用。

@@ -72,6 +72,26 @@ For the complete selection–expansion–evaluation–backup cycle and learned e
 
 *Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. The robust-child rule selects the most visited root action; the max-child rule selects the highest empirical mean (Browne et al., 2012, section 3.1). Both are final decision criteria, not the exploration rule used inside the tree. In this illustrative single-agent example A has W = 5 and N = 8; B starts at W = 2 and N = 2. Two additional zero-return samples of B (orange markers) change its mean from 1 to 2/3 and then 1/2, while A remains at 5/8. The most visited action stays A; the highest-mean action changes from B to A only after the second zero. These are hypothetical samples, not a claimed UCT selection trace or a guarantee that either final rule is optimal. The static preview shows the initial disagreement.
 
+### Chance outcomes: sample the environment, not the best outcome
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-chance-sampling-still.svg" data-still-src="../../../../assets/concept-animations/mcts-chance-sampling-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-chance-sampling-motion.svg" alt="Four draws from a fixed action with reward 0 at probability 0.75 and reward 4 at probability 0.25; running mean becomes 0, 0, 1.33 and 1." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-chance-sampling-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. Numbers are illustrative, not measured model results. In a stochastic single-agent MDP, UCT selects an **action**, then the environment model samples its successor and reward. It does not maximise over random outcomes. For a fixed action with immediate terminal rewards 0 (probability 0.75) and 4 (probability 0.25), the expected return is 1, not 4. The orange marker follows one illustrative sequence of independent draws: 0, 0, 4, 0. The mean changes from 0 to 0 to 4/3 to 1. The last estimate happens to equal the expectation; finite samples need not do so. The bar uses a 0–4 scale. With known probabilities one can instead compute the weighted expectation exactly for this one-step example. See Kocsis and Szepesvári (2006) in References.
+
+### Discounted backup: return depends on depth
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mcts-discounted-backup-still.svg" data-still-src="../../../../assets/concept-animations/mcts-discounted-backup-still.svg" data-motion-src="../../../../assets/concept-animations/mcts-discounted-backup-motion.svg" alt="Rewards 1, 2, 6 and discount 0.5 yield returns 6, 5 and 3.5 when accumulated backwards." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/mcts-discounted-backup-still.svg)
+
+*Original teaching animation (CC BY-SA 4.0).* Use Play/Pause or the static preview. Numbers are illustrative, not measured model results. For a single-agent trajectory with intermediate rewards, the return at depth t is computed backwards as $G_t=r_{t+1}+\gamma G_{t+1}$. Take three transitions with rewards 1, 2, 6, discount 0.5, and terminal continuation value 0. Starting at the last transition, the returns are 6, then 2 + 0.5 × 6 = 5, then 1 + 0.5 × 5 = 3.5. The orange marker moves backwards; each visited state-action pair can add its own return to its cumulative statistic and increment its count once. Do not add the identical undiscounted terminal reward to every node in this setting. This example assumes a terminal trajectory and no opponent; a truncated search may bootstrap from a leaf estimate. See Kocsis and Szepesvári (2006) in References.
+
 ## Variants
 
 - **UCT** is the standard selection rule, and most MCTS implementations use it.
