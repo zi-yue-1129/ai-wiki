@@ -26,16 +26,16 @@ Forward search in STRIPS-style planning can be slow, because the number of state
 - **Fact layer**: the set of facts that could be true after \(i\) steps.
 - **Action layer**: the set of actions whose preconditions could all hold at step \(i\).
 - **Mutual exclusion (mutex)**: a pair of facts or actions that cannot both hold, or both be executed, at the same step. Mutexes are propagated through the graph and make the backward search more efficient.
-- **Leveling off**: the point at which the graph no longer changes between layers. After that, adding layers does not add new facts, so the search for a plan can be checked for failure.
+- **Leveling off**: the point at which the graph no longer changes between layers. At this point neither facts nor mutex relations change. An absent or mutex goal can be rejected; otherwise the extraction termination test also tracks failed goal sets.
 
 ## How it works
 
 The algorithm alternates two steps.
 
 1. **Expansion**: starting from the initial facts, add an action layer containing every action whose preconditions are in the current fact layer and not mutually exclusive, and then add the next fact layer from their effects. Mutexes are updated at each layer.
-2. **Extraction**: when the goal facts appear in a layer without mutual exclusion, search backwards for a set of actions that achieves them, recursively achieving the preconditions at earlier layers. If this fails and the graph has leveled off, the goal is unreachable.
+2. **Extraction**: when the goal facts appear in a layer without mutual exclusion, search backwards for a set of actions that achieves them, recursively achieving the preconditions at earlier layers. If extraction fails, expand and retry. Graph leveling off alone does not prove failure when goals are present and pairwise non-mutex; GraphPlan also checks stabilization of failed goal sets (no-goods) at the leveled-off layer.
 
-The expansion stops at a layer where all goal facts appear, so the search is over the smallest number of parallel steps the graph shows. Because each layer may contain several actions executed in parallel, the plan length counts layers and is not the same as the number of actions.
+The first extraction attempt occurs at the earliest layer containing all goals without pairwise mutex; failed extraction requires further expansion. Because each layer may contain several actions executed in parallel, the plan length counts layers and is not the same as the number of actions.
 
 *Illustration.* Suppose one action `move(A,B)` and another `move(B,C)` are available, and the goal is `at(C)` starting from `at(A)`. The first fact layer contains `at(A)`, the next adds `at(B)`, and the third adds `at(C)`. The goal therefore appears after two action layers, and a two-step plan is extracted. This schematic example is not a benchmark result.
 
@@ -58,6 +58,28 @@ These facts, arrows and timings are **schematic, not measured planner performanc
 </div>
 
 Seek through **F0** (At(A)), **F1** (either At(A) or At(B)), and **F2** (At(A), At(B), or At(C)). These are alternative possible facts, not a conjunction of locations. The experiment derives each fact layer using two grounded actions, **Move(A,B)** and **Move(B,C)**, plus persistence. Select goal **At(C)** to extract Move(A,B) then Move(B,C), or select joint goal **At(A) + At(B)** to see why two individually present facts **cannot** be jointly achieved. Mutex is exact here because the toy world contains **one robot in exactly one location**; the red marker illustrates this location invariant, not a general-purpose Graphplan mutex-propagation implementation. The fact layers are unions of alternative possibilities, **not simultaneously reachable states**. The example and extracted plan are synthetic, not planning-runtime measurements. Keyboard, reduced-motion and mobile scrolling are supported.
+
+### Animated walkthrough: competing needs
+
+<div class="reviewed-motion-scroll" role="region" tabindex="0" aria-label="Mutex between facts p and q propagates to actions A and B requiring them." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-competing-needs-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" alt="Mutex between facts p and q propagates to actions A and B requiring them." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: competing needs](../../../../assets/concept-animations/graphplan-competing-needs-still.svg)
+
+If A requires p and B requires q, and p and q are mutex at this fact layer, the actions are mutex in the next action layer even if both actions are individually present. The orange marker traces the propagation of the constraint, not a world-state transition. Two other reasons for action mutex are inconsistent effects (one action deletes an add effect of another) and interference (one deletes a precondition of another).
+
+### Animated walkthrough: inconsistent support
+
+<div class="reviewed-motion-scroll" role="region" tabindex="0" aria-label="All four support pairs are mutex at an earlier layer; A2 and B2 become compatible at a later layer, removing the fact mutex." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-inconsistent-support-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" alt="All four support pairs are mutex at an earlier layer; A2 and B2 become compatible at a later layer, removing the fact mutex." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: inconsistent support](../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg)
+
+A1 and A2 support p; B1 and B2 support q. The cells represent the action-pair mutex relation. At the earlier layer every pair is excluded; hence p and q are mutex by inconsistent support. In the later schematic layer a single compatible pair (A2, B2) suffices to remove this mutex, assuming the two facts are not direct negations. A single action adding both facts is also compatible support. Absence of a pairwise mutex is not proof that an arbitrary larger goal set is reachable: extraction must still find a consistent plan. These matrices illustrate the rule rather than a complete grounded domain.
+
+Both figures are original CC BY-SA 4.0 illustrations based on Blum and Furst (1997), cited below. All examples and timings are schematic, not measured planner performance. On MkDocs use the keyboard-accessible Play/Pause control; reduced-motion users initially see the static preview. Focus or swipe the figure region to scroll horizontally on narrow screens.
 
 ## Variants
 
