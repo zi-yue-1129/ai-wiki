@@ -454,6 +454,36 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "dpll-watch-relocation": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-cdcl-backjump": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-propagation-queue": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-restart-memory": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-first-uip": {
+      "original_head": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-root-conflict": {
+      "original_head": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9678,6 +9708,96 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "dpll-watch-relocation": {
+      "origins": [
+        {
+          "origin_blob": "4f8f057dff6ebf99412b84b7b0c0961ea55232be",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-watch-relocation-motion.svg"
+        },
+        {
+          "origin_blob": "4b4c58485dea2648f409e32860915b8619519a89",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-watch-relocation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "dpll-cdcl-backjump": {
+      "origins": [
+        {
+          "origin_blob": "6485a1ae993ecd5d6282e88f4edea7fbf66687e6",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-cdcl-backjump-motion.svg"
+        },
+        {
+          "origin_blob": "0d7fbfcd88865f961c64a493a944162fe1837d98",
+          "origin_commit": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+          "path": "docs/assets/concept-animations/dpll-cdcl-backjump-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "dpll-propagation-queue": {
+      "origins": [
+        {
+          "origin_blob": "58c99bf11a6a17f112995ed655dfff761ebe3977",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-propagation-queue-motion.svg"
+        },
+        {
+          "origin_blob": "731ca34d80231c8882c3b2e56b2e2c816eb4eb5e",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-propagation-queue-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "dpll-restart-memory": {
+      "origins": [
+        {
+          "origin_blob": "5130b14d80552593d8c333ffd766358dfcaf830c",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-restart-memory-motion.svg"
+        },
+        {
+          "origin_blob": "29309c056b2449a5d71aaafe0bde483c8b6cbf17",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-restart-memory-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "dpll-first-uip": {
+      "origins": [
+        {
+          "origin_blob": "aa19689f244a40777b9b5f082d2746014ece4079",
+          "origin_commit": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+          "path": "docs/assets/concept-animations/dpll-first-uip-motion.svg"
+        },
+        {
+          "origin_blob": "2434c4b0550636a1ae9bbc2ab847302c5dbbdb70",
+          "origin_commit": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+          "path": "docs/assets/concept-animations/dpll-first-uip-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "dpll-root-conflict": {
+      "origins": [
+        {
+          "origin_blob": "6a0533d0bdbaf6497badd24fece761d844d62f86",
+          "origin_commit": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+          "path": "docs/assets/concept-animations/dpll-root-conflict-motion.svg"
+        },
+        {
+          "origin_blob": "4d28f64ac4357ad5b54b9c1df945b7a5d5eab097",
+          "origin_commit": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+          "path": "docs/assets/concept-animations/dpll-root-conflict-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10589,6 +10709,36 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "dpll-watch-relocation": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-cdcl-backjump": {
+      "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-propagation-queue": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-restart-memory": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-first-uip": {
+      "original_head": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-root-conflict": {
+      "original_head": "57696821f538f3f6e1ff1b8603e18d37c95d8613",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
     }
   }
 }

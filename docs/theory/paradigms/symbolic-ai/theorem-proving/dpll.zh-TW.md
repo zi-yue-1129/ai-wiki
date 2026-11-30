@@ -13,7 +13,7 @@ DPLL 程序判定一個合取範式的命題公式是否可滿足。它以回溯
 ## 關鍵概念
 
 - **合取範式（CNF）**：子句的合取，每個子句是文字的析取。每個子句都是一項約束。
-- **單位子句**：只剩一個未指派文字的子句。它迫使該文字為真。
+- **單位子句**：恰有一個未指派文字且其餘文字皆為假的子句。它迫使該文字為真。
 - **單位傳播**：反覆指派被迫的文字並化簡子句。出現衝突（空子句）即表示目前的指派失敗。
 - **純文字**：在剩餘子句中只以單一符號出現的文字。把它設為真不會失去可滿足性。
 
@@ -41,7 +41,81 @@ MkDocs 網站可使用**播放／暫停**或鍵盤控制；GitHub 讀者可開�
 
 - **衝突驅動的子句學習（CDCL）**分析每個衝突，學得一個能防止同樣衝突的新子句，並直接跳回（Marques-Silva 與 Sakallah，1999；Moskewicz 等人，2001）。現代 SAT 求解器即建立在其上。
 - **重新啟動**會捨棄搜尋樹，帶著學得的資訊重新開始，有助於應付重尾的搜尋時間。
-- **監視文字**是一種資料結構，每個子句只檢查兩個文字，使單位傳播變得很快（Moskewicz 等人，2001）。
+- **監視文字**是一種資料結構，監視每個非單位子句的兩個文字，以加速單位傳播（Moskewicz 等人，2001）。
+
+### 動態解說：雙監視文字的移動
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-watch-relocation-still.svg" data-still-src="../../../../assets/concept-animations/dpll-watch-relocation-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-watch-relocation-motion.svg" alt="起初監視 A 與 B；A 為假後將其監視移至 C。B 隨後為假，使 C 被迫為真。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[監視文字移動靜態預覽](../../../../assets/concept-animations/dpll-watch-relocation-still.svg)
+
+以示意子句 $A\lor B\lor C$ 為例，起初監視 A 與 B。當決策或蘊涵使 A 為假，求解器檢查此子句；由於 C 不為假，因此將 A 的監視移至 C，保留對 B 的監視。當 B 隨後為假，已沒有其他不為假的替代文字，而另一個監視文字 C 尚未指派：此子句成為單位子句，迫使 C 為真。若另一個監視文字已為真，為假的監視文字可以保留。箭頭先表示監視位置移動，再表示單位傳播，並非改變子句本身。
+
+一般而言，當監視文字變為假時，若另一個監視文字已為真即可略過此子句；否則搜尋不為假的替代文字。找不到時，由另一個監視文字判斷是單位傳播還是衝突。此機制避免重新檢查無關子句，並不代表完全無須檢查子句中的其他文字。此技術見下方 Moskewicz 等人（2001）的文獻。
+
+### 動態解說：衝突學習與非時序回溯
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg" data-still-src="../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-cdcl-backjump-motion.svg" alt="層級 1 的 A 與層級 3 的 B 蘊涵 D；B 蘊涵 C，C 與 D 造成衝突。歸結原因子句學得非 A 或非 B，跳回層級 1 並迫使 B 為假。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[衝突分析靜態預覽](../../../../assets/concept-animations/dpll-cdcl-backjump-still.svg)
+
+考慮子句 $(\neg B\lor C)$、$(\neg A\lor\neg B\lor D)$ 與 $(\neg C\lor\neg D)$。在決策層級 1 指派 A 為真，在層級 2 指派無關的 X 為真（圖中省略），在層級 3 指派 B 為真。一種可能的傳播順序會先將 C 與 D 的真值加入待處理佇列，再處理其後果；最後一個子句因而產生衝突。移動標記先沿蘊涵邊傳播，再反向追溯原因。
+
+將衝突子句與 C 的原因子句歸結，得到 $\neg B\lor\neg D$；再與 D 的原因子句歸結，得到 $\neg A\lor\neg B$。B 是此例的第一個唯一蘊涵點（first UIP），學得的子句恰有一個文字位於層級 3。求解器直接跳回層級 1（撤銷 X、B、C、D 的較高層級指派）；A 仍為真，因此學得的子句成為單位子句，立即迫使 B 在層級 1 為假。學得子句是原公式的邏輯後果，而非任意禁止決策。衝突分析與非時序回溯見下方 Marques-Silva 與 Sakallah（1999）的文獻。
+
+兩項動畫為原創 **CC BY-SA 4.0** 人工邏輯算例，非實際求解器軌跡或效能量測。MkDocs 支援播放／暫停（含鍵盤操作）；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
+
+### 動態解說：傳播佇列與指派軌跡
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-propagation-queue-still.svg" data-still-src="../../../../assets/concept-animations/dpll-propagation-queue-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-propagation-queue-motion.svg" alt="A 為真後迫使 B 為真，B 再迫使 C 為真；佇列頭指標沿指派軌跡前進至末端。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[傳播佇列靜態預覽](../../../../assets/concept-animations/dpll-propagation-queue-still.svg)
+
+考慮子句 $(\neg A\lor B)$ 與 $(\neg B\lor C)$，在層級 1 決定 A 為真。指派軌跡（trail）依序儲存已指派的文字，佇列頭指標則分隔已處理與待處理的指派。處理 A 時檢查包含已為假的文字 $\neg A$ 的子句，迫使 B 為真並將 B 附加至指派軌跡。處理 B 迫使 C 為真；處理 C 不會新增指派。指標抵達軌跡末端，表示單位傳播達到無衝突的固定點。三個指派均保留於層級 1，指標前進不代表撤銷指派。在監視文字實作中，只須處理相關的監視清單；若發現衝突，則提前終止本次傳播。
+
+### 動態解說：重新啟動與保留學得子句
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-restart-memory-still.svg" data-still-src="../../../../assets/concept-animations/dpll-restart-memory-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-restart-memory-motion.svg" alt="重新啟動撤銷原本正層級的 A、B、X 指派，保留學得子句非 A 或非 B；再次決定 A 為真即迫使 B 為假。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[重新啟動靜態預覽](../../../../assets/concept-animations/dpll-restart-memory-still.svg)
+
+沿用前述衝突分析學得的子句 $\neg A\lor\neg B$。假設目前軌跡包含層級 1 的 A 為真、B 為假，以及層級 2 的無關變數 X 為真。完整重新啟動會回溯至決策層級 0，撤銷所有正層級指派。本例沒有根層級蘊涵，因此根軌跡為空。保留的學得子句不會隨指派軌跡被撤銷：再次選擇 A 為真時，立即迫使 B 為假。實務上根層級指派仍保留，學得子句可能因獨立的子句資料庫縮減策略而移除，新的決策亦不必重複先前順序。因此重新啟動不等於遺忘全部搜尋資訊（見下方 Moskewicz 等人，2001）。
+
+兩項原創 **CC BY-SA 4.0** 動畫使用人工邏輯算例，並非求解器實測軌跡。MkDocs 支援播放／暫停及鍵盤操作；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
+
+### 動態解說：由蘊涵產生的第一個 UIP
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-first-uip-still.svg" data-still-src="../../../../assets/concept-animations/dpll-first-uip-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-first-uip-motion.svg" alt="層級 3 的 B 蘊涵 U，U 再導向 C 與 D；A 亦支持 C。在 U 後切割衝突圖，學得非 A 或非 U，再跳回層級 1。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[第一個 UIP 切割靜態預覽](../../../../assets/concept-animations/dpll-first-uip-still.svg)
+
+考慮 $(\neg B\lor U)$、$(\neg A\lor\neg U\lor C)$、$(\neg U\lor D)$ 與 $(\neg C\lor\neg D)$。在層級 1 決定 A 為真，層級 2 指派無關的 X（圖中省略），層級 3 決定 B 為真。B 迫使 U 為真；U 與 A 共同迫使 C 為真，U 也迫使 D 為真。若先將 C、D 加入佇列再處理其後果，最後一個子句即產生衝突。與前例不同，第一個唯一蘊涵點（first UIP）是**由蘊涵產生的文字 U**，並非決策 B：從 B 到衝突的所有路徑都經過 U，但 C 或 D 各自都不具備此性質。
+
+將衝突子句與 D 的原因子句歸結得到 $\neg C\lor\neg U$，再與 C 的原因子句歸結得到 $\neg A\lor\neg U$。虛線切割將 A 與 U 留在原因側；學得子句恰有一個目前層級的文字，因此 first-UIP 分析停止，不必再歸結 U 的原因。跳回層級 1 後 A 仍為真，學得子句迫使 U 為假（後續也迫使 B 為假）。此為人工衝突分析算例，依循下方 Marques-Silva 與 Sakallah（1999）及 Chaff（2001）的衝突學習架構。
+
+### 動態解說：根層級矛盾
+
+<div class="dpll-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的 SAT 教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/dpll-root-conflict-still.svg" data-still-src="../../../../assets/concept-animations/dpll-root-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/dpll-root-conflict-motion.svg" alt="根層級單位子句 A 與非 B 使非 A 或 B 為假；兩次歸結推得非 A 與空子句，證明不可滿足。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[根層級衝突證明靜態預覽](../../../../assets/concept-animations/dpll-root-conflict-still.svg)
+
+對 $A\land(\neg A\lor B)\land\neg B$ 而言，原始單位子句在決策層級 0 迫使 A 為真且 B 為假。不需任何決策，中間子句就已為假。不同於正層級的衝突，沒有其他決策可解除此矛盾，完整 SAT 求解器可以在此回傳 UNSAT。
+
+若要給出明確的歸結證明，先將 $(\neg A\lor B)$ 與 $\neg B$ 對 B 歸結得到 $\neg A$，再與 A 歸結得到空子句 $\square$。動畫呈現這個小型證明，不表示每個求解器都會建立或輸出相同的證明軌跡（見下方 Robinson，1965）。
+
+兩項動畫為原創 **CC BY-SA 4.0** 人工邏輯算例，並非求解器實測軌跡。MkDocs 支援播放／暫停與鍵盤操作；降低動態效果模式與 GitHub 顯示完整靜態圖。窄螢幕可聚焦圖像區域後水平捲動。
 
 ## 結果與限制
 
