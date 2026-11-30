@@ -464,6 +464,16 @@
       "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
       "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
       "pr": 1289
+    },
+    "dpll-propagation-queue": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-restart-memory": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9718,6 +9728,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "dpll-propagation-queue": {
+      "origins": [
+        {
+          "origin_blob": "58c99bf11a6a17f112995ed655dfff761ebe3977",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-propagation-queue-motion.svg"
+        },
+        {
+          "origin_blob": "731ca34d80231c8882c3b2e56b2e2c816eb4eb5e",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-propagation-queue-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "dpll-restart-memory": {
+      "origins": [
+        {
+          "origin_blob": "5130b14d80552593d8c333ffd766358dfcaf830c",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-restart-memory-motion.svg"
+        },
+        {
+          "origin_blob": "29309c056b2449a5d71aaafe0bde483c8b6cbf17",
+          "origin_commit": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+          "path": "docs/assets/concept-animations/dpll-restart-memory-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10637,6 +10677,16 @@
     },
     "dpll-cdcl-backjump": {
       "original_head": "399f7fb9f051df0bae30cac62cfb11d19e1873db",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-propagation-queue": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
+      "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
+      "pr": 1289
+    },
+    "dpll-restart-memory": {
+      "original_head": "3b54e5c19237ab35a3c46aa2eee3e8312c9c579a",
       "page": "docs/theory/paradigms/symbolic-ai/theorem-proving/dpll.md",
       "pr": 1289
     }
