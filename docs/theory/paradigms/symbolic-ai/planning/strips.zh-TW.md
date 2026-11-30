@@ -77,6 +77,30 @@ $
 
 兩圖均為原創 **CC BY-SA 4.0** 教學視覺。任務、成本與動畫時間均為人工示例，非規劃器或機器人效能實測。MkDocs 網站可使用支援鍵盤的**播放／暫停**控制；偏好減少動態效果時會先顯示靜態預覽。窄螢幕可聚焦圖形區域或水平滑動，以原始寬度閱讀標籤。
 
+### 教學動畫：鬆弛事實成本傳播
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="直接動作成本為 5；Prep 與 Finish 分別為 1 與 2，因此 G 的最小候選成本為 3。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-relaxed-cost-propagation-still.svg" data-motion-src="../../../../assets/concept-animations/strips-relaxed-cost-propagation-motion.svg" data-still-src="../../../../assets/concept-animations/strips-relaxed-cost-propagation-still.svg" alt="直接動作成本為 5；Prep 與 Finish 分別為 1 與 2，因此 G 的最小候選成本為 3。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/strips-relaxed-cost-propagation-still.svg)
+
+對非負動作成本的無刪除效果規劃問題，將目前狀態中的事實成本初始化為零，其他事實為無限大。對每個能達成事實 \(p\) 的動作 \(a\)，傳播候選成本 \(c(a)+H(\mathrm{pre}(a))\)，並保留最小值，重複改善成本直至穩定。圖中 S 初始成立；Direct 由 S 達成 G，成本 5；Prep 由 S 達成 P，成本 1；Finish 由 P 達成 G，成本 2。移動標記呈現候選成本的評估（節點標籤為固定參考值）：直接路徑為 5，替代路徑將成本降低至 3。這是人工設計的教學示例，而非規劃器執行紀錄。
+
+### 教學動畫：最大值與加總啟發式
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="共用準備動作以成本 1 達成 P，Q 與 R 的個別成本均為 2；最大值為 2、總和為 4，最優鬆弛計畫成本為 3。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-heuristic-shared-cost-still.svg" data-motion-src="../../../../assets/concept-animations/strips-heuristic-shared-cost-motion.svg" data-still-src="../../../../assets/concept-animations/strips-heuristic-shared-cost-still.svg" alt="共用準備動作以成本 1 達成 P，Q 與 R 的個別成本均為 2；最大值為 2、總和為 4，最優鬆弛計畫成本為 3。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/strips-heuristic-shared-cost-still.svg)
+
+Bonet 與 Geffner（2001，第 4 節，見下方參考文獻）描述最大值與加總兩種彙整方式。對事實集合 \(C\)，分別使用 \(H_{\max}(C)=\max_{p\in C}d_{\max}(p)\) 或 \(H_{\mathrm{add}}(C)=\sum_{p\in C}d_{\mathrm{add}}(p)\)，空集合成本定為零。個別事實估計 \(d\) 使用對應的彙整方式處理動作前置條件，再依上述方法對達成該事實的動作取最小成本。
+
+在此單位成本算例中，S 初始成立，Prep 新增 P，另外兩個動作各自要求 P 並分別新增 Q 與 R，所有刪除列表皆為空。兩個目標的個別成本均為 2，但共同的最優鬆弛計畫只須執行一次 Prep 及兩個目標動作，成本為 3。因此 \(h_{\max}=2\)、\(h_{\mathrm{add}}=4\)、\(h^+=3\)。加總估計重複計算共用的準備動作，故一般不具可容許性；在正向前置條件與非負成本假設下，最大值估計具有可容許性，但可能忽略其他目標的額外成本。
+
+兩圖皆為原創 CC BY-SA 4.0 教學視覺；成本及動畫時間均為人工示例，非效能實測。MkDocs 可使用支援鍵盤的播放／暫停控制；偏好減少動態效果時先顯示靜態摘要。窄螢幕可聚焦圖形區域或水平滑動。
+
 ## 變體
 
 - **命題式 STRIPS** 只使用基底事實，是最簡單的形式。

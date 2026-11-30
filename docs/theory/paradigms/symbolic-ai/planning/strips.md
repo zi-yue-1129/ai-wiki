@@ -88,6 +88,30 @@ For $G=\{\mathrm{At}(B),\mathrm{Power}\}$, Move requires At(A), adds At(B), dele
 
 Both figures are original **CC BY-SA 4.0** illustrations. The tasks, costs and timings are constructed teaching examples, not measured planner or robot performance. On MkDocs use the keyboard-accessible **Play/Pause** control; reduced-motion users initially see the static preview. Focus the figure region or swipe horizontally to keep the native-width labels readable on a narrow screen.
 
+### Animated walkthrough: relaxed fact-cost propagation
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="A direct action costs 5; Prep and Finish cost 1 and 2, so the minimum candidate cost for G is 3." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-relaxed-cost-propagation-still.svg" data-motion-src="../../../../assets/concept-animations/strips-relaxed-cost-propagation-motion.svg" data-still-src="../../../../assets/concept-animations/strips-relaxed-cost-propagation-still.svg" alt="A direct action costs 5; Prep and Finish cost 1 and 2, so the minimum candidate cost for G is 3." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/strips-relaxed-cost-propagation-still.svg)
+
+For a delete-free task with nonnegative action costs, initialize the cost of facts in the current state to zero and all others to infinity. For each achiever \(a\) of fact \(p\), propagate \(c(a)+H(\mathrm{pre}(a))\) and retain the minimum candidate cost. Repeat cost improvements until stable. In the diagram S is initially true; Direct achieves G from S at cost 5, Prep achieves P from S at cost 1, and Finish achieves G from P at cost 2. The marker traces candidate evaluation (fixed node labels are reference costs): the direct candidate is 5, and the alternative reduces it to 3. This is a constructed example, not a planner trace.
+
+### Animated walkthrough: max versus additive heuristics
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="One shared preparation reaches P at cost 1; Q and R each cost 2 individually. Max is 2, sum is 4 and the optimal relaxed plan costs 3." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-heuristic-shared-cost-still.svg" data-motion-src="../../../../assets/concept-animations/strips-heuristic-shared-cost-motion.svg" data-still-src="../../../../assets/concept-animations/strips-heuristic-shared-cost-still.svg" alt="One shared preparation reaches P at cost 1; Q and R each cost 2 individually. Max is 2, sum is 4 and the optimal relaxed plan costs 3." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview](../../../../assets/concept-animations/strips-heuristic-shared-cost-still.svg)
+
+Bonet and Geffner (2001, Section 4, cited below) describe the max and additive aggregations. For a set of facts \(C\), use \(H_{\max}(C)=\max_{p\in C}d_{\max}(p)\) or \(H_{\mathrm{add}}(C)=\sum_{p\in C}d_{\mathrm{add}}(p)\), with empty-set cost zero. Each fact estimate \(d\) uses the corresponding aggregation for action preconditions and minimizes over achievers as above.
+
+In this unit-cost example S is initially true, Prep adds P, and two separate actions require P and add Q and R respectively. All delete lists are empty. Each individual goal costs 2, but the optimal joint relaxed plan uses Prep once and both goal actions, costing 3. Thus \(h_{\max}=2\), \(h_{\mathrm{add}}=4\), and \(h^+=3\). The additive estimate double-counts the shared preparation, so it is not generally admissible. The max estimate is admissible under the positive-precondition, nonnegative-cost assumptions but can ignore the cost of additional goals.
+
+Both original CC BY-SA 4.0 illustrations use synthetic costs and timings, not measured performance. Use the keyboard-accessible Play/Pause control on MkDocs; reduced-motion users initially see the static summary. Focus or swipe the figure region on narrow screens.
+
 ## Variants
 
 - **Propositional STRIPS** uses ground facts only. It is the simplest form.
