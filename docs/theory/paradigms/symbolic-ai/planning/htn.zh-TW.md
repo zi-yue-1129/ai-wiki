@@ -25,6 +25,24 @@ translation_reviewed: 2026-11-04
 
 有些 HTN 規劃器以固定順序分解任務，這使得在分解過程中檢查狀態變得容易。SHOP2 是這類有序規劃器之一（Nau 等人，2003）。其他規劃器允許偏序的任務網路，較為彈性，但搜尋較困難。
 
+### 教學動畫：有序任務分解
+
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-ordered-decomposition-still.svg" data-motion-src="../../../../assets/concept-animations/htn-ordered-decomposition-motion.svg" data-still-src="../../../../assets/concept-animations/htn-ordered-decomposition-still.svg" alt="Deliver 分解為 Load、Travel、Unload，Travel 再分解為 Drive AB 與 Drive BC，保留基本任務及其順序。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+
+[GitHub 可直接閱讀的靜態預覽](../../../../assets/concept-animations/htn-ordered-decomposition-still.svg)
+
+藍色軌跡依序呈現兩次複合任務替換：**Deliver** 先分解為有序清單 Load、Travel、Unload，再將 **Travel** 分解為 Drive AB、Drive BC。綠色方框代表基本任務，虛線表示兩種任務表示中保留的基本任務。最終序列為 Load → Drive AB → Drive BC → Unload。在 SHOP2 式的全序特例中，規劃器依計畫順序處理基本動作、更新假設狀態，再檢查後續方法或動作的條件。本圖呈現分解結構，並不表示所有方法條件都在執行任何基本動作之前檢查。方法指定允許的任務細化方式，本身不是可執行的動作。
+
+### 教學動畫：方法回溯與狀態還原
+
+<img data-source-asset-urls src="../../../../assets/concept-animations/htn-method-backtrack-still.svg" data-motion-src="../../../../assets/concept-animations/htn-method-backtrack-motion.svg" data-still-src="../../../../assets/concept-animations/htn-method-backtrack-still.svg" alt="試探性裝貨後發現直達路線阻斷，回溯還原 A 地的空車狀態，再以替代繞行方法將包裹送至 C。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+
+[GitHub 可直接閱讀的靜態預覽](../../../../assets/concept-animations/htn-method-backtrack-still.svg)
+
+假設卡車與包裹都在 A，AB、BC 道路開放，AC 封閉。第一個方法 M1 的適用條件未檢查 AC，提出 Load、Drive AC、Unload。Load 在假設狀態中成功，但 Drive AC 的前置條件不成立。橘色軌跡表示還原搜尋檢查點（卡車和包裹在 A、卡車為空）並捨棄試探性的計畫前綴。接著方法 M2 以 Load、Drive AB、Drive BC、Unload 成功送達。中間綠色方框為易讀性合併卸貨前的三個動作。若不還原假設狀態，第二次 Load 可能因包裹已標記為裝載而錯誤失敗。這是**搜尋回溯**，不是實際卸貨或逆轉已執行的機器人動作。
+
+兩圖皆為原創 **CC BY-SA 4.0** 教學視覺，依據下方既有 Nau 等人（2003）的有序 HTN 規劃文獻。狀態與路線皆為人工示意，非規劃器效能實測。MkDocs 網站可用支援鍵盤的**播放／暫停**控制切換動態與完整靜態解說；偏好減少動態效果的讀者會先看到靜態版本。
+
 ## 主要方法
 
 - [STRIPS](strips.md)：HTN 規劃器所依賴的基本動作模型。HTN 並不取代它。
