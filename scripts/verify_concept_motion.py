@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "mcts-chance-sampling": "theory/paradigms/symbolic-ai/search/monte-carlo-tree-search",
+    "mcts-discounted-backup": "theory/paradigms/symbolic-ai/search/monte-carlo-tree-search",
     "mcts-amaf-update": "theory/paradigms/symbolic-ai/search/monte-carlo-tree-search",
     "mcts-rave-mixture": "theory/paradigms/symbolic-ai/search/monte-carlo-tree-search",
     "mcts-final-child": "theory/paradigms/symbolic-ai/search/monte-carlo-tree-search",
@@ -503,7 +505,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'mcts-amaf-update': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'mcts-chance-sampling': '0 0 640 360',
+ 'mcts-discounted-backup': '0 0 640 360',
+ 'mcts-amaf-update': '0 0 640 360',
  'mcts-rave-mixture': '0 0 640 360',
  'mcts-final-child': '0 0 640 360',
  'mcts-progressive-widening': '0 0 640 360',
@@ -1050,7 +1054,7 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'mcts-amaf-update', 'mcts-rave-mixture', 'mcts-final-child', 'mcts-progressive-widening', 'mcts-uct-reselection', 'mcts-perspective-backup', 'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'mcts-chance-sampling', 'mcts-discounted-backup', 'mcts-amaf-update', 'mcts-rave-mixture', 'mcts-final-child', 'mcts-progressive-widening', 'mcts-uct-reselection', 'mcts-perspective-backup', 'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1141,7 +1145,7 @@ SOURCE_ALT_CONTRACT_STEMS = {'mcts-amaf-update', 'mcts-rave-mixture', 'mcts-fina
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'mcts-amaf-update', 'mcts-rave-mixture', 'mcts-final-child', 'mcts-progressive-widening', 'mcts-uct-reselection', 'mcts-perspective-backup', 'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'mcts-chance-sampling', 'mcts-discounted-backup', 'mcts-amaf-update', 'mcts-rave-mixture', 'mcts-final-child', 'mcts-progressive-widening', 'mcts-uct-reselection', 'mcts-perspective-backup', 'astar-reopen', 'alpha-beta-ordering', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1501,7 +1505,7 @@ def main() -> int:
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
                     errors.append(f"{page}: missing GitHub-readable fallback link {static_path.name}")
-            elif stem in {"astar-reopen", "alpha-beta-ordering", "mcts-uct-reselection", "mcts-perspective-backup", "mcts-amaf-update", "mcts-rave-mixture", "mcts-final-child", "mcts-progressive-widening"}:
+            elif stem in {"mcts-chance-sampling", "mcts-discounted-backup", "astar-reopen", "alpha-beta-ordering", "mcts-uct-reselection", "mcts-perspective-backup", "mcts-amaf-update", "mcts-rave-mixture", "mcts-final-child", "mcts-progressive-widening"}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem.startswith("diffusion-policy-"):
                 errors.extend(verify_source_pair(page, text, stem))

@@ -295,6 +295,16 @@
       "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
       "pr": 1285
     },
+    "mcts-chance-sampling": {
+      "original_head": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
+    "mcts-discounted-backup": {
+      "original_head": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
     "mcts-final-child": {
       "original_head": "c42d2c2942b53547ad364a16a5607bdb8697c37d",
       "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
@@ -5779,6 +5789,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "mcts-chance-sampling": {
+      "origins": [
+        {
+          "origin_blob": "42a96887c76dbca8afa0a89a34b3784550e0e556",
+          "origin_commit": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
+          "path": "docs/assets/concept-animations/mcts-chance-sampling-motion.svg"
+        },
+        {
+          "origin_blob": "7fd02e542e3a5c5c158ecbc94ed675de084dc401",
+          "origin_commit": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
+          "path": "docs/assets/concept-animations/mcts-chance-sampling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mcts-discounted-backup": {
+      "origins": [
+        {
+          "origin_blob": "cf8ea6c30a8da2b3e01181c233a8717dcdfe6c49",
+          "origin_commit": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
+          "path": "docs/assets/concept-animations/mcts-discounted-backup-motion.svg"
+        },
+        {
+          "origin_blob": "4ffafbd252829e29ef8abfc423c2c47d8d7e9d94",
+          "origin_commit": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
+          "path": "docs/assets/concept-animations/mcts-discounted-backup-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "mcts-final-child": {
       "origins": [
         {
@@ -10562,6 +10602,16 @@
     },
     "mcts-amaf-update": {
       "original_head": "0c71515b5d2c9e2cd4bea272b6eb0a31d60ba846",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
+    "mcts-chance-sampling": {
+      "original_head": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
+      "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
+      "pr": 1285
+    },
+    "mcts-discounted-backup": {
+      "original_head": "1e3b2ebd3543742ed15436bb50ff597922ba21ef",
       "page": "docs/theory/paradigms/symbolic-ai/search/monte-carlo-tree-search.md",
       "pr": 1285
     },
