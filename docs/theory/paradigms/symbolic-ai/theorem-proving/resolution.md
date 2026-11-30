@@ -89,6 +89,28 @@ For the complementary unit clauses $P(x,x)$ and $\neg P(y,f(y))$, the argument e
 
 The two hand-constructed examples illustrate Robinson's unification and resolution rule (1965, cited below); they are not measurements or execution traces of a theorem prover. On MkDocs use Play/Pause (mouse or keyboard); on narrow screens focus the diagram and scroll horizontally. Reduced-motion mode and GitHub provide complete static fallbacks. Original illustrations, **CC BY-SA 4.0**.
 
+### Animated walkthrough: factoring within a clause
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="Scrollable first-order resolution diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-factoring-still.svg" data-still-src="../../../../assets/concept-animations/resolution-factoring-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-factoring-motion.svg" alt="Within one clause, unify P(x) and P(a), substitute a for x throughout the clause including Q(x), then merge the duplicate P(a) literals." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Complete static preview](../../../../assets/concept-animations/resolution-factoring-still.svg)
+
+For the universally quantified clause $P(x)\lor P(a)\lor Q(x)$, the same-polarity literals $P(x)$ and $P(a)$ have MGU $\{x\mapsto a\}$. Apply it to **every** literal to obtain $P(a)\lor P(a)\lor Q(a)$, then remove the duplicate to obtain the factor $P(a)\lor Q(a)$. Factoring is a sound inference (the factor is a consequence of the parent), not necessarily an equivalent replacement for the universally quantified parent.
+
+### Animated walkthrough: standardizing variables apart
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="Scrollable first-order resolution diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-standardize-apart-still.svg" data-still-src="../../../../assets/concept-animations/resolution-standardize-apart-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-standardize-apart-motion.svg" alt="Rename x in the right parent to y, unify x with f(y), then resolve to obtain Q(f(y)) or R(y)." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[Complete static preview](../../../../assets/concept-animations/resolution-standardize-apart-still.svg)
+
+Each parent clause has its own implicit universal quantifier scope. For $P(x)\lor Q(x)$ and $\neg P(f(x))\lor R(x)$, rename the second clause's variable to a fresh $y$ before matching. The resulting equation $x=f(y)$ has MGU $\{x\mapsto f(y)\}$, giving $Q(f(y))\lor R(y)$. Treating the two printed occurrences of $x$ as the same variable across parents would instead produce the spurious occurs-check failure $x=f(x)$.
+
+Both are schematic examples of first-order resolution and factoring (Robinson, 1965, cited below), not prover traces or measurements. Use Play/Pause on the MkDocs site; focus and scroll horizontally on narrow screens. Reduced-motion mode and GitHub provide complete static previews. Original artwork, **CC BY-SA 4.0**.
+
 ## Variants
 
 - **Factoring** merges literals that are identical after unification within a single clause.

@@ -78,6 +78,28 @@ MkDocs 版支援滑鼠或鍵盤操作**播放／暫停**；降低動態效果與
 
 這兩個人工算例對應 Robinson（1965，下方參考文獻）的合一與歸結規則，並非定理證明器的效能數據或實際執行軌跡。MkDocs 版可用滑鼠或鍵盤播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。降低動態效果與 GitHub 皆提供完整靜態回退。本原創圖以 **CC BY-SA 4.0** 授權。
 
+### 動畫解說：子句內因子化（Factoring）
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的一階歸結動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-factoring-still.svg" data-still-src="../../../../assets/concept-animations/resolution-factoring-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-factoring-motion.svg" alt="在同一子句內合一 P(x) 與 P(a)，將整個子句的 x 代換為 a（包含 Q(x)），最後合併重複的 P(a)。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[完整靜態預覽](../../../../assets/concept-animations/resolution-factoring-still.svg)
+
+對隱含全稱量化的子句 $P(x)\lor P(a)\lor Q(x)$，同極性的文字 $P(x)$ 與 $P(a)$ 的最一般合一子為 $\{x\mapsto a\}$。將代換套用至**全部**文字，得到 $P(a)\lor P(a)\lor Q(a)$，再移除重複文字，得到因子 $P(a)\lor Q(a)$。因子化是可靠的推理規則（因子為父子句的邏輯後果），但因子不一定與原本全稱量化的父子句等價，不應任意取代父子句。
+
+### 動畫解說：變數標準化分離（Standardizing Apart）
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的一階歸結動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-standardize-apart-still.svg" data-still-src="../../../../assets/concept-animations/resolution-standardize-apart-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-standardize-apart-motion.svg" alt="將右側父子句的 x 重新命名為 y，合一 x 與 f(y)，最後歸結得到 Q(f(y)) 或 R(y)。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[完整靜態預覽](../../../../assets/concept-animations/resolution-standardize-apart-still.svg)
+
+每個父子句都有獨立的隱含全稱量詞作用域。對 $P(x)\lor Q(x)$ 與 $\neg P(f(x))\lor R(x)$，先將第二個子句的變數重新命名為新的 $y$，再進行比對。此時方程式 $x=f(y)$ 的最一般合一子為 $\{x\mapsto f(y)\}$，歸結得到 $Q(f(y))\lor R(y)$。若誤將兩個父子句中同名的 $x$ 視為同一變數，反而會產生不正確的出現檢查失敗 $x=f(x)$。
+
+兩者均為一階歸結及因子化的人工算例（Robinson，1965，見下方參考文獻），並非證明器執行軌跡或實測數值。MkDocs 版可播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。降低動態效果及 GitHub 提供完整靜態預覽。原創圖以 **CC BY-SA 4.0** 授權。
+
 ## 變體
 
 - **因子化**：把同一子句中經合一後相同的文字合併。

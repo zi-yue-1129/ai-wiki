@@ -92,6 +92,8 @@ TOPICS = {
     "resolution-refutation-chain": "theory/paradigms/symbolic-ai/theorem-proving/resolution",
     "resolution-unification": "theory/paradigms/symbolic-ai/theorem-proving/resolution",
     "resolution-occurs-check": "theory/paradigms/symbolic-ai/theorem-proving/resolution",
+    "resolution-factoring": "theory/paradigms/symbolic-ai/theorem-proving/resolution",
+    "resolution-standardize-apart": "theory/paradigms/symbolic-ai/theorem-proving/resolution",
     "dora-independent": "theory/model-compression/low-rank-and-efficient-architectures/lora/dora",
     "qlora-frozen-flow": "theory/model-compression/low-rank-and-efficient-architectures/lora/qlora",
     "unigram-viterbi-lattice": "theory/models/llm/tokenisation/sentencepiece",
@@ -1038,7 +1040,7 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'resolution-unification', 'resolution-occurs-check', 'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'resolution-unification', 'resolution-occurs-check', 'resolution-factoring', 'resolution-standardize-apart', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1129,7 +1131,7 @@ SOURCE_ALT_CONTRACT_STEMS = {'resolution-unification', 'resolution-occurs-check'
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'resolution-unification', 'resolution-occurs-check', 'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'resolution-unification', 'resolution-occurs-check', 'resolution-factoring', 'resolution-standardize-apart', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1385,7 +1387,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"resolution-unification", "resolution-occurs-check"}:
+            elif stem in {"resolution-unification", "resolution-occurs-check", "resolution-factoring", "resolution-standardize-apart"}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum"}:
                 errors.extend(verify_source_pair(page, text, stem))
