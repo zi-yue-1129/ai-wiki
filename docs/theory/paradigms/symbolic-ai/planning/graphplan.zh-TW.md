@@ -50,7 +50,7 @@ GraphPlan 是一種古典規劃器，它建立分層的規劃圖，記錄可能�
 
 ### 教學動畫：競爭需求
 
-<div class="reviewed-motion-scroll" role="region" tabindex="0" aria-label="事實 p 與 q 的互斥傳播至分別需要這兩個事實的動作 A 與 B。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="事實 p 與 q 的互斥傳播至分別需要這兩個事實的動作 A 與 B。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
   <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-competing-needs-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" alt="事實 p 與 q 的互斥傳播至分別需要這兩個事實的動作 A 與 B。" style="width:640px;min-width:640px;max-width:none;height:auto" />
 </div>
 
@@ -60,7 +60,7 @@ GraphPlan 是一種古典規劃器，它建立分層的規劃圖，記錄可能�
 
 ### 教學動畫：不一致支持
 
-<div class="reviewed-motion-scroll" role="region" tabindex="0" aria-label="較早層的四組支持動作皆互斥；較晚層的 A2 與 B2 相容，使事實互斥解除。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="較早層的四組支持動作皆互斥；較晚層的 A2 與 B2 相容，使事實互斥解除。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
   <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-inconsistent-support-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" alt="較早層的四組支持動作皆互斥；較晚層的 A2 與 B2 相容，使事實互斥解除。" style="width:640px;min-width:640px;max-width:none;height:auto" />
 </div>
 

@@ -61,7 +61,7 @@ Seek through **F0** (At(A)), **F1** (either At(A) or At(B)), and **F2** (At(A), 
 
 ### Animated walkthrough: competing needs
 
-<div class="reviewed-motion-scroll" role="region" tabindex="0" aria-label="Mutex between facts p and q propagates to actions A and B requiring them." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="Mutex between facts p and q propagates to actions A and B requiring them." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
   <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-competing-needs-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" alt="Mutex between facts p and q propagates to actions A and B requiring them." style="width:640px;min-width:640px;max-width:none;height:auto" />
 </div>
 
@@ -71,7 +71,7 @@ If A requires p and B requires q, and p and q are mutex at this fact layer, the 
 
 ### Animated walkthrough: inconsistent support
 
-<div class="reviewed-motion-scroll" role="region" tabindex="0" aria-label="All four support pairs are mutex at an earlier layer; A2 and B2 become compatible at a later layer, removing the fact mutex." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="All four support pairs are mutex at an earlier layer; A2 and B2 become compatible at a later layer, removing the fact mutex." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
   <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-inconsistent-support-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" alt="All four support pairs are mutex at an earlier layer; A2 and B2 become compatible at a later layer, removing the fact mutex." style="width:640px;min-width:640px;max-width:none;height:auto" />
 </div>
 
