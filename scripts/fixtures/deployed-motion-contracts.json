@@ -1,5 +1,15 @@
 {
   "alt": {
+    "strips-relaxed-cost-propagation": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "86fc549caf187e3c1912417409bc166503e0cd83"
+    },
+    "strips-heuristic-shared-cost": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "86fc549caf187e3c1912417409bc166503e0cd83"
+    },
     "strips-delete-relaxation": {
       "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
       "pr": 1288,
@@ -468,6 +478,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "strips-relaxed-cost-propagation": {
+      "origins": [
+        {
+          "origin_blob": "39db6621c877c0688b9e3f6d61da118b746c0ce1",
+          "origin_commit": "86fc549caf187e3c1912417409bc166503e0cd83",
+          "path": "docs/assets/concept-animations/strips-relaxed-cost-propagation-motion.svg"
+        },
+        {
+          "origin_blob": "e71791a591b51fc03cba4caf51bb3acf1dde8566",
+          "origin_commit": "86fc549caf187e3c1912417409bc166503e0cd83",
+          "path": "docs/assets/concept-animations/strips-relaxed-cost-propagation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "strips-heuristic-shared-cost": {
+      "origins": [
+        {
+          "origin_blob": "0eebf8de1d86e30ab3ba25702a497a74d395a64c",
+          "origin_commit": "86fc549caf187e3c1912417409bc166503e0cd83",
+          "path": "docs/assets/concept-animations/strips-heuristic-shared-cost-motion.svg"
+        },
+        {
+          "origin_blob": "d022c21ceed6738c3c8c95a5f2814c0acd8f807c",
+          "origin_commit": "86fc549caf187e3c1912417409bc166503e0cd83",
+          "path": "docs/assets/concept-animations/strips-heuristic-shared-cost-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "strips-delete-relaxation": {
       "origins": [
         {
@@ -10005,6 +10045,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "strips-relaxed-cost-propagation": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "86fc549caf187e3c1912417409bc166503e0cd83"
+    },
+    "strips-heuristic-shared-cost": {
+      "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
+      "pr": 1288,
+      "original_head": "86fc549caf187e3c1912417409bc166503e0cd83"
+    },
     "strips-delete-relaxation": {
       "page": "docs/theory/paradigms/symbolic-ai/planning/strips.md",
       "pr": 1288,
