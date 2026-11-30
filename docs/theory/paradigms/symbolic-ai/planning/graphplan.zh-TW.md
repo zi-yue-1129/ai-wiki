@@ -15,16 +15,16 @@ GraphPlan 是一種古典規劃器，它建立分層的規劃圖，記錄可能�
 - **事實層**：第 \(i\) 步後可能成立的事實集合。
 - **動作層**：第 \(i\) 步時所有前置條件都可能同時成立的動作集合。
 - **互斥（mutex）**：不能同時成立、或不能同時執行的一對事實或動作。互斥關係會沿圖傳播，使後向搜尋更有效率。
-- **趨於平穩**：圖在相鄰層之間不再改變的時候。此後再增加層也不會出現新事實，因此搜尋計畫的失敗可以判定。
+- **趨於平穩**：圖在相鄰層之間不再改變的時候。此後事實與互斥關係均不再改變。若目標仍缺少或互斥，可以判定失敗；否則抽取終止測試還須追蹤失敗目標集合。
 
 ## 運作方式
 
 演算法交替進行兩個步驟。
 
 1. **擴展**：從初始事實出發，加入一個動作層，其中包含所有前置條件都在目前事實層中、且彼此不互斥的動作，再由其效果加入下一個事實層。每一層都會更新互斥關係。
-2. **抽取**：當目標事實出現在某一層且彼此不互斥時，從後向前搜尋一組能達成這些目標的動作，並遞迴地在較早的層達成其前置條件。若失敗且圖已趨於平穩，則目標不可達。
+2. **抽取**：當目標事實出現在某一層且彼此不互斥時，從後向前搜尋一組能達成這些目標的動作，並遞迴地在較早的層達成其前置條件。若抽取失敗，則繼續擴展並重試。當目標已出現且彼此不互斥時，圖趨於平穩本身不足以判定失敗；GraphPlan 還須檢查平穩層的失敗目標集合（no-goods）是否穩定。
 
-擴展在所有目標事實都出現的層停止，因此搜尋範圍是圖所顯示的最少平行步數。由於每一層可能包含多個平行執行的動作，計畫長度計的是層數，而非動作數。
+第一次抽取發生於所有目標事實皆出現且彼此不互斥的最早層；抽取失敗時仍須繼續擴展。由於每一層可能包含多個平行執行的動作，計畫長度計的是層數，而非動作數。
 
 *示意。*設有兩個動作 `move(A,B)` 與 `move(B,C)`，目標是從 `at(A)` 出發到達 `at(C)`。第一個事實層包含 `at(A)`，下一層加入 `at(B)`，第三層加入 `at(C)`。因此目標在兩個動作層之後出現，並抽取出一個兩步計畫。這個範例為示意，不是基準測試結果。
 
@@ -47,6 +47,72 @@ GraphPlan 是一種古典規劃器，它建立分層的規劃圖，記錄可能�
 </div>
 
 逐步檢視 **F0**（At(A)）、**F1**（At(A) 或 At(B)）及 **F2**（At(A)、At(B) 或 At(C)）。這些是不同可能狀態的事實聯集，並不表示位置可以同時成立。本實驗從兩個基底動作 **Move(A,B)**、**Move(B,C)** 及保持不變的 no-op 支持，重新推導每一事實層。選取目標 **At(C)**，可向後抽取 Move(A,B) → Move(B,C)；選取共同目標 **At(A) + At(B)**，則會發現兩個事實雖各自出現在事實層中，卻**不可能同時成立**。此人工世界只有**一台機器人且同時只能位於一個位置**，因此互斥可直接由位置不變量確定；紅色標記並不是一般化的 Graphplan 互斥傳播演算法。事實層是多個可能狀態的事實聯集，**不是可同時成立的單一世界狀態**。所有運算及計畫都是示意，不是規劃器效能實測；支援鍵盤、減少動態效果與手機水平捲動。
+
+### 教學動畫：競爭需求
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="事實 p 與 q 的互斥傳播至分別需要這兩個事實的動作 A 與 B。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-competing-needs-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" alt="事實 p 與 q 的互斥傳播至分別需要這兩個事實的動作 A 與 B。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：競爭需求](../../../../assets/concept-animations/graphplan-competing-needs-still.svg)
+
+若 A 需要 p、B 需要 q，且 p 與 q 在此事實層互斥，則 A 與 B 在下一個動作層互斥，即使兩個動作各自都出現在該層。橘色標記追蹤限制的傳播，而非世界狀態轉移。動作互斥的另外兩種原因是不一致效果（一個動作刪除另一個動作的新增效果）與干擾（一個動作刪除另一個動作的前置條件）。
+
+### 教學動畫：不一致支持
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="較早層的四組支持動作皆互斥；較晚層的 A2 與 B2 相容，使事實互斥解除。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-inconsistent-support-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" alt="較早層的四組支持動作皆互斥；較晚層的 A2 與 B2 相容，使事實互斥解除。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：不一致支持](../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg)
+
+A1、A2 支持 p，B1、B2 支持 q。矩陣儲存格表示動作配對的互斥關係。較早層的所有配對皆互斥，因此 p 與 q 因不一致支持而互斥。較晚的示意層中，只要一組相容的配對（A2、B2），就足以解除此互斥，前提是兩個事實並非彼此的直接否定。同一個動作若同時新增兩個事實，也是相容的支持。沒有成對互斥並不代表任意較大的目標集合必然可達；計畫抽取仍須找出一致的計畫。矩陣僅示意規則，並非完整的基底規劃領域。
+
+兩圖皆為原創 CC BY-SA 4.0 教學視覺，依據下方 Blum 與 Furst（1997）的論文製作。算例與時間均為示意，並非規劃器效能實測。MkDocs 提供支援鍵盤的播放／暫停控制；偏好減少動態效果的讀者預設看到靜態預覽。窄螢幕可聚焦圖形區域或觸控水平捲動。
+
+### 教學動畫：成對相容不等於共同可達
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="三組成對目標各自通過檢查，但 A 與 B 用完兩項資源，使同一動作層的 C 無法取得資源。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-joint-goals-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-joint-goals-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-joint-goals-still.svg" alt="三組成對目標各自通過檢查，但 A 與 B 用完兩項資源，使同一動作層的 C 無法取得資源。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：成對與共同目標](../../../../assets/concept-animations/graphplan-joint-goals-still.svg)
+
+假設 A、B、C 起初皆不成立，且能新增各目標的動作只能消耗初始可用的兩項資源事實 R1 或 R2 之一（每個動作要求並刪除選定的資源，且只新增一個目標），共六個基底支持動作。每一對目標皆有兩組不互斥的支持配置，因為兩個動作可消耗不同資源。然而，在第一個後繼事實層同時支持三個目標需要三個動作，其中至少兩個會消耗相同資源，因干擾而互斥。橘色游標先掃描成對檢查，再掃描兩個可用資源位置。僅憑此層抽取失敗，不能一般化地證明整個問題無解。只有在所有支持替代方案皆失敗後，才能將該目標集合記為此層的 no-good，而非第一次選擇失敗便記錄。
+
+### 教學動畫：支持動作選擇與回溯
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="反向選擇先嘗試以 A1 支持 p、B1 支持 q，拒絕互斥組合，再將 A1 改為相容的 A2。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-support-backtrack-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-support-backtrack-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-support-backtrack-still.svg" alt="反向選擇先嘗試以 A1 支持 p、B1 支持 q，拒絕互斥組合，再將 A1 改為相容的 A2。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：支持動作回溯](../../../../assets/concept-animations/graphplan-support-backtrack-still.svg)
+
+另一個示意抽取步驟中，p 有 A1、A2 兩個候選支持動作，q 僅有 B1。A1 與 B1 互斥，A2 與 B1 則不互斥。第一次選取 A1 並遇到 B1 的衝突後，抽取程序回溯至 A2，與 B1 形成相容的候選集合。箭頭由目標指向候選支持動作（反向搜尋，而非正向效果）。此步驟只解決動作層的選擇，仍須遞迴確認這些動作的前置條件聯集能在前一事實層達成。綠色外框代表候選集合，不是完整有效的計畫。
+
+兩圖皆為原創 CC BY-SA 4.0 教學視覺，使用人工算例示意下方 Blum 與 Furst（1997）描述的反向搜尋，並非規劃器效能實測。可使用既有的鍵盤可操作播放／暫停控制；偏好減少動態效果的讀者可閱讀靜態預覽；窄螢幕可聚焦或觸控水平捲動圖形區域。
+
+### 教學動畫：依事實層索引的失敗目標集合快取
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="F1 的目標集合 A、B、C 經完整搜尋失敗後存入快取；重複的 F1 查詢可剪枝，F3 則是不同索引，若通過其他檢查仍須搜尋。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-nogood-cache-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" alt="F1 的目標集合 A、B、C 經完整搜尋失敗後存入快取；重複的 F1 查詢可剪枝，F3 則是不同索引，若通過其他檢查仍須搜尋。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：失敗目標集合快取](../../../../assets/concept-animations/graphplan-nogood-cache-still.svg)
+
+在 F1 的某個目標集合經窮盡搜尋確認不可達後，GraphPlan 記錄（F1、{A, B, C}）這個配對。另一分支若再次要求 F1 的同一集合，即可直接回溯。若在 F3 要求相同目標集合，則不符合此索引；若通過通常的事實存在與互斥檢查，仍須搜尋。快取未命中並不是可達性證明。本例獨立示意精確索引查詢規則，並未主張前述資源算例到了 F3 即有解。Blum 與 Furst（1997）第 3.2.1 節描述了這種依層記憶化。
+
+### 教學動畫：共享前置條件的目標回歸
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="反向箭頭為 p、q 選取 A、B，再追蹤至前一事實層的共享前置條件 v 與不同前置條件 u、w。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-goal-regression-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" alt="反向箭頭為 p、q 選取 A、B，再追蹤至前一事實層的共享前置條件 v 與不同前置條件 u、w。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：共享前置條件的回歸](../../../../assets/concept-animations/graphplan-goal-regression-still.svg)
+
+假設已選取的不互斥動作 A、B 分別新增 p、q，並要求集合 {u, v}、{v, w}，且兩者皆不刪除對方的前置條件或新增效果。前一層的目標集合是聯集 {u, v, w}，並非四個元素的多重集合：兩個動作要求的是同一個事實 v。動畫反向追蹤依賴並標示共享事實，但不代表三個事實已可共同達成；仍須遞迴抽取以確認其合取可達，失敗時重新考慮所選動作集合。參見 Blum 與 Furst（1997）第 3.2 節。
+
+兩圖皆為原創 CC BY-SA 4.0 示意，並非規劃器效能實測。MkDocs 提供鍵盤可操作的播放／暫停控制；偏好減少動態效果的讀者預設看到靜態預覽。窄螢幕可聚焦或觸控水平捲動圖形區域。
 
 ## 變體
 

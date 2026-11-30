@@ -26,16 +26,16 @@ Forward search in STRIPS-style planning can be slow, because the number of state
 - **Fact layer**: the set of facts that could be true after \(i\) steps.
 - **Action layer**: the set of actions whose preconditions could all hold at step \(i\).
 - **Mutual exclusion (mutex)**: a pair of facts or actions that cannot both hold, or both be executed, at the same step. Mutexes are propagated through the graph and make the backward search more efficient.
-- **Leveling off**: the point at which the graph no longer changes between layers. After that, adding layers does not add new facts, so the search for a plan can be checked for failure.
+- **Leveling off**: the point at which the graph no longer changes between layers. At this point neither facts nor mutex relations change. An absent or mutex goal can be rejected; otherwise the extraction termination test also tracks failed goal sets.
 
 ## How it works
 
 The algorithm alternates two steps.
 
 1. **Expansion**: starting from the initial facts, add an action layer containing every action whose preconditions are in the current fact layer and not mutually exclusive, and then add the next fact layer from their effects. Mutexes are updated at each layer.
-2. **Extraction**: when the goal facts appear in a layer without mutual exclusion, search backwards for a set of actions that achieves them, recursively achieving the preconditions at earlier layers. If this fails and the graph has leveled off, the goal is unreachable.
+2. **Extraction**: when the goal facts appear in a layer without mutual exclusion, search backwards for a set of actions that achieves them, recursively achieving the preconditions at earlier layers. If extraction fails, expand and retry. Graph leveling off alone does not prove failure when goals are present and pairwise non-mutex; GraphPlan also checks stabilization of failed goal sets (no-goods) at the leveled-off layer.
 
-The expansion stops at a layer where all goal facts appear, so the search is over the smallest number of parallel steps the graph shows. Because each layer may contain several actions executed in parallel, the plan length counts layers and is not the same as the number of actions.
+The first extraction attempt occurs at the earliest layer containing all goals without pairwise mutex; failed extraction requires further expansion. Because each layer may contain several actions executed in parallel, the plan length counts layers and is not the same as the number of actions.
 
 *Illustration.* Suppose one action `move(A,B)` and another `move(B,C)` are available, and the goal is `at(C)` starting from `at(A)`. The first fact layer contains `at(A)`, the next adds `at(B)`, and the third adds `at(C)`. The goal therefore appears after two action layers, and a two-step plan is extracted. This schematic example is not a benchmark result.
 
@@ -58,6 +58,72 @@ These facts, arrows and timings are **schematic, not measured planner performanc
 </div>
 
 Seek through **F0** (At(A)), **F1** (either At(A) or At(B)), and **F2** (At(A), At(B), or At(C)). These are alternative possible facts, not a conjunction of locations. The experiment derives each fact layer using two grounded actions, **Move(A,B)** and **Move(B,C)**, plus persistence. Select goal **At(C)** to extract Move(A,B) then Move(B,C), or select joint goal **At(A) + At(B)** to see why two individually present facts **cannot** be jointly achieved. Mutex is exact here because the toy world contains **one robot in exactly one location**; the red marker illustrates this location invariant, not a general-purpose Graphplan mutex-propagation implementation. The fact layers are unions of alternative possibilities, **not simultaneously reachable states**. The example and extracted plan are synthetic, not planning-runtime measurements. Keyboard, reduced-motion and mobile scrolling are supported.
+
+### Animated walkthrough: competing needs
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="Mutex between facts p and q propagates to actions A and B requiring them." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-competing-needs-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-competing-needs-still.svg" alt="Mutex between facts p and q propagates to actions A and B requiring them." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: competing needs](../../../../assets/concept-animations/graphplan-competing-needs-still.svg)
+
+If A requires p and B requires q, and p and q are mutex at this fact layer, the actions are mutex in the next action layer even if both actions are individually present. The orange marker traces the propagation of the constraint, not a world-state transition. Two other reasons for action mutex are inconsistent effects (one action deletes an add effect of another) and interference (one deletes a precondition of another).
+
+### Animated walkthrough: inconsistent support
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="All four support pairs are mutex at an earlier layer; A2 and B2 become compatible at a later layer, removing the fact mutex." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-inconsistent-support-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg" alt="All four support pairs are mutex at an earlier layer; A2 and B2 become compatible at a later layer, removing the fact mutex." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: inconsistent support](../../../../assets/concept-animations/graphplan-inconsistent-support-still.svg)
+
+A1 and A2 support p; B1 and B2 support q. The cells represent the action-pair mutex relation. At the earlier layer every pair is excluded; hence p and q are mutex by inconsistent support. In the later schematic layer a single compatible pair (A2, B2) suffices to remove this mutex, assuming the two facts are not direct negations. A single action adding both facts is also compatible support. Absence of a pairwise mutex is not proof that an arbitrary larger goal set is reachable: extraction must still find a consistent plan. These matrices illustrate the rule rather than a complete grounded domain.
+
+Both figures are original CC BY-SA 4.0 illustrations based on Blum and Furst (1997), cited below. All examples and timings are schematic, not measured planner performance. On MkDocs use the keyboard-accessible Play/Pause control; reduced-motion users initially see the static preview. Focus or swipe the figure region to scroll horizontally on narrow screens.
+
+### Animated walkthrough: pairwise compatibility is not joint feasibility
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="Three pairs of goals pass separately, but assigning A and B consumes both resources, leaving none for C in the same action layer." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-joint-goals-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-joint-goals-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-joint-goals-still.svg" alt="Three pairs of goals pass separately, but assigning A and B consumes both resources, leaving none for C in the same action layer." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: pairwise versus joint goals](../../../../assets/concept-animations/graphplan-joint-goals-still.svg)
+
+Suppose A, B and C are initially false, and the only actions that add each goal consume one of two initially available resource facts R1 or R2 (each action requires and deletes its chosen resource and adds exactly one goal). There are six grounded achievers. Each pair of goals has two non-mutex support assignments, because its actions can consume distinct resources. Yet supporting all three goals at the first successor fact layer requires three actions and at least two must consume the same resource; these actions interfere. The orange cursor scans the pairs, then the two available slots. The failed extraction at this layer alone is not a general proof of global unsolvability. A failed goal set can be memoized as a no-good at this layer only after all support alternatives have failed, not after the first unsuccessful choice.
+
+### Animated walkthrough: backtracking over support actions
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="Backward support selection tries A1 for p and B1 for q, rejects their mutex combination, and replaces A1 with compatible A2." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-support-backtrack-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-support-backtrack-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-support-backtrack-still.svg" alt="Backward support selection tries A1 for p and B1 for q, rejects their mutex combination, and replaces A1 with compatible A2." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: support backtracking](../../../../assets/concept-animations/graphplan-support-backtrack-still.svg)
+
+For a different schematic extraction step, p has two candidate achievers A1 and A2, while q has B1 only. A1 and B1 are mutex; A2 and B1 are not. When the first choice A1 conflicts with B1, extraction backtracks to A2 and selects the compatible candidate set with B1. Arrows point from goals to their candidate supports (backward search, not forward effects). This only resolves the action-layer choice; the union of their preconditions must still be recursively achieved at the previous fact layer. The green outline indicates a candidate, not a complete valid plan.
+
+These two original CC BY-SA 4.0 figures use synthetic examples based on the backward search described by Blum and Furst (1997), cited below; they are not measured planner performance. Use the existing keyboard-accessible Play/Pause control, or the static preview for reduced motion; focus or swipe the figure region to scroll horizontally.
+
+### Animated walkthrough: layer-specific no-good cache
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="The failed goal set A, B, C at F1 is stored and prunes a repeated F1 query; F3 is a separate cache key and must be searched if otherwise eligible." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-nogood-cache-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-nogood-cache-still.svg" alt="The failed goal set A, B, C at F1 is stored and prunes a repeated F1 query; F3 is a separate cache key and must be searched if otherwise eligible." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: no-good cache](../../../../assets/concept-animations/graphplan-nogood-cache-still.svg)
+
+After exhaustive failure for a set of goals at F1, GraphPlan records the pair (F1, {A, B, C}). A later branch requesting the same set at F1 can backtrack immediately. The same goal set requested at F3 does not match that key: if the ordinary presence and mutex checks pass, search is still required. A cache miss is not a proof of feasibility. This example isolates the exact-key lookup rule; it does not assert that the earlier resource example becomes solvable at F3. Blum and Furst (1997), Section 3.2.1, describe this layer-specific memoization.
+
+### Animated walkthrough: regress a shared precondition
+
+<div class="reviewed-motion-scroll graphplan-mutex-scroll" role="region" tabindex="0" aria-label="Backward arrows select A and B for p and q, then trace their preconditions to a single shared v and distinct u and w at the preceding fact layer." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" data-motion-src="../../../../assets/concept-animations/graphplan-goal-regression-motion.svg" data-still-src="../../../../assets/concept-animations/graphplan-goal-regression-still.svg" alt="Backward arrows select A and B for p and q, then trace their preconditions to a single shared v and distinct u and w at the preceding fact layer." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: shared precondition regression](../../../../assets/concept-animations/graphplan-goal-regression-still.svg)
+
+Suppose the selected non-mutex actions A and B add p and q, respectively, and require the sets {u, v} and {v, w}. Neither action deletes a precondition or add-effect of the other. The earlier goal set is the union {u, v, w}, not a four-element multiset: both actions require the same proposition v. The animation traces the dependencies backward and highlights the shared fact. It does not show that these three facts are jointly reachable: recursive extraction must establish their conjunction, and failure requires reconsidering the selected action set. See Blum and Furst (1997), Section 3.2.
+
+Both original CC BY-SA 4.0 figures are schematic, not measured planner performance. Use the keyboard-accessible Play/Pause control on MkDocs; reduced-motion users initially see the static preview. Focus or swipe the figure region to scroll horizontally on narrow screens.
 
 ## Variants
 

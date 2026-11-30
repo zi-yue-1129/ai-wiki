@@ -1,5 +1,35 @@
 {
   "alt": {
+    "graphplan-nogood-cache": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-goal-regression": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-support-backtrack": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-joint-goals": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-competing-needs": {
+      "original_head": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-inconsistent-support": {
+      "original_head": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
@@ -458,6 +488,96 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "graphplan-nogood-cache": {
+      "origins": [
+        {
+          "origin_blob": "3a0cd3c693407860425d5cb9565a33ce8e6460c8",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-nogood-cache-motion.svg"
+        },
+        {
+          "origin_blob": "8682ac55b5c1a6cb189da99c0030830fbfe3fed3",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-nogood-cache-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "graphplan-goal-regression": {
+      "origins": [
+        {
+          "origin_blob": "7c6daea650d8ce906cc6699cccf178a4556af902",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-goal-regression-motion.svg"
+        },
+        {
+          "origin_blob": "b6dff0d27b165bbe9e7bd20aba6b397ecbdddb01",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-goal-regression-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "graphplan-support-backtrack": {
+      "origins": [
+        {
+          "origin_blob": "0f8cf5f2260b8c9fe62fd1b14099082958d6b61b",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-support-backtrack-motion.svg"
+        },
+        {
+          "origin_blob": "6f32afa4d0089091f6a83ae3bdfb55fca5367a4c",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-support-backtrack-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "graphplan-joint-goals": {
+      "origins": [
+        {
+          "origin_blob": "6ef7349fca398fdadb3e66bdfe72e332a68a13ac",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-joint-goals-motion.svg"
+        },
+        {
+          "origin_blob": "19800843459e95727754667b01dae05039798fa8",
+          "origin_commit": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+          "path": "docs/assets/concept-animations/graphplan-joint-goals-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "graphplan-competing-needs": {
+      "origins": [
+        {
+          "origin_blob": "87ee1259f40e494725be7089723f4600b89f4f70",
+          "origin_commit": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+          "path": "docs/assets/concept-animations/graphplan-competing-needs-motion.svg"
+        },
+        {
+          "origin_blob": "65c3eb997798ad4058deae6693fa6a4a4ca48a1e",
+          "origin_commit": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+          "path": "docs/assets/concept-animations/graphplan-competing-needs-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "graphplan-inconsistent-support": {
+      "origins": [
+        {
+          "origin_blob": "2c0b1c284d098dabc28ce22dcceb5688f0a0a791",
+          "origin_commit": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+          "path": "docs/assets/concept-animations/graphplan-inconsistent-support-motion.svg"
+        },
+        {
+          "origin_blob": "33d407937acd7760ae6f6e16521869b22b55fd9b",
+          "origin_commit": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+          "path": "docs/assets/concept-animations/graphplan-inconsistent-support-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
@@ -9965,6 +10085,36 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "graphplan-nogood-cache": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-goal-regression": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-support-backtrack": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-joint-goals": {
+      "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-competing-needs": {
+      "original_head": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-inconsistent-support": {
+      "original_head": "bc341d0e3afc92a37171d0b654c5c9242d2a0806",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
