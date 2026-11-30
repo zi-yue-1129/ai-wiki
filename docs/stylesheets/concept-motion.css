@@ -183,3 +183,7 @@
 /* Only SAC/DPO native 760px figures: no generic 640px centered-host overhang. */
 .sac-dpo-motion-scroll > .sac-dpo-motion-frame { width:760px; min-width:760px; max-width:none; margin:0 auto; }
 .sac-dpo-motion-frame > .concept-motion-player { width:760px; max-width:none; margin:.5rem 0 1rem; }
+
+/* STRIPS search diagrams retain native label size in their own scroll region. */
+.strips-search-scroll > .concept-motion-player { width:640px; max-width:none; margin:.5rem 0 1rem; }
+.strips-search-scroll .concept-motion-controls { position:sticky; left:0; width:max-content; max-width:100%; }
