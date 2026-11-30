@@ -1,5 +1,15 @@
 {
   "alt": {
+    "graphplan-nogood-cache": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-goal-regression": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
     "graphplan-support-backtrack": {
       "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
       "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
@@ -478,6 +488,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "graphplan-nogood-cache": {
+      "origins": [
+        {
+          "origin_blob": "3a0cd3c693407860425d5cb9565a33ce8e6460c8",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-nogood-cache-motion.svg"
+        },
+        {
+          "origin_blob": "8682ac55b5c1a6cb189da99c0030830fbfe3fed3",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-nogood-cache-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "graphplan-goal-regression": {
+      "origins": [
+        {
+          "origin_blob": "7c6daea650d8ce906cc6699cccf178a4556af902",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-goal-regression-motion.svg"
+        },
+        {
+          "origin_blob": "b6dff0d27b165bbe9e7bd20aba6b397ecbdddb01",
+          "origin_commit": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+          "path": "docs/assets/concept-animations/graphplan-goal-regression-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "graphplan-support-backtrack": {
       "origins": [
         {
@@ -10045,6 +10085,16 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "graphplan-nogood-cache": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
+    "graphplan-goal-regression": {
+      "original_head": "f2b70fa631686bfe26e7dbaee66e500106ca0c05",
+      "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
+      "pr": 1287
+    },
     "graphplan-support-backtrack": {
       "original_head": "c40ab4f05da28184bc05c8a14c2d7c6ffbf8ebc0",
       "page": "docs/theory/paradigms/symbolic-ai/planning/graphplan.md",
