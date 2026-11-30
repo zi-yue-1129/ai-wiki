@@ -123,6 +123,28 @@ $
 
 兩圖皆為原創 CC BY-SA 4.0 教學動畫，數值為人工示意而非模型實測值。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動。靜態預覽保留完整計算與兩種束寬的結果。
 
+### 不可行對齊：將無限損失歸零
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-zero-infinity-still.svg" data-motion-src="../../../assets/concept-animations/ctc-zero-infinity-motion.svg" data-still-src="../../../assets/concept-animations/ctc-zero-infinity-still.svg" alt="兩個影格中 AA 無相容路徑，機率質量為零且損失為無限大；A 的質量為 0.75。啟用無限損失歸零後，不可行樣本的損失與梯度皆為零。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/ctc-zero-infinity-still.svg)
+
+假設兩個影格的 blank 與 A 機率皆為 0.5，目標 AA 無法對齊（至少需要三個影格，包含分隔用的 blank），因此機率為零，負對數概似為無限大。目標 A 有三條相容路徑，總質量為 0.75，損失為 $-\log(0.75)\approx0.288$。PyTorch 的 [CTCLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.CTCLoss.html) 啟用 `zero_infinity=True` 時，會將無限損失及其相關梯度歸零，有限損失樣本在歸約前不變。這並非修復對齊，也不會將無效樣本從批次平均值的分母移除。應檢查降採樣後的有效輸入長度與重複目標標籤，不能把零損失視為訓練成功。
+
+### 批次損失歸約：先除以各自目標長度再平均
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-loss-reduction-still.svg" data-motion-src="../../../assets/concept-animations/ctc-loss-reduction-motion.svg" data-still-src="../../../assets/concept-animations/ctc-loss-reduction-still.svg" alt="兩個原始損失 2 與 6 分別除以目標長度 1 與 2，得到 2 與 3；批次平均值為 2.5，不同於總和 8 或全域比值 8/3。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 可讀靜態預覽](../../../assets/concept-animations/ctc-loss-reduction-still.svg)
+
+對正目標長度 $U_b$ 與逐樣本負對數概似 $L_b$，PyTorch 預設 `reduction='mean'` 先將每筆損失除以各自目標長度，再取批次平均：$B^{-1}\sum_b L_b/U_b$。這不同於 `sum`（$\sum_b L_b$）、`none`（損失向量）及全域標記正規化比值 $\sum_b L_b/\sum_b U_b$。人工算例的損失為 2 與 6、長度為 1 與 2，正規化後得到 2 與 3，平均為 2.5，總和為 8，全域比值則為 $8/3$。在正長度情況下，平均歸約使每筆原始損失梯度乘上 $1/(BU_b)$。此算例不涵蓋空目標。參見 [PyTorch API 文件](https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.CTCLoss.html)。
+
+兩圖皆為原創 CC BY-SA 4.0 教學動畫，使用人工機率或損失，而非模型實測值。MkDocs 可使用播放／暫停控制，窄螢幕可聚焦圖示後水平捲動；靜態預覽保留最終計算結果。
+
 ## 自監督語音表徵：wav2vec 2.0
 
 ### 遮罩上下文與未遮罩目標

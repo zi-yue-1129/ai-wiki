@@ -129,6 +129,28 @@ Consider acoustic-only prefix search with alphabet consisting of blank and A, no
 
 Both animations are original CC BY-SA 4.0 artwork with constructed numbers, not model measurements. Use Play/Pause on MkDocs and focus the diagram to scroll horizontally on narrow screens. The static previews retain the completed computation and both beam outcomes.
 
+### Impossible alignments: zeroing infinite losses
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-zero-infinity-still.svg" data-motion-src="../../../assets/concept-animations/ctc-zero-infinity-motion.svg" data-still-src="../../../assets/concept-animations/ctc-zero-infinity-still.svg" alt="With two frames AA has zero compatible path mass and infinite loss, while A has mass 0.75. The zero-infinity option replaces the impossible sample's loss and gradient with zero." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/ctc-zero-infinity-still.svg)
+
+With two frames and blank/A probabilities of 0.5 at each frame, target AA cannot be aligned (it needs at least three frames, including a separating blank). Its probability is zero and its negative log-likelihood is infinite. Target A has three compatible paths with total mass 0.75, giving loss $-\log(0.75)\approx0.288$. PyTorch's [CTCLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.CTCLoss.html) with `zero_infinity=True` replaces infinite losses and their associated gradients with zero, leaving the finite example unchanged before reduction. This is not a repair of the alignment, nor does it remove the invalid sample from the batch mean. Inspect effective input lengths after subsampling and repeated target labels rather than treating zero loss as success.
+
+### Batch reduction: divide by target length before averaging
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
+<img data-source-asset-urls src="../../../assets/concept-animations/ctc-loss-reduction-still.svg" data-motion-src="../../../assets/concept-animations/ctc-loss-reduction-motion.svg" data-still-src="../../../assets/concept-animations/ctc-loss-reduction-still.svg" alt="Two raw losses 2 and 6 with target lengths 1 and 2 become 2 and 3 after division. Their batch mean is 2.5, unlike the raw sum 8 or global ratio 8/3." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-readable static preview](../../../assets/concept-animations/ctc-loss-reduction-still.svg)
+
+For positive target lengths $U_b$ and per-sample negative log-likelihoods $L_b$, PyTorch's default `reduction='mean'` first divides each loss by its own target length, then averages over the batch: $B^{-1}\sum_b L_b/U_b$. This is distinct from `sum` ($\sum_b L_b$), `none` (the vector of losses), and a global token-normalized ratio $\sum_b L_b/\sum_b U_b$. The constructed losses 2 and 6 with lengths 1 and 2 yield normalized values 2 and 3, mean 2.5, sum 8 and global ratio $8/3$. The mean scales each sample's raw loss gradient by $1/(BU_b)$ in this positive-length case. The example does not cover empty targets. See the [PyTorch API documentation](https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.CTCLoss.html).
+
+Both animations use artificial probabilities or losses, not model measurements. Original CC BY-SA 4.0 artwork; use the site's Play/Pause control and focus the diagram to scroll horizontally on narrow screens. Static previews preserve the final calculations.
+
 ## Self-supervised speech representations: wav2vec 2.0
 
 ### Masked context and unmasked targets
@@ -900,6 +922,7 @@ Deepfake voice scams, cloning without consent, voice actors' rights. Countermeas
 - Zeghidour, N. et al. (2021). *SoundStream: An End-to-End Neural Audio Codec*. https://arxiv.org/abs/2107.03312 — Residual vector quantization and structured quantizer dropout for scalable audio compression.
 - Défossez, A. et al. (2022). *High Fidelity Neural Audio Compression*. https://arxiv.org/abs/2210.13438 — Neural codec architecture, variable bandwidth, and entropy coding.
 
+- PyTorch. *CTCLoss API*. https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.CTCLoss.html — Reduction semantics, input lengths and zeroing infinite losses.
 - PyTorch. *CTC loss CPU reference implementation*. https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/LossCTC.cpp — Log-space forward and backward computation for numerical stability.
 
 ## Further learning

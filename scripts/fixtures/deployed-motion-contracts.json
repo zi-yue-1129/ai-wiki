@@ -10698,6 +10698,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "ctc-zero-infinity": {
+      "origins": [
+        {
+          "origin_blob": "c50cd329f825b0eb8cbf1010a6dc46e271350509",
+          "origin_commit": "998d4875920b4efad8a86e122453ef669759e667",
+          "path": "docs/assets/concept-animations/ctc-zero-infinity-motion.svg"
+        },
+        {
+          "origin_blob": "238508969fe4990f424e50fa9746aded76dba365",
+          "origin_commit": "998d4875920b4efad8a86e122453ef669759e667",
+          "path": "docs/assets/concept-animations/ctc-zero-infinity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ctc-loss-reduction": {
+      "origins": [
+        {
+          "origin_blob": "667ffb97d1507fafb9d1044717351beed3e6dad3",
+          "origin_commit": "998d4875920b4efad8a86e122453ef669759e667",
+          "path": "docs/assets/concept-animations/ctc-loss-reduction-motion.svg"
+        },
+        {
+          "origin_blob": "6a07bacefdc68ece7c5224d542a51134684e0d1b",
+          "origin_commit": "998d4875920b4efad8a86e122453ef669759e667",
+          "path": "docs/assets/concept-animations/ctc-loss-reduction-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
