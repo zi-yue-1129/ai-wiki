@@ -58,6 +58,36 @@ On MkDocs, use the keyboard-accessible **Play/Pause** button; selecting Pause sh
 
 Toggle **Initial At(A)** to compare an applicable Move(A,B) with a failed precondition; toggle **Initial Charged** to inspect frame persistence. **Previous/Next, Play/Pause, seek, playback speed, and Reset** reveal precondition checking and the delete/add effect preview. The actual successor is computed only at the final step from $s'=(s\setminus\{\mathrm{At}(A)\})\cup\{\mathrm{At}(B)\}$ when At(A) is present. **STRIPS effects are atomic**: the intermediate deletion/addition highlighting is instructional sequencing, not a pair of physical intermediate world states. When the precondition fails, the action is not applied and the original state is left unchanged. All facts are constructed; no planning benchmark or robot execution is measured. Native keyboard controls, reduced-motion settings and focusable horizontal scrolling are supported.
 
+### Animated walkthrough: delete relaxation
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="The original task needs Deliver and Return to reach At A and Delivered, while ignoring delete effects preserves At A after Deliver, making one action sufficient." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-delete-relaxation-still.svg" data-motion-src="../../../../assets/concept-animations/strips-delete-relaxation-motion.svg" data-still-src="../../../../assets/concept-animations/strips-delete-relaxation-still.svg" alt="The original task needs Deliver and Return to reach At A and Delivered, while ignoring delete effects preserves At A after Deliver, making one action sufficient." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: delete relaxation](../../../../assets/concept-animations/strips-delete-relaxation-still.svg)
+
+Consider a unit-cost task with initial state $\{\mathrm{At}(A)\}$ and goal $\{\mathrm{At}(A),\mathrm{Delivered}\}$. Deliver requires At(A), adds At(B) and Delivered, and deletes At(A). Return requires At(B), adds At(A), and deletes At(B). The original task needs Deliver followed by Return (cost 2). In the **delete relaxation**, both delete lists are empty but preconditions and add lists are unchanged. Deliver now retains At(A) and reaches the goal in one action (cost 1). The relaxed state can contain both locations; it is not a possible physical state of this robot.
+
+For positive-precondition STRIPS and nonnegative unchanged action costs, every original plan remains applicable and achieves the goal in the relaxation, so its optimal cost $h^+$ is a lower bound on the true optimal cost. Computing $h^+$ exactly can still be hard; a cost from an arbitrary nonoptimal relaxed plan is not necessarily admissible (Bonet & Geffner, 2001, Sections 3–4, cited below).
+
+### Animated walkthrough: goal regression and action filtering
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="Move adds At B and preserves Power, FastMove deletes Power, and Wait adds no goal. The accepted Move regresses the goal to At A and Power." style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-regression-filter-still.svg" data-motion-src="../../../../assets/concept-animations/strips-regression-filter-motion.svg" data-still-src="../../../../assets/concept-animations/strips-regression-filter-still.svg" alt="Move adds At B and preserves Power, FastMove deletes Power, and Wait adds no goal. The accepted Move regresses the goal to At A and Power." style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub static preview: regression filtering](../../../../assets/concept-animations/strips-regression-filter-still.svg)
+
+For positive goals $G$ and disjoint add/delete lists, a useful regression candidate adds at least one goal, $\mathrm{add}(a)\cap G\ne\varnothing$, and does not delete any goal, $\mathrm{del}(a)\cap G=\varnothing$. Its regressed goal is
+
+$
+G'=(G\setminus\mathrm{add}(a))\cup\mathrm{pre}(a).
+$
+
+For $G=\{\mathrm{At}(B),\mathrm{Power}\}$, Move requires At(A), adds At(B), deletes At(A), and preserves Power; it yields $G'=\{\mathrm{At}(A),\mathrm{Power}\}$. FastMove also adds At(B) but deletes Power (and At(A)); it cannot be the final action for this goal. Wait adds no goal and is irrelevant as a regression candidate. This is a local action filter, not proof that the regressed goal is reachable from the initial state; search must continue.
+
+Both figures are original **CC BY-SA 4.0** illustrations. The tasks, costs and timings are constructed teaching examples, not measured planner or robot performance. On MkDocs use the keyboard-accessible **Play/Pause** control; reduced-motion users initially see the static preview. Focus the figure region or swipe horizontally to keep the native-width labels readable on a narrow screen.
+
 ## Variants
 
 - **Propositional STRIPS** uses ground facts only. It is the simplest form.

@@ -47,6 +47,36 @@ MkDocs 網站可使用支援鍵盤的**播放／暫停**按鈕；暫停或偏好
 
 切換**起始包含 At(A)**，比較 Move(A,B) 可套用與前置條件失敗兩種情境；切換 **Charged**，驗證沒有被效果列出的事實是否保持不變。使用**上一步／下一步、播放／暫停、步驟滑桿、速度及重設**查看檢查前置條件、刪除與新增效果的示意順序。只有前置條件 At(A) 成立時，最終後繼狀態才依 $s'=(s\setminus\{\mathrm{At}(A)\})\cup\{\mathrm{At}(B)\}$ 計算。**STRIPS 動作的效果在語義上是原子性的**，畫面中逐步高亮刪除／新增只是教學拆解，並非真實世界的兩個中間狀態。前置條件失敗時不套用動作，初始狀態不變。資料是人工示例，非機器人執行或效能實測。操作支援鍵盤、減少動態效果設定及可聚焦的手機水平捲動。
 
+### 教學動畫：刪除鬆弛
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="原始問題需要 Deliver 與 Return 才能同時達成 At A 與 Delivered；忽略刪除效果後，Deliver 保留 At A，只需一個動作即可達標。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-delete-relaxation-still.svg" data-motion-src="../../../../assets/concept-animations/strips-delete-relaxation-motion.svg" data-still-src="../../../../assets/concept-animations/strips-delete-relaxation-still.svg" alt="原始問題需要 Deliver 與 Return 才能同時達成 At A 與 Delivered；忽略刪除效果後，Deliver 保留 At A，只需一個動作即可達標。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：刪除鬆弛](../../../../assets/concept-animations/strips-delete-relaxation-still.svg)
+
+考慮單位動作成本的規劃問題，初始狀態為 $\{\mathrm{At}(A)\}$，目標為 $\{\mathrm{At}(A),\mathrm{Delivered}\}$。Deliver 要求 At(A)，新增 At(B) 與 Delivered，並刪除 At(A)；Return 要求 At(B)，新增 At(A)，並刪除 At(B)。原始問題須依序執行 Deliver 與 Return（成本 2）。在**刪除鬆弛（delete relaxation）**中，兩個動作的刪除列表皆設為空集，但前置條件與新增列表不變。此時 Deliver 保留 At(A)，一步即可達標（成本 1）。鬆弛狀態可同時包含兩個位置，並非這部機器人可能具有的真實物理狀態。
+
+對具有正向前置條件、非負且保持不變的動作成本之 STRIPS 問題，原始問題的任何計畫在鬆弛問題中仍可套用並達標，因此鬆弛問題的最優成本 $h^+$ 是原始最優成本的下界。但精確計算 $h^+$ 仍可能困難；任意非最優鬆弛計畫的成本不一定是可容許啟發值（參見下方 Bonet 與 Geffner，2001，第 3–4 節）。
+
+### 教學動畫：目標回推與動作篩選
+
+<div class="reviewed-motion-scroll strips-search-scroll" role="region" tabindex="0" aria-label="Move 新增 At B 且保留 Power，FastMove 刪除 Power，Wait 未新增目標；保留 Move 並回推得到 At A 與 Power。" style="max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/strips-regression-filter-still.svg" data-motion-src="../../../../assets/concept-animations/strips-regression-filter-motion.svg" data-still-src="../../../../assets/concept-animations/strips-regression-filter-still.svg" alt="Move 新增 At B 且保留 Power，FastMove 刪除 Power，Wait 未新增目標；保留 Move 並回推得到 At A 與 Power。" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽：回推篩選](../../../../assets/concept-animations/strips-regression-filter-still.svg)
+
+對正向目標 $G$ 與互不重疊的新增／刪除列表，有用的回推候選動作必須新增至少一個目標，即 $\mathrm{add}(a)\cap G\ne\varnothing$，且不刪除任何目標，即 $\mathrm{del}(a)\cap G=\varnothing$。回推後的目標為
+
+$
+G'=(G\setminus\mathrm{add}(a))\cup\mathrm{pre}(a).
+$
+
+以 $G=\{\mathrm{At}(B),\mathrm{Power}\}$ 為例，Move 要求 At(A)，新增 At(B)，刪除 At(A)，並保留 Power，因此回推得到 $G'=\{\mathrm{At}(A),\mathrm{Power}\}$。FastMove 也新增 At(B)，但會刪除 Power（及 At(A)），所以不能作為達成此目標的最後一步。Wait 未新增任何目標，並非相關的回推候選。這是局部動作篩選，並未證明回推目標可從初始狀態達成，仍須繼續搜尋。
+
+兩圖均為原創 **CC BY-SA 4.0** 教學視覺。任務、成本與動畫時間均為人工示例，非規劃器或機器人效能實測。MkDocs 網站可使用支援鍵盤的**播放／暫停**控制；偏好減少動態效果時會先顯示靜態預覽。窄螢幕可聚焦圖形區域或水平滑動，以原始寬度閱讀標籤。
+
 ## 變體
 
 - **命題式 STRIPS** 只使用基底事實，是最簡單的形式。
