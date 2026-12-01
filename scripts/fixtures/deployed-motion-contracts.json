@@ -1,5 +1,21 @@
 {
   "alt": {
+    "ilp-recursive-horizon": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
+    "ilp-extraction-gap": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
+    "ilp-clause-pair-mixture": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
+    "ilp-valuation-amalgamation": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
@@ -454,10 +470,78 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "ilp-grounding-max-product": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "8d163c1e324d4e1ed73f907123b8b6494554ce12"
+    },
+    "ilp-pair-logit-gradient": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "8d163c1e324d4e1ed73f907123b8b6494554ce12"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ilp-recursive-horizon": {
+      "origins": [
+        {
+          "origin_blob": "81fc6c90d4e97f32eaeb38c0169458be4f265706",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-recursive-horizon-motion.svg"
+        },
+        {
+          "origin_blob": "66b301768498f556b9ce9ddf187dd9bd9c2facae",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-recursive-horizon-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ilp-extraction-gap": {
+      "origins": [
+        {
+          "origin_blob": "a630c900ddd3781e0749175835ed0c6b014f54ea",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-extraction-gap-motion.svg"
+        },
+        {
+          "origin_blob": "f0a03be7055c7c55698fcb24e2ca3f77f0076dc4",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-extraction-gap-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ilp-clause-pair-mixture": {
+      "origins": [
+        {
+          "origin_blob": "107c8c67d25e1955bbd1d4cacfd24ebdc2a00a14",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-clause-pair-mixture-motion.svg"
+        },
+        {
+          "origin_blob": "cc4654006ea09f6aaa7f73ec5c6bd6653d6ab6b7",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-clause-pair-mixture-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ilp-valuation-amalgamation": {
+      "origins": [
+        {
+          "origin_blob": "1fa7365ab5edf116b86e5de0306c3486d34653f6",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-valuation-amalgamation-motion.svg"
+        },
+        {
+          "origin_blob": "8239820472033928a146db78535e756080580bf2",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-valuation-amalgamation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
@@ -9678,6 +9762,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "ilp-grounding-max-product": {
+      "origins": [
+        {
+          "origin_blob": "fb30e030ade040536c2698e435d0b84e38435e03",
+          "origin_commit": "8d163c1e324d4e1ed73f907123b8b6494554ce12",
+          "path": "docs/assets/concept-animations/ilp-grounding-max-product-motion.svg"
+        },
+        {
+          "origin_blob": "8cb93a4c39d7f83fd1764df1bbb8ce152134ea4d",
+          "origin_commit": "8d163c1e324d4e1ed73f907123b8b6494554ce12",
+          "path": "docs/assets/concept-animations/ilp-grounding-max-product-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ilp-pair-logit-gradient": {
+      "origins": [
+        {
+          "origin_blob": "f5de95f4b50d25b1e9647f9f6f5947d638213dfc",
+          "origin_commit": "8d163c1e324d4e1ed73f907123b8b6494554ce12",
+          "path": "docs/assets/concept-animations/ilp-pair-logit-gradient-motion.svg"
+        },
+        {
+          "origin_blob": "1ec2d59e5ebc2baedc487da4da2c8c22a4f115b6",
+          "origin_commit": "8d163c1e324d4e1ed73f907123b8b6494554ce12",
+          "path": "docs/assets/concept-animations/ilp-pair-logit-gradient-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -9965,6 +10079,22 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "ilp-recursive-horizon": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
+    "ilp-extraction-gap": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
+    "ilp-clause-pair-mixture": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
+    "ilp-valuation-amalgamation": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
@@ -10589,6 +10719,14 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "ilp-grounding-max-product": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "8d163c1e324d4e1ed73f907123b8b6494554ce12"
+    },
+    "ilp-pair-logit-gradient": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "8d163c1e324d4e1ed73f907123b8b6494554ce12"
     }
   }
 }
