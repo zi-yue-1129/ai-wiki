@@ -464,6 +464,16 @@
       "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
       "pr": 1292,
       "original_head": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e"
+    },
+    "transe-filtered-ranking": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/transe.md",
+      "pr": 1292,
+      "original_head": "66da1fb70c1004757ba47152f4e0d58932c9d660"
+    },
+    "complex-score-cancellation": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
+      "pr": 1292,
+      "original_head": "66da1fb70c1004757ba47152f4e0d58932c9d660"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9718,6 +9728,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "transe-filtered-ranking": {
+      "origins": [
+        {
+          "origin_blob": "307f24715dc2e8dca58aeb918dd8c06f93a5162c",
+          "origin_commit": "66da1fb70c1004757ba47152f4e0d58932c9d660",
+          "path": "docs/assets/concept-animations/transe-filtered-ranking-motion.svg"
+        },
+        {
+          "origin_blob": "3f4be70dd50c7eb2e1aec6fc9b881591a5b32fbb",
+          "origin_commit": "66da1fb70c1004757ba47152f4e0d58932c9d660",
+          "path": "docs/assets/concept-animations/transe-filtered-ranking-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "complex-score-cancellation": {
+      "origins": [
+        {
+          "origin_blob": "974ee1a87aaab0f8366e816e89bdcabdb983b202",
+          "origin_commit": "66da1fb70c1004757ba47152f4e0d58932c9d660",
+          "path": "docs/assets/concept-animations/complex-score-cancellation-motion.svg"
+        },
+        {
+          "origin_blob": "93e4a5426d5552708a71901605ca79a0e5f858c4",
+          "origin_commit": "66da1fb70c1004757ba47152f4e0d58932c9d660",
+          "path": "docs/assets/concept-animations/complex-score-cancellation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10639,6 +10679,16 @@
       "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
       "pr": 1292,
       "original_head": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e"
+    },
+    "transe-filtered-ranking": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/transe.md",
+      "pr": 1292,
+      "original_head": "66da1fb70c1004757ba47152f4e0d58932c9d660"
+    },
+    "complex-score-cancellation": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
+      "pr": 1292,
+      "original_head": "66da1fb70c1004757ba47152f4e0d58932c9d660"
     }
   }
 }
