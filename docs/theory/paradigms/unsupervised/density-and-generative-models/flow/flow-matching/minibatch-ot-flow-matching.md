@@ -54,6 +54,29 @@ For a two-point batch with equal mass, take source positions $0,4$ and target po
 
 **Reading the figure: conditional versus marginal regression.** At the left-panel intersection $t=0.5$, $x=2.5$, the two conditional targets are 5 and −3. For this equal-weight, zero-noise example, the squared-error optimum at that shared input is their mean, 1, but the irreducible conditional mean squared error is 16. Both right-panel targets equal 1, so this conflict is absent there. This illustrates regression at the intersection only, not the variance of the entire continuous-time training objective or measured model performance.
 
+
+## Visual walkthrough: transport-plan mass constraints
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/otcfm-plan-marginals-still.svg" data-motion-src="../../../../../../assets/concept-animations/otcfm-plan-marginals-motion.svg" data-still-src="../../../../../../assets/concept-animations/otcfm-plan-marginals-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Four matrix bars redistribute mass from off-diagonal to diagonal cells while the row and column totals remain one half and the cost falls from 17 to 1.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/otcfm-plan-marginals-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+The previous figure compares two assignments. A transport plan instead permits fractional mass: for the same equally weighted endpoints, let $\lambda\in[0,1]$ be the fraction assigned to the sorted coupling.
+
+$$
+P_\lambda=\frac12
+\begin{bmatrix}
+\lambda&1-\lambda\\
+1-\lambda&\lambda
+\end{bmatrix}
+$$
+
+The bars show each cell's mass on a scale from zero to one half. Every row and column sums to one half, so every intermediate matrix is a feasible coupling. The squared-distance costs of the four cells (row-major order) are 1, 25, 9, 1. Hence the mean cost is $17-16\lambda$, which decreases from 17 to 1; the static view shows $\lambda=0.5$ and cost 9, corresponding to the independent uniform coupling. The moving dot indicates the cost, not transported particles. This is a schematic family of feasible plans, not the iterations of a particular OT solver, a learned flow, or a measured speedup. OT-CFM samples endpoint pairs from the plan; see Tong et al. (2024) in References.
+
 ## Key methods
 
 ### Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport (Tong et al., 2024)

@@ -45,6 +45,29 @@ related:
 
 **讀圖延伸：條件回歸與邊際回歸。** 在左圖 $t=0.5$、$x=2.5$ 的交點，兩個配對的條件速度為 5 與 −3；等權重及零雜訊的控制算例中，同一輸入的平方誤差最佳預測是平均值 1，仍有不可約的條件均方誤差 16。右圖的兩個配對速度都是 1，故此算例沒有這項速度衝突。這只說明交點條件下的回歸目標，並非對整個連續時間訓練目標變異數或實際模型的估計。
 
+
+## 動畫解讀：傳輸計畫的邊際質量約束
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/otcfm-plan-marginals-still.svg" data-motion-src="../../../../../../assets/concept-animations/otcfm-plan-marginals-motion.svg" data-still-src="../../../../../../assets/concept-animations/otcfm-plan-marginals-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="四格矩陣長條將質量從非對角線重新分配至對角線，各橫列與直欄總量均維持二分之一，成本由 17 降至 1。">
+</div>
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../../../assets/concept-animations/otcfm-plan-marginals-still.svg)。MkDocs 的播放／暫停控制支援鍵盤操作，減少動態效果偏好使用靜態圖。
+
+前一張圖比較兩個配對方式。傳輸計畫則允許分數質量：沿用相同等權重端點，令 $\lambda\in[0,1]$ 為配置至排序配對的比例。
+
+$$
+P_\lambda=\frac12
+\begin{bmatrix}
+\lambda&1-\lambda\\
+1-\lambda&\lambda
+\end{bmatrix}
+$$
+
+各長條以零至二分之一為尺度，表示矩陣元素的質量。每一橫列及直欄的總和均為二分之一，因此所有中間矩陣都是可行的耦合。四格平方距離成本依橫列順序為 1、25、9、1，故平均成本為 $17-16\lambda$，由 17 降至 1；靜態圖對應 $\lambda=0.5$、成本 9，亦即獨立均勻耦合。移動圓點表示成本而非傳輸中的粒子。這是可行傳輸計畫族的示意，並非特定 OT 求解器的迭代過程、已訓練的流或實測加速。OT-CFM 依傳輸計畫抽取端點配對；見參考文獻 Tong 等人（2024）。
+
 ## 關鍵方法
 
 ### Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport（Tong 等人，2024）

@@ -60,6 +60,25 @@ $$
 
 **讀圖延伸：速度與分數並非同一個場。** 在圖中的固定端點算例，對內部時間 $0<t<1$，令 $\mu=-1+2t$、$\sigma=\gamma(t)>0$，則固定端點的條件高斯密度分數為 $s=-(x-\mu)/\sigma^2$；條件平均速度為 $b=2+\dot\gamma(t)(x-\mu)/\sigma$。例如 $t=0.5$ 時 $\dot\gamma=0$，所有位置的速度皆為 2，但分數仍隨位置改變。這些是圖中條件高斯的解析場，不是一般隨機端點的無條件邊際場，也不是模型實測。
 
+
+## 動畫解讀：空間分數場與速度場
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-score-velocity-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="空間游標掃過時間中點的高斯分布；速度箭頭始終等長向右，分數箭頭在平均值縮至零，隨後反向。">
+</div>
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg)。MkDocs 的播放／暫停控制支援鍵盤操作，減少動態效果偏好使用靜態圖。
+
+沿用前一個固定端點算例，將插值時間固定於 $t=0.5$，此時條件密度為 $\mathcal N(0,0.36)$。藍色密度曲線的高度為顯示而重新縮放。移動虛線游標探測 −1 至 1 的空間位置，而非推進時間。兩橫列比較
+
+$$
+b(0.5,x)=2,\qquad s(0.5,x)=-x/0.36.
+$$
+
+兩種箭頭採相同示意尺度，每單位場值對應 28 像素；分數箭頭在零附近淡出，以避免零長度時仍顯示箭頭尖端。即使位於平均值，速度仍為正；分數則指向平均值，在零點改變符號。靜態圖探測 $x=0.6$，分數約為 −1.667。這是兩個不同的解析條件場，並非粒子軌跡、隨機端點的無條件邊際場、SDE 漂移項或模型實測輸出。見參考文獻 Albergo、Boffi 與 Vanden-Eijnden（2023）。
+
 ## 關鍵方法
 
 ### Building Normalizing Flows with Stochastic Interpolants（Albergo 與 Vanden-Eijnden，2023）

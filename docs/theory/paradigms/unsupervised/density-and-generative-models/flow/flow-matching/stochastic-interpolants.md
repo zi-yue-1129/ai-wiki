@@ -68,6 +68,25 @@ Fix the endpoints at $x_0=-1$ and $x_1=1$, choose the linear mean $I(t)=-1+2t$ a
 
 **Reading the figure: velocity and score are different fields.** In this fixed-endpoint example, for $0<t<1$, let $\mu=-1+2t$ and $\sigma=\gamma(t)>0$. The conditional Gaussian score is $s=-(x-\mu)/\sigma^2$ and its mean velocity is $b=2+\dot\gamma(t)(x-\mu)/\sigma$. At $t=0.5$, $\dot\gamma=0$, so the velocity equals 2 at every position, whereas the score still depends on position. These are analytic fields of the illustrated conditional Gaussian, not the unconditional fields for random endpoints or model measurements.
 
+
+## Visual walkthrough: spatial score versus velocity
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-score-velocity-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A spatial cursor sweeps across the midpoint Gaussian. Velocity arrows always point right with equal length, while the score arrows shrink to zero at the mean and reverse direction.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+Hold interpolation time at $t=0.5$ in the preceding fixed-endpoint example, so the conditional density is $\mathcal N(0,0.36)$. The blue density curve is vertically rescaled for display. The moving dashed cursor probes spatial positions from −1 to 1, not increasing time. The two rows compare
+
+$$
+b(0.5,x)=2,\qquad s(0.5,x)=-x/0.36.
+$$
+
+Arrow lengths use the same illustrative scale of 28 pixels per field unit; the score arrow fades near its zero to avoid an arrowhead at zero length. Velocity remains positive even at the mean, whereas score points toward the mean and changes sign at zero. The still probes $x=0.6$, giving score approximately −1.667. These are distinct analytic conditional fields, not a particle trajectory, unconditional random-endpoint marginal, SDE drift, or measured model output. See Albergo, Boffi and Vanden-Eijnden (2023) in References.
+
 ## Key methods
 
 ### Building Normalizing Flows with Stochastic Interpolants (Albergo & Vanden-Eijnden, 2023)
