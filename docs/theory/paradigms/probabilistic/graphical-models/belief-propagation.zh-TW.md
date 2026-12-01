@@ -39,6 +39,46 @@ translation_reviewed: 2026-10-29
 
 範例是二元變數的因子樹 \(X_1-f_{12}-X_2-f_{23}-X_3\)。**可精確計算的教學示意**中，狀態 (0,1) 的單點權重分別為 \(\phi_1=(0.9,0.1)\)、\(\phi_2=(0.5,0.5)\)、\(\phi_3=(0.2,0.8)\)；兩個成對因子對相同狀態給予權重 2、不同狀態給予權重 1。首先輸入葉節點證據，再沿因子節點向內將訊息收集至根節點 \(X_2\)，最後向外分發。**傳給某個鄰居的訊息，不能再乘入來自該鄰居的訊息**，以避免在樹上重複計算。正規化傳入訊息的乘積後，可得 \(P(X_1=0)\approx0.887\)、\(P(X_2=0)\approx0.535\)、\(P(X_3=0)\approx0.230\)，與直接枚舉一致。長條圖依示意勢函數計算，**並非實測資料**。精確性適用於樹狀圖，不能直接推廣至有迴路的信念傳播（Kschischang 等人，2001）。
 
+### 教學動畫：迴路信念傳播收斂不代表精確
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學動畫；使用左右方向鍵捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/bp-loopy-triangle-still.svg" data-motion-src="../../../../assets/concept-animations/bp-loopy-triangle-motion.svg" data-still-src="../../../../assets/concept-animations/bp-loopy-triangle-still.svg" alt="二元三角圖的對稱訊息勝算；逐步更新的邊際信念超過精確枚舉的機率" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/bp-loopy-triangle-still.svg). MkDocs 網站可使用 Tab 與 Enter 操作播放／暫停；窄螢幕可聚焦後使用方向鍵或觸控水平捲動，減少動態效果模式則提供靜態圖。
+
+考慮三角圖上的三個二元變數，單點權重皆為 $(2,1)$，成對勢函數在狀態相同時為 3、不同時為 1。從均勻訊息初始化時，由對稱性可知六個有向成對 BP 訊息具有相同勝算 $r_n=m_n(0)/m_n(1)$。每次同步更新及正規化後的節點信念滿足
+
+$
+r_{n+1}=\frac{6r_n+1}{2r_n+3},\quad r_0=1,
+$
+
+$
+b_n(0)=\frac{2r_n^2}{1+2r_n^2}.
+$
+
+移動標記呈現前五次更新；左下角長條顯示 $r_n/2$。線段是離散更新之間的視覺內插。直接枚舉八個狀態，未正規化總權重為 297，任一指定變數為零的權重為 246，因此 $P(X_i=0)=246/297\approx0.8283$。正的不動點為 $r_*=(3+\sqrt{17})/4$，對應信念約 0.864，並非精確邊際機率。這是有迴路的圖上收斂不代表精確的明確反例（參見參考文獻 Yedidia 等人，2005）。所有數值皆由教學勢函數算出，並非模型實測結果。
+
+### 教學動畫：和積與最大積消去
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學動畫；使用左右方向鍵捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/bp-sum-max-elimination-still.svg" data-motion-src="../../../../assets/concept-animations/bp-sum-max-elimination-motion.svg" data-still-src="../../../../assets/concept-animations/bp-sum-max-elimination-still.svg" alt="二乘二聯合權重表；求和偏好 X 等於零，取最大值則偏好 X 等於一" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/bp-sum-max-elimination-still.svg). MkDocs 網站可使用 Tab 與 Enter 操作播放／暫停；窄螢幕可聚焦後使用方向鍵或觸控水平捲動，減少動態效果模式則提供靜態圖。
+
+考慮二元變數 $X,Y$ 的未正規化聯合權重（列為 $X$、欄為 $Y$）：
+
+$
+W=\begin{bmatrix}4&3\\0.5&5\end{bmatrix}.
+$
+
+和積藉由將每列元素相加消去 $Y$，得到權重 $(7,5.5)$，除以 12.5 正規化後為機率 $(0.56,0.44)$。最大積則保留每列最佳相容元素，得到 $(4,5)$。因此 $X$ 的邊際眾數為 0，但唯一的聯合最大後驗（MAP）組態為 $(X,Y)=(1,1)$。動畫先累加兩種顏色的求和長條，再以橘色長條呈現較大的元素；外框標示勝出的列。中間長度為視覺內插，而非額外的機率狀態。權重為合成教學數值。在較大的樹上，最大積透過回溯相容的最大化組態求出聯合最佳解，而非將最大值分數解讀為正規化的邊際機率（參見參考文獻 Kschischang 等人，2001）。
+
 ## 變體
 
 - **最大積**及其對數空間版本**最小和**，在樹上計算最可能的組態，常用於解碼。

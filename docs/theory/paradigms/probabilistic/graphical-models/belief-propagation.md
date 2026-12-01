@@ -52,6 +52,46 @@ On a graph with cycles, the messages keep changing and BP is no longer guarantee
 
 The binary factor tree is \(X_1-f_{12}-X_2-f_{23}-X_3\). For this **illustrative, exactly calculable example**, unary weights for states (0,1) are \(\phi_1=(0.9,0.1)\), \(\phi_2=(0.5,0.5)\), and \(\phi_3=(0.2,0.8)\); each pairwise factor assigns weight 2 to equal states and 1 to unequal states. First, evidence enters at the leaves. Messages travel inward through factor nodes to the root \(X_2\); then they travel outward. **Each outgoing message excludes the incoming message from its recipient**, preventing double-counting on the tree. Normalising the products of incoming messages gives \(P(X_1=0)\approx0.887\), \(P(X_2=0)\approx0.535\), and \(P(X_3=0)\approx0.230\), matching direct enumeration. The bar lengths are calculated from these toy potentials, **not empirical measurements**. Exactness applies to trees, not generally to loopy BP (Kschischang et al., 2001).
 
+### Animated walkthrough: converged loopy beliefs can be wrong
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/bp-loopy-triangle-still.svg" data-motion-src="../../../../assets/concept-animations/bp-loopy-triangle-motion.svg" data-still-src="../../../../assets/concept-animations/bp-loopy-triangle-still.svg" alt="A binary triangle with symmetric message odds; the iterative marginal belief rises past the exact enumerated probability" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0.* [GitHub static preview](../../../../assets/concept-animations/bp-loopy-triangle-still.svg). In MkDocs, use Tab and Enter for Play/Pause; on narrow screens focus the figure and scroll with the arrow keys or swipe. Reduced-motion mode displays the static preview.
+
+Consider three binary variables on a triangle, with identical unary weights $(2,1)$ and an edge potential equal to 3 for equal states and 1 otherwise. By symmetry, all six directed pairwise BP messages share the same odds $r_n=m_n(0)/m_n(1)$ when initialized uniformly. One synchronous round and the normalized node belief obey
+
+$
+r_{n+1}=\frac{6r_n+1}{2r_n+3},\quad r_0=1,
+$
+
+$
+b_n(0)=\frac{2r_n^2}{1+2r_n^2}.
+$
+
+The moving point follows the first five rounds; the lower-left bar is $r_n/2$. Connecting lines interpolate discrete updates for readability. Direct enumeration of all eight states yields total unnormalized weight 297 and weight 246 for any specified variable being zero, hence $P(X_i=0)=246/297\approx0.8283$. The positive fixed point is $r_*=(3+\sqrt{17})/4$, giving a belief of about 0.864, not the exact marginal. This is an explicit counterexample to confusing convergence with exactness on a cyclic graph (see Yedidia et al., 2005 in References). All values are calculated toy potentials, not measured model results.
+
+### Animated walkthrough: sum versus max elimination
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/bp-sum-max-elimination-still.svg" data-motion-src="../../../../assets/concept-animations/bp-sum-max-elimination-motion.svg" data-still-src="../../../../assets/concept-animations/bp-sum-max-elimination-still.svg" alt="A two-by-two joint weight table; summing favors X equals zero while maximizing favors X equals one" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0.* [GitHub static preview](../../../../assets/concept-animations/bp-sum-max-elimination-still.svg). In MkDocs, use Tab and Enter for Play/Pause; on narrow screens focus the figure and scroll with the arrow keys or swipe. Reduced-motion mode displays the static preview.
+
+For binary $X,Y$, take the unnormalized joint weights (rows $X$, columns $Y$)
+
+$
+W=\begin{bmatrix}4&3\\0.5&5\end{bmatrix}.
+$
+
+Sum-product eliminates $Y$ by adding the row entries: the resulting weights are $(7,5.5)$, or probabilities $(0.56,0.44)$ after dividing by 12.5. Max-product instead retains the best compatible entry in each row, $(4,5)$. Thus the marginal mode of $X$ is 0, but the unique joint MAP configuration is $(X,Y)=(1,1)$. The two colored sum segments accumulate, then the orange max bars select the larger value; outlines mark the winning rows. Intermediate lengths are visual interpolation, not additional probabilistic states. The weights are synthetic teaching values. On larger trees max-product recovers a joint optimum by tracing compatible maximizing assignments, not by interpreting max scores as normalized marginal probabilities (Kschischang et al., 2001 in References).
+
 ## Variants
 
 - **Max-product** and its log-space version, **min-sum**, compute the most probable configuration on trees and are used in decoding.
