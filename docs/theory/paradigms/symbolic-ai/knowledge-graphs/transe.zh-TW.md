@@ -27,10 +27,26 @@ TransE 是一種知識圖譜嵌入模型，把每個關係表示為一個平移�
 
 其中 \(S\) 為真實三元組，\(S'\) 為損壞的三元組，\(\gamma\) 為間隔，\([x]_+=\max(0,x)\)。訓練過程中會正規化實體嵌入，損失則促使真實三元組的分數比損壞的三元組至少近 \(\gamma\)。實務上，訓練以小批次的隨機梯度下降進行。每個真實三元組都配對一個損壞的三元組，並在每次迭代時把實體向量重新正規化為單位長度。
 
+### 動態解說：平移與間隔排序
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/transe-translation-margin-still.svg" data-still-src="../../../../assets/concept-animations/transe-translation-margin-still.svg" data-motion-src="../../../../assets/concept-animations/transe-translation-margin-motion.svg" alt="向量由主體 h 平移至 h 加 r，虛線標出與正例客體距離 1、與負例客體距離根號 8；間隔為 1 時損失為零。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+從 $h=(0,0)$ 與 $r=(3,1)$ 開始。藍色箭頭由主體延伸至平移後的查詢位置 $h+r=(3,1)$；綠色正例客體 $t^+=(3,2)$ 與紅色負例客體 $t^-=(1,3)$ 保持固定，再依序顯示其歐氏距離。在相同主體與關係下，$d^+=1$、$d^-=\sqrt{8}$。若間隔為 1，這對正負例的 hinge 損失為
+
+$
+[1+d^+-d^-]_+=[2-\sqrt{8}]_+=0.
+$
+
+距離較短的正例排名較高；損失為零代表已滿足間隔，而非正例殘差等於零。座標刻意省略實體正規化，以便觀察幾何關係；這些是示意向量，並非學得的嵌入、SGD 更新軌跡或基準實測值。此為下方 Bordes 等人（2013）平移與排序目標的原創示意。
+
+在 MkDocs 使用 **播放／暫停（Play/Pause）**，支援滑鼠及鍵盤；窄螢幕可聚焦後水平捲動圖表。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/transe-translation-margin-still.svg)。原創圖，**CC BY-SA 4.0**。
+
 ## 變體
 
 - **關係專屬投影**：讓每個關係擁有自己的空間，使同一實體在不同關係下可以有不同的表示。
-- **複數值關係**：針對 TransE 在非對稱關係上的弱點而設計，見 [ComplEx](complex-embeddings.md)（Trouillon 等人，2016）。
+- **複數值關係**：可更靈活地同時表示對稱與非對稱關係，見 [ComplEx](complex-embeddings.md)（Trouillon 等人，2016）。
 
 ## 結果與限制
 
@@ -61,7 +77,7 @@ TransE 以連結預測來評估。對每個測試三元組，把主體（或客�
 ### 奠基性論文
 
 - Bordes, A., Usunier, N., Garcia-Duran, A., Weston, J. & Yakhnenko, O. (2013). Translating embeddings for modeling multi-relational data. In *Advances in Neural Information Processing Systems* 26. https://proceedings.neurips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html — 提出 TransE、基於間隔的訓練、關係類型分析以及過濾式評估協定。
-- Trouillon, T., Welbl, J., Riedel, S., Gaussier, É. & Bouchard, G. (2016). Complex embeddings for simple link prediction. In *Proceedings of the 33rd International Conference on Machine Learning*, PMLR 48. https://proceedings.mlr.press/v48/trouillon16.html — 建模非對稱關係，這是 TransE 處理得不好的地方。
+- Trouillon, T., Welbl, J., Riedel, S., Gaussier, É. & Bouchard, G. (2016). Complex embeddings for simple link prediction. In *Proceedings of the 33rd International Conference on Machine Learning*, PMLR 48. https://proceedings.mlr.press/v48/trouillon16.html — 使用複數評分函數建模對稱與非對稱關係。
 
 ### 綜述與教科書
 

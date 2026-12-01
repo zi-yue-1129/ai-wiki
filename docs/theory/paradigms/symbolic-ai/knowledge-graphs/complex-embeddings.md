@@ -15,11 +15,11 @@ aliases:
 
 # ComplEx (Complex Embeddings)
 
-ComplEx is a knowledge graph embedding model that represents entities and relations as complex-valued vectors and scores a triple with a Hermitian product. Its main purpose is to model asymmetric relations, which the translation-based [TransE](transe.md) handles poorly. Part of [Knowledge graphs and knowledge representation](index.md).
+ComplEx is a knowledge graph embedding model that represents entities and relations as complex-valued vectors and scores a triple with a Hermitian product. Its main purpose is to model asymmetric relations, while also accommodating symmetric relations that challenge translation-based [TransE](transe.md). Part of [Knowledge graphs and knowledge representation](index.md).
 
 ## Overview
 
-Link prediction ranks candidate entities for the missing slot of a triple, as in the TransE setting (Bordes et al., 2013). Many early embedding models score a triple with a real-valued bilinear product. For such models the score of (h, r, t) and of (t, r, h) are often the same, so they cannot represent an asymmetric relation such as "is parent of" without extra machinery. Trouillon et al. (2016) observed that complex numbers solve this at little extra cost: a relation whose embedding has a non-zero imaginary part gives different scores in the two directions.
+Link prediction ranks candidate entities for the missing slot of a triple, as in the TransE setting (Bordes et al., 2013). Many early embedding models score a triple with a real-valued bilinear product. For such models the score of (h, r, t) and of (t, r, h) are often the same, so they cannot represent an asymmetric relation such as "is parent of" without extra machinery. Trouillon et al. (2016) observed that complex numbers solve this at little extra cost: a relation whose embedding has a non-zero imaginary part can give different scores in the two directions.
 
 ## Key concepts
 
@@ -36,9 +36,26 @@ For a triple (h, r, t), with complex vectors in $\mathbb{C}^k$, ComplEx uses the
 \phi(h,r,t)=\operatorname{Re}\Big(\sum_{i=1}^{k} h_i\, r_i\, \overline{t_i}\Big),
 \]
 
-where $\overline{t_i}$ is the complex conjugate of $t_i$. Writing $r = r_R + i\,r_I$, the score is a sum of real terms in which $r_I$ multiplies cross-products of the head and tail parts. When $r$ is real, the score is symmetric in $h$ and $t$. When $r$ has a non-zero imaginary part, swapping head and tail changes the score, so the model can represent asymmetry.
+where $\overline{t_i}$ is the complex conjugate of $t_i$. Writing $r = r_R + i\,r_I$, the score is a sum of real terms in which $r_I$ multiplies cross-products of the head and tail parts. When $r$ is real, the score is symmetric in $h$ and $t$. When $r$ has a non-zero imaginary part, swapping head and tail can change the score, so the model can represent asymmetry.
 
 Training follows the usual pattern for embedding models. True triples are paired with corrupted ones, obtained by replacing the head or the tail. The model is fitted with a logistic loss and an L2 regulariser, using gradient-based optimisation (Trouillon et al., 2016). Because the score is bilinear in the embeddings, its gradients are simple to compute.
+
+### Animated walkthrough: conjugation and directional scoring
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/complex-directional-score-still.svg" data-still-src="../../../../assets/concept-animations/complex-directional-score-still.svg" data-motion-src="../../../../assets/concept-animations/complex-directional-score-motion.svg" alt="Two complex planes trace multiplication for h equals 1 and r and t equal i. The forward product rotates from 1 to i and back to 1; the reversed product rotates from i to negative 1 and remains there." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+In one complex dimension choose $h=1$, $r=i$ and $t=i$. The upper row multiplies the head by $r$ (a quarter turn counterclockwise), then by $\overline{t}=-i$ (a quarter turn clockwise). The lower row reverses the entity roles without changing the relation: $t$ rotates counterclockwise by multiplication with $r$, and multiplication by $\overline{h}=1$ leaves the result unchanged.
+
+$
+\phi(h,r,t)=\operatorname{Re}(1\cdot i\cdot(-i))=1,\qquad
+\phi(t,r,h)=\operatorname{Re}(i\cdot i\cdot1)=-1.
+$
+
+For arbitrary scalar complex embeddings, the score difference is $2r_I(h_Rt_I-h_It_R)$; for vectors it is summed over dimensions. A nonzero imaginary relation component *permits* directional differences but does not guarantee them (the cross-term can vanish or cancel). The continuous rotations illustrate multiplication by unit complex numbers, not gradient updates or a learned trajectory. All values are schematic, not model measurements. Original illustration of Trouillon et al. (2016), cited below.
+
+On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll the diagram horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/complex-directional-score-still.svg). Original art, **CC BY-SA 4.0**.
 
 ## Key methods
 

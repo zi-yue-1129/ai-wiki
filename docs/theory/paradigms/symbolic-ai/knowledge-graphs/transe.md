@@ -37,10 +37,26 @@ For a triple \((h,r,t)\), the score is the distance \(d(\mathbf{h}+\mathbf{r},\m
 
 where \(S\) contains true triples, \(S'\) contains corrupted triples, \(\gamma\) is a margin and \([x]_+=\max(0,x)\). Embeddings are normalised during training, and the loss pushes true triples to score closer than corrupted ones by at least \(\gamma\). In practice, training uses stochastic gradient descent on small batches. Each true triple is paired with a corrupted one, and the entity vectors are renormalised to unit length at every iteration.
 
+### Animated walkthrough: translation and margin ranking
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/transe-translation-margin-still.svg" data-still-src="../../../../assets/concept-animations/transe-translation-margin-still.svg" data-motion-src="../../../../assets/concept-animations/transe-translation-margin-motion.svg" alt="A vector from h to h plus r, with dashed distances 1 to the positive tail and square root of 8 to the corrupted tail; unit-margin loss is zero." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+Start with $h=(0,0)$ and $r=(3,1)$. The blue arrow grows from $h$ to the translated query $h+r=(3,1)$. The green positive tail $t^+=(3,2)$ and red corrupted tail $t^-=(1,3)$ remain fixed while their Euclidean residuals are revealed. With the same relation and head, $d^+=1$ and $d^-=\sqrt{8}$. For a unit margin, the pairwise hinge term is
+
+$
+[1+d^+-d^-]_+=[2-\sqrt{8}]_+=0.
+$
+
+The shorter distance ranks the positive tail higher; zero loss means the margin is already satisfied, not that the positive residual vanishes. The coordinates deliberately omit entity normalization to make the geometry easy to inspect; they are schematic, not learned vectors, an SGD trajectory or benchmark measurements. This is an original illustration of the translation and ranking objective of Bordes et al. (2013), cited below.
+
+On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll the diagram horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/transe-translation-margin-still.svg). Original art, **CC BY-SA 4.0**.
+
 ## Variants
 
 - **Relation-specific projections** give each relation its own space, so that one entity can have different representations under different relations.
-- **Complex-valued relations** address TransE's weakness on asymmetric relations; see [ComplEx](complex-embeddings.md) (Trouillon et al., 2016).
+- **Complex-valued relations** offer a more flexible treatment of symmetric and asymmetric relations; see [ComplEx](complex-embeddings.md) (Trouillon et al., 2016).
 
 ## Results and limits
 
@@ -71,7 +87,7 @@ Because the scores depend on the benchmark and the protocol, results are compare
 ### Seminal papers
 
 - Bordes, A., Usunier, N., Garcia-Duran, A., Weston, J. & Yakhnenko, O. (2013). Translating embeddings for modeling multi-relational data. In *Advances in Neural Information Processing Systems* 26. https://proceedings.neurips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html — Introduces TransE, its margin-based training, the analysis of relation types and the filtered evaluation protocol.
-- Trouillon, T., Welbl, J., Riedel, S., Gaussier, É. & Bouchard, G. (2016). Complex embeddings for simple link prediction. In *Proceedings of the 33rd International Conference on Machine Learning*, PMLR 48. https://proceedings.mlr.press/v48/trouillon16.html — Models asymmetric relations, which TransE handles poorly.
+- Trouillon, T., Welbl, J., Riedel, S., Gaussier, É. & Bouchard, G. (2016). Complex embeddings for simple link prediction. In *Proceedings of the 33rd International Conference on Machine Learning*, PMLR 48. https://proceedings.mlr.press/v48/trouillon16.html — Models symmetric and asymmetric relations with a complex-valued score.
 
 ### Surveys and textbooks
 
