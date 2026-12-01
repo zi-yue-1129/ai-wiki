@@ -85,6 +85,34 @@ $
 
 沿用前述混合值 $b=0.72$，四項偏導數分別為 $(-0.032,-0.024,0.024,0.032)$。動畫從零點朝相反方向延伸正負長條。偏導數總和為零，因為所有 logit 同時加上相同常數不會改變 softmax。這些是結論的局部偏導數，而非損失梯度；後者還需乘上下游損失的偏導數，並考慮多步推理中經由真值傳遞的其他路徑。數值皆為示意，非訓練實測結果。
 
+### 遞迴推理與有限步數
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-recursive-horizon-still.svg" data-still-src="../../../../assets/concept-animations/ilp-recursive-horizon-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-recursive-horizon-motion.svg" alt="從 a 的初始真值出發，三次同步更新依序推導 b、c、d；先前成立的原子維持為真。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+MkDocs 網站可使用滑鼠或鍵盤播放／暫停；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/ilp-recursive-horizon-still.svg). 原創圖示, **CC BY-SA 4.0**.
+
+考慮固定遞迴規則 $\operatorname{reach}(Y)\leftarrow\operatorname{reach}(X),\operatorname{edge}(X,Y)$，且二元背景邊僅有 $a\to b\to c\to d$。從種子 $\operatorname{reach}(a)=1$ 已推導完成的時刻開始計步，其餘 reach 真值為零。為隔離 Evans 與 Grefenstette（2018，第 4.4 節）的遞迴更新，令選中的遞迴子句權重為 1，基礎子句只提供種子。單位權重代表離散選擇或 softmax 的極限，而非有限 logit 所得的 softmax。
+
+每次同步更新都使用上一輪真值計算子句結論，再以機率和合併舊真值。二元特例即為一般單調前向推理。依 $(a,b,c,d)$ 排列的真值序列為 $(1,0,0,0)$、$(1,1,0,0)$、$(1,1,1,0)$、$(1,1,1,1)$。移動圓點標示新成立的推導，非實際物理訊號；其餘先前為真的原子仍被保留。若只再執行兩步，最後一個原子仍為假，本例需要三步才成立。這展示有限推理步數的影響，並不表示所有遞迴程式皆須逐一走訪每條圖邊。數值皆為示意。
+
+### 軟性推理與離散規則抽取的差異
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-extraction-gap-still.svg" data-still-src="../../../../assets/concept-animations/ilp-extraction-gap-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-extraction-gap-motion.svg" alt="兩組子句配對權重為 0.6 與 0.4，軟性結論為 (0.6, 0.4)；僅保留最高權重的 P1 時則為 (1, 0)。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+MkDocs 網站可使用滑鼠或鍵盤播放／暫停；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/ilp-extraction-gap-still.svg). 原創圖示, **CC BY-SA 4.0**.
+
+對某述詞的兩組候選子句配對，假設在固定真值向量下，兩個基底化結論原子 $p(a)$、$p(b)$ 的配對結論分別為 $G_1=(1,0)$ 與 $G_2=(0,1)$。聯合權重為 $0.6$、$0.4$ 時，混合結論為
+
+$
+b=0.6G_1+0.4G_2=(0.6,0.4).
+$
+
+若僅保留權重最高的配對，則得到 $G_1=(1,0)$。動畫先延伸軟性輸出的長條，再框選最高權重配對並呈現其輸出；長條增長只是視覺化呈現，並非額外推理步驟。若兩個結論原子的舊真值皆為零，這些輸出也就是下一輪真值。此反例由第 4.3–4.4 節的混合運算構造，非模型實測的規則抽取失敗案例。檢視最高權重配對有助於取得可讀規則，但其預測與表現須與軟性模型分開評估。
+
 ## 主要方法
 
 - [馬可夫邏輯網路](markov-logic-networks.md)：為給定公式附上權重，並定義可能世界上的機率分布。公式是預先提供的，而非從範例中學得。

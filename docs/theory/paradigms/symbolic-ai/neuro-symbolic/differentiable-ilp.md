@@ -97,6 +97,34 @@ $
 
 With the earlier mixture $b=0.72$, the four derivatives are $(-0.032,-0.024,0.024,0.032)$. The signed bars extend from zero in opposite directions. They sum to zero because adding a common constant to all logits leaves softmax unchanged. These are local derivatives of the consequence, not loss gradients: the latter require the downstream loss derivative and, for repeated inference, all additional paths through valuations. Numbers are schematic, not measured training results.
 
+### Recursive inference and the finite step horizon
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-recursive-horizon-still.svg" data-still-src="../../../../assets/concept-animations/ilp-recursive-horizon-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-recursive-horizon-motion.svg" alt="A seed at a propagates to b, c and d in three successive synchronous updates; previously reached atoms remain true." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use Play/Pause with mouse or keyboard; focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/ilp-recursive-horizon-still.svg). Original art, **CC BY-SA 4.0**.
+
+Consider a fixed recursive rule $\operatorname{reach}(Y)\leftarrow\operatorname{reach}(X),\operatorname{edge}(X,Y)$ and binary background edges $a\to b\to c\to d$ only. Start counting steps after the seed $\operatorname{reach}(a)=1$ has been derived (the other reach valuations are zero). To isolate the recurrence from Section 4.4 of Evans and Grefenstette (2018), take the selected recursive clause with unit weight; any base clause only supplies the seed. The unit weight represents a discrete choice or a limiting softmax, not a finite softmax logit.
+
+Each synchronous update evaluates the clause from the previous valuation, then combines its output with that valuation using probabilistic sum. The binary special case is ordinary monotone forward chaining. The sequence in the order $(a,b,c,d)$ is $(1,0,0,0)$, $(1,1,0,0)$, $(1,1,1,0)$, $(1,1,1,1)$. The moving dot marks the newly enabled derivation, not a physical signal; other previously true atoms are retained. With two additional steps the last atom is still false, while three suffice in this example. This demonstrates a finite inference horizon, not a general claim that every recursive program needs one step per graph edge. All values are illustrative.
+
+### Soft inference versus discrete extraction
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-extraction-gap-still.svg" data-still-src="../../../../assets/concept-animations/ilp-extraction-gap-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-extraction-gap-motion.svg" alt="Two clause pairs with weights 0.6 and 0.4 yield soft consequences (0.6, 0.4); keeping only the top pair P1 yields (1, 0)." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use Play/Pause with mouse or keyboard; focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/ilp-extraction-gap-still.svg). Original art, **CC BY-SA 4.0**.
+
+For two candidate clause pairs of a predicate, suppose their consequences at a fixed valuation, for ground heads $p(a)$ and $p(b)$, are $G_1=(1,0)$ and $G_2=(0,1)$. With joint weights $0.6$ and $0.4$, their mixed consequence is
+
+$
+b=0.6G_1+0.4G_2=(0.6,0.4).
+$
+
+Selecting only the highest-weighted pair instead gives $G_1=(1,0)$. The animation grows the soft output bars, highlights the selected pair, then shows its output; bar growth is a visual reveal, not an additional inference step. If the previous two head valuations are zero, these are also their next valuations. This is a schematic counterexample derived from the mixture in Sections 4.3–4.4, not a measured extraction failure. Inspecting the top pair can yield a readable rule program, but its predictions and performance must be evaluated separately from the soft model.
+
 ## Key methods
 
 - [Markov logic networks](markov-logic-networks.md): attach weights to given formulas and define a probability distribution over worlds. The formulas are supplied, not learned from examples.
