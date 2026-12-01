@@ -458,6 +458,96 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "mh-periodic-lazy": {
+      "origins": [
+        {
+          "origin_blob": "8c178dffce203b12bc044683d0d43d81bcb24508",
+          "origin_commit": "83183e8d27c2ebed07511852697b125aaf41ed45",
+          "path": "docs/assets/concept-animations/mh-periodic-lazy-motion.svg"
+        },
+        {
+          "origin_blob": "6893185df3fae168f5e9d5f274df3d7ade096371",
+          "origin_commit": "83183e8d27c2ebed07511852697b125aaf41ed45",
+          "path": "docs/assets/concept-animations/mh-periodic-lazy-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmc-leapfrog-volume": {
+      "origins": [
+        {
+          "origin_blob": "ee3697899031351421385740819af670d831e202",
+          "origin_commit": "83183e8d27c2ebed07511852697b125aaf41ed45",
+          "path": "docs/assets/concept-animations/hmc-leapfrog-volume-motion.svg"
+        },
+        {
+          "origin_blob": "bb14de1121ab7f3322c9d78765e084f2d675661c",
+          "origin_commit": "83183e8d27c2ebed07511852697b125aaf41ed45",
+          "path": "docs/assets/concept-animations/hmc-leapfrog-volume-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mh-law-convergence": {
+      "origins": [
+        {
+          "origin_blob": "9038cb204eb9c563cadc8243bd6a7ff25d9d27be",
+          "origin_commit": "0ccb6d01799e501ea89132ed70d0a75462f28fb2",
+          "path": "docs/assets/concept-animations/mh-law-convergence-motion.svg"
+        },
+        {
+          "origin_blob": "8304958ed826ecfe0817a9f6c494f7d100e5b4f4",
+          "origin_commit": "0ccb6d01799e501ea89132ed70d0a75462f28fb2",
+          "path": "docs/assets/concept-animations/mh-law-convergence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmc-reversible-proposal": {
+      "origins": [
+        {
+          "origin_blob": "1f6a73b1ec82afaf7899d9fa065a085756578094",
+          "origin_commit": "0ccb6d01799e501ea89132ed70d0a75462f28fb2",
+          "path": "docs/assets/concept-animations/hmc-reversible-proposal-motion.svg"
+        },
+        {
+          "origin_blob": "a7f5270ac1e994dfd54c017ec04ee819f28e47c9",
+          "origin_commit": "0ccb6d01799e501ea89132ed70d0a75462f28fb2",
+          "path": "docs/assets/concept-animations/hmc-reversible-proposal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mh-stationary-flow": {
+      "origins": [
+        {
+          "origin_blob": "d9194662272f5374b16813bd212f215fea640fdf",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/mh-stationary-flow-motion.svg"
+        },
+        {
+          "origin_blob": "eeb1fee56132d7b019aa67fb55cd2d0f97ae0d1d",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/mh-stationary-flow-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmc-step-energy": {
+      "origins": [
+        {
+          "origin_blob": "99353ccfc6087803e5c063eed0f06d843707337e",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/hmc-step-energy-motion.svg"
+        },
+        {
+          "origin_blob": "ac26a646b89b827295a10e3ae802f90c92b7085e",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/hmc-step-energy-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

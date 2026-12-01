@@ -8,7 +8,7 @@ Metropolis–Hastings 先提出候選狀態，再套用接受規則，為目標�
 
 ## 提議與接受
 
-令 $\pi(x)=\tilde{\pi}(x)/Z$ 為可正規化的目標機率質量或密度，其中 $0<Z<\infty$ 可以未知。從目標值為正且有限的狀態起始。目前狀態為 $x$ 時，從 $q(\cdot\mid x)$ 抽取 $y$，並使用下列接受機率。
+令 $\pi(x)=\tilde{\pi}(x)/Z$ 為可正規化的目標機率質量或密度，其中 $0 < Z < \infty$ 可以未知。從目標值為正且有限的狀態起始。目前狀態為 $x$ 時，從 $q(\cdot\mid x)$ 抽取 $y$，並使用下列接受機率。
 
 $$
 \alpha(x,y)=\min\!\left(1,\frac{\tilde{\pi}(y)\,q(x\mid y)}
@@ -61,6 +61,76 @@ $A\to B$ 的接受比值是 $(3/4)(1/8)/[(1/4)(3/4)]=1/2$。穩態下兩個方�
 動畫使用 $\pi(\theta)\propto\exp(-\theta^2/2)$ 與對稱提議。從 $-1.0$ 到 $0.4$ 的接受機率為 $1$。接著從 $0.4$ 提議 $2.5$，接受機率為 $\exp[-(2.5^2-0.4^2)/2]\approx0.048$。示意均勻亂數 $u=0.60$ 使此提議遭拒，所以下一個記錄的狀態為 $0.4$。這些數值為自行設定的教學算例。[^hastings]
 
 *原創教學動畫與靜態回退圖採 CC BY-SA 4.0 授權。*
+
+### 動態示意：非對稱提議的流量平衡
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="MCMC 教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" data-motion-src="../../../../assets/concept-animations/mh-stationary-flow-motion.svg" data-still-src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="不相等的穩態提議流量分割為相等的接受流量及返回 A 的拒絕質量。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/mh-stationary-flow-still.svg).
+
+長條由**穩態提議流量**開始，而非單獨的提議機率。藍綠色區塊表示接受後的跨狀態轉移，淡紅色區塊則表示遭拒絕、返回原狀態的機率質量。動畫中的分割是固定接受規則的視覺插值，不是一連串馬可夫鏈轉移。
+
+上述算例的提議流量分別為 $6/32$ 和 $3/32$。套用接受機率 $1/2$ 和 $1$ 後，兩個方向各剩 $3/32$。正向遭拒絕的質量 $3/32$ 留在 A，並加上原本提議停留在 A 的質量。因此即使提議機率與接受率不同，仍可達到細緻平衡。[^hastings]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。 在窄螢幕上，可聚焦圖框後用左右方向鍵水平捲動，也可使用觸控滑動。數值皆為教學機率，並非實測頻率。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
+### 動態示意：從兩種初始分布收斂
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-law-convergence-still.svg" data-motion-src="../../../../assets/concept-animations/mh-law-convergence-motion.svg" data-still-src="../../../../assets/concept-animations/mh-law-convergence-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="從 A 與 B 出發的兩條曲線逐步趨近穩態機率 0.25，每一步與穩態的差距減半。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/mh-law-convergence-still.svg).
+
+沿用上述非對稱提議算例，令 $a_n=\Pr(X_n=A)$。利用接受後的轉移機率，每一步更新分布：
+
+$$
+a_{n+1}=\tfrac58 a_n+\tfrac18(1-a_n).
+$$
+
+扣除穩態值後可得
+
+$$
+a_n-\tfrac14=2^{-n}(a_0-\tfrac14).
+$$
+
+圓形標記追蹤從 A 出發的分布，方形標記追蹤從 B 出發的分布。經過四次轉移，位於 A 的機率分別為 $19/64$ 與 $15/64$；紅色虛線為不變機率 $1/4$。每一個整數步驟與穩態的差距減半；步驟之間的連線僅是視覺插值，並非額外的馬可夫轉移。本例為邊際分布的確定性計算，不是模擬抽樣軌跡、實測直方圖或普遍收斂速率。[^tierney]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。窄螢幕可聚焦圖框後使用左右方向鍵或觸控滑動。數值皆為教學算例，並非模型實測值。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
+### 動態示意：週期性與惰性轉移核
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" data-motion-src="../../../../assets/concept-animations/mh-periodic-lazy-motion.svg" data-still-src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="圓形標記在機率一與零之間交替，而方形標記在一步後到達均勻目標分布。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/mh-periodic-lazy-still.svg).
+
+考慮另一個以均勻分布為目標的雙狀態算例。每次必定切換狀態的對稱提議，其接受機率為一，所得轉移核具有週期性。加入二分之一的原地停留機率後，得到惰性轉移核：
+
+$$
+P=\begin{bmatrix}0&1\\1&0\end{bmatrix},
+\qquad
+P_{\mathrm{lazy}}=\tfrac12(I+P).
+$$
+
+兩者都保留均勻目標分布並滿足細緻平衡。從 A 出發時，週期性鏈的 $\Pr(X_n=A)$ 在偶數步為 $1$，奇數步為 $0$。惰性鏈的轉移矩陣每個元素均為 $1/2$，因此一步就到達均勻邊際分布。第一步後惰性曲線與目標線重合。移動標記連接離散機率以利閱讀，中間位置不是實際馬可夫轉移。因此即使接受機率為一且滿足細緻平衡，也不能保證從固定初始狀態收斂。[^tierney][^hastings]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。窄螢幕可聚焦圖框後使用左右方向鍵或觸控滑動。數值皆為教學算例，並非模型實測值。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
 
 ## 相關方法與實務限制
 

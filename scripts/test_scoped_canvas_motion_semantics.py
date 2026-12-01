@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 477 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -48,6 +48,183 @@ class ScopedCanvas(unittest.TestCase):
         self.assertEqual(v.PREFIX_VIEWBOXES, EXPECTED_PREFIXES)
         self.assertEqual(v.PREFIX_EXCLUSIONS, EXPECTED_EXCLUSIONS)
         self.assertEqual(set(v.TOPICS), set(EXPECTED_CANVASES))
+
+    def test_mcmc_source_pair_scroll_and_math_contract(self):
+        import re
+        for topic, stem in (
+            ('metropolis-hastings', 'mh-stationary-flow'),
+            ('hamiltonian-monte-carlo', 'hmc-step-energy'),
+        ):
+            for suffix in ('.md', '.zh-TW.md'):
+                page = ROOT / 'docs/theory/paradigms/probabilistic/mcmc' / (topic + suffix)
+                source = page.read_text(encoding='utf-8')
+                with self.subTest(page=page.name):
+                    self.assertEqual(v.verify_source_pair(page, source, stem), [])
+                    region = re.search(
+                        r'<div class="reviewed-motion-scroll" role="group" tabindex="0" '
+                        r'style="max-width:100%;overflow-x:auto" aria-label="[^"]+">\n'
+                        r'<div style="width:640px">\n(<img [^\n]+>)\n</div>\n</div>',
+                        source,
+                    )
+                    self.assertIsNotNone(region, 'native-width figure must have a focusable local scroller')
+                    self.assertIn(stem + '-still.svg', region.group(1))
+                    self.assertIn('min-width:640px', region.group(1))
+                    if topic == 'metropolis-hastings':
+                        self.assertIn(r'$0 < Z < \infty$', source)
+                        # Reproduce the original unwrapped source; the malformed
+                        # HTML tag consumes the next real element, the image.
+                        unwrapped = source.replace(region.group(0), region.group(1))
+                        self.assertEqual(v.verify_source_pair(page, unwrapped, stem), [])
+                        broken = unwrapped.replace(r'$0 < Z < \infty$', r'$0<Z<\infty$')
+                        self.assertTrue(v.verify_source_pair(page, broken, stem))
+                    else:
+                        self.assertIn('\n$$\n' + r'\Delta H=\varepsilon^4/8.' + '\n$$\n', source)
+                        self.assertNotRegex(source, r'(?m)^\s*\$\s*$')
+
+    def test_mcmc_periodicity_and_volume_preservation(self):
+        def track(stem, attribute):
+            root = ET.parse(ASSETS / (stem + '-motion.svg')).getroot()
+            node = next(a for a in root.iter(v.NS + 'animate')
+                        if a.get('attributeName') == attribute)
+            return node.get('values').split(';')
+
+        mh = 'mh-periodic-lazy'
+        periodic = [1]
+        lazy = [1]
+        for _ in range(4):
+            periodic.append(1-periodic[-1])
+            lazy.append(0.5*lazy[-1]+0.5*(1-lazy[-1]))
+        self.assertEqual(list(map(float, track(mh, 'cy'))),
+                         [290-220*p for p in periodic + periodic[-1:]])
+        self.assertEqual(list(map(float, track(mh, 'y'))),
+                         [280-220*p for p in lazy + lazy[-1:]])
+        hmc = 'hmc-leapfrog-volume'
+        points = [[(-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5)]]
+        points.append([(q, p-q/2) for q, p in points[-1]])
+        points.append([(q+p, p) for q, p in points[-1]])
+        points.append([(q, p-q/2) for q, p in points[-1]])
+        expected = [[(280+120*q, 181-120*p) for q, p in poly]
+                    for poly in points + points[-1:]]
+        actual = [[tuple(map(float, pt.split(','))) for pt in value.split()]
+                  for value in track(hmc, 'points')]
+        self.assertEqual(actual, expected)
+        for left, right in zip(actual, actual[1:]):
+            for j in range(101):
+                t = j / 100
+                poly = [((1-t)*x+t*u, (1-t)*y+t*w)
+                        for (x, y), (u, w) in zip(left, right)]
+                area = abs(sum(x*w-y*u for (x, y), (u, w)
+                               in zip(poly, poly[1:]+poly[:1]))) / 2
+                self.assertAlmostEqual(area, 120**2, places=7)
+        for topic, stem in (('metropolis-hastings', mh),
+                            ('hamiltonian-monte-carlo', hmc)):
+            for suffix in ('.md', '.zh-TW.md'):
+                page = ROOT / 'docs/theory/paradigms/probabilistic/mcmc' / (topic+suffix)
+                source = page.read_text(encoding='utf-8')
+                self.assertEqual(v.verify_source_pair(page, source, stem), [])
+                self.assertNotRegex(source, r'(?m)^\s*\$\s*$')
+                self.assertIn(stem + '-still.svg)', source)
+
+    def test_mcmc_law_convergence_and_reversible_proposal_tracks(self):
+        from fractions import Fraction
+        import xml.etree.ElementTree as ET
+
+        def track(stem, attribute):
+            root = ET.parse(ROOT / 'docs/assets/concept-animations' / (stem + '-motion.svg')).getroot()
+            matches = [a for a in root.iter() if a.tag.endswith('}animate')
+                       and a.get('attributeName') == attribute]
+            self.assertTrue(matches)
+            return [float(x) for x in matches[0].get('values').split(';')]
+
+        mh = 'mh-law-convergence'
+        for a0, attribute, baseline in ((1, 'cy', 290), (0, 'y', 284)):
+            values = [Fraction(a0)]
+            for _ in range(4):
+                values.append(Fraction(5, 8)*values[-1] + Fraction(1, 8)*(1-values[-1]))
+            self.assertEqual(values[-1], Fraction(19 if a0 else 15, 64))
+            expected = [float(baseline-220*x) for x in values]
+            self.assertEqual(track(mh, attribute), expected + expected[-1:])
+        self.assertEqual(track(mh, 'cx'), [92, 202, 312, 422, 532, 532])
+        hmc = 'hmc-reversible-proposal'
+        q, p = 0, 1
+        states = [(q, p)]
+        for _ in range(2):
+            p -= q/2
+            if states[-1] != (q, p):
+                states.append((q, p))
+            q += p
+            states.append((q, p))
+            p -= q/2
+            if states[-1] != (q, p):
+                states.append((q, p))
+            p = -p
+            states.append((q, p))
+        self.assertEqual(states[-1], states[0])
+        self.assertEqual(list(zip(track(hmc, 'cx'), track(hmc, 'cy'))),
+                         [(180+280*q, 180-110*p) for q, p in states + states[-1:]])
+        for topic, stem in (('metropolis-hastings', mh), ('hamiltonian-monte-carlo', hmc)):
+            for suffix in ('.md', '.zh-TW.md'):
+                page = ROOT / 'docs/theory/paradigms/probabilistic/mcmc' / (topic + suffix)
+                source = page.read_text(encoding='utf-8')
+                self.assertEqual(v.verify_source_pair(page, source, stem), [])
+                self.assertIn('](' + '../../../../assets/concept-animations/' + stem + '-still.svg)', source)
+
+    def test_mcmc_stationary_flow_and_leapfrog_actual_tracks(self):
+        from fractions import Fraction
+        from math import exp
+
+        def read(stem, kind='motion'):
+            return ET.parse(ASSETS / f'{stem}-{kind}.svg').getroot()
+
+        def one(parent, tag, **attrs):
+            matches = [n for n in parent.iter(v.NS + tag)
+                       if all(n.get(k) == str(val) for k, val in attrs.items())]
+            self.assertEqual(len(matches), 1, attrs)
+            return matches[0]
+
+        def track(node, attr):
+            a = one(node, 'animate', attributeName=attr)
+            self.assertEqual(a.get('dur'), '10s')
+            self.assertEqual(a.get('repeatCount'), 'indefinite')
+            return [float(x) for x in a.get('values').split(';')]
+
+        mh = read('mh-stationary-flow')
+        moving = one(mh, 'g', **{'class': 'moving'})
+        still = read('mh-stationary-flow', 'still')
+        flows = [Fraction(1, 4)*Fraction(3, 4), Fraction(3, 4)*Fraction(1, 8)]
+        scale = 1600
+        proposed = [float(one(mh, 'rect', y=y, fill='#21678d').get('width')) for y in (99, 142)]
+        self.assertEqual(proposed, [float(f*scale) for f in flows])
+        accepted = float(min(flows)*scale)
+        a = track(one(moving, 'rect', y=220, fill='#087d70'), 'width')
+        reject_node = one(moving, 'rect', y=220, fill='#f1d6ce')
+        rejected = track(reject_node, 'width')
+        x = track(reject_node, 'x')
+        self.assertEqual(a, [proposed[0], accepted, accepted])
+        self.assertEqual(rejected, [0, proposed[0]-accepted, proposed[0]-accepted])
+        for aw, rw, rx in zip(a, rejected, x):
+            self.assertEqual(aw+rw, proposed[0])
+            self.assertEqual(rx, 136+aw)
+        for y in (220, 264):
+            self.assertEqual(float(one(still, 'rect', y=y, fill='#087d70').get('width')), accepted)
+
+        hmc = read('hmc-step-energy')
+        moving = one(hmc, 'g', **{'class': 'moving'})
+        still = read('hmc-step-energy', 'still')
+        for eps, origin, colour in ((0.5, 76, '#087d70'), (1.5, 376, '#a44b39')):
+            q, p = eps, 1-eps**2/2
+            delta = (q*q+p*p-1)/2
+            self.assertAlmostEqual(delta, eps**4/8)
+            marker = one(moving, 'circle', r=8, fill=colour)
+            final_x, final_y = origin+100*q, 208-100*p
+            self.assertEqual(track(marker, 'cx'), [origin, final_x, final_x, final_x])
+            self.assertEqual(track(marker, 'cy'), [108, 108, final_y, final_y])
+            end = one(still, 'circle', r=8, fill=colour)
+            self.assertEqual((float(end.get('cx')), float(end.get('cy'))), (final_x, final_y))
+            for tree in (moving, still):
+                labels = {n.text for n in tree.iter(v.NS + 'text') if n.get('fill') == colour}
+                self.assertIn(f'ΔH = {delta:.4f}', labels)
+                self.assertIn(f'α = {exp(-delta):.4f}', labels)
 
     def test_fixture_parser_rejects_shadowed_keys_at_any_depth(self):
         for source in ('{"canonical": {}, "canonical": {}}',

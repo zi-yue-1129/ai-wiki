@@ -18,7 +18,7 @@ Metropolis–Hastings constructs a [Markov chain](index.md) for a target distrib
 
 ## Proposal and acceptance
 
-Let $\pi(x)=\tilde{\pi}(x)/Z$ be a proper target mass or density, where $0<Z<\infty$ may be unknown. Initialise the chain at a state with positive, finite target value. From the current state $x$, draw $y$ from $q(\cdot\mid x)$ and use the acceptance probability
+Let $\pi(x)=\tilde{\pi}(x)/Z$ be a proper target mass or density, where $0 < Z < \infty$ may be unknown. Initialise the chain at a state with positive, finite target value. From the current state $x$, draw $y$ from $q(\cdot\mid x)$ and use the acceptance probability
 
 $$
 \alpha(x,y)=\min\!\left(1,\frac{\tilde{\pi}(y)\,q(x\mid y)}
@@ -71,6 +71,76 @@ For $A\to B$, the acceptance ratio is $(3/4)(1/8)/[(1/4)(3/4)]=1/2$. The station
 The animation uses $\pi(\theta)\propto\exp(-\theta^2/2)$ and a symmetric proposal. From $-1.0$ to $0.4$, the acceptance probability is $1$. The next proposal moves from $0.4$ to $2.5$ with acceptance probability $\exp[-(2.5^2-0.4^2)/2]\approx0.048$. The illustrative uniform draw $u=0.60$ rejects the move, so the next recorded state is $0.4$. These values are a constructed teaching example.[^hastings]
 
 *Original instructional animation and fallback licensed CC BY-SA 4.0.*
+
+### Animated walkthrough: balancing asymmetric proposal flow
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="MCMC teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" data-motion-src="../../../../assets/concept-animations/mh-stationary-flow-motion.svg" data-still-src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Unequal stationary proposal flows split into equal accepted flows and rejected mass returning to A.">
+</div>
+</div>
+
+[Static fallback preview](../../../../assets/concept-animations/mh-stationary-flow-still.svg).
+
+The bars start with the **stationary proposal flow**, not the proposal probability alone. The teal segments represent accepted cross-state transitions; the rose segment is rejected mass returned to the starting state. The animated splitting is a visual interpolation of the fixed acceptance calculation, not a sequence of Markov transitions.
+
+The example above gives proposal flows $6/32$ and $3/32$. Applying the acceptance probabilities $1/2$ and $1$ leaves $3/32$ in each direction. Rejected forward mass $3/32$ stays in A, in addition to the original self-proposal mass. This explains why detailed balance holds even when proposal probabilities and acceptance rates differ.[^hastings]
+
+Use Play/Pause (Tab, then Enter). On narrow screens, focus the diagram region and use the Left/Right arrow keys to scroll, or swipe horizontally. All quantities are constructed probabilities, not measured frequencies.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
+
+### Animated walkthrough: Convergence from two initial laws
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-law-convergence-still.svg" data-motion-src="../../../../assets/concept-animations/mh-law-convergence-motion.svg" data-still-src="../../../../assets/concept-animations/mh-law-convergence-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Two curves start from A and B and approach stationary probability 0.25, halving their deviations at each discrete step.">
+</div>
+</div>
+
+[Static fallback preview](../../../../assets/concept-animations/mh-law-convergence-still.svg).
+
+Let $a_n=\Pr(X_n=A)$, using the asymmetric example above. One step propagates the law via the accepted transition probabilities:
+ 
+$$
+a_{n+1}=\tfrac58 a_n+\tfrac18(1-a_n).
+$$
+
+Subtracting the stationary value gives
+
+$$
+a_n-\tfrac14=2^{-n}(a_0-\tfrac14).
+$$
+
+The circle follows the law started at A, and the square follows the law started at B. After four transitions the probabilities of A are $19/64$ and $15/64$, respectively. The red dashed reference is the invariant probability $1/4$. Each integer step halves the deviation from equilibrium; the connecting segments are visual interpolation, not additional Markov steps. This is a deterministic calculation of marginal laws, not a simulated sample trace, an empirical histogram or a universal convergence rate.[^tierney]
+
+Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and use the Left/Right arrow keys, or swipe horizontally. All values are constructed examples, not model measurements.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
+
+### Animated walkthrough: Periodic and lazy kernels
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" data-motion-src="../../../../assets/concept-animations/mh-periodic-lazy-motion.svg" data-still-src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A circular marker alternates between probabilities one and zero, while a square marker reaches the uniform target after one step.">
+</div>
+</div>
+
+[Static fallback preview](../../../../assets/concept-animations/mh-periodic-lazy-still.svg).
+
+Consider a separate two-state example with a uniform target. A symmetric proposal that always switches states has acceptance probability one. Its transition kernel is periodic. Adding a probability one half of staying in place produces a lazy kernel:
+
+$$
+P=\begin{bmatrix}0&1\\1&0\end{bmatrix},
+\qquad
+P_{\mathrm{lazy}}=\tfrac12(I+P).
+$$
+
+Both preserve the uniform target and satisfy detailed balance. Starting from A, the periodic chain has $\Pr(X_n=A)=1$ at even steps and $0$ at odd steps. The lazy chain reaches the uniform marginal law after one step because every entry of its kernel is $1/2$. The target line overlaps the lazy curve after step one. The moving probes connect discrete probabilities for illustration only; the intermediate positions are not actual Markov steps. Thus even acceptance probability one and detailed balance do not imply convergence from a fixed start.[^tierney][^hastings]
+
+Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and use the Left/Right arrow keys, or swipe horizontally. All values are constructed examples, not model measurements.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
 
 ## Related methods and practical limits
 

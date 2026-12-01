@@ -58,6 +58,78 @@ $$
 
 *原創教學動畫與靜態圖，CC BY-SA 4.0。*
 
+### 動態示意：步長與能量誤差
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="MCMC 教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmc-step-energy-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-step-energy-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-step-energy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="兩條相空間蛙跳路徑比較較小與較大步長、能量誤差與接受機率。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/hmc-step-energy-still.svg).
+
+考慮單位質量的一維標準高斯分布，設定 $\theta_0=0$、$p_0=1$。第一次半步動量更新為零；位置更新至 $\theta_1=\varepsilon$，再進行第二次半步動量更新，得到 $p_1=1-\varepsilon^2/2$。此初始狀態對應的能量誤差為
+
+$$
+\Delta H=\varepsilon^4/8.
+$$
+
+兩個面板分別展示步長 0.5 與 1.5 的相空間子步驟。淺色圓弧為初始精確等能量線的正動量部分；彩色虛線是數值積分子步驟，不是精確哈密頓軌跡。兩個終點的能量誤差為 0.0078125 和 0.6328125，Metropolis 接受機率分別約為 0.9922 與 0.5311。[^neal]
+
+本例固定初始狀態並只比較一步，不代表一般接受率的單調定律，也不是實測接受率。使用播放／暫停按鈕（Tab 後按 Enter）。 在窄螢幕上，可聚焦圖框後用左右方向鍵水平捲動，也可使用觸控滑動。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
+### 動態示意：蛙跳提議的可逆性
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmc-reversible-proposal-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-reversible-proposal-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-reversible-proposal-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="相空間標記經過蛙跳子步驟與兩次動量反轉，回到初始位置與動量。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/hmc-reversible-proposal-still.svg).
+
+令 $L$ 為一次蛙跳步驟，$R(\theta,p)=(\theta,-p)$ 為動量反轉。蛙跳法滿足 $RLR=L^{-1}$，因此提議映射 $T=RL$ 是對合映射：
+
+$$
+T^2=RLRL=I.
+$$
+
+設定單位質量、$U(\theta)=\theta^2/2$ 與步長 1，從 $(0,1)$ 出發。第一次半步動量更新為零，位置更新到 $(1,1)$，最後半步動量更新得到 $(1,0.5)$。反轉動量得到 $(1,-0.5)$，即第一次提議。第二次蛙跳先得到 $(1,-1)$，再得到 $(0,-1)$，最後半步動量更新為零。再次反轉動量即回到 $(0,1)$。
+
+藍色箭頭是數值積分子步驟，紅色虛線代表離散的動量反轉（連續移動的標記僅是視覺插值）。這是擴增相空間中的可逆確定性提議，尚未執行接受或拒絕，並非兩次重新抽取動量的實際 HMC 抽樣轉移。第一次蛙跳的能量由 0.5 變為 0.625，但可逆性仍成立；能量誤差由 Metropolis 規則處理。[^neal]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。窄螢幕可聚焦圖框後使用左右方向鍵或觸控滑動。數值皆為教學算例，並非模型實測值。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
+### 動態示意：剪切映射與體積保持
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-leapfrog-volume-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="相空間中的正方形依序經過半步動量、位置、半步動量更新，面積維持一。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg).
+
+沿用單位質量的一維標準高斯算例，設定步長為一，並以 $q=\theta$ 表示位置。蛙跳法的各個子步驟都是相空間中的剪切映射：
+
+$$
+K(q,p)=(q,p-q/2),
+$$
+
+$$
+D(q,p)=(q+p,p).
+$$
+
+一次完整更新為 $K\circ D\circ K$。兩個映射的雅可比矩陣均為對角線元素皆為一的三角矩陣，因此行列式都為一，合成映射亦然。移動的藍綠色多邊形將初始正方形 $[-1/2,1/2]^2$ 依序映射三次；虛線正方形保留原始範圍，紅色角點用於追蹤方向。中間形變以連續變化的剪切係數呈現，即使在子步驟端點之間，面積也維持一。對一般可微位能，動量更新是依位置平移動量，因此其區塊三角雅可比矩陣的行列式同樣為一。體積保持指擴增相空間的體積，並非能量守恆，也不是單獨位置邊際分布的性質。[^neal]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。窄螢幕可聚焦圖框後使用左右方向鍵或觸控滑動。數值皆為教學算例，並非模型實測值。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
 ## 主要方法
 
 - [Metropolis–Hastings](metropolis-hastings.zh-TW.md)提供接受與拒絕的機制。HMC 透過積分軌跡形成提議。[^neal]
