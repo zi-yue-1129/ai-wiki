@@ -39,6 +39,52 @@ P(X=x)=\frac{1}{Z}\exp\!\Big(\sum_i w_i\, n_i(x)\Big),
 
 where \(Z\) is the normalising partition function. Learning the weights from data maximises the likelihood, and the gradient for \(w_i\) is the difference between the observed count \(n_i\) and its expectation under the model. Inference, such as computing the probability of a query atom, requires approximate methods, typically Markov chain Monte Carlo or belief propagation on the grounded network. The grounded network can be very large, which is a central practical issue.
 
+### Conditioning on observed evidence
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-evidence-conditioning-still.svg" data-still-src="../../../../assets/concept-animations/mln-evidence-conditioning-still.svg" data-motion-src="../../../../assets/concept-animations/mln-evidence-conditioning-motion.svg" alt="Four worlds have masses 3, 3, 1, 3; conditioning on A equals one excludes the first two and normalizes the remaining masses to 0.25 and 0.75." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/mln-evidence-conditioning-still.svg). Original art, **CC BY-SA 4.0**.
+
+Consider two Boolean ground atoms $A,B$ and one ground implication $A\Rightarrow B$ with weight $w=\ln 3$. Worlds $(0,0),(0,1),(1,0),(1,1)$ have true-grounding counts $1,1,0,1$ and unnormalized masses $3,3,1,3$. The unconditional partition function is $Z=10$.
+
+Observing $A=1$ excludes the first two worlds and changes the normalizer to $Z_{A=1}=1+3=4$. Thus
+
+$
+P(B=1\mid A=1)=\frac{3}{1+3}=0.75.
+$
+
+The violating world $(1,0)$ still has conditional probability $0.25$: finite-weight rules are soft constraints. Fading rows represent conditioning, not deleting rules; the right-hand bars show normalized probabilities. This exact enumeration is schematic, not model measurements. Larger networks usually require approximate inference.
+
+### Conditional weight learning: observed minus expected count
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-still-src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/mln-conditional-gradient-motion.svg" alt="Given A equals one, the expected true-grounding count is 0.75; observing B true yields a positive gradient of 0.25 and observing B false yields a negative gradient of 0.75." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/mln-conditional-gradient-still.svg). Original art, **CC BY-SA 4.0**.
+
+Continue the single-rule example $A\Rightarrow B$ and condition on $A=1$. With label $b\in\{0,1\}$, the true-grounding count is $b$. The conditional log-likelihood is $\ell(w)=bw-\log(1+e^w)$, so
+
+$
+\frac{\partial\ell}{\partial w}=b-\frac{e^w}{1+e^w}.
+$
+
+At $w=\ln 3$ the conditional expected count is $0.75$. For the positive label $b=1$, the gradient is $+0.25$; for the negative label $b=0$, it is $-0.75$. The signed bars grow in opposite directions from zero, so gradient ascent increases the rule weight for the first observation and decreases it for the second. These are separate hypothetical observations at the same weight, not consecutive training steps. For negative log-likelihood minimization the gradient signs reverse. In a general MLN the expected count sums over the conditional world distribution; exact enumeration is not generally tractable. All values are schematic, not measured results.
+
+### A Gibbs update from local factors
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-gibbs-conditional-still.svg" data-still-src="../../../../assets/concept-animations/mln-gibbs-conditional-still.svg" data-motion-src="../../../../assets/concept-animations/mln-gibbs-conditional-motion.svg" alt="Two implication factors with evidence A equals one and C equals zero produce masses three and two for B, normalized to 0.6 and 0.4; a draw of 0.4 selects B equals one." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/mln-gibbs-conditional-still.svg). Original art, **CC BY-SA 4.0**.
+
+Consider two ground rules $A\Rightarrow B$ and $B\Rightarrow C$ with weights $\ln3$ and $\ln2$. Hold $A=1,C=0$ fixed. For $B=1$ only the first rule holds, giving mass 3; for $B=0$ only the second holds, giving mass 2. Thus the single-site full conditional is $P(B=1\mid A=1,C=0)=3/5=0.6$.
+
+A Gibbs update draws $u$ uniformly in $[0,1)$ and sets $B=1$ if $u<0.6$, otherwise $B=0$. The diagram normalizes the two masses and shows an illustrative draw $u=0.4$, so the new state is $B=1$. Factors not containing the updated atom cancel from the conditional ratio. This is one conditional update, not a complete MCMC inference run; in a larger network the other non-evidence atoms must also be updated and mixing assessed. All numbers are schematic.
+
 ## Variants
 
 - **Discriminative and generative weight learning** fit the weights to predict some atoms given others, or to model the full joint distribution.

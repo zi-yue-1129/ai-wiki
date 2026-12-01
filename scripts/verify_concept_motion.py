@@ -15,6 +15,12 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "ltn-quantifier-order": "theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks",
+    "mln-gibbs-conditional": "theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks",
+    "ltn-universal-gradient": "theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks",
+    "mln-conditional-gradient": "theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks",
+    "ltn-pmean-error": "theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks",
+    "mln-evidence-conditioning": "theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',
@@ -495,7 +501,13 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ltn-quantifier-order': '0 0 640 360',
+ 'mln-gibbs-conditional': '0 0 640 360',
+ 'ltn-universal-gradient': '0 0 640 360',
+ 'mln-conditional-gradient': '0 0 640 360',
+ 'ltn-pmean-error': '0 0 640 360',
+ 'mln-evidence-conditioning': '0 0 640 360',
+ 'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
  'kfc-patch-second-moment': '0 0 640 360',
  'brier-murphy-decomposition': '0 0 640 360',
@@ -1034,7 +1046,13 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'ltn-quantifier-order',
+ 'mln-gibbs-conditional',
+ 'ltn-universal-gradient',
+ 'mln-conditional-gradient',
+ 'ltn-pmean-error',
+ 'mln-evidence-conditioning',
+ 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1125,7 +1143,13 @@ SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'ltn-quantifier-order',
+ 'mln-gibbs-conditional',
+ 'ltn-universal-gradient',
+ 'mln-conditional-gradient',
+ 'ltn-pmean-error',
+ 'mln-evidence-conditioning',
+ 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',

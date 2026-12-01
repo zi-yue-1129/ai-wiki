@@ -28,6 +28,52 @@ P(X=x)=\frac{1}{Z}\exp\!\Big(\sum_i w_i\, n_i(x)\Big),
 
 其中 \(Z\) 為正規化的分割函數。從資料學習權重即最大化概似，而 \(w_i\) 的梯度是觀測到的計數 \(n_i\) 與模型下期望值之差。推論（例如計算查詢原子的機率）需要近似方法，通常是在基底化網路上做馬可夫鏈蒙地卡羅或信念傳播。基底化網路可能非常大，這是主要的實務問題。
 
+### 以觀測證據進行條件化
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-evidence-conditioning-still.svg" data-still-src="../../../../assets/concept-animations/mln-evidence-conditioning-still.svg" data-motion-src="../../../../assets/concept-animations/mln-evidence-conditioning-motion.svg" alt="四個世界的未正規化質量為 3、3、1、3；以 A 為真條件化後排除前兩個世界，剩餘機率為 0.25 和 0.75。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。[靜態預覽](../../../../assets/concept-animations/mln-evidence-conditioning-still.svg)。原創圖，**CC BY-SA 4.0**。
+
+考慮兩個布林基底原子 $A,B$，以及一條權重 $w=\ln 3$ 的基底蘊涵 $A\Rightarrow B$。世界 $(0,0),(0,1),(1,0),(1,1)$ 的成立計數為 $1,1,0,1$，未正規化質量為 $3,3,1,3$。未條件化時的分割函數為 $Z=10$。
+
+觀測到 $A=1$ 後，前兩個世界被排除，正規化常數改為 $Z_{A=1}=1+3=4$。因此
+
+$
+P(B=1\mid A=1)=\frac{3}{1+3}=0.75.
+$
+
+違反規則的世界 $(1,0)$ 仍具有條件機率 $0.25$：有限權重規則是軟約束。淡出的列表示條件化而非刪除規則；右側長條呈現正規化機率。這是精確枚舉的示意算例，並非模型實測；較大的網路通常需要近似推論。
+
+### 條件式權重學習：觀測計數減去期望計數
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-still-src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/mln-conditional-gradient-motion.svg" alt="在 A 為真時，成立計數的期望值為 0.75；觀測 B 為真得到正梯度 0.25，觀測 B 為假得到負梯度 −0.75。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/mln-conditional-gradient-still.svg). 原創圖，**CC BY-SA 4.0**.
+
+沿用單一規則 $A\Rightarrow B$ 的算例，並以 $A=1$ 為條件。對標籤 $b\in\{0,1\}$，成立計數即為 $b$。條件對數概似為 $\ell(w)=bw-\log(1+e^w)$，因此
+
+$
+\frac{\partial\ell}{\partial w}=b-\frac{e^w}{1+e^w}.
+$
+
+當 $w=\ln 3$ 時，條件期望計數為 $0.75$。正標籤 $b=1$ 的梯度為 $+0.25$，負標籤 $b=0$ 的梯度為 $-0.75$。帶符號的長條從零往相反方向延伸，因此梯度上升會對第一種觀測增加規則權重，對第二種觀測減少權重。這是相同權重下的兩種獨立假設觀測，而不是連續訓練步驟。最小化負對數概似時，梯度符號反轉。一般 MLN 的期望計數須對條件世界分布求期望，精確枚舉通常不可行。所有數值皆為示意而非模型實測。
+
+### 利用局部因子進行 Gibbs 更新
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-gibbs-conditional-still.svg" data-still-src="../../../../assets/concept-animations/mln-gibbs-conditional-still.svg" data-motion-src="../../../../assets/concept-animations/mln-gibbs-conditional-motion.svg" alt="兩個蘊涵因子在 A 為真、C 為假時，對 B 的兩個狀態產生質量 3 和 2，正規化為 0.6 和 0.4；抽樣值 0.4 選擇 B 為真。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。[靜態預覽](../../../../assets/concept-animations/mln-gibbs-conditional-still.svg)。原創圖，**CC BY-SA 4.0**。
+
+考慮兩條基底規則 $A\Rightarrow B$ 與 $B\Rightarrow C$，權重分別為 $\ln3$ 與 $\ln2$。固定 $A=1,C=0$。當 $B=1$ 時只有第一條規則成立，質量為 3；當 $B=0$ 時只有第二條規則成立，質量為 2。因此單一位置的完整條件機率為 $P(B=1\mid A=1,C=0)=3/5=0.6$。
+
+Gibbs 更新從 $[0,1)$ 均勻抽取 $u$；若 $u<0.6$，設定 $B=1$，否則設定 $B=0$。動畫將兩個質量正規化，並展示示意抽樣值 $u=0.4$，因此新狀態為 $B=1$。不包含待更新原子的因子會在條件機率比值中消去。這是一次條件更新，而非完整 MCMC 推論；在較大的網路中，其他非證據原子也需更新，且須評估混合情形。所有數值皆為示意。
+
 ## 變體
 
 - **判別式與生成式的權重學習**：分別為根據其他原子預測某些原子而擬合權重，或為建模完整的聯合分布而擬合權重。
