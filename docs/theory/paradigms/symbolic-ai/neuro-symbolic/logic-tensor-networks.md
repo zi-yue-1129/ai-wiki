@@ -65,6 +65,20 @@ $
 
 At $u=(1,0.8,0.2)$, $E\approx0.476$. The three derivatives are approximately $0$, $0.140$, and $0.560$. The last grounding receives four times the local satisfaction gradient of the second. The diagram first grows the truth and error bars, then the derivative bars (on a common gradient scale). These are derivatives with respect to truth degrees, not network parameters: the actual parameter gradient includes the predicate Jacobian and any other loss terms. Minimizing $1-A$ reverses the derivative signs. At zero error this unstabilized RMS expression is not differentiable in the unconstrained space; implementations may stabilize it. This is a schematic derivative calculation, not measured model performance.
 
+### Quantifier order changes the result
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ltn-quantifier-order-still.svg" data-still-src="../../../../assets/concept-animations/ltn-quantifier-order-still.svg" data-motion-src="../../../../assets/concept-animations/ltn-quantifier-order-motion.svg" alt="A two-by-two identity truth matrix yields 0.707 by row-wise existential then universal aggregation, but 0.293 by column-wise universal then existential aggregation." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/ltn-quantifier-order-still.svg). Original art, **CC BY-SA 4.0**.
+
+Let $R(x,y)$ have truth matrix $\begin{pmatrix}1&0\\0&1\end{pmatrix}$, with rows indexed by $x$ and columns by $y$. Use existential p-mean $A_{\exists,2}(u)=\sqrt{\operatorname{mean}(u^2)}$ and the preceding universal p-mean error, both without numerical stabilization (Badreddine et al., 2022).
+
+For $\forall x\exists y\,R(x,y)$, first aggregate each row to $\sqrt{1/2}\approx0.707$, then apply universal aggregation to the two equal values, leaving $0.707$. For $\exists y\forall x\,R(x,y)$, first aggregate each column to $1-\sqrt{1/2}\approx0.293$, then apply existential aggregation to the equal values, leaving $0.293$. The animation grows the inner aggregates before the outer aggregate.
+
+The two orders have different meanings: every row can have its own witness, whereas the reversed order asks for one common witness. The finite-$p$ results are approximate truth degrees, not probabilities or measured model outputs. In the min/max limit the respective values become 1 and 0.
+
 ## Key methods
 
 - [Markov logic networks](markov-logic-networks.md): weighted formulas that define a probability distribution over possible worlds. MLNs keep a probabilistic semantics, while LTNs use real truth degrees.

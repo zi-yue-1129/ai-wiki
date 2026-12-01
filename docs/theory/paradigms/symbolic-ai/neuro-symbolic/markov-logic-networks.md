@@ -73,6 +73,18 @@ $
 
 At $w=\ln 3$ the conditional expected count is $0.75$. For the positive label $b=1$, the gradient is $+0.25$; for the negative label $b=0$, it is $-0.75$. The signed bars grow in opposite directions from zero, so gradient ascent increases the rule weight for the first observation and decreases it for the second. These are separate hypothetical observations at the same weight, not consecutive training steps. For negative log-likelihood minimization the gradient signs reverse. In a general MLN the expected count sums over the conditional world distribution; exact enumeration is not generally tractable. All values are schematic, not measured results.
 
+### A Gibbs update from local factors
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-gibbs-conditional-still.svg" data-still-src="../../../../assets/concept-animations/mln-gibbs-conditional-still.svg" data-motion-src="../../../../assets/concept-animations/mln-gibbs-conditional-motion.svg" alt="Two implication factors with evidence A equals one and C equals zero produce masses three and two for B, normalized to 0.6 and 0.4; a draw of 0.4 selects B equals one." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/mln-gibbs-conditional-still.svg). Original art, **CC BY-SA 4.0**.
+
+Consider two ground rules $A\Rightarrow B$ and $B\Rightarrow C$ with weights $\ln3$ and $\ln2$. Hold $A=1,C=0$ fixed. For $B=1$ only the first rule holds, giving mass 3; for $B=0$ only the second holds, giving mass 2. Thus the single-site full conditional is $P(B=1\mid A=1,C=0)=3/5=0.6$.
+
+A Gibbs update draws $u$ uniformly in $[0,1)$ and sets $B=1$ if $u<0.6$, otherwise $B=0$. The diagram normalizes the two masses and shows an illustrative draw $u=0.4$, so the new state is $B=1$. Factors not containing the updated atom cancel from the conditional ratio. This is one conditional update, not a complete MCMC inference run; in a larger network the other non-evidence atoms must also be updated and mixing assessed. All numbers are schematic.
+
 ## Variants
 
 - **Discriminative and generative weight learning** fit the weights to predict some atoms given others, or to model the full joint distribution.
