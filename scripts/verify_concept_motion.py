@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'ilp-clause-pair-mixture': 'theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp',
+    'ilp-valuation-amalgamation': 'theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',
@@ -495,7 +497,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ilp-clause-pair-mixture': '0 0 640 360',
+ 'ilp-valuation-amalgamation': '0 0 640 360',
+ 'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
  'kfc-patch-second-moment': '0 0 640 360',
  'brier-murphy-decomposition': '0 0 640 360',
@@ -1034,7 +1038,9 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'ilp-clause-pair-mixture',
+ 'ilp-valuation-amalgamation',
+ 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1125,7 +1131,9 @@ SOURCE_ALT_CONTRACT_STEMS = {'a3c-async-gradient',
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'ilp-clause-pair-mixture',
+ 'ilp-valuation-amalgamation',
+ 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',

@@ -20,24 +20,56 @@ Differentiable inductive logic programming (∂ILP) learns logic rules from exam
 
 ## Overview
 
-Inductive logic programming (ILP) learns a set of logical rules that explain positive examples and reject negative ones, given background facts. Classical ILP searches over discrete rules. That search is combinatorial, and it is sensitive to noise, because one wrong example can rule out a correct rule. Evans and Grefenstette (2018) relax the search. Each candidate rule is given weights over possible predicates, and the derived consequences are computed in a differentiable way. The learned rules are then read off from the weights.
+Inductive logic programming (ILP) learns a set of logical rules that explain positive examples and reject negative ones, given background facts. Classical ILP searches over discrete rules. That search is combinatorial, and it is sensitive to noise, because one wrong example can rule out a correct rule. Evans and Grefenstette (2018) relax the search. The original formulation assigns weights to pairs of complete candidate clauses and computes their consequences in a differentiable way. Learned clause pairs can then be read off from the weights.
 
 ## Key concepts
 
 - **Inductive logic programming**: learning rules that explain examples from background knowledge.
 - **Forward chaining**: deriving new facts by applying rules to known facts, repeatedly.
-- **Soft predicate choice**: each slot in a rule body is a weighted choice over candidate predicates, with weights normalised by a softmax.
-- **Template**: a fixed rule shape, with a chosen number of rules, whose unknown predicates are selected by learned weights.
+- **Soft clause-pair choice**: a joint softmax over a matrix of logits assigns weights to pairs of generated clauses for an intensional predicate.
+- **Template**: constraints on the permitted clause shapes, from which complete candidates are generated.
 
 ## How it works
 
 The procedure can be summarised in five steps. The paper gives the exact formulation.
 
-1. **Templates.** The user specifies rule shapes, for example a rule with two body atoms and one head, and how many rules of each shape to learn.
-2. **Soft selection.** Each body atom is a weighted combination of candidate predicates applied to the rule's variables. The weights are softmax-normalised.
-3. **Differentiable forward chaining.** Truth values of derived atoms are computed from the rules and the facts with a differentiable approximation of logical OR and AND, applied for a fixed number of steps.
-4. **Training.** The derived truth values are compared with labelled examples, and gradient descent adjusts the weights. A temperature parameter is gradually reduced so that the soft choices approach discrete ones.
-5. **Extraction.** After training, the highest-weighted predicates in each slot give the learned discrete rules, which can be checked by a person.
+1. **Templates.** Generate candidate clauses from the two rule templates for each intensional predicate.
+2. **Soft selection.** Normalize logits jointly across the Cartesian product of the two candidate sets.
+3. **Differentiable forward chaining.** Compute clause consequences from the current valuation, take the elementwise maximum within each clause pair, and mix pair outputs using their joint weights. Combine consequences with the previous valuation using probabilistic sum for a fixed number of steps.
+4. **Training.** Compare derived truth values with labelled examples using cross-entropy and adjust the logits by backpropagation.
+5. **Extraction.** Inspect the highest-weighted complete clause pairs; discrete extraction need not preserve soft predictions. The original method does not require temperature annealing.
+
+### Joint clause-pair mixture
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-clause-pair-mixture-still.svg" data-still-src="../../../../assets/concept-animations/ilp-clause-pair-mixture-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-clause-pair-mixture-motion.svg" alt="Four clause pairs combine two clause outputs by maximum, multiply by joint softmax weights and sum to 0.72." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/ilp-clause-pair-mixture-still.svg). Original art, **CC BY-SA 4.0**.
+
+For a single ground head, suppose the two candidate sets produce clause outputs $(0.2,0.8)$ and $(0.4,0.6)$. Following Evans and Grefenstette (2018, Sections 4.3–4.4), each pair yields the elementwise maximum of its two clause consequences. The joint softmax weights are $(0.1,0.2,0.3,0.4)$ in row-major order (obtainable from logits $\log(1),\log(2),\log(3),\log(4)$).
+
+$$
+b_t=0.1(0.4)+0.2(0.6)+0.3(0.8)+0.4(0.8)=0.72.
+$$
+
+The growing bars are the four weighted contributions, then their sum. This is not independent predicate-slot selection: normalization spans complete clause pairs. The numbers are schematic, not measured results.
+
+### Amalgamating successive valuations
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-valuation-amalgamation-still.svg" data-still-src="../../../../assets/concept-animations/ilp-valuation-amalgamation-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-valuation-amalgamation-motion.svg" alt="With constant consequence 0.5, probabilistic sum grows from 0 to 0.5, 0.75 and 0.875 while max stays at 0.5 after the first step." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/ilp-valuation-amalgamation-still.svg). Original art, **CC BY-SA 4.0**.
+
+For a single atom with previous truth $a_t$ and inferred consequence $b_t$, the original inference update is (Section 4.4)
+
+$$
+a_{t+1}=a_t+b_t-a_tb_t.
+$$
+
+With $a_0=0$ and fixed $b_t=0.5$, the sequence is $0,0.5,0.75,0.875$; replacing the update by max gives $0,0.5,0.5,0.5$. The probabilistic sum allows repeated soft consequences to accumulate, while max is idempotent. Its local derivatives are $1-b_t$ and $1-a_t$, which are nonzero in the interior; the actual parameter gradient also depends on how $b_t$ is computed. Repeated consequences need not be independent evidence, and the valuation is not a calibrated posterior. This fixed-consequence example isolates the update, not a measured training or inference trajectory.
 
 ## Key methods
 

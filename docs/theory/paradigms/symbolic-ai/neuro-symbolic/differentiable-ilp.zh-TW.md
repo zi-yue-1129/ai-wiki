@@ -8,24 +8,56 @@ translation_reviewed: 2026-11-04
 
 ## 概述
 
-歸納邏輯程式設計（ILP）在背景知識之下，學習能解釋正例、排除反例的一組邏輯規則。傳統 ILP 在離散的規則上搜尋，這個搜尋是組合式的，而且對雜訊敏感，因為一個錯誤的範例就可能排除正確的規則。Evans 與 Grefenstette（2018）放寬了這個搜尋。每個候選規則的主體都對可能的述詞附上權重，衍生的結論則以可微分的方式計算。學成後的規則再從權重中讀出。
+歸納邏輯程式設計（ILP）在背景知識之下，學習能解釋正例、排除反例的一組邏輯規則。傳統 ILP 在離散的規則上搜尋，這個搜尋是組合式的，而且對雜訊敏感，因為一個錯誤的範例就可能排除正確的規則。Evans 與 Grefenstette（2018）放寬了這個搜尋。原始方法對完整候選子句的配對配置權重，並以可微分方式計算其衍生結論。學成後可從權重讀出子句配對。
 
 ## 關鍵概念
 
 - **歸納邏輯程式設計**：在背景知識之下，學習能解釋範例的規則。
 - **前向推理**：反覆把規則套用到已知事實上，以導出新事實。
-- **軟性述詞選擇**：規則主體中的每個位置都是對候選述詞的加權選擇，權重經 softmax 正規化。
-- **模板**：固定的規則形狀與規則數量，未知述詞由學得的權重選出。
+- **軟性子句配對選擇**：對每個內涵述詞的配對 logit 矩陣執行聯合 softmax，取得候選子句配對的權重。
+- **模板**：限制允許的子句形狀，據此產生完整候選子句。
 
 ## 運作方式
 
 此程序可概括為五個步驟。確切的表述請見原論文。
 
-1. **模板**。使用者指定規則形狀，例如含兩個主體原子與一個結論的規則，並指定每種形狀要學習的數量。
-2. **軟性選擇**。每個主體原子都是對候選述詞施加於規則變數的加權組合，權重經 softmax 正規化。
-3. **可微分前向推理**。衍生原子的真值由規則與事實計算，使用邏輯 OR 與 AND 的可微分近似，並套用固定的步數。
-4. **訓練**。衍生的真值與有標籤的範例比較，梯度下降調整權重。溫度參數逐漸降低，使軟性選擇趨近離散。
-5. **抽取**。訓練完成後，每個位置中權重最高的述詞即為學得的離散規則，可由人工檢查。
+1. **模板**。對每個內涵述詞，根據兩個規則模板產生候選子句。
+2. **軟性選擇**。對這兩組候選子句的笛卡兒積執行聯合 softmax，正規化配對 logit。
+3. **可微分前向推理**。由目前的真值向量計算各子句的結論，在每個子句配對內逐元素取最大值，再依聯合權重混合配對輸出；以機率和合併衍生結論與上一輪真值，執行固定步數。
+4. **訓練**。以交叉熵比較衍生真值和標籤，透過反向傳播調整 logit。
+5. **抽取**。檢視權重最高的完整子句配對；離散抽取未必保留軟性預測。原始方法不要求溫度退火。
+
+### 聯合子句配對混合
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-clause-pair-mixture-still.svg" data-still-src="../../../../assets/concept-animations/ilp-clause-pair-mixture-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-clause-pair-mixture-motion.svg" alt="四組子句配對先取兩個子句輸出的最大值，再乘上聯合 softmax 權重，最後加總為 0.72。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+MkDocs 網站可透過滑鼠或鍵盤使用**播放／暫停**；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/ilp-clause-pair-mixture-still.svg). 原創圖示，**CC BY-SA 4.0**.
+
+對單一基底化結論原子，假設兩組候選子句輸出分別為 $(0.2,0.8)$ 與 $(0.4,0.6)$。依 Evans 與 Grefenstette（2018，第 4.3–4.4 節），每組配對先對兩個子句的結論逐元素取最大值。聯合 softmax 權重以列優先順序排列為 $(0.1,0.2,0.3,0.4)$，可由 logit $\log(1),\log(2),\log(3),\log(4)$ 得到。
+
+$$
+b_t=0.1(0.4)+0.2(0.6)+0.3(0.8)+0.4(0.8)=0.72.
+$$
+
+動畫先逐一呈現四項加權貢獻，再將其加總。這並非獨立選擇述詞位置，而是在完整子句配對上正規化。所有數值皆為示意，非模型實測結果。
+
+### 合併連續推理步驟的真值
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-valuation-amalgamation-still.svg" data-still-src="../../../../assets/concept-animations/ilp-valuation-amalgamation-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-valuation-amalgamation-motion.svg" alt="固定衍生結論為 0.5 時，機率和使真值從 0 依序增加至 0.5、0.75、0.875，而最大值在第一步後維持 0.5。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+MkDocs 網站可透過滑鼠或鍵盤使用**播放／暫停**；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/ilp-valuation-amalgamation-still.svg). 原創圖示，**CC BY-SA 4.0**.
+
+對單一原子，令前一輪真值為 $a_t$、衍生結論為 $b_t$，原始推理更新式為（第 4.4 節）
+
+$$
+a_{t+1}=a_t+b_t-a_tb_t.
+$$
+
+設定 $a_0=0$、固定 $b_t=0.5$，序列為 $0,0.5,0.75,0.875$；若改用最大值更新，則為 $0,0.5,0.5,0.5$。機率和允許重複的軟性結論累積，而最大值具冪等性。機率和的局部偏導數為 $1-b_t$ 與 $1-a_t$，在區間內部皆非零；實際參數梯度仍取決於 $b_t$ 的計算方式。重複結論不一定是獨立證據，真值也不是校準後的後驗機率。此固定結論算例只隔離更新運算，非模型實測訓練或推理軌跡。
 
 ## 主要方法
 
