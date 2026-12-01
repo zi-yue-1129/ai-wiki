@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'ilp-grounding-max-product': 'theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp',
+    'ilp-pair-logit-gradient': 'theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp',
     'ilp-clause-pair-mixture': 'theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp',
     'ilp-valuation-amalgamation': 'theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'ilp-clause-pair-mixture': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ilp-grounding-max-product': '0 0 640 360',
+ 'ilp-pair-logit-gradient': '0 0 640 360',
+ 'ilp-clause-pair-mixture': '0 0 640 360',
  'ilp-valuation-amalgamation': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1038,7 +1042,9 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'ilp-clause-pair-mixture',
+SOURCE_ALT_CONTRACT_STEMS = {'ilp-grounding-max-product',
+ 'ilp-pair-logit-gradient',
+ 'ilp-clause-pair-mixture',
  'ilp-valuation-amalgamation',
  'a3c-async-gradient',
  'a3c-nstep-return',
@@ -1131,7 +1137,9 @@ SOURCE_ALT_CONTRACT_STEMS = {'ilp-clause-pair-mixture',
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'ilp-clause-pair-mixture',
+STATIC_PREVIEW_LINK_STEMS = {'ilp-grounding-max-product',
+ 'ilp-pair-logit-gradient',
+ 'ilp-clause-pair-mixture',
  'ilp-valuation-amalgamation',
  'a3c-async-gradient',
  'a3c-nstep-return',

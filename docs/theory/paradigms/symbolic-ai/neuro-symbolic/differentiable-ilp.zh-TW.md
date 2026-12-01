@@ -59,6 +59,32 @@ $$
 
 設定 $a_0=0$、固定 $b_t=0.5$，序列為 $0,0.5,0.75,0.875$；若改用最大值更新，則為 $0,0.5,0.5,0.5$。機率和允許重複的軟性結論累積，而最大值具冪等性。機率和的局部偏導數為 $1-b_t$ 與 $1-a_t$，在區間內部皆非零；實際參數梯度仍取決於 $b_t$ 的計算方式。重複結論不一定是獨立證據，真值也不是校準後的後驗機率。此固定結論算例只隔離更新運算，非模型實測訓練或推理軌跡。
 
+### 基底化子句的結論計算
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-grounding-max-product-still.svg" data-still-src="../../../../assets/concept-animations/ilp-grounding-max-product-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-grounding-max-product-motion.svg" alt="三種基底化的乘積依序為 0.40、0.54、0.18，最後取最大值 0.54。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+MkDocs 網站可使用滑鼠或鍵盤播放／暫停，窄螢幕可聚焦並水平捲動圖表。減少動態效果模式與 GitHub 使用靜態圖。 [靜態預覽](../../../../assets/concept-animations/ilp-grounding-max-product-still.svg). 原創圖示, **CC BY-SA 4.0**.
+
+考慮規則 $r(X,Y)\leftarrow p(X,Z),q(Z,Y)$ 與基底化結論 $r(a,b)$。Evans 與 Grefenstette（2018，第 4.5 節）利用預先建立的索引張量，擷取每種合法基底化的兩個子句本體原子真值，相乘後對基底化取最大值。假設 $Z=u,v,w$ 的乘積分別為 $0.8(0.5)=0.40$、$0.6(0.9)=0.54$、$0.9(0.2)=0.18$，且其他合法基底化的乘積皆為零。子句結論為 $0.54$，而非各乘積的總和。動畫逐一延伸乘積長條，再顯示最大值。索引建立是離散運算；乘積與最大值則作用於連續真值（最大值在平手處通常不可微）。數值為示意，非實測結果。
+
+### 聯合子句配對權重的梯度
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-pair-logit-gradient-still.svg" data-still-src="../../../../assets/concept-animations/ilp-pair-logit-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-pair-logit-gradient-motion.svg" alt="四組子句配對的 logit 偏導數分別為負 0.032、負 0.024、正 0.024、正 0.032。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+MkDocs 網站可使用滑鼠或鍵盤播放／暫停，窄螢幕可聚焦並水平捲動圖表。減少動態效果模式與 GitHub 使用靜態圖。 [靜態預覽](../../../../assets/concept-animations/ilp-pair-logit-gradient-still.svg). 原創圖示, **CC BY-SA 4.0**.
+
+固定四組子句配對的結論 $G_i$，令 $w_i=\operatorname{softmax}(W)_i$、$b=\sum_i w_iG_i$。對原論文第 4.3–4.4 節的混合運算微分可得
+
+$
+\frac{\partial b}{\partial W_i}=w_i(G_i-b).
+$
+
+沿用前述混合值 $b=0.72$，四項偏導數分別為 $(-0.032,-0.024,0.024,0.032)$。動畫從零點朝相反方向延伸正負長條。偏導數總和為零，因為所有 logit 同時加上相同常數不會改變 softmax。這些是結論的局部偏導數，而非損失梯度；後者還需乘上下游損失的偏導數，並考慮多步推理中經由真值傳遞的其他路徑。數值皆為示意，非訓練實測結果。
+
 ## 主要方法
 
 - [馬可夫邏輯網路](markov-logic-networks.md)：為給定公式附上權重，並定義可能世界上的機率分布。公式是預先提供的，而非從範例中學得。

@@ -71,6 +71,32 @@ $$
 
 With $a_0=0$ and fixed $b_t=0.5$, the sequence is $0,0.5,0.75,0.875$; replacing the update by max gives $0,0.5,0.5,0.5$. The probabilistic sum allows repeated soft consequences to accumulate, while max is idempotent. Its local derivatives are $1-b_t$ and $1-a_t$, which are nonzero in the interior; the actual parameter gradient also depends on how $b_t$ is computed. Repeated consequences need not be independent evidence, and the valuation is not a calibrated posterior. This fixed-consequence example isolates the update, not a measured training or inference trajectory.
 
+### Grounded clause evaluation
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-grounding-max-product-still.svg" data-still-src="../../../../assets/concept-animations/ilp-grounding-max-product-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-grounding-max-product-motion.svg" alt="Three grounded products are 0.40, 0.54 and 0.18; the maximum is 0.54." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use Play/Pause with mouse or keyboard; focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the static diagram. [Static preview](../../../../assets/concept-animations/ilp-grounding-max-product-still.svg). Original art, **CC BY-SA 4.0**.
+
+Consider the rule $r(X,Y)\leftarrow p(X,Z),q(Z,Y)$ and the ground head $r(a,b)$. Section 4.5 of Evans and Grefenstette (2018) uses a precomputed index tensor to gather the two body-atom truth values for each admissible grounding, multiplies them, and takes the maximum over groundings. Suppose the products for $Z=u,v,w$ are $0.8(0.5)=0.40$, $0.6(0.9)=0.54$, and $0.9(0.2)=0.18$; assume all other admissible groundings have zero product. The resulting clause consequence is $0.54$, not the sum of these products. The animation grows each product bar before displaying the maximum. Index construction is discrete; the product and max act on continuous valuations (max is nondifferentiable at ties in the usual sense). Values are illustrative, not measurements.
+
+### Gradient through joint clause-pair weights
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ilp-pair-logit-gradient-still.svg" data-still-src="../../../../assets/concept-animations/ilp-pair-logit-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/ilp-pair-logit-gradient-motion.svg" alt="Four pair-logit derivatives are negative 0.032, negative 0.024, positive 0.024 and positive 0.032." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use Play/Pause with mouse or keyboard; focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the static diagram. [Static preview](../../../../assets/concept-animations/ilp-pair-logit-gradient-still.svg). Original art, **CC BY-SA 4.0**.
+
+Holding the four pair consequences $G_i$ fixed, let $w_i=\operatorname{softmax}(W)_i$ and $b=\sum_i w_iG_i$. Differentiating this mixture from Sections 4.3–4.4 gives
+
+$
+\frac{\partial b}{\partial W_i}=w_i(G_i-b).
+$
+
+With the earlier mixture $b=0.72$, the four derivatives are $(-0.032,-0.024,0.024,0.032)$. The signed bars extend from zero in opposite directions. They sum to zero because adding a common constant to all logits leaves softmax unchanged. These are local derivatives of the consequence, not loss gradients: the latter require the downstream loss derivative and, for repeated inference, all additional paths through valuations. Numbers are schematic, not measured training results.
+
 ## Key methods
 
 - [Markov logic networks](markov-logic-networks.md): attach weights to given formulas and define a probability distribution over worlds. The formulas are supplied, not learned from examples.
