@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 477 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -711,6 +711,144 @@ class KernelTeachingStates(unittest.TestCase):
                 for row, value in enumerate(expected):
                     self.assertEqual(cells[152+k*63,95+row*47], value)
             self.assertEqual(cells[14,321], f'Valid stores: {stored} / {N}')
+
+
+
+class VariationalTeachingTracks(unittest.TestCase):
+    def tracks(self, stem):
+        root = ET.parse(ASSETS / f'{stem}-motion.svg').getroot()
+        still = ET.parse(ASSETS / f'{stem}-still.svg').getroot()
+        tracks = {}
+        for node in root.iter():
+            for a in node.findall(v.NS + 'animate'):
+                key = (node.get('id'), a.get('attributeName'))
+                self.assertNotIn(key, tracks)
+                values = list(map(float, a.get('values').split(';')))
+                times = list(map(float, a.get('keyTimes').split(';')))
+                self.assertEqual(len(values), len(times))
+                self.assertEqual((times[0], times[-1]), (0, 1))
+                self.assertEqual(times, sorted(times))
+                self.assertEqual(a.get('dur'), '10s')
+                self.assertEqual(a.get('repeatCount'), 'indefinite')
+                fallback = next(e for e in still.iter() if e.get('id') == key[0])
+                self.assertAlmostEqual(float(fallback.get(key[1])), values[-1])
+                tracks[key] = values
+        return tracks
+
+    def test_mean_field_correlation_variance(self):
+        import math
+        t = self.tracks('mean-field-correlation-variance')
+        for i, r in enumerate([j * .05 for j in range(17)] + [.8]):
+            expected = 1-r*r
+            for key, value in {
+                ('target','rx'): 76*math.sqrt(1+r),
+                ('target','ry'): 76*math.sqrt(1-r),
+                ('factor','rx'): 76*math.sqrt(expected),
+                ('factor','ry'): 76*math.sqrt(expected),
+                ('corr','cx'): 368+220*r,
+                ('target-var','width'): 220,
+                ('factor-var','width'): 220*expected,
+            }.items():
+                self.assertAlmostEqual(t[key][i], value, places=4)
+
+    def test_svi_exact_pair_enumeration(self):
+        from itertools import combinations
+        t = self.tracks('svi-batch-estimator-distribution')
+        data = [0,0,2,2]
+        pairs = list(combinations(range(4), 2))
+        totals = [2*sum(data[i] for i in pair) for pair in pairs]
+        for k, n in enumerate([0,1,2,3,4,5,6,6]):
+            for i, total in enumerate([0,4,8]):
+                h = 24*totals[:n].count(total)
+                self.assertEqual(t[(f'bin-{i}','height')][k], h)
+                self.assertEqual(t[(f'bin-{i}','y')][k], 264-h)
+            for i in range(4):
+                self.assertEqual(t[(f'select-{i}','opacity')][k],
+                                 int(n > 0 and i in pairs[n-1]))
+            self.assertEqual(t[('estimate','opacity')][k], int(n > 0))
+            if n:
+                self.assertEqual(t[('estimate','cx')][k], 48+22*totals[n-1])
+        self.assertEqual(sum(totals)/6, 4)
+        self.assertAlmostEqual(sum((z-4)**2 for z in totals)/6, 16/3)
+
+
+
+    def test_cavi_correlation_rate_and_svi_step_size_memory(self):
+        def check(stem, sequences, maximum):
+            tracks = self.tracks(stem)
+            for j, sequence in enumerate(sequences):
+                n = len(sequence) - 1
+                for k, value in enumerate(sequence + [sequence[-1]]):
+                    self.assertAlmostEqual(
+                        tracks[(f'marker-{j}', 'cy')][k], 258 - 178 * value / maximum, places=4)
+                    self.assertAlmostEqual(
+                        tracks[(f'marker-{j}', 'cx')][k], 80 + 480 * min(k, n) / n)
+            self.assertEqual(tracks[('clip', 'width')][-1], 500)
+
+        check('mean-field-cavi-rate', [[r**(2*k) for k in range(5)]
+                                     for r in (.5, .75)], 1)
+        sequences = []
+        for rate in (lambda t: .5, lambda t: 1/t):
+            values = [1.]
+            for t, estimate in enumerate((0, 2, 0, 2, 0, 2), 1):
+                step = rate(t)
+                values.append((1-step)*values[-1] + step*estimate)
+            sequences.append(values)
+        check('svi-step-size-memory', sequences, 2)
+
+
+
+    def test_parallel_factor_order_and_history_weights(self):
+        from fractions import Fraction as F
+        tracks = self.tracks('mean-field-parallel-divergence')
+        sequential, simultaneous = [F(1)] * 3, [F(1)] * 3
+        def gap(values):
+            return (sum(x*x for x in values) + F(3,2)*sum(
+                values[i]*values[j] for i in range(3) for j in range(i+1,3)))/2
+        for k in range(8):
+            if 1 <= k <= 6:
+                j = (k-1) % 3
+                previous = gap(sequential)
+                sequential[j] = -F(3,4)*sum(x for i,x in enumerate(sequential) if i != j)
+                self.assertLessEqual(gap(sequential), previous)
+                if k % 3 == 0:
+                    simultaneous = [-F(3,4)*sum(x for i,x in enumerate(simultaneous) if i != j)
+                                    for j in range(3)]
+            for side, values in enumerate((sequential, simultaneous)):
+                for j, value in enumerate(values):
+                    self.assertAlmostEqual(tracks[(f'bar-{side}-{j}', 'y')][k],
+                                           float(190-40*max(value,0)), places=4)
+                    self.assertAlmostEqual(tracks[(f'bar-{side}-{j}', 'height')][k],
+                                           float(40*abs(value)), places=4)
+        self.assertEqual(simultaneous, [F(9,4)] * 3)
+        self.assertEqual(sequential, [F(-117,128), F(27,512), F(1323,2048)])
+        tracks = self.tracks('svi-history-weight-allocation')
+        for side in range(2):
+            weights = [F(1)] + [F(0)] * 6
+            for k in range(8):
+                if 1 <= k <= 6:
+                    rate = F(1,k) if side else F(1,2)
+                    weights = [w*(1-rate) for w in weights]
+                    weights[k] = rate
+                self.assertEqual(sum(weights), 1)
+                for j, value in enumerate(weights):
+                    self.assertAlmostEqual(tracks[(f'weight-{side}-{j}', 'height')][k],
+                                           float(160*value), places=4)
+                    self.assertAlmostEqual(tracks[(f'weight-{side}-{j}', 'y')][k],
+                                           float(260-160*value), places=4)
+
+    def test_variational_walkthrough_display_math(self):
+        import re
+        folder = ROOT / 'docs/theory/paradigms/probabilistic/variational-inference'
+        for stem in ('mean-field', 'stochastic-variational-inference'):
+            blocks = []
+            for suffix in ('.md', '.zh-TW.md'):
+                text = (folder / (stem + suffix)).read_text(encoding='utf-8')
+                self.assertIsNone(re.search(r'^\s*\$\s*$', text, re.M))
+                math = re.findall(r'^\$\$\s*\n(.*?)\n\$\$\s*$', text, re.M | re.S)
+                self.assertGreaterEqual(len(math), 3)
+                blocks.append(math[-3:])
+            self.assertEqual(blocks[0], blocks[1])
 
 
 if __name__ == '__main__':

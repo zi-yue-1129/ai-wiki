@@ -54,6 +54,64 @@ $$
 
 *原創教學動畫及 GitHub 靜態預覽，CC BY-SA 4.0。*
 
+### 教學動畫：相關性與邊際變異數
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="平均場變異數教學動畫">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-correlation-variance-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-correlation-variance-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-correlation-variance-still.svg" alt="目標高斯分布的相關性逐漸上升，傾斜等高線拉長，而最佳獨立高斯近似的等高線與邊際變異數長條縮小。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 另一個控制高斯算例中，兩個目標邊際變異數皆為一，相關係數 $r$ 從零增加到 0.8。共變異數矩陣與最佳反向 KL 乘積近似為
+
+$$
+\begin{aligned}
+\Sigma_r&=\begin{pmatrix}1&r\\r&1\end{pmatrix},\\
+q^*&=\mathcal N(0,(1-r^2)I).
+\end{aligned}
+$$
+
+對高斯目標而言，最佳因子變異數為精確矩陣對角元素的倒數，因此各因子變異數為 $1-r^2$，而不是目標邊際變異數一。[^blei] 實線與虛線等高線分別採用目標與最佳獨立近似的共變異數矩陣，使用相同的 Mahalanobis 半徑。當 $r=0.8$ 時，即使兩個均值都正確，因子變異數也只有 0.36。中間畫面每隔 0.05 取樣解析半徑再內插；這是參數掃描，不是 CAVI 迭代或模型實測結果。以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/mean-field-correlation-variance-still.svg)。
+
+### 教學動畫：相關性如何影響 CAVI 收斂速度
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="CAVI 收斂速度比較">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-cavi-rate-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-cavi-rate-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-cavi-rate-still.svg" alt="兩條因子均值軌跡從一開始，相關係數 0.5 的實線比相關係數 0.75 的虛線下降更快。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 延續上方邊際變異數為一的高斯算例，任一變數的條件均值等於相關係數 $r$ 乘以另一變數，因此依序執行精確 CAVI 更新可得：[^blei]
+
+$$
+\begin{aligned}
+\mu_1^{(k+1)}&=r\mu_2^{(k)},\\
+\mu_2^{(k+1)}&=r\mu_1^{(k+1)},\\
+\mu_2^{(k)}&=(r^2)^k\mu_2^{(0)}.
+\end{aligned}
+$$
+
+將第二個因子均值初始化為一，動畫比較 $r=0.5$ 與 $r=0.75$。四次完整掃描後，均值分別約為 0.00391 與 0.10011。此算例中，相關係數的絕對值越大，收縮越慢，儘管兩者的最佳均值皆為零。這是特定高斯分布與依序更新順序的性質，不是一般 CAVI 收斂速率的上界。淡色線條呈現精確參考軌跡；移動標記在離散掃描端點間內插，並非額外的 CAVI 更新。數值為解析算例，非模型實測。 以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/mean-field-cavi-rate-still.svg)。
+
+### 教學動畫：依序更新與同步更新
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="高斯因子的更新順序">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-parallel-divergence-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-parallel-divergence-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-parallel-divergence-still.svg" alt="左側三個帶正負號的因子均值長條逐一更新；右側同步更新的長條交替變號且幅度增加。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 考慮另一個零均值三維高斯分布，其精確矩陣定義為
+
+$$
+\begin{aligned}
+\Lambda_{ii}&=1,\quad \Lambda_{ij}=3/4\ (i\ne j),\\
+\mu_i^\star&=-\frac34\sum_{j\ne i}\mu_j.
+\end{aligned}
+$$
+
+精確矩陣的特徵值為 1/4、1/4 與 5/2，因此目標為合法的高斯分布。因子變異數固定為一時，每次精確的單因子均值更新，在固定其他因子的條件下最大化 ELBO。[^blei] 從 $(1,1,1)$ 出發，依序 CAVI 立即使用已更新的座標；動畫逐座標呈現兩次完整掃描。同步更新則在每次掃描使用同一份舊均值，三個均值皆從 1 變為 −1.5，再變為 2.25，每次掃描乘以 −1.5。即使精確矩陣為正定，此例的同步迭代仍發散；依序更新的均值所造成的 ELBO 差距則在每次座標更新時下降。這不表示所有平行更新均不穩定，而是說明依序座標上升的保證不能直接套用到任意同步更新。長條在精確更新事件時跳變，進度線記錄六次依序座標更新。數值為解析算例，非訓練實測。以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵或觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/mean-field-parallel-divergence-still.svg)。
+
 ## 主要方法
 
 - [隨機變分推論](stochastic-variational-inference.zh-TW.md)使用部分觀測值及其擬合的區域因子，估計全域因子的自然梯度更新。[^svi]
