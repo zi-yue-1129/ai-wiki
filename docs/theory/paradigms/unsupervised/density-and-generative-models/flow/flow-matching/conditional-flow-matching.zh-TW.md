@@ -57,6 +57,24 @@ $$
 
 狀態值向上增加。取任意單位 $x=(350-y_{\mathrm{SVG}})/100$，三對樣本為 A：$2.05\to2.30$、B：$1.29\to0.72$、C：$0.33\to1.59$，所以速度為 $+0.25,-0.57,+1.26$。三個移動點與垂直時間游標使用同一個線性時間參數；靜態圖為 $t=0.575$。
 
+## 動態圖解：非零終端高斯尺度
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="流匹配教學動畫；聚焦後可用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/cfm-gaussian-contraction-still.svg" data-motion-src="../../../../../../assets/concept-animations/cfm-gaussian-contraction-motion.svg" data-still-src="../../../../../../assets/concept-animations/cfm-gaussian-contraction-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="三個固定潛在變數沿仿射路徑移動，條件標準差長條同步由 1 縮至 0.25。">
+</div>
+</div>
+
+*原創教學圖，CC BY-SA 4.0。* [GitHub 可讀的靜態回退圖](../../../../../../assets/concept-animations/cfm-gaussian-contraction-still.svg)。在 MkDocs 網站可使用**播放／暫停**（按鈕聚焦後可用 Enter／空白鍵），偏好減少動態效果時顯示靜態圖。
+
+固定資料值 $x_1=2$，並選用刻意較大的示意終端尺度 $\sigma_{\min}=0.25$。若 $z\sim\mathcal N(0,1)$，條件仿射路徑為
+
+$$
+x_t=2t+(1-0.75t)z.
+$$
+
+藍線是條件平均值；綠色虛線對應固定潛在變數 $z=-1,1$（平均值上下各一個條件標準差）。三個移動點與尺度長條共用時間參數。靜態圖取 $t=0.5$，此時尺度為 0.625；當 $t=1$，尺度為 0.25，終端條件分布仍為平均值 2、變異數 0.0625 的高斯分布，而非點質量。固定潛在路徑的速度為 $2-0.75z$。這是 Lipman 等人（2023）的仿射高斯條件路徑，不是學得的邊際 ODE；參數是示意值而非模型實測。
+
 ## 關鍵方法
 
 ### Flow Matching for Generative Modeling（Lipman 等人，2023）

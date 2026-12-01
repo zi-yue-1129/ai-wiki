@@ -23,7 +23,14 @@ Earlier flow and diffusion methods each fix one way of connecting noise to data.
 
 ## Key concepts
 
-- **Interpolant** \(I(t, x_0, x_1)\): a function with \(I(0, x_0, x_1) = x_0\) and \(I(1, x_0, x_1) = x_1\), and with \(|\partial_t I| \le C_1 |x_0 - x_1|\). The paper's example is the trigonometric choice \(\cos(\tfrac{\pi}{2}t)\,x_0 + \sin(\tfrac{\pi}{2}t)\,x_1\).
+- **Interpolant** \(I(t, x_0, x_1)\): a function with \(I(0, x_0, x_1) = x_0\) and \(I(1, x_0, x_1) = x_1\), and with \(|\partial_t I| \le C_1 |x_0 - x_1|\). The paper's example is the trigonometric choice 
+
+    $$
+    \begin{aligned}
+    I(t,x_0,x_1)&=\cos(\tfrac\pi2t)x_0\\
+    &\quad+\sin(\tfrac\pi2t)x_1.
+    \end{aligned}
+    $$
 - **Probability path**: the distribution of \(I_t = I(t, x_0, x_1)\) when \(x_0\) and \(x_1\) are drawn independently from their marginals \(\rho_0\) and \(\rho_1\).
 - **Velocity**: the time derivative \(\partial_t I_t\). Its conditional expectation given \(I_t = x\) is the marginal velocity field \(v(t, x)\).
 
@@ -31,11 +38,77 @@ Earlier flow and diffusion methods each fix one way of connecting noise to data.
 
 The paper learns a velocity estimate \(\hat v_t\) by minimising
 
-\[
-G(\hat v) = \mathbb E\big[\lVert \hat v_t(I_t)\rVert^2 - 2\,\partial_t I_t \cdot \hat v_t(I_t)\big]
-\]
+$$
+\begin{aligned}
+V&=\hat v_t(I_t),\\
+D&=\partial_t I_t,\\
+G(\hat v)&=\mathbb E[\|V\|^2-2D\cdot V].
+\end{aligned}
+$$
 
-The unique minimiser is the marginal velocity \(v(t, x) = \mathbb E[\partial_t I_t \mid I_t = x]\). The paper notes that the squared-error form \(\mathbb E\lVert \hat v_t(I_t) - \partial_t I_t\rVert^2\) has the same first variations as \(G\), so it can be used in its place. Its value at the optimum is not zero in general, so it is a different objective with the same stationary direction. Sampling integrates the learned ODE from \(t=0\) to \(t=1\).
+For square-integrable targets and an unrestricted estimator, the minimiser (almost everywhere) is the marginal velocity:
+
+$$
+v(t,x)=\mathbb E[D\mid I_t=x]
+$$
+
+The squared-error form $\mathbb E\|V-D\|^2$ differs from $G$ by the estimator-independent constant $\mathbb E\|D\|^2$, so the minimisers and first variations agree. The squared error at the optimum is not generally zero. Sampling integrates the learned ODE from $t=0$ to $t=1$.
+
+## Visual walkthrough: fixed-endpoint noise bridge
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-noise-bridge-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Three fixed-noise interpolant curves and a moving vertical slice show the conditional standard deviation expanding and vanishing at the endpoints.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+Fix the endpoints at $x_0=-1$ and $x_1=1$, choose the linear mean $I(t)=-1+2t$ and $\gamma(t)=2.4t(1-t)$, and draw $z\sim\mathcal N(0,1)$ once per path. The illustrative paths $x_t=I(t)+\gamma(t)z$ for $z=-1,0,1$ share both endpoints. At $t=0.5$ the conditional mean is zero and the conditional standard deviation is $0.6$; the shaded region is the mean plus or minus one conditional standard deviation, not the full support or the unconditional marginal. The vertical slice moves through time; the static view is at $t=0.5$. The same $z$ is retained along each curve, rather than redrawn every time step. These are conditional interpolants, not trajectories from a learned probability-flow ODE or SDE, and the values are schematic. See Albergo, Boffi and Vanden-Eijnden (2023) in References.
+
+**Reading the figure: velocity and score are different fields.** In this fixed-endpoint example, for $0<t<1$, let $\mu=-1+2t$ and $\sigma=\gamma(t)>0$. The conditional Gaussian score is $s=-(x-\mu)/\sigma^2$ and its mean velocity is $b=2+\dot\gamma(t)(x-\mu)/\sigma$. At $t=0.5$, $\dot\gamma=0$, so the velocity equals 2 at every position, whereas the score still depends on position. These are analytic fields of the illustrated conditional Gaussian, not the unconditional fields for random endpoints or model measurements.
+
+
+## Visual walkthrough: spatial score versus velocity
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-score-velocity-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A spatial cursor sweeps across the midpoint Gaussian. Velocity arrows always point right with equal length, while the score arrows shrink to zero at the mean and reverse direction.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/interpolant-score-velocity-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+Hold interpolation time at $t=0.5$ in the preceding fixed-endpoint example, so the conditional density is $\mathcal N(0,0.36)$. The blue density curve is vertically rescaled for display. The moving dashed cursor probes spatial positions from −1 to 1, not increasing time. The two rows compare
+
+$$
+b(0.5,x)=2,\qquad s(0.5,x)=-x/0.36.
+$$
+
+Arrow lengths use the same illustrative scale of 28 pixels per field unit; the score arrow fades near its zero to avoid an arrowhead at zero length. Velocity remains positive even at the mean, whereas score points toward the mean and changes sign at zero. The still probes $x=0.6$, giving score approximately −1.667. These are distinct analytic conditional fields, not a particle trajectory, unconditional random-endpoint marginal, SDE drift, or measured model output. See Albergo, Boffi and Vanden-Eijnden (2023) in References.
+
+## Visual walkthrough: drift and diffusion current balance
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-current-balance-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-current-balance-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-current-balance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A spatial probe across the midpoint Gaussian changes the forward drift and signed diffusion current per density, while their sum stays constant at two.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/interpolant-current-balance-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+For the forward SDE with noise amplitude $\sqrt{2\varepsilon}$, the forward drift is $b+\varepsilon s$. Writing its Fokker–Planck equation as a continuity equation, the probability current is
+
+$$
+\begin{aligned}
+J&=(b+\varepsilon s)\rho-\varepsilon\partial_x\rho\\
+&=b\rho.
+\end{aligned}
+$$
+
+Here $\varepsilon$ depends only on time, and $s=\partial_x\log\rho$. Thus the score correction to drift cancels the diffusion current; the SDE and probability-flow ODE have the same density evolution when using the exact fields and matching initial distributions.
+
+At the midpoint of the fixed-endpoint example, take $\varepsilon=0.36$, so $b=2$ and $s=-x/0.36$. The three signed bars show the forward drift $2-x$, diffusion current per density $x$, and total current per density 2. The cursor probes spatial positions at fixed time, not sample trajectories; the density curve is vertically rescaled. The still selects $x=0.5$, where 1.5 + 0.5 = 2. This is an analytic conditional example, not a trained model or a numerical SDE simulation. See Albergo, Boffi and Vanden-Eijnden (2023) in References.
 
 ## Key methods
 
@@ -51,7 +124,45 @@ The unique minimiser is the marginal velocity \(v(t, x) = \mathbb E[\partial_t I
 
 - **Problem:** the 2022 framework uses a deterministic interpolant, so it does not cover the stochastic sampler family in one construction with flows.
 - **Core idea:** add a noise term to the interpolant. The general stochastic interpolant is \(x_t = I(t, x_0, x_1) + \gamma(t)\,z\), with \(z\sim\mathcal N(0, I)\) independent of \((x_0, x_1)\), \(\gamma(0)=\gamma(1)=0\) and \(\gamma(t)>0\) on \((0,1)\). The density of \(x_t\) matches the target at \(t=0\) and \(t=1\) exactly, which is what the paper means by bridging two densities in finite time.
-- **Equation or algorithm:** the drift is learned with the quadratic velocity objective \(\mathcal L_b[\hat b] = \int_0^1 \mathbb E\big[\tfrac12\lvert\hat b(t, x_t)\rvert^2 - (\partial_t I + \dot\gamma(t)\,z)\cdot\hat b(t, x_t)\big]\,\mathrm dt\), whose minimiser is \(b(t, x) = \mathbb E[\dot x_t \mid x_t = x]\). The score is learned with \(\mathcal L_s[\hat s] = \int_0^1 \mathbb E\big[\tfrac12\lvert\hat s(t, x_t)\rvert^2 + \gamma^{-1}(t)\,z\cdot\hat s(t, x_t)\big]\,\mathrm dt\), with minimiser \(s = -\gamma^{-1}\eta_z\), where \(\eta_z(t, x) = \mathbb E[z \mid x_t = x]\). Forward and backward SDEs with diffusion coefficient \(\varepsilon(t)\) share the same marginals, and the paper shows that score-based diffusion models can be rewritten as one-sided interpolants after a change of time.
+- **Equation or algorithm:** denote the velocity and score estimates evaluated along the stochastic interpolant by:
+
+    $$
+    \begin{aligned}
+    B_t&=\hat b(t,x_t),\\
+    S_t&=\hat s(t,x_t),\\
+    \dot x_t&=\partial_t I+\dot\gamma(t)z.
+    \end{aligned}
+    $$
+
+    The quadratic loss integrands for each time and path sample are:
+
+    $$
+    \begin{aligned}
+    \ell_b&=\tfrac12\|B_t\|^2-\dot x_t\cdot B_t,\\
+    \ell_s&=\tfrac12\|S_t\|^2+\gamma(t)^{-1}z\cdot S_t.
+    \end{aligned}
+    $$
+
+    Integrating over time and taking the sample expectation gives the training objectives:
+
+    $$
+    \begin{aligned}
+    \mathcal L_b[\hat b]&=\int_0^1\mathbb E[\ell_b]\,\mathrm dt,\\
+    \mathcal L_s[\hat s]&=\int_0^1\mathbb E[\ell_s]\,\mathrm dt.
+    \end{aligned}
+    $$
+
+    At interior times under the paper's regularity conditions, the minimisers are:
+
+    $$
+    \begin{aligned}
+    b(t,x)&=\mathbb E[\dot x_t\mid x_t=x],\\
+    \eta_z(t,x)&=\mathbb E[z\mid x_t=x],\\
+    s(t,x)&=-\gamma(t)^{-1}\eta_z(t,x).
+    \end{aligned}
+    $$
+
+    Forward and backward SDEs with diffusion coefficient $\varepsilon(t)$ share these marginals. The paper also relates score-based diffusion models to one-sided interpolants after a change of time.
 - **Results:** the paper is mainly a framework and proof paper. Its experiments section covers two-dimensional and 128-dimensional Gaussian mixtures and image generation. The numerical results were not checked in full for this page, so no figures are quoted here.
 - **Limitations:** the SDE coefficients are singular at the endpoints, as in the 2022 paper. The paper also shows that optimising the interpolant recovers the Schrödinger bridge, but it notes that this optimisation is not needed in practice, since any fixed interpolant gives a bias-free model.
 
