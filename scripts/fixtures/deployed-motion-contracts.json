@@ -1,5 +1,13 @@
 {
   "alt": {
+    "ilp-recursive-horizon": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
+    "ilp-extraction-gap": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
     "ilp-clause-pair-mixture": {
       "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
       "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
@@ -474,6 +482,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ilp-recursive-horizon": {
+      "origins": [
+        {
+          "origin_blob": "81fc6c90d4e97f32eaeb38c0169458be4f265706",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-recursive-horizon-motion.svg"
+        },
+        {
+          "origin_blob": "66b301768498f556b9ce9ddf187dd9bd9c2facae",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-recursive-horizon-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ilp-extraction-gap": {
+      "origins": [
+        {
+          "origin_blob": "a630c900ddd3781e0749175835ed0c6b014f54ea",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-extraction-gap-motion.svg"
+        },
+        {
+          "origin_blob": "f0a03be7055c7c55698fcb24e2ca3f77f0076dc4",
+          "origin_commit": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6",
+          "path": "docs/assets/concept-animations/ilp-extraction-gap-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ilp-clause-pair-mixture": {
       "origins": [
         {
@@ -10041,6 +10079,14 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "ilp-recursive-horizon": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
+    "ilp-extraction-gap": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "e2343cfc1bab6cee77db624f5c1dc78c1e91a8c6"
+    },
     "ilp-clause-pair-mixture": {
       "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
       "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
