@@ -104,6 +104,32 @@ $$
 
 *原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
 
+### 動態示意：剪切映射與體積保持
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-leapfrog-volume-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="相空間中的正方形依序經過半步動量、位置、半步動量更新，面積維持一。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg).
+
+沿用單位質量的一維標準高斯算例，設定步長為一，並以 $q=\theta$ 表示位置。蛙跳法的各個子步驟都是相空間中的剪切映射：
+
+$$
+K(q,p)=(q,p-q/2),
+$$
+
+$$
+D(q,p)=(q+p,p).
+$$
+
+一次完整更新為 $K\circ D\circ K$。兩個映射的雅可比矩陣均為對角線元素皆為一的三角矩陣，因此行列式都為一，合成映射亦然。移動的藍綠色多邊形將初始正方形 $[-1/2,1/2]^2$ 依序映射三次；虛線正方形保留原始範圍，紅色角點用於追蹤方向。中間形變以連續變化的剪切係數呈現，即使在子步驟端點之間，面積也維持一。對一般可微位能，動量更新是依位置平移動量，因此其區塊三角雅可比矩陣的行列式同樣為一。體積保持指擴增相空間的體積，並非能量守恆，也不是單獨位置邊際分布的性質。[^neal]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。窄螢幕可聚焦圖框後使用左右方向鍵或觸控滑動。數值皆為教學算例，並非模型實測值。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
 ## 主要方法
 
 - [Metropolis–Hastings](metropolis-hastings.zh-TW.md)提供接受與拒絕的機制。HMC 透過積分軌跡形成提議。[^neal]

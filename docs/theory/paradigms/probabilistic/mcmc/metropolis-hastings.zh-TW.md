@@ -108,6 +108,30 @@ $$
 
 *原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
 
+### 動態示意：週期性與惰性轉移核
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" data-motion-src="../../../../assets/concept-animations/mh-periodic-lazy-motion.svg" data-still-src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="圓形標記在機率一與零之間交替，而方形標記在一步後到達均勻目標分布。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/mh-periodic-lazy-still.svg).
+
+考慮另一個以均勻分布為目標的雙狀態算例。每次必定切換狀態的對稱提議，其接受機率為一，所得轉移核具有週期性。加入二分之一的原地停留機率後，得到惰性轉移核：
+
+$$
+P=\begin{bmatrix}0&1\\1&0\end{bmatrix},
+\qquad
+P_{\mathrm{lazy}}=\tfrac12(I+P).
+$$
+
+兩者都保留均勻目標分布並滿足細緻平衡。從 A 出發時，週期性鏈的 $\Pr(X_n=A)$ 在偶數步為 $1$，奇數步為 $0$。惰性鏈的轉移矩陣每個元素均為 $1/2$，因此一步就到達均勻邊際分布。第一步後惰性曲線與目標線重合。移動標記連接離散機率以利閱讀，中間位置不是實際馬可夫轉移。因此即使接受機率為一且滿足細緻平衡，也不能保證從固定初始狀態收斂。[^tierney][^hastings]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。窄螢幕可聚焦圖框後使用左右方向鍵或觸控滑動。數值皆為教學算例，並非模型實測值。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
 ## 相關方法與實務限制
 
 - [吉布斯抽樣](gibbs-sampling.md)從精確的完整條件分布抽取一組變數。目標值與提議值在比率中相消，因此該組更新的接受機率為一。[^intro]

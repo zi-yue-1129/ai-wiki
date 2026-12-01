@@ -118,6 +118,30 @@ Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and
 
 *Original instructional animation and fallback, CC BY-SA 4.0.*
 
+### Animated walkthrough: Periodic and lazy kernels
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" data-motion-src="../../../../assets/concept-animations/mh-periodic-lazy-motion.svg" data-still-src="../../../../assets/concept-animations/mh-periodic-lazy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A circular marker alternates between probabilities one and zero, while a square marker reaches the uniform target after one step.">
+</div>
+</div>
+
+[Static fallback preview](../../../../assets/concept-animations/mh-periodic-lazy-still.svg).
+
+Consider a separate two-state example with a uniform target. A symmetric proposal that always switches states has acceptance probability one. Its transition kernel is periodic. Adding a probability one half of staying in place produces a lazy kernel:
+
+$$
+P=\begin{bmatrix}0&1\\1&0\end{bmatrix},
+\qquad
+P_{\mathrm{lazy}}=\tfrac12(I+P).
+$$
+
+Both preserve the uniform target and satisfy detailed balance. Starting from A, the periodic chain has $\Pr(X_n=A)=1$ at even steps and $0$ at odd steps. The lazy chain reaches the uniform marginal law after one step because every entry of its kernel is $1/2$. The target line overlaps the lazy curve after step one. The moving probes connect discrete probabilities for illustration only; the intermediate positions are not actual Markov steps. Thus even acceptance probability one and detailed balance do not imply convergence from a fixed start.[^tierney][^hastings]
+
+Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and use the Left/Right arrow keys, or swipe horizontally. All values are constructed examples, not model measurements.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
+
 ## Related methods and practical limits
 
 - [Gibbs sampling](gibbs-sampling.md) updates a block from its exact full conditional. The target and proposal factors cancel, giving acceptance probability one for that block update.[^intro]

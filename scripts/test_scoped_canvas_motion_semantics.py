@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 477 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -80,6 +80,50 @@ class ScopedCanvas(unittest.TestCase):
                     else:
                         self.assertIn('\n$$\n' + r'\Delta H=\varepsilon^4/8.' + '\n$$\n', source)
                         self.assertNotRegex(source, r'(?m)^\s*\$\s*$')
+
+    def test_mcmc_periodicity_and_volume_preservation(self):
+        def track(stem, attribute):
+            root = ET.parse(ASSETS / (stem + '-motion.svg')).getroot()
+            node = next(a for a in root.iter(v.NS + 'animate')
+                        if a.get('attributeName') == attribute)
+            return node.get('values').split(';')
+
+        mh = 'mh-periodic-lazy'
+        periodic = [1]
+        lazy = [1]
+        for _ in range(4):
+            periodic.append(1-periodic[-1])
+            lazy.append(0.5*lazy[-1]+0.5*(1-lazy[-1]))
+        self.assertEqual(list(map(float, track(mh, 'cy'))),
+                         [290-220*p for p in periodic + periodic[-1:]])
+        self.assertEqual(list(map(float, track(mh, 'y'))),
+                         [280-220*p for p in lazy + lazy[-1:]])
+        hmc = 'hmc-leapfrog-volume'
+        points = [[(-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5)]]
+        points.append([(q, p-q/2) for q, p in points[-1]])
+        points.append([(q+p, p) for q, p in points[-1]])
+        points.append([(q, p-q/2) for q, p in points[-1]])
+        expected = [[(280+120*q, 181-120*p) for q, p in poly]
+                    for poly in points + points[-1:]]
+        actual = [[tuple(map(float, pt.split(','))) for pt in value.split()]
+                  for value in track(hmc, 'points')]
+        self.assertEqual(actual, expected)
+        for left, right in zip(actual, actual[1:]):
+            for j in range(101):
+                t = j / 100
+                poly = [((1-t)*x+t*u, (1-t)*y+t*w)
+                        for (x, y), (u, w) in zip(left, right)]
+                area = abs(sum(x*w-y*u for (x, y), (u, w)
+                               in zip(poly, poly[1:]+poly[:1]))) / 2
+                self.assertAlmostEqual(area, 120**2, places=7)
+        for topic, stem in (('metropolis-hastings', mh),
+                            ('hamiltonian-monte-carlo', hmc)):
+            for suffix in ('.md', '.zh-TW.md'):
+                page = ROOT / 'docs/theory/paradigms/probabilistic/mcmc' / (topic+suffix)
+                source = page.read_text(encoding='utf-8')
+                self.assertEqual(v.verify_source_pair(page, source, stem), [])
+                self.assertNotRegex(source, r'(?m)^\s*\$\s*$')
+                self.assertIn(stem + '-still.svg)', source)
 
     def test_mcmc_law_convergence_and_reversible_proposal_tracks(self):
         from fractions import Fraction

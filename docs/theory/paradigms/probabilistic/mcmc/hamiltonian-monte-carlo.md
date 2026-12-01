@@ -118,6 +118,32 @@ Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and
 
 *Original instructional animation and fallback, CC BY-SA 4.0.*
 
+### Animated walkthrough: Volume preservation through shears
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-leapfrog-volume-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A square phase-space patch is deformed by a half kick, drift and half kick while its area stays one.">
+</div>
+</div>
+
+[Static fallback preview](../../../../assets/concept-animations/hmc-leapfrog-volume-still.svg).
+
+In the one-dimensional standard Gaussian example with unit mass, set step size to one and write position as $q=\theta$. Each leapfrog substep is a shear in phase space:
+
+$$
+K(q,p)=(q,p-q/2),
+$$
+
+$$
+D(q,p)=(q+p,p).
+$$
+
+One full step is $K\circ D\circ K$. The Jacobian matrices of the two maps are triangular with unit diagonal, hence both have determinant one. Their composition also has determinant one. The moving teal polygon maps the initial square $[-1/2,1/2]^2$ through the three substeps; the dashed square is its original footprint. The marked red corner helps track orientation. The intermediate deformation varies the shear coefficient continuously, preserving the area of one even between the displayed substep endpoints. For general differentiable potentials, the kick shifts momentum by a function of position, so the block-triangular Jacobian likewise has determinant one. Volume preservation concerns extended phase-space volume, not energy conservation or the position marginal alone.[^neal]
+
+Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and use the Left/Right arrow keys, or swipe horizontally. All values are constructed examples, not model measurements.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
+
 ## Key methods
 
 - [Metropolis–Hastings](metropolis-hastings.md) supplies the accept/reject construction. HMC builds its proposal by integrating a trajectory.[^neal]
