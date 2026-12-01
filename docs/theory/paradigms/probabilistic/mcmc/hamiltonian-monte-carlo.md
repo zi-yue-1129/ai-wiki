@@ -84,9 +84,9 @@ A separate one-dimensional example shows rejection. With $U(\theta)=\theta^2/2$,
 
 For a one-dimensional standard Gaussian with unit mass, take $\theta_0=0$, $p_0=1$. The first half-kick vanishes. The drift moves to $\theta_1=\varepsilon$, then the second half-kick gives $p_1=1-\varepsilon^2/2$. The resulting energy error for this initial state is
 
-$
+$$
 \Delta H=\varepsilon^4/8.
-$
+$$
 
 The two panels show the phase-space substeps for step sizes 0.5 and 1.5. The pale arc is the positive-momentum portion of the initial exact energy contour; the coloured dashed segments show numerical substeps, not exact Hamiltonian trajectories. Their endpoints give energy errors 0.0078125 and 0.6328125, and Metropolis acceptance probabilities approximately 0.9922 and 0.5311.[^neal]
 
