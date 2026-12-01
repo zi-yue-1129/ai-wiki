@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -80,6 +80,50 @@ class ScopedCanvas(unittest.TestCase):
                     else:
                         self.assertIn('\n$$\n' + r'\Delta H=\varepsilon^4/8.' + '\n$$\n', source)
                         self.assertNotRegex(source, r'(?m)^\s*\$\s*$')
+
+    def test_mcmc_law_convergence_and_reversible_proposal_tracks(self):
+        from fractions import Fraction
+        import xml.etree.ElementTree as ET
+
+        def track(stem, attribute):
+            root = ET.parse(ROOT / 'docs/assets/concept-animations' / (stem + '-motion.svg')).getroot()
+            matches = [a for a in root.iter() if a.tag.endswith('}animate')
+                       and a.get('attributeName') == attribute]
+            self.assertTrue(matches)
+            return [float(x) for x in matches[0].get('values').split(';')]
+
+        mh = 'mh-law-convergence'
+        for a0, attribute, baseline in ((1, 'cy', 290), (0, 'y', 284)):
+            values = [Fraction(a0)]
+            for _ in range(4):
+                values.append(Fraction(5, 8)*values[-1] + Fraction(1, 8)*(1-values[-1]))
+            self.assertEqual(values[-1], Fraction(19 if a0 else 15, 64))
+            expected = [float(baseline-220*x) for x in values]
+            self.assertEqual(track(mh, attribute), expected + expected[-1:])
+        self.assertEqual(track(mh, 'cx'), [92, 202, 312, 422, 532, 532])
+        hmc = 'hmc-reversible-proposal'
+        q, p = 0, 1
+        states = [(q, p)]
+        for _ in range(2):
+            p -= q/2
+            if states[-1] != (q, p):
+                states.append((q, p))
+            q += p
+            states.append((q, p))
+            p -= q/2
+            if states[-1] != (q, p):
+                states.append((q, p))
+            p = -p
+            states.append((q, p))
+        self.assertEqual(states[-1], states[0])
+        self.assertEqual(list(zip(track(hmc, 'cx'), track(hmc, 'cy'))),
+                         [(180+280*q, 180-110*p) for q, p in states + states[-1:]])
+        for topic, stem in (('metropolis-hastings', mh), ('hamiltonian-monte-carlo', hmc)):
+            for suffix in ('.md', '.zh-TW.md'):
+                page = ROOT / 'docs/theory/paradigms/probabilistic/mcmc' / (topic + suffix)
+                source = page.read_text(encoding='utf-8')
+                self.assertEqual(v.verify_source_pair(page, source, stem), [])
+                self.assertIn('](' + '../../../../assets/concept-animations/' + stem + '-still.svg)', source)
 
     def test_mcmc_stationary_flow_and_leapfrog_actual_tracks(self):
         from fractions import Fraction
