@@ -75,8 +75,10 @@ Each full sweep multiplies $\mu_2$ by $0.72$, so both means converge to zero. Th
 *Original instructional animation, CC BY-SA 4.0.* In a separate constructed Gaussian example, both target marginal variances are one and the correlation $r$ varies from zero to 0.8. The covariance and optimal reverse-KL product approximation are
 
 $$
-\Sigma_r=\begin{pmatrix}1&r\\r&1\end{pmatrix},
-\qquad q^*=\mathcal N(0,(1-r^2)I).
+\begin{aligned}
+\Sigma_r&=\begin{pmatrix}1&r\\r&1\end{pmatrix},\\
+q^*&=\mathcal N(0,(1-r^2)I).
+\end{aligned}
 $$
 
 For a Gaussian target, the optimal factor variance is the reciprocal diagonal precision, so each factor has variance $1-r^2$, not the target marginal variance of one.[^blei] The solid contour uses the target covariance and the dashed contour uses the optimal independent covariance, both at the same Mahalanobis radius. At $r=0.8$ the factor variance is 0.36 although both means are correct. Intermediate frames interpolate analytic contour radii sampled every 0.05 in correlation; this parameter sweep is not a CAVI iteration or an empirical model result. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/mean-field-correlation-variance-still.svg).

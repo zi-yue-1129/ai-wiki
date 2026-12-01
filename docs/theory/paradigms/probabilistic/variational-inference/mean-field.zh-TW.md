@@ -65,8 +65,10 @@ $$
 *原創教學動畫，CC BY-SA 4.0。* 另一個控制高斯算例中，兩個目標邊際變異數皆為一，相關係數 $r$ 從零增加到 0.8。共變異數矩陣與最佳反向 KL 乘積近似為
 
 $$
-\Sigma_r=\begin{pmatrix}1&r\\r&1\end{pmatrix},
-\qquad q^*=\mathcal N(0,(1-r^2)I).
+\begin{aligned}
+\Sigma_r&=\begin{pmatrix}1&r\\r&1\end{pmatrix},\\
+q^*&=\mathcal N(0,(1-r^2)I).
+\end{aligned}
 $$
 
 對高斯目標而言，最佳因子變異數為精確矩陣對角元素的倒數，因此各因子變異數為 $1-r^2$，而不是目標邊際變異數一。[^blei] 實線與虛線等高線分別採用目標與最佳獨立近似的共變異數矩陣，使用相同的 Mahalanobis 半徑。當 $r=0.8$ 時，即使兩個均值都正確，因子變異數也只有 0.36。中間畫面每隔 0.05 取樣解析半徑再內插；這是參數掃描，不是 CAVI 迭代或模型實測結果。以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/mean-field-correlation-variance-still.svg)。
