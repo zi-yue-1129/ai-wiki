@@ -73,6 +73,26 @@ $$
 
 對高斯目標而言，最佳因子變異數為精確矩陣對角元素的倒數，因此各因子變異數為 $1-r^2$，而不是目標邊際變異數一。[^blei] 實線與虛線等高線分別採用目標與最佳獨立近似的共變異數矩陣，使用相同的 Mahalanobis 半徑。當 $r=0.8$ 時，即使兩個均值都正確，因子變異數也只有 0.36。中間畫面每隔 0.05 取樣解析半徑再內插；這是參數掃描，不是 CAVI 迭代或模型實測結果。以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/mean-field-correlation-variance-still.svg)。
 
+### 教學動畫：相關性如何影響 CAVI 收斂速度
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="CAVI 收斂速度比較">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-cavi-rate-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-cavi-rate-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-cavi-rate-still.svg" alt="兩條因子均值軌跡從一開始，相關係數 0.5 的實線比相關係數 0.75 的虛線下降更快。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 延續上方邊際變異數為一的高斯算例，任一變數的條件均值等於相關係數 $r$ 乘以另一變數，因此依序執行精確 CAVI 更新可得：[^blei]
+
+$
+\begin{aligned}
+\mu_1^{(k+1)}&=r\mu_2^{(k)},\\
+\mu_2^{(k+1)}&=r\mu_1^{(k+1)},\\
+\mu_2^{(k)}&=(r^2)^k\mu_2^{(0)}.
+\end{aligned}
+$
+
+將第二個因子均值初始化為一，動畫比較 $r=0.5$ 與 $r=0.75$。四次完整掃描後，均值分別約為 0.00391 與 0.10011。此算例中，相關係數的絕對值越大，收縮越慢，儘管兩者的最佳均值皆為零。這是特定高斯分布與依序更新順序的性質，不是一般 CAVI 收斂速率的上界。淡色線條呈現精確參考軌跡；移動標記在離散掃描端點間內插，並非額外的 CAVI 更新。數值為解析算例，非模型實測。 以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/mean-field-cavi-rate-still.svg)。
+
 ## 主要方法
 
 - [隨機變分推論](stochastic-variational-inference.zh-TW.md)使用部分觀測值及其擬合的區域因子，估計全域因子的自然梯度更新。[^svi]

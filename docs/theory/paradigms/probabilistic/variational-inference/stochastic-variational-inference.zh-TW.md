@@ -65,6 +65,23 @@ $$
 
 當 $B=1$，總和 0 與 8 的機率皆為二分之一。當 $B=2$，六組等機率索引配對產生總和 $(0,4,4,4,4,8)$，故 0、4、8 的機率依序為 $(1/6,4/6,1/6)$。兩個估計量的期望皆為四，變異數分別為 16 與 $16/3$。綠色長條每列舉一組配對便累積六分之一的最終機率，因此在第六組配對之前總和不必為一。虛線是完整資料總和（也就是估計量的期望），而不是列舉過程的即時估計值。這是 Hoffman 等人（2013）小批次縮放機制的固定統計量控制算例與精確列舉，不是實測訓練軌跡，也不表示所有 SVI 梯度估計量都無偏。以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg)。
 
+### 教學動畫：步長如何影響更新的記憶
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="SVI 步長比較">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/svi-step-size-memory-still.svg" data-motion-src="../../../../assets/concept-animations/svi-step-size-memory-motion.svg" data-still-src="../../../../assets/concept-animations/svi-step-size-memory-still.svg" alt="兩個全域參數接收相同的交替估計值零與二；固定步長持續震盪，而調和步長逐漸接近參考均值。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 取 Hoffman 等人（2013）共軛全域更新中的單一純量座標，從一開始，讓兩種遞迴接收相同的控制估計值序列：零與二交替出現。令更新索引為 $t=1,2,\ldots$：
+
+$
+\lambda_t=(1-\rho_t)\lambda_{t-1}
++\rho_t\widehat\lambda_t.
+$
+
+固定步長 $1/2$ 對較早估計值賦予指數衰減權重；在此交替算例中，奇數與偶數次迭代分別趨近 $2/3$ 與 $4/3$。採用 $\rho_t=1/t$ 時，迭代值為前 $t$ 個估計值的算術平均，趨近一。紅色水平虛線是兩個交替輸入的均值，不是實測最佳值。第六次更新時，兩種迭代值分別為 1.328125 與 1。淡色線條是參考軌跡，移動標記在離散更新之間內插。此確定性序列僅說明記憶效應，並非隨機實驗或一般 SVI 收斂證明。Robbins–Monro 步長條件仍需要對隨機估計量及目標函數的適當假設（見參考文獻）。 以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/svi-step-size-memory-still.svg)。
+
 ## 主要方法
 
 - [平均場變分推論](mean-field.md)：全批次方法，SVI 以小批次近似其更新。

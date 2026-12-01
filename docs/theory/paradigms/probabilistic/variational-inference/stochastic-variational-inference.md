@@ -76,6 +76,23 @@ $$
 
 For $B=1$, the totals 0 and 8 each have probability one half. For $B=2$, the six equally likely index pairs produce totals $(0,4,4,4,4,8)$, giving probabilities $(1/6,4/6,1/6)$ at 0, 4 and 8. Both estimates have expectation four; their variances are 16 and $16/3$ respectively. The green bars accumulate one sixth of the final probability per enumerated pair, so before the sixth pair they need not sum to one. The dashed line is the full-data total (the estimator expectation), not a running estimate. This is exact enumeration of a constructed fixed-statistic example of the minibatch scaling in Hoffman et al. (2013), not a training trajectory or a claim that every SVI gradient estimator is unbiased. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg).
 
+### Animated walkthrough: step-size memory
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="SVI step-size comparison">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/svi-step-size-memory-still.svg" data-motion-src="../../../../assets/concept-animations/svi-step-size-memory-motion.svg" data-still-src="../../../../assets/concept-animations/svi-step-size-memory-still.svg" alt="The same alternating estimates zero and two drive two global coordinates; constant steps oscillate while harmonic steps approach the reference mean." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Isolate one scalar coordinate of the conjugate global update described by Hoffman et al. (2013). Starting at one, feed both recursions the same constructed sequence of estimates, zero and two alternately. Index updates by $t=1,2,\ldots$:
+
+$
+\lambda_t=(1-\rho_t)\lambda_{t-1}
++\rho_t\widehat\lambda_t.
+$
+
+With constant step size $1/2$, earlier estimates receive exponentially decaying weights; in this alternating example the odd and even iterates approach $2/3$ and $4/3$. With $\rho_t=1/t$, the iterate is the arithmetic mean of the first $t$ estimates, approaching one. The red dashed horizontal reference is the mean of the two alternating inputs, not a measured optimum. At update six the two iterates are 1.328125 and 1. The faint lines show the reference trajectories; the markers interpolate between discrete updates. This deterministic sequence illustrates memory, not a stochastic experiment or a general SVI convergence proof. The Robbins–Monro step-size conditions also require suitable assumptions on the stochastic estimates and objective (see References). Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/svi-step-size-memory-still.svg).
+
 ## Key methods
 
 - [Mean-field variational inference](mean-field.md): the full-batch method whose updates SVI approximates with minibatches.

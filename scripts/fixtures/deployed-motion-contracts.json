@@ -2408,6 +2408,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "mean-field-cavi-rate": {
+      "origins": [
+        {
+          "origin_blob": "50b9e2e93859c420a35efc963c0cf2dd344bb7d2",
+          "origin_commit": "3856342753dbcc333ec49ffbe01d2dcbb3c89807",
+          "path": "docs/assets/concept-animations/mean-field-cavi-rate-motion.svg"
+        },
+        {
+          "origin_blob": "34951eb212bc8f0f3a2896cfe568792a99f0d09a",
+          "origin_commit": "3856342753dbcc333ec49ffbe01d2dcbb3c89807",
+          "path": "docs/assets/concept-animations/mean-field-cavi-rate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "mean-field-correlation-variance": {
       "origins": [
         {
@@ -8655,6 +8670,21 @@
           "blob": "c707e6d804b4d708c052fedfaf8edb6e4afb4d5a"
         }
       ]
+    },
+    "svi-step-size-memory": {
+      "origins": [
+        {
+          "origin_blob": "3206786907dd7497de642c6c7a13c85c1d0d73a2",
+          "origin_commit": "3856342753dbcc333ec49ffbe01d2dcbb3c89807",
+          "path": "docs/assets/concept-animations/svi-step-size-memory-motion.svg"
+        },
+        {
+          "origin_blob": "e36034e8a87e6d0ecf4aa5f9b9789223cd4fddfa",
+          "origin_commit": "3856342753dbcc333ec49ffbe01d2dcbb3c89807",
+          "path": "docs/assets/concept-animations/svi-step-size-memory-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     },
     "svi-batch-estimator-distribution": {
       "origins": [

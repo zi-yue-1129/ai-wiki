@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -770,6 +770,31 @@ class VariationalTeachingTracks(unittest.TestCase):
                 self.assertEqual(t[('estimate','cx')][k], 48+22*totals[n-1])
         self.assertEqual(sum(totals)/6, 4)
         self.assertAlmostEqual(sum((z-4)**2 for z in totals)/6, 16/3)
+
+
+
+    def test_cavi_correlation_rate_and_svi_step_size_memory(self):
+        def check(stem, sequences, maximum):
+            tracks = self.tracks(stem)
+            for j, sequence in enumerate(sequences):
+                n = len(sequence) - 1
+                for k, value in enumerate(sequence + [sequence[-1]]):
+                    self.assertAlmostEqual(
+                        tracks[(f'marker-{j}', 'cy')][k], 258 - 178 * value / maximum, places=4)
+                    self.assertAlmostEqual(
+                        tracks[(f'marker-{j}', 'cx')][k], 80 + 480 * min(k, n) / n)
+            self.assertEqual(tracks[('clip', 'width')][-1], 500)
+
+        check('mean-field-cavi-rate', [[r**(2*k) for k in range(5)]
+                                     for r in (.5, .75)], 1)
+        sequences = []
+        for rate in (lambda t: .5, lambda t: 1/t):
+            values = [1.]
+            for t, estimate in enumerate((0, 2, 0, 2, 0, 2), 1):
+                step = rate(t)
+                values.append((1-step)*values[-1] + step*estimate)
+            sequences.append(values)
+        check('svi-step-size-memory', sequences, 2)
 
 
 if __name__ == '__main__':

@@ -83,6 +83,26 @@ $$
 
 For a Gaussian target, the optimal factor variance is the reciprocal diagonal precision, so each factor has variance $1-r^2$, not the target marginal variance of one.[^blei] The solid contour uses the target covariance and the dashed contour uses the optimal independent covariance, both at the same Mahalanobis radius. At $r=0.8$ the factor variance is 0.36 although both means are correct. Intermediate frames interpolate analytic contour radii sampled every 0.05 in correlation; this parameter sweep is not a CAVI iteration or an empirical model result. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/mean-field-correlation-variance-still.svg).
 
+### Animated walkthrough: correlation controls the CAVI convergence rate
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="CAVI convergence comparison">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-cavi-rate-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-cavi-rate-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-cavi-rate-still.svg" alt="Two factor-mean trajectories start at one; the solid curve for correlation 0.5 falls faster than the dashed curve for correlation 0.75." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* For the unit-marginal Gaussian above, the conditional mean of either variable is the correlation $r$ times the other variable. Exact sequential CAVI updates therefore give[^blei]
+
+$
+\begin{aligned}
+\mu_1^{(k+1)}&=r\mu_2^{(k)},\\
+\mu_2^{(k+1)}&=r\mu_1^{(k+1)},\\
+\mu_2^{(k)}&=(r^2)^k\mu_2^{(0)}.
+\end{aligned}
+$
+
+Starting with the second factor mean equal to one, the animation compares $r=0.5$ and $r=0.75$. After four complete sweeps the means are about 0.00391 and 0.10011, respectively. Larger absolute correlation means slower contraction in this example, even though both optimal means are zero. This is a property of this Gaussian and this sequential update order, not a universal convergence bound. Faint lines show the exact reference trajectory; moving markers interpolate between discrete sweep endpoints, not additional CAVI steps. These are calculated values, not measurements. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/mean-field-cavi-rate-still.svg).
+
 ## Key methods
 
 - [Stochastic variational inference](stochastic-variational-inference.md) estimates natural-gradient updates for global factors using subsets of observations and local factors fitted to those observations.[^svi]
