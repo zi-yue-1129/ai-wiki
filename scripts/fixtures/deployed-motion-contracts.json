@@ -1,5 +1,13 @@
 {
   "alt": {
+    "ilp-clause-pair-mixture": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
+    "ilp-valuation-amalgamation": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
@@ -458,6 +466,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ilp-clause-pair-mixture": {
+      "origins": [
+        {
+          "origin_blob": "107c8c67d25e1955bbd1d4cacfd24ebdc2a00a14",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-clause-pair-mixture-motion.svg"
+        },
+        {
+          "origin_blob": "cc4654006ea09f6aaa7f73ec5c6bd6653d6ab6b7",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-clause-pair-mixture-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ilp-valuation-amalgamation": {
+      "origins": [
+        {
+          "origin_blob": "1fa7365ab5edf116b86e5de0306c3486d34653f6",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-valuation-amalgamation-motion.svg"
+        },
+        {
+          "origin_blob": "8239820472033928a146db78535e756080580bf2",
+          "origin_commit": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad",
+          "path": "docs/assets/concept-animations/ilp-valuation-amalgamation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
@@ -9965,6 +10003,14 @@
   },
   "source_baseline": "5b89b6c5359ffa0327f7d52d73fcb3bbde5b5393",
   "static_preview": {
+    "ilp-clause-pair-mixture": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
+    "ilp-valuation-amalgamation": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/differentiable-ilp.md",
+      "original_head": "4e3b718fee03b2cae990cb70b1e57e8aa82e31ad"
+    },
     "cfm-conditional-bridge": {
       "original_head": "40b80db5f6376862ab1f84b22c656a3eae4ddd5e",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/conditional-flow-matching.md",
