@@ -454,6 +454,14 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "bp-loopy-triangle": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "91d47a5698c3ac58663765969dcfdbfa1f138565"
+    },
+    "bp-sum-max-elimination": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "91d47a5698c3ac58663765969dcfdbfa1f138565"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9678,6 +9686,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "bp-loopy-triangle": {
+      "origins": [
+        {
+          "origin_blob": "3e07dbcbddda8ef8708402a6c9028dc2501315a6",
+          "origin_commit": "e710f1dd4d4e79903286919f6fa77208803258ef",
+          "path": "docs/assets/concept-animations/bp-loopy-triangle-motion.svg"
+        },
+        {
+          "origin_blob": "f4822701c8abfe3c15730270cfd7ecd34b97be61",
+          "origin_commit": "e710f1dd4d4e79903286919f6fa77208803258ef",
+          "path": "docs/assets/concept-animations/bp-loopy-triangle-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "bp-sum-max-elimination": {
+      "origins": [
+        {
+          "origin_blob": "40e5818a28f8b90d755c2871cf3924c052b03a74",
+          "origin_commit": "e710f1dd4d4e79903286919f6fa77208803258ef",
+          "path": "docs/assets/concept-animations/bp-sum-max-elimination-motion.svg"
+        },
+        {
+          "origin_blob": "62ec81ce9fba30999b228614bae93d28c40bbfd9",
+          "origin_commit": "e710f1dd4d4e79903286919f6fa77208803258ef",
+          "path": "docs/assets/concept-animations/bp-sum-max-elimination-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10589,6 +10627,14 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "bp-loopy-triangle": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "91d47a5698c3ac58663765969dcfdbfa1f138565"
+    },
+    "bp-sum-max-elimination": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "91d47a5698c3ac58663765969dcfdbfa1f138565"
     }
   }
 }
