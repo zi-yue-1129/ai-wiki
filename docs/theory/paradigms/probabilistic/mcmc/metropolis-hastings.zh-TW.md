@@ -62,6 +62,20 @@ $A\to B$ 的接受比值是 $(3/4)(1/8)/[(1/4)(3/4)]=1/2$。穩態下兩個方�
 
 *原創教學動畫與靜態回退圖採 CC BY-SA 4.0 授權。*
 
+### 動態示意：非對稱提議的流量平衡
+
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" data-motion-src="../../../../assets/concept-animations/mh-stationary-flow-motion.svg" data-still-src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="不相等的穩態提議流量分割為相等的接受流量及返回 A 的拒絕質量。">
+
+[靜態回退預覽](../../../../assets/concept-animations/mh-stationary-flow-still.svg).
+
+長條由**穩態提議流量**開始，而非單獨的提議機率。藍綠色區塊表示接受後的跨狀態轉移，淡紅色區塊則表示遭拒絕、返回原狀態的機率質量。動畫中的分割是固定接受規則的視覺插值，不是一連串馬可夫鏈轉移。
+
+上述算例的提議流量分別為 $6/32$ 和 $3/32$。套用接受機率 $1/2$ 和 $1$ 後，兩個方向各剩 $3/32$。正向遭拒絕的質量 $3/32$ 留在 A，並加上原本提議停留在 A 的質量。因此即使提議機率與接受率不同，仍可達到細緻平衡。[^hastings]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。數值皆為教學機率，並非實測頻率。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
 ## 相關方法與實務限制
 
 - [吉布斯抽樣](gibbs-sampling.md)從精確的完整條件分布抽取一組變數。目標值與提議值在比率中相消，因此該組更新的接受機率為一。[^intro]

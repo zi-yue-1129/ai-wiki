@@ -72,6 +72,20 @@ The animation uses $\pi(\theta)\propto\exp(-\theta^2/2)$ and a symmetric proposa
 
 *Original instructional animation and fallback licensed CC BY-SA 4.0.*
 
+### Animated walkthrough: balancing asymmetric proposal flow
+
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" data-motion-src="../../../../assets/concept-animations/mh-stationary-flow-motion.svg" data-still-src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Unequal stationary proposal flows split into equal accepted flows and rejected mass returning to A.">
+
+[Static fallback preview](../../../../assets/concept-animations/mh-stationary-flow-still.svg).
+
+The bars start with the **stationary proposal flow**, not the proposal probability alone. The teal segments represent accepted cross-state transitions; the rose segment is rejected mass returned to the starting state. The animated splitting is a visual interpolation of the fixed acceptance calculation, not a sequence of Markov transitions.
+
+The example above gives proposal flows $6/32$ and $3/32$. Applying the acceptance probabilities $1/2$ and $1$ leaves $3/32$ in each direction. Rejected forward mass $3/32$ stays in A, in addition to the original self-proposal mass. This explains why detailed balance holds even when proposal probabilities and acceptance rates differ.[^hastings]
+
+Use Play/Pause (Tab, then Enter). All quantities are constructed probabilities, not measured frequencies.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
+
 ## Related methods and practical limits
 
 - [Gibbs sampling](gibbs-sampling.md) updates a block from its exact full conditional. The target and proposal factors cancel, giving acceptance probability one for that block update.[^intro]

@@ -58,6 +58,24 @@ $$
 
 *原創教學動畫與靜態圖，CC BY-SA 4.0。*
 
+### 動態示意：步長與能量誤差
+
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmc-step-energy-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-step-energy-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-step-energy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="兩條相空間蛙跳路徑比較較小與較大步長、能量誤差與接受機率。">
+
+[靜態回退預覽](../../../../assets/concept-animations/hmc-step-energy-still.svg).
+
+考慮單位質量的一維標準高斯分布，設定 $\theta_0=0$、$p_0=1$。第一次半步動量更新為零；位置更新至 $\theta_1=\varepsilon$，再進行第二次半步動量更新，得到 $p_1=1-\varepsilon^2/2$。此初始狀態對應的能量誤差為
+
+$
+\Delta H=\varepsilon^4/8.
+$
+
+兩個面板分別展示步長 0.5 與 1.5 的相空間子步驟。淺色圓弧為初始精確等能量線的正動量部分；彩色虛線是數值積分子步驟，不是精確哈密頓軌跡。兩個終點的能量誤差為 0.0078125 和 0.6328125，Metropolis 接受機率分別約為 0.9922 與 0.5311。[^neal]
+
+本例固定初始狀態並只比較一步，不代表一般接受率的單調定律，也不是實測接受率。使用播放／暫停按鈕（Tab 後按 Enter）。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
 ## 主要方法
 
 - [Metropolis–Hastings](metropolis-hastings.zh-TW.md)提供接受與拒絕的機制。HMC 透過積分軌跡形成提議。[^neal]
