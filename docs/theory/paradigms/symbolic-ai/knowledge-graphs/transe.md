@@ -65,6 +65,16 @@ On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and sc
 - For one-to-many and many-to-many relations, distinct tails for the same head and relation are pushed toward the same point, which hurts ranking. The 2013 paper analyses these relation types.
 - The model is a single translation, so it cannot capture composition or hierarchy without extension.
 
+### Animated walkthrough: one-to-many geometry
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/transe-one-to-many-still.svg" data-still-src="../../../../assets/concept-animations/transe-one-to-many-still.svg" data-motion-src="../../../../assets/concept-animations/transe-one-to-many-motion.svg" alt="Two fixed tails at minus one and plus one; moving the translated query trades off the two residuals. At the midpoint both distances are one." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+For one fixed head and relation, write $q=h+r$. Two true tails $t_1=-1$ and $t_2=1$ are held fixed in this one-dimensional example. As the blue query marker moves, the two red residual lengths $d_j=|q-t_j|$ change continuously. The triangle inequality gives $d_1+d_2\geq |t_1-t_2|=2$, hence $\max(d_1,d_2)\geq1$. The midpoint $q=0$ attains that lower bound. Making either residual zero necessarily makes the other two. This is a geometric constraint on fixed separated tails, not a claim that TransE cannot rank both true triples above negatives: learned tail embeddings can also move or cluster, and the ranking objective does not require zero residual. The coordinates are schematic, not a training trajectory or benchmark result; see the relation-type analysis of Bordes et al. (2013) below.
+
+On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll the diagram horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/transe-one-to-many-still.svg). Original art, **CC BY-SA 4.0**.
+
 ## Evaluation
 
 TransE is judged by link prediction. For each test triple, the head (or the tail) is replaced by every candidate entity, and the rank of the true entity among the candidates is recorded. Two summaries are common: the mean rank of the true entity, and Hits@10, the proportion of test triples whose true entity is ranked in the top ten. Bordes et al. (2013) introduced the *filtered* setting, which removes from the candidate list any entity that forms another true triple in the dataset, so that a correct alternative is not counted as an error. The experiments in the paper use FB15k, a subset of the Freebase knowledge base, and WordNet-based datasets.

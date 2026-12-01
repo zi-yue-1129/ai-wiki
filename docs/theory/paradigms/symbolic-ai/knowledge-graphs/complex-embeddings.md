@@ -67,6 +67,16 @@ Choose $h=(1,1)$, $r=(i,-i)$ and $t=(i,i)$. The first coordinate contributes for
 
 On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/complex-score-cancellation-still.svg). Original art, **CC BY-SA 4.0**.
 
+### Animated walkthrough: conjugate inverse relation
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/complex-inverse-relation-still.svg" data-still-src="../../../../assets/concept-animations/complex-inverse-relation-still.svg" data-motion-src="../../../../assets/concept-animations/complex-inverse-relation-motion.svg" alt="Forward complex product rotates from one to i and back to one; swapping entities and conjugating the relation rotates i to one, preserving the real score." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+An inverse relation can be represented by the conjugated relation embedding $r^{-1}_{\mathrm{rel}}=\overline r$ (this denotes an inverse-relation parameter, not the multiplicative reciprocal). For any complex vectors, $\phi(t,\overline r,h)=\operatorname{Re}(\overline{\sum_j h_jr_j\overline{t_j}})=\phi(h,r,t)$. In the left plane start at $h=1$, multiply by $r=i$, then by $\overline t=-i$. In the right plane start at $t=i$, multiply by $\overline r=-i$, then by $\overline h=1$. Both products end at 1; swapping entities without changing $r$ would instead give −1 in this example. This is a sufficient parameter construction for exact inverse scoring, not a guarantee that independently trained relation embeddings will be conjugates. The rotations illustrate the score of Trouillon et al. (2016), cited below; values are schematic, not model measurements.
+
+On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll the diagram horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/complex-inverse-relation-still.svg). Original art, **CC BY-SA 4.0**.
+
 ## Key methods
 
 - [TransE](transe.md): a translation model that is simple and fast, but whose score for a symmetric relation forces the relation vector toward zero. ComplEx keeps the same goal and changes the score to a complex product.

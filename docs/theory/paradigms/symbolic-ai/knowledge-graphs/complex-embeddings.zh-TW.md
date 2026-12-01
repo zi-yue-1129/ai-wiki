@@ -56,6 +56,16 @@ $
 
 在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦並水平捲動。減少動態效果模式及 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/complex-score-cancellation-still.svg). 原創圖像, **CC BY-SA 4.0**.
 
+### 動態解說：逆關係的複共軛
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/complex-inverse-relation-still.svg" data-still-src="../../../../assets/concept-animations/complex-inverse-relation-still.svg" data-motion-src="../../../../assets/concept-animations/complex-inverse-relation-motion.svg" alt="正向複數乘積由一旋轉至 i 再回到一；交換實體並將關係取複共軛後，乘積由 i 旋轉至一，實部評分保持不變。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+逆關係可用關係嵌入的複共軛 $r^{-1}_{\mathrm{rel}}=\overline r$ 表示（此處指逆關係參數，而非複數的乘法倒數）。對任意複數向量，$\phi(t,\overline r,h)=\operatorname{Re}(\overline{\sum_j h_jr_j\overline{t_j}})=\phi(h,r,t)$。左側複數平面從 $h=1$ 出發，乘上 $r=i$，再乘上 $\overline t=-i$；右側從 $t=i$ 出發，乘上 $\overline r=-i$，再乘上 $\overline h=1$。兩個乘積都終止於一；此算例若只交換實體、不改變 $r$，評分則為負一。這是實現精確逆關係評分的一種充分參數構造，並不保證各自訓練的關係嵌入必然互為複共軛。旋轉用來解說下方 Trouillon 等人（2016）的評分函數；數值僅供示意，並非模型實測。
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦並水平捲動。減少動態效果模式及 GitHub 使用完整靜態圖。[靜態預覽](../../../../assets/concept-animations/complex-inverse-relation-still.svg)。原創圖，**CC BY-SA 4.0**。
+
 ## 主要方法
 
 - [TransE](transe.md)：簡單且快速的平移模型，但對對稱關係而言，其關係向量會被迫趨近於零。ComplEx 保留相同的目標，並把分數改為複數乘積。

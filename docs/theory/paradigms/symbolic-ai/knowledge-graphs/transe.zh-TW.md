@@ -55,6 +55,16 @@ $
 - 對一對多與多對多的關係，同一主體與關係的不同客體會被拉向同一點，這不利於排序。2013 年的論文分析了這些關係類型。
 - 模型只有單一平移，若不加以擴充，就無法捕捉組合或層級結構。
 
+### 動態解說：一對多關係的幾何限制
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/transe-one-to-many-still.svg" data-still-src="../../../../assets/concept-animations/transe-one-to-many-still.svg" data-motion-src="../../../../assets/concept-animations/transe-one-to-many-motion.svg" alt="兩個尾實體固定於負一與正一；平移後的查詢位置移動時，兩個殘差此消彼長，在中點兩個距離皆為一。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+對固定的頭實體與關係，令 $q=h+r$。此一維算例將兩個真實尾實體 $t_1=-1$、$t_2=1$ 固定。藍色查詢標記移動時，兩條紅色殘差長度 $d_j=|q-t_j|$ 連續變化。由三角不等式可得 $d_1+d_2\geq |t_1-t_2|=2$，因此 $\max(d_1,d_2)\geq1$；中點 $q=0$ 達到該下界。任一殘差為零時，另一個必為二。這是固定且分離的尾實體所造成的幾何限制，並不表示 TransE 無法將兩個真三元組皆排在負例之前：訓練時尾實體嵌入也可移動或聚集，且排名目標不要求殘差為零。座標僅供示意，並非訓練軌跡或基準測試結果；參見下方 Bordes 等人（2013）的關係類型分析。
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦並水平捲動。減少動態效果模式及 GitHub 使用完整靜態圖。[靜態預覽](../../../../assets/concept-animations/transe-one-to-many-still.svg)。原創圖，**CC BY-SA 4.0**。
+
 ## 評估
 
 TransE 以連結預測來評估。對每個測試三元組，把主體（或客體）替換為每一個候選實體，並記錄真實實體在候選中的排名。常用兩個摘要指標：真實實體的平均排名，以及 Hits@10，即真實實體排在前十名的測試三元組比例。Bordes 等人（2013）引入了*過濾*（filtered）設定：排序前，把資料集中任何會與其他真實事實構成三元組的候選實體移除，使正確但不同的答案不被計為錯誤。論文中的實驗使用 FB15k（Freebase 知識庫的子集）以及以 WordNet 為基礎的資料集。

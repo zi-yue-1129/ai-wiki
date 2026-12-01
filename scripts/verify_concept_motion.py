@@ -92,6 +92,8 @@ TOPICS = {
     "transe-translation-margin": "theory/paradigms/symbolic-ai/knowledge-graphs/transe",
     "transe-filtered-ranking": "theory/paradigms/symbolic-ai/knowledge-graphs/transe",
     "complex-directional-score": "theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings",
+    "transe-one-to-many": "theory/paradigms/symbolic-ai/knowledge-graphs/transe",
+    "complex-inverse-relation": "theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings",
     "complex-score-cancellation": "theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings",
     "resolution-refutation-chain": "theory/paradigms/symbolic-ai/theorem-proving/resolution",
     "dora-independent": "theory/model-compression/low-rank-and-efficient-architectures/lora/dora",
@@ -858,6 +860,8 @@ CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'transe-translation-margin': '0 0 640 360',
  'transe-filtered-ranking': '0 0 640 360',
  'complex-directional-score': '0 0 640 360',
+ 'transe-one-to-many': '0 0 640 360',
+ 'complex-inverse-relation': '0 0 640 360',
  'complex-score-cancellation': '0 0 640 360',
  'resolution-refutation-chain': '0 0 640 360',
  'reverse-ad-vjp': '0 0 640 360',
@@ -1042,7 +1046,7 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'transe-filtered-ranking', 'complex-score-cancellation', 'transe-translation-margin', 'complex-directional-score', 'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'transe-one-to-many', 'complex-inverse-relation', 'transe-filtered-ranking', 'complex-score-cancellation', 'transe-translation-margin', 'complex-directional-score', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1133,7 +1137,7 @@ SOURCE_ALT_CONTRACT_STEMS = {'transe-filtered-ranking', 'complex-score-cancellat
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'transe-filtered-ranking', 'complex-score-cancellation', 'transe-translation-margin', 'complex-directional-score', 'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'transe-one-to-many', 'complex-inverse-relation', 'transe-filtered-ranking', 'complex-score-cancellation', 'transe-translation-margin', 'complex-directional-score', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1389,7 +1393,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"transe-translation-margin", "complex-directional-score", "transe-filtered-ranking", "complex-score-cancellation"}:
+            elif stem in {"transe-one-to-many", "complex-inverse-relation", "transe-translation-margin", "complex-directional-score", "transe-filtered-ranking", "complex-score-cancellation"}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum"}:
                 errors.extend(verify_source_pair(page, text, stem))
