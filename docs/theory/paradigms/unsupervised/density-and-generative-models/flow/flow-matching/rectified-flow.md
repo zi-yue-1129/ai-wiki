@@ -73,11 +73,11 @@ The dots share an illustrative time parameter $t\in[0,1]$: the left uses hand-sp
 
 The reason straight, constant-speed trajectories are attractive for coarse sampling can be isolated with two analytic one-dimensional ODEs starting at zero: $v(t)=2t$ and $v(t)=1$. Their exact solutions are $t^2$ and $t$, respectively. For uniform forward Euler with $N$ steps,
 
-$
+$$
 x_{k+1}=x_k+\frac1N v(k/N).
-$
+$$
 
-For the changing velocity, the terminal value is $1-1/N$: one step gives 0 and four steps give 0.75, compared with the exact value 1. For constant velocity both discretizations reach 1 exactly. The moving markers show the piecewise-linear Euler interpolants between step nodes, and the exact quadratic marker uses 17 sampled times with linear interpolation. Initial coincident markers and the coincident right-panel paths are intentional; the still shows the terminal values. This controlled example illustrates the motivation for rectified flow (Liu et al., 2022); even in one spatial dimension a straight geometric path can have varying speed. Exact one-step integration requires constant velocity along the trajectory, not merely a straight geometric trace. These are analytic schematic ODEs, not trajectories from trained models or measured sample quality.
+For the changing velocity, the terminal value is $1-1/N$: one step gives 0 and four steps give 0.75, compared with the exact value 1. For constant velocity both discretizations reach 1 exactly. The moving markers show the piecewise-linear Euler interpolants between step nodes, and the exact quadratic marker uses 17 sampled times with linear interpolation. Initial coincident markers and the coincident right-panel paths are intentional; the still shows the terminal values. This controlled example illustrates the motivation for rectified flow (Liu et al., 2022); even in one spatial dimension a straight geometric path can have varying speed. Constant velocity along the trajectory is sufficient for exact one-step integration; a straight geometric trace alone is not sufficient. These are analytic schematic ODEs, not trajectories from trained models or measured sample quality.
 
 ## Key methods
 

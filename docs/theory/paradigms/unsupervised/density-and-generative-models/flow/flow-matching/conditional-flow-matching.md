@@ -78,9 +78,9 @@ The state increases upward. In arbitrary units $x=(350-y_{\mathrm{SVG}})/100$, t
 
 For a fixed data value $x_1=2$, choose $\sigma_{\min}=0.25$ as a deliberately large illustrative terminal scale. For $z\sim\mathcal N(0,1)$ the conditional affine path is
 
-$
+$$
 x_t=2t+(1-0.75t)z.
-$
+$$
 
 The blue line is the conditional mean; the dashed green lines correspond to the fixed latent values $z=-1,1$ (one conditional standard deviation on either side). All three markers and the scale bar share the same time parameter. At $t=0.5$ (the still), the scale is 0.625; at $t=1$ it is 0.25 and the terminal conditional distribution is still Gaussian with mean 2 and variance 0.0625, rather than a point mass. The velocity along a fixed latent path is $2-0.75z$. This is the affine Gaussian conditional path of Lipman et al. (2023), not a marginal learned ODE, and the parameters are schematic rather than model measurements.
 

@@ -183,4 +183,54 @@ class NoisyRegressionAndCurrent(unittest.TestCase):
    self.assertAlmostEqual(j,d+diffval,delta=1e-7)
    self.assertEqual(j,2)
 
+
+class GaussianAndEuler(unittest.TestCase):
+ def element(self,r,id):
+  return next(e for e in r.iter() if e.get('id')==id)
+ def anim(self,r,id,attr):
+  a=next(e for e in self.element(r,id) if e.get('attributeName')==attr)
+  self.assertEqual(a.get('dur'),'10s')
+  self.assertEqual(a.get('repeatCount'),'indefinite')
+  v=list(map(float,a.get('values').split(';')))
+  t=list(map(float,a.get('keyTimes').split(';')))
+  self.assertEqual(len(v),len(t))
+  self.assertEqual(v[-1],v[-2])
+  return v,t
+ def test_gaussian_conditional_contraction(self):
+  r=root('cfm-gaussian-contraction')
+  def interp(id,attr,t):
+   v,ts=self.anim(r,id,attr)
+   self.assertEqual(ts,[0,.8,1])
+   return (1-t)*v[0]+t*v[1]
+  for i in range(101):
+   t=i/100
+   for z in [-1,0,1]:
+    id='z'+str(z+1)
+    self.assertAlmostEqual((interp(id,'cx',t)-80)/350,t)
+    self.assertAlmostEqual((245-interp(id,'cy',t))/65,2*t+(1-.75*t)*z)
+   self.assertAlmostEqual(interp('scale','height',t)/200,1-.75*t)
+   self.assertAlmostEqual(interp('scale','y',t)+interp('scale','height',t),310)
+ def test_euler_step_nodes_and_exact_curve(self):
+  r=root('rectified-euler-error')
+  v,t=self.anim(r,'four','cy')
+  self.assertEqual(t,[0,.2,.4,.6,.8,1])
+  self.assertEqual(len(v),6)
+  for k,y in enumerate(v[:5]):
+   self.assertAlmostEqual((280-y)/195,k*(k-1)/16)
+  v,t=self.anim(r,'exact','cy')
+  self.assertEqual(t,[i/20 for i in range(17)]+[1])
+  self.assertEqual(len(v),18)
+  for k,y in enumerate(v[:17]):
+   self.assertAlmostEqual((280-y)/195,(k/16)**2,delta=3e-7)
+  self.assertEqual(self.anim(r,'straight','cy'),([280,85,85],[0,.8,1]))
+  self.assertEqual(self.element(r,'one').get('cy'),'280')
+ def test_gaussian_euler_walkthrough_display_math(self):
+  d=A.parents[1]/'theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching'
+  for topic,eq in [('conditional-flow-matching',r'x_t=2t+(1-0.75t)z.'),('rectified-flow',r'x_{k+1}=x_k+\frac1N v(k/N).')]:
+   for suffix in ['', '.zh-TW']:
+    page=(d/f'{topic}{suffix}.md').read_text()
+    self.assertNotRegex(page,r'(?m)^\s*\$\s*$')
+    blocks=[re.sub(r'\s+','',x) for x in re.findall(r'\$\$(.*?)\$\$',page,re.S)]
+    self.assertIn(re.sub(r'\s+','',eq),blocks)
+
 if __name__=='__main__':unittest.main()
