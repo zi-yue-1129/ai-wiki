@@ -29,6 +29,18 @@ G(\hat v) = \mathbb E\big[\lVert \hat v_t(I_t)\rVert^2 - 2\,\partial_t I_t \cdot
 
 其唯一的最小值點是邊際速度 \(v(t, x) = \mathbb E[\partial_t I_t \mid I_t = x]\)。論文指出，平方誤差形式 \(\mathbb E\lVert \hat v_t(I_t) - \partial_t I_t\rVert^2\) 與 \(G\) 具有相同的一階變分，因此可用以取代 \(G\)。但一般而言，它在最佳點的值並不為零，所以它是一個不同的目標，只是具有相同的駐點方向。抽樣時，方法沿學到的 ODE 從 \(t=0\) 積分到 \(t=1\)。
 
+## 視覺導覽：端點固定的雜訊插值
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-noise-bridge-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="三條固定雜訊的插值曲線與移動的垂直切片，呈現條件標準差在中間擴張並於端點消失。">
+</div>
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg)。MkDocs 的播放／暫停控制支援鍵盤操作；減少動態效果偏好會顯示靜態圖。
+
+固定端點 $x_0=-1$、$x_1=1$，選擇線性平均 $I(t)=-1+2t$ 與 $\gamma(t)=2.4t(1-t)$，每條路徑只抽取一次 $z\sim\mathcal N(0,1)$。圖中 $z=-1,0,1$ 的示意路徑 $x_t=I(t)+\gamma(t)z$ 共用兩端點。在 $t=0.5$ 時條件平均為零、條件標準差為 $0.6$；陰影代表平均值加減一個條件標準差，並非完整支撐集或無條件邊際分布。垂直切片隨時間移動，靜態圖取 $t=0.5$。每條曲線保留相同的 $z$，而不是在每個時間步重新抽樣。這些是條件插值路徑，並非學得的機率流 ODE 或 SDE 軌跡；數值僅為示意。參見參考文獻 Albergo、Boffi 與 Vanden-Eijnden（2023）。
+
 ## 關鍵方法
 
 ### Building Normalizing Flows with Stochastic Interpolants（Albergo 與 Vanden-Eijnden，2023）

@@ -31,6 +31,18 @@ related:
 
 最優傳輸批次的大小不必與最佳化批次相同。當傳輸批次涵蓋完整支撐集時，此方法恢復兩個分布之間的精確最優傳輸。批次大小為一時，此方法退化為標準條件流匹配。
 
+## 視覺導覽：小批次配對與交叉路徑
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/otcfm-minibatch-coupling-still.svg" data-motion-src="../../../../../../assets/concept-animations/otcfm-minibatch-coupling-motion.svg" data-still-src="../../../../../../assets/concept-animations/otcfm-minibatch-coupling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="兩張時間與位置圖比較等權重點的交叉配對及最優配對；只有交叉配對的移動標記會在中點重合。">
+</div>
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../../../assets/concept-animations/otcfm-minibatch-coupling-still.svg)。MkDocs 的播放／暫停控制支援鍵盤操作；減少動態效果偏好會顯示靜態圖。
+
+考慮等權重的兩點小批次：來源位置為 $0,4$，目標位置為 $1,5$。交叉配對 $(0\to5,4\to1)$ 的平均平方傳輸成本為 $(25+9)/2=17$；排序配對 $(0\to1,4\to5)$ 的成本為 $(1+1)/2=1$。後者是此一維平方距離算例的最優配對。兩圖皆沿條件平均路徑 $x_t=(1-t)x_0+tx_1$ 移動；交叉配對在 $t=0.5$ 重合，但條件速度分別為 $5$ 與 $-3$，而最優配對的速度同為 $1$。垂直虛線代表目前時間，不是另一條軌跡。靜態圖取 $t=0.35$。這是條件路徑的零雜訊極限示意，並非訓練完成的 ODE 或實測加速結果；獨立隨機配對不一定交叉，小批次 OT 也不保證全域最優傳輸。參見參考文獻 Tong 等人（2024）。
+
 ## 關鍵方法
 
 ### Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport（Tong 等人，2024）

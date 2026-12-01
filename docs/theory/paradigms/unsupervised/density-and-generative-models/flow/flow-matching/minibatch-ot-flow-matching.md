@@ -40,6 +40,18 @@ For each training batch, the method:
 
 The optimal transport batch need not match the optimisation batch size. When the transport batch covers the full support, the method recovers exact optimal transport between the two distributions. With a batch size of one, the method reduces to standard conditional flow matching.
 
+## Visual walkthrough: minibatch pairing and crossing paths
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/otcfm-minibatch-coupling-still.svg" data-motion-src="../../../../../../assets/concept-animations/otcfm-minibatch-coupling-motion.svg" data-still-src="../../../../../../assets/concept-animations/otcfm-minibatch-coupling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Two time-position diagrams compare crossed and optimal pairings of equally weighted points. Moving markers coincide midway only for the crossed pairing.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/otcfm-minibatch-coupling-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+For a two-point batch with equal mass, take source positions $0,4$ and target positions $1,5$. The crossed assignment $(0\to5,4\to1)$ has mean squared transport cost $(25+9)/2=17$; the sorted assignment $(0\to1,4\to5)$ costs $(1+1)/2=1$. The latter is the optimal assignment for this one-dimensional squared-distance example. Both panels trace straight conditional means $x_t=(1-t)x_0+tx_1$; the markers coincide at $t=0.5$ in the crossed case, despite conflicting conditional velocities $5$ and $-3$. The OT assignment has equal velocities $1,1$. The dashed vertical line is the current time, not another trajectory. The static view shows $t=0.35$. This is a schematic zero-noise limit of the conditional path, not a learned ODE or a measured speedup; a random independent pairing need not be crossed, and minibatch OT does not guarantee globally optimal transport. See Tong et al. (2024) in References.
+
 ## Key methods
 
 ### Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport (Tong et al., 2024)

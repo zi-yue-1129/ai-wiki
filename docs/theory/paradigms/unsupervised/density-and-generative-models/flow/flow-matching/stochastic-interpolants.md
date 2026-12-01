@@ -37,6 +37,18 @@ G(\hat v) = \mathbb E\big[\lVert \hat v_t(I_t)\rVert^2 - 2\,\partial_t I_t \cdot
 
 The unique minimiser is the marginal velocity \(v(t, x) = \mathbb E[\partial_t I_t \mid I_t = x]\). The paper notes that the squared-error form \(\mathbb E\lVert \hat v_t(I_t) - \partial_t I_t\rVert^2\) has the same first variations as \(G\), so it can be used in its place. Its value at the optimum is not zero in general, so it is a different objective with the same stationary direction. Sampling integrates the learned ODE from \(t=0\) to \(t=1\).
 
+## Visual walkthrough: fixed-endpoint noise bridge
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-noise-bridge-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Three fixed-noise interpolant curves and a moving vertical slice show the conditional standard deviation expanding and vanishing at the endpoints.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/interpolant-noise-bridge-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+Fix the endpoints at $x_0=-1$ and $x_1=1$, choose the linear mean $I(t)=-1+2t$ and $\gamma(t)=2.4t(1-t)$, and draw $z\sim\mathcal N(0,1)$ once per path. The illustrative paths $x_t=I(t)+\gamma(t)z$ for $z=-1,0,1$ share both endpoints. At $t=0.5$ the conditional mean is zero and the conditional standard deviation is $0.6$; the shaded region is the mean plus or minus one conditional standard deviation, not the full support or the unconditional marginal. The vertical slice moves through time; the static view is at $t=0.5$. The same $z$ is retained along each curve, rather than redrawn every time step. These are conditional interpolants, not trajectories from a learned probability-flow ODE or SDE, and the values are schematic. See Albergo, Boffi and Vanden-Eijnden (2023) in References.
+
 ## Key methods
 
 ### Building Normalizing Flows with Stochastic Interpolants (Albergo & Vanden-Eijnden, 2023)
