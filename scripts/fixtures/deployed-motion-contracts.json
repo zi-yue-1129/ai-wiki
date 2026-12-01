@@ -454,6 +454,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "otcfm-minibatch-coupling": {
+      "original_head": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/minibatch-ot-flow-matching.md",
+      "pr": 1297
+    },
+    "interpolant-noise-bridge": {
+      "original_head": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/stochastic-interpolants.md",
+      "pr": 1297
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9678,6 +9688,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "otcfm-minibatch-coupling": {
+      "origins": [
+        {
+          "origin_blob": "7edb40f125961d00cf9b3d0a30594b45f12f94b3",
+          "origin_commit": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+          "path": "docs/assets/concept-animations/otcfm-minibatch-coupling-motion.svg"
+        },
+        {
+          "origin_blob": "040258f1df1e739e9bb084e84bf5e762ef47db33",
+          "origin_commit": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+          "path": "docs/assets/concept-animations/otcfm-minibatch-coupling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "interpolant-noise-bridge": {
+      "origins": [
+        {
+          "origin_blob": "07ae0cb255f6d7e5e95fa7b5f148ffed5c68ea24",
+          "origin_commit": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+          "path": "docs/assets/concept-animations/interpolant-noise-bridge-motion.svg"
+        },
+        {
+          "origin_blob": "578e6e53e460490f7270d758bd33aac32e481efc",
+          "origin_commit": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+          "path": "docs/assets/concept-animations/interpolant-noise-bridge-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10589,6 +10629,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "otcfm-minibatch-coupling": {
+      "original_head": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/minibatch-ot-flow-matching.md",
+      "pr": 1297
+    },
+    "interpolant-noise-bridge": {
+      "original_head": "c5aadfc8e36f46c92204181b798ac12fb297dc09",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/stochastic-interpolants.md",
+      "pr": 1297
     }
   }
 }
