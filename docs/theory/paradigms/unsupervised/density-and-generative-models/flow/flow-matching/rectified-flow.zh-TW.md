@@ -52,6 +52,24 @@ $$
 
 兩側的移動點共用示意時間參數 $t\in[0,1]$：左側使用人工設定的三次貝茲曲線，右側使用端點線性內插。靜態圖兩側都取 $t=0.5$，不是各曲線弧長的中點。同步比較不代表訓練的時間順序；必須先得到端點，才能進行下一輪 Reflow 擬合。
 
+## 動態圖解：速度變化與 Euler 誤差
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="流匹配教學動畫；聚焦後可用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/rectified-euler-error-still.svg" data-motion-src="../../../../../../assets/concept-animations/rectified-euler-error-motion.svg" data-still-src="../../../../../../assets/concept-animations/rectified-euler-error-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="移動點比較變動速度與固定速度下的精確積分、單步及四步 Euler 解；固定速度時三條路徑重合。">
+</div>
+</div>
+
+*原創教學圖，CC BY-SA 4.0。* [GitHub 可讀的靜態回退圖](../../../../../../assets/concept-animations/rectified-euler-error-still.svg)。在 MkDocs 網站可使用**播放／暫停**（按鈕聚焦後可用 Enter／空白鍵），偏好減少動態效果時顯示靜態圖。
+
+以兩個從零開始的一維解析 ODE，隔離直線等速軌跡有利於粗略取樣的原因：$v(t)=2t$ 與 $v(t)=1$，精確解分別為 $t^2$ 與 $t$。均勻 $N$ 步的前向 Euler 更新為
+
+$
+x_{k+1}=x_k+\frac1N v(k/N).
+$
+
+速度變動時，終端值為 $1-1/N$：單步得到 0，四步得到 0.75，精確值為 1。固定速度時兩種離散化皆精確到達 1。移動點呈現 Euler 步進節點間的分段線性內插；精確二次曲線的移動點使用 17 個時間取樣點及線性內插。初始點重合與右側三條路徑重合皆為刻意呈現；靜態圖顯示終端值。此控制算例說明修正流的動機（Liu 等人，2022）；即使一維空間的幾何軌跡為直線，速度仍可能變動。單步精確積分的充分條件是沿軌跡速度固定，而非只有幾何上的直線。這些是解析示意 ODE，不是已訓練模型的軌跡或實測取樣品質。
+
 ## 關鍵方法
 
 ### Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow（Liu、Gong 與 Liu，2022）

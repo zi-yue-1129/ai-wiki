@@ -66,6 +66,24 @@ The horizontal coordinate is time and the vertical coordinate is a **one-dimensi
 
 The state increases upward. In arbitrary units $x=(350-y_{\mathrm{SVG}})/100$, the pairs are A: $2.05\to2.30$, B: $1.29\to0.72$, C: $0.33\to1.59$, so their velocities are $+0.25,-0.57,+1.26$. All markers and the vertical time cursor use the same linear time parameter; the static view is $t=0.575$.
 
+## Visual walkthrough: nonzero terminal Gaussian scale
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Flow teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/cfm-gaussian-contraction-still.svg" data-motion-src="../../../../../../assets/concept-animations/cfm-gaussian-contraction-motion.svg" data-still-src="../../../../../../assets/concept-animations/cfm-gaussian-contraction-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Three fixed latent values move along affine paths while the conditional standard-deviation bar decreases from one to one quarter.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/cfm-gaussian-contraction-still.svg). On the MkDocs site use **Play/Pause** (Enter/Space on the focused button); reduced-motion preferences show the still.
+
+For a fixed data value $x_1=2$, choose $\sigma_{\min}=0.25$ as a deliberately large illustrative terminal scale. For $z\sim\mathcal N(0,1)$ the conditional affine path is
+
+$
+x_t=2t+(1-0.75t)z.
+$
+
+The blue line is the conditional mean; the dashed green lines correspond to the fixed latent values $z=-1,1$ (one conditional standard deviation on either side). All three markers and the scale bar share the same time parameter. At $t=0.5$ (the still), the scale is 0.625; at $t=1$ it is 0.25 and the terminal conditional distribution is still Gaussian with mean 2 and variance 0.0625, rather than a point mass. The velocity along a fixed latent path is $2-0.75z$. This is the affine Gaussian conditional path of Lipman et al. (2023), not a marginal learned ODE, and the parameters are schematic rather than model measurements.
+
 ## Key methods
 
 ### Flow Matching for Generative Modeling (Lipman et al., 2023)

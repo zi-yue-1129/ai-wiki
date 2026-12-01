@@ -61,6 +61,24 @@ The left panel depicts **hypothetical** trajectories from a previously trained O
 
 The dots share an illustrative time parameter $t\in[0,1]$: the left uses hand-specified cubic Bézier curves and the right uses linear endpoint interpolation. The static view takes $t=0.5$ on both, not halfway along each curve by arc length. This synchronized comparison is not the chronological order of training; endpoints must first be obtained before the next reflow fit.
 
+## Visual walkthrough: velocity variation and Euler error
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Flow teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/rectified-euler-error-still.svg" data-motion-src="../../../../../../assets/concept-animations/rectified-euler-error-motion.svg" data-still-src="../../../../../../assets/concept-animations/rectified-euler-error-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Moving markers compare exact integration with one and four Euler steps for changing velocity and constant velocity. The constant-velocity paths coincide.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/rectified-euler-error-still.svg). On the MkDocs site use **Play/Pause** (Enter/Space on the focused button); reduced-motion preferences show the still.
+
+The reason straight, constant-speed trajectories are attractive for coarse sampling can be isolated with two analytic one-dimensional ODEs starting at zero: $v(t)=2t$ and $v(t)=1$. Their exact solutions are $t^2$ and $t$, respectively. For uniform forward Euler with $N$ steps,
+
+$
+x_{k+1}=x_k+\frac1N v(k/N).
+$
+
+For the changing velocity, the terminal value is $1-1/N$: one step gives 0 and four steps give 0.75, compared with the exact value 1. For constant velocity both discretizations reach 1 exactly. The moving markers show the piecewise-linear Euler interpolants between step nodes, and the exact quadratic marker uses 17 sampled times with linear interpolation. Initial coincident markers and the coincident right-panel paths are intentional; the still shows the terminal values. This controlled example illustrates the motivation for rectified flow (Liu et al., 2022); even in one spatial dimension a straight geometric path can have varying speed. Exact one-step integration requires constant velocity along the trajectory, not merely a straight geometric trace. These are analytic schematic ODEs, not trajectories from trained models or measured sample quality.
+
 ## Key methods
 
 ### Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow (Liu, Gong & Liu, 2022)
