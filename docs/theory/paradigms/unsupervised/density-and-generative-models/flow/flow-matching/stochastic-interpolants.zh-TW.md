@@ -91,12 +91,12 @@ $$
 
 對於雜訊振幅為 $\sqrt{2\varepsilon}$ 的前向 SDE，其前向漂移為 $b+\varepsilon s$。將 Fokker–Planck 方程寫為連續性方程，可得機率通量：
 
-$
+$$
 \begin{aligned}
 J&=(b+\varepsilon s)\rho-\varepsilon\partial_x\rho\\
 &=b\rho.
 \end{aligned}
-$
+$$
 
 此處 $\varepsilon$ 只依賴時間，且 $s=\partial_x\log\rho$。因此漂移中的分數修正與擴散通量互相抵消；在使用精確向量場及相同初始分布時，SDE 與機率流 ODE 具有相同的密度演化。
 

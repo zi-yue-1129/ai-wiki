@@ -89,12 +89,12 @@ The bars show each cell's mass on a scale from zero to one half. Every row and c
 
 Return to the crossed pairs from the first figure, but now use a constant conditional standard deviation of 0.5 and hold time at $t=0.25$. Their means are 1.25 and 3.25 and their target velocities are +5 and −3. With equal prior mass, Bayes' rule gives the posterior weight of the first pair and the least-squares optimal marginal velocity:
 
-$
+$$
 \begin{aligned}
 p(x)&=\frac{1}{1+\exp(8(x-2.25))},\\
 v^*(x)&=5p(x)-3(1-p(x)).
 \end{aligned}
-$
+$$
 
 The dashed line probes space, not time; the two density curves use a common rescaled height. The blue and red segments represent posterior probabilities, which sum to one. The green dot shows the velocity expectation on a signed scale. At the static probe $x=2.25$, both weights are 0.5, so the mean is 1. The conditional target variance there is 16, even though the component means no longer coincide. Unlike the zero-noise crossing, the two Gaussian conditionals overlap at interior positions. The animation linearly interpolates 17 analytic samples; this schematic equal-weight mixture is not a measured model output or an OT solver. See Tong et al. (2024) in References.
 

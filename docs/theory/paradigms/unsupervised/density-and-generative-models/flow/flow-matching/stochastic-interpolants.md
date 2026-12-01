@@ -99,12 +99,12 @@ Arrow lengths use the same illustrative scale of 28 pixels per field unit; the s
 
 For the forward SDE with noise amplitude $\sqrt{2\varepsilon}$, the forward drift is $b+\varepsilon s$. Writing its Fokker–Planck equation as a continuity equation, the probability current is
 
-$
+$$
 \begin{aligned}
 J&=(b+\varepsilon s)\rho-\varepsilon\partial_x\rho\\
 &=b\rho.
 \end{aligned}
-$
+$$
 
 Here $\varepsilon$ depends only on time, and $s=\partial_x\log\rho$. Thus the score correction to drift cancels the diffusion current; the SDE and probability-flow ODE have the same density evolution when using the exact fields and matching initial distributions.
 

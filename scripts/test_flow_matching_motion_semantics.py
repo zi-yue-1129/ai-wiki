@@ -99,6 +99,25 @@ class CouplingAndBridge(unittest.TestCase):
   blocks=[[normalize(x) for x in re.findall(r'\$\$(.*?)\$\$',s,re.S)] for s in pages]
   self.assertEqual(blocks[0],blocks[1]); self.assertEqual(len(blocks[0]),9)
 
+ def test_new_walkthrough_display_math_contract(self):
+  d=A.parents[1]/'theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching'
+  cases=[
+   ('minibatch-ot-flow-matching',2,r'\begin{aligned}p(x)&=\frac{1}{1+\exp(8(x-2.25))},\\v^*(x)&=5p(x)-3(1-p(x)).\end{aligned}'),
+   ('stochastic-interpolants',9,r'\begin{aligned}J&=(b+\varepsilon s)\rho-\varepsilon\partial_x\rho\\&=b\rho.\end{aligned}'),
+  ]
+  for topic,count,expected in cases:
+   with self.subTest(topic=topic):
+    all_blocks=[]
+    for suffix in ['', '.zh-TW']:
+     page=(d/f'{topic}{suffix}.md').read_text()
+     self.assertNotRegex(page,r'(?m)^\s*\$\s*$')
+     blocks=[re.sub(r'\s+','',x) for x in re.findall(r'\$\$(.*?)\$\$',page,re.S)]
+     self.assertEqual(len(blocks),count)
+     self.assertIn(expected,blocks)
+     all_blocks.append(blocks)
+    self.assertEqual(all_blocks[0],all_blocks[1])
+
+
 
 class PlanAndFields(unittest.TestCase):
  def moving(self,stem):
