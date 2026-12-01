@@ -113,7 +113,7 @@ class CouplingAndBridge(unittest.TestCase):
      self.assertNotRegex(page,r'(?m)^\s*\$\s*$')
      blocks=[re.sub(r'\s+','',x) for x in re.findall(r'\$\$(.*?)\$\$',page,re.S)]
      self.assertEqual(len(blocks),count)
-     self.assertIn(expected,blocks)
+     self.assertIn(re.sub(r'\s+','',expected),blocks)
      all_blocks.append(blocks)
     self.assertEqual(all_blocks[0],all_blocks[1])
 
