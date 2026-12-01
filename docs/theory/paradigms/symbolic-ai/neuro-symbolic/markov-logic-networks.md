@@ -39,6 +39,24 @@ P(X=x)=\frac{1}{Z}\exp\!\Big(\sum_i w_i\, n_i(x)\Big),
 
 where \(Z\) is the normalising partition function. Learning the weights from data maximises the likelihood, and the gradient for \(w_i\) is the difference between the observed count \(n_i\) and its expectation under the model. Inference, such as computing the probability of a query atom, requires approximate methods, typically Markov chain Monte Carlo or belief propagation on the grounded network. The grounded network can be very large, which is a central practical issue.
 
+### Conditioning on observed evidence
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-evidence-conditioning-still.svg" data-still-src="../../../../assets/concept-animations/mln-evidence-conditioning-still.svg" data-motion-src="../../../../assets/concept-animations/mln-evidence-conditioning-motion.svg" alt="Four worlds have masses 3, 3, 1, 3; conditioning on A equals one excludes the first two and normalizes the remaining masses to 0.25 and 0.75." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/mln-evidence-conditioning-still.svg). Original art, **CC BY-SA 4.0**.
+
+Consider two Boolean ground atoms $A,B$ and one ground implication $A\Rightarrow B$ with weight $w=\ln 3$. Worlds $(0,0),(0,1),(1,0),(1,1)$ have true-grounding counts $1,1,0,1$ and unnormalized masses $3,3,1,3$. The unconditional partition function is $Z=10$.
+
+Observing $A=1$ excludes the first two worlds and changes the normalizer to $Z_{A=1}=1+3=4$. Thus
+
+$
+P(B=1\mid A=1)=\frac{3}{1+3}=0.75.
+$
+
+The violating world $(1,0)$ still has conditional probability $0.25$: finite-weight rules are soft constraints. Fading rows represent conditioning, not deleting rules; the right-hand bars show normalized probabilities. This exact enumeration is schematic, not model measurements. Larger networks usually require approximate inference.
+
 ## Variants
 
 - **Discriminative and generative weight learning** fit the weights to predict some atoms given others, or to model the full joint distribution.

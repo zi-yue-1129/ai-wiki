@@ -33,6 +33,22 @@ Training combines two terms. A data loss is the usual supervised loss on labelle
 
 Suppose the knowledge base contains two predicates, Smokes(x) and Friends(x, y), and the axiom "for all x and y, if x and y are friends and x smokes, then y smokes". Each object is a vector, the axiom is evaluated on every pair of objects, and the truth degrees are aggregated over all pairs. Gradients flow back into the predicate networks, so the model is pushed toward values that respect the axiom. This example is schematic; the exact operators and aggregation used are described in the papers.
 
+### Universal quantification with p-mean error
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ltn-pmean-error-still.svg" data-still-src="../../../../assets/concept-animations/ltn-pmean-error-still.svg" data-motion-src="../../../../assets/concept-animations/ltn-pmean-error-motion.svg" alt="Three truth degrees and squared errors flow into a universal aggregate of approximately 0.524." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/ltn-pmean-error-still.svg). Original art, **CC BY-SA 4.0**.
+
+For three ground formula truth degrees $u=(1,0.8,0.2)$, a universal aggregator can use p-mean error (Badreddine et al., 2022):
+
+$
+A_{\forall,p}(u)=1-\left(\frac{1}{3}\sum_{j=1}^3(1-u_j)^p\right)^{1/p}.
+$
+
+At $p=2$, squared errors are $0,0.04,0.64$; their mean is approximately $0.227$, its square root is approximately $0.476$, and aggregate truth is $0.524$. The arithmetic mean of the truths would be $0.667$. Increasing $p$ from 1 makes the aggregator more sensitive to low truth values; the limit is the minimum truth. The bars depict successive arithmetic operations, not optimization or measured model results.
+
 ## Key methods
 
 - [Markov logic networks](markov-logic-networks.md): weighted formulas that define a probability distribution over possible worlds. MLNs keep a probabilistic semantics, while LTNs use real truth degrees.

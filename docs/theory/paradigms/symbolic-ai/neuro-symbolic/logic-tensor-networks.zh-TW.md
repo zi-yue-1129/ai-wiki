@@ -23,6 +23,22 @@ translation_reviewed: 2026-11-04
 
 假設知識庫包含述詞 Smokes(x) 與 Friends(x, y)，以及公理「對所有 x 與 y，若 x 與 y 是朋友且 x 抽菸，則 y 抽菸」。每個物件是一個向量，公理在每一對物件上求值，真值再對所有配對聚合。梯度回傳到述詞網路，使模型朝向符合公理的數值調整。此例為示意；確切的運算子與聚合方式請見原論文。
 
+### 使用 p-mean error 近似全稱量詞
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ltn-pmean-error-still.svg" data-still-src="../../../../assets/concept-animations/ltn-pmean-error-still.svg" data-motion-src="../../../../assets/concept-animations/ltn-pmean-error-motion.svg" alt="三個真值及其平方誤差依序聚合成約 0.524 的全稱真值。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。[靜態預覽](../../../../assets/concept-animations/ltn-pmean-error-still.svg)。原創圖，**CC BY-SA 4.0**。
+
+給定三個基底化公式的真值 $u=(1,0.8,0.2)$，全稱量詞可以使用 p-mean error 聚合（Badreddine 等人，2022）：
+
+$
+A_{\forall,p}(u)=1-\left(\frac{1}{3}\sum_{j=1}^3(1-u_j)^p\right)^{1/p}.
+$
+
+當 $p=2$，平方誤差為 $0,0.04,0.64$，平均約為 $0.227$，開根號約為 $0.476$，聚合真值約為 $0.524$。相對地，真值的算術平均為 $0.667$。從 1 提高 $p$ 會讓聚合對較低真值更敏感；其極限為最小真值。長條呈現逐步算術運算，並非最佳化軌跡或模型實測結果。
+
 ## 主要方法
 
 - [馬可夫邏輯網路](markov-logic-networks.md)：為給定公式附上權重，定義可能世界上的機率分布。MLN 保留機率語意，而 LTN 使用實數真值。
