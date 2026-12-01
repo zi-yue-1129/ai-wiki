@@ -454,6 +454,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "ltn-pmean-error": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks.md",
+      "pr": 1294,
+      "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
+    },
+    "mln-evidence-conditioning": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks.md",
+      "pr": 1294,
+      "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9678,6 +9688,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "ltn-pmean-error": {
+      "origins": [
+        {
+          "origin_blob": "c1ccbddf2c0ade17baa68ce301e3850dec359ce0",
+          "origin_commit": "fdf6f12986a8c6538224297acfe9d161d5270a88",
+          "path": "docs/assets/concept-animations/ltn-pmean-error-motion.svg"
+        },
+        {
+          "origin_blob": "d3436e5c65fc1a16b5d4931a76eee88f678b5111",
+          "origin_commit": "fdf6f12986a8c6538224297acfe9d161d5270a88",
+          "path": "docs/assets/concept-animations/ltn-pmean-error-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mln-evidence-conditioning": {
+      "origins": [
+        {
+          "origin_blob": "f774fae5c708124c8ee4e101f1a5b9aa68e837ed",
+          "origin_commit": "fdf6f12986a8c6538224297acfe9d161d5270a88",
+          "path": "docs/assets/concept-animations/mln-evidence-conditioning-motion.svg"
+        },
+        {
+          "origin_blob": "a4b4b7632f6f51bcd0d4b3076a2e16004496570d",
+          "origin_commit": "fdf6f12986a8c6538224297acfe9d161d5270a88",
+          "path": "docs/assets/concept-animations/mln-evidence-conditioning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10589,6 +10629,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "ltn-pmean-error": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks.md",
+      "pr": 1294,
+      "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
+    },
+    "mln-evidence-conditioning": {
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks.md",
+      "pr": 1294,
+      "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
     }
   }
 }
