@@ -474,6 +474,16 @@
       "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
       "pr": 1292,
       "original_head": "66da1fb70c1004757ba47152f4e0d58932c9d660"
+    },
+    "transe-one-to-many": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/transe.md",
+      "pr": 1292,
+      "original_head": "ff82672361b2d2bc9b097a144a71d168fa42ae0f"
+    },
+    "complex-inverse-relation": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
+      "pr": 1292,
+      "original_head": "ff82672361b2d2bc9b097a144a71d168fa42ae0f"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9758,6 +9768,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "transe-one-to-many": {
+      "origins": [
+        {
+          "origin_blob": "be1d0be90c6b9ed4236e1b4d8e958d4b68a4191d",
+          "origin_commit": "ff82672361b2d2bc9b097a144a71d168fa42ae0f",
+          "path": "docs/assets/concept-animations/transe-one-to-many-motion.svg"
+        },
+        {
+          "origin_blob": "7e6ed920075dc2be1e8cd4387b76c4c2e2acd45d",
+          "origin_commit": "ff82672361b2d2bc9b097a144a71d168fa42ae0f",
+          "path": "docs/assets/concept-animations/transe-one-to-many-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "complex-inverse-relation": {
+      "origins": [
+        {
+          "origin_blob": "6ba80fcc3d641bcc0223a7658f595ab18123df14",
+          "origin_commit": "ff82672361b2d2bc9b097a144a71d168fa42ae0f",
+          "path": "docs/assets/concept-animations/complex-inverse-relation-motion.svg"
+        },
+        {
+          "origin_blob": "aa400714d9509e005c6604403cd6b797d8d6b572",
+          "origin_commit": "ff82672361b2d2bc9b097a144a71d168fa42ae0f",
+          "path": "docs/assets/concept-animations/complex-inverse-relation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10689,6 +10729,16 @@
       "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
       "pr": 1292,
       "original_head": "66da1fb70c1004757ba47152f4e0d58932c9d660"
+    },
+    "transe-one-to-many": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/transe.md",
+      "pr": 1292,
+      "original_head": "ff82672361b2d2bc9b097a144a71d168fa42ae0f"
+    },
+    "complex-inverse-relation": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
+      "pr": 1292,
+      "original_head": "ff82672361b2d2bc9b097a144a71d168fa42ae0f"
     }
   }
 }
