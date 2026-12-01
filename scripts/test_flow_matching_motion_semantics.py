@@ -97,6 +97,41 @@ class CouplingAndBridge(unittest.TestCase):
    self.assertNotRegex(s,r'\\\([^)]*\\mathcal L_[bs]')
   normalize=lambda s: re.sub(r'\s+','',s)
   blocks=[[normalize(x) for x in re.findall(r'\$\$(.*?)\$\$',s,re.S)] for s in pages]
-  self.assertEqual(blocks[0],blocks[1]); self.assertEqual(len(blocks[0]),7)
+  self.assertEqual(blocks[0],blocks[1]); self.assertEqual(len(blocks[0]),8)
+
+
+class PlanAndFields(unittest.TestCase):
+ def moving(self,stem):
+  return next(g for g in root(stem).iter(N+'g') if g.get('class')=='moving')
+ def vals(self,e,attr):
+  a=next(a for a in e.iter(N+'animate') if a.get('attributeName')==attr)
+  self.assertEqual(a.get('keyTimes'),'0;0.8;1')
+  self.assertEqual(a.get('dur'),'10s')
+  self.assertEqual(a.get('repeatCount'),'indefinite')
+  v=list(map(float,a.get('values').split(';')))
+  self.assertEqual(v[1],v[2])
+  return v
+ def lerp(self,v,t):return (1-t)*v[0]+t*v[1]
+ def test_plan_marginals_and_cost(self):
+  g=self.moving('otcfm-plan-marginals');bars=list(g.findall(N+'rect'))
+  self.assertEqual(len(bars),4)
+  cost=self.vals(g.find(N+'circle'),'cy')
+  for i in range(101):
+   t=i/100
+   p=[self.lerp(self.vals(e,'width'),t)/220 for e in bars]
+   self.assertTrue(all(v>=0 for v in p))
+   for mass in [p[0]+p[1],p[2]+p[3],p[0]+p[2],p[1]+p[3]]:
+    self.assertAlmostEqual(mass,.5)
+   self.assertAlmostEqual(sum(m*c for m,c in zip(p,[1,25,9,1])),17-16*(self.lerp(cost,t)-111)/155)
+ def test_score_and_velocity_spatial_probe(self):
+  g=self.moving('interpolant-score-velocity')
+  lines={e.get('marker-end'):e for e in g.findall(N+'line') if e.get('marker-end')}
+  for i in range(101):
+   t=i/100
+   for name in ['vhead','shead']:
+    e=lines[f'url(#{name})']
+    x1=self.lerp(self.vals(e,'x1'),t);x2=self.lerp(self.vals(e,'x2'),t)
+    x=(x1-320)/150
+    self.assertAlmostEqual((x2-x1)/28,2 if name=='vhead' else -x/.36,delta=2e-6)
 
 if __name__=='__main__':unittest.main()
