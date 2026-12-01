@@ -454,6 +454,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/model-based-rl/mbpo/index.md",
       "pr": 1039,
       "original_head": "394e02efd4c88f6f15e5df1d603cb72b895dc57f"
+    },
+    "transe-translation-margin": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/transe.md",
+      "pr": 1292,
+      "original_head": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e"
+    },
+    "complex-directional-score": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
+      "pr": 1292,
+      "original_head": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9678,6 +9688,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "transe-translation-margin": {
+      "origins": [
+        {
+          "origin_blob": "847586108c4aff957a877da58cf34c6efe181aec",
+          "origin_commit": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e",
+          "path": "docs/assets/concept-animations/transe-translation-margin-motion.svg"
+        },
+        {
+          "origin_blob": "2d582229322b31be721b6acee26e2f4aec71fb4a",
+          "origin_commit": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e",
+          "path": "docs/assets/concept-animations/transe-translation-margin-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "complex-directional-score": {
+      "origins": [
+        {
+          "origin_blob": "4dbed7b7be777ef75834875c89cfa099431b9df4",
+          "origin_commit": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e",
+          "path": "docs/assets/concept-animations/complex-directional-score-motion.svg"
+        },
+        {
+          "origin_blob": "38379272e911b6664c192d58c24c888bccf50d3e",
+          "origin_commit": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e",
+          "path": "docs/assets/concept-animations/complex-directional-score-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10589,6 +10629,16 @@
       "page": "docs/theory/paradigms/reinforcement-learning/exploration/icm/index.md",
       "pr": 1032,
       "original_head": "fd388a3d94a8bb6c01970f2894b193e75c610da0"
+    },
+    "transe-translation-margin": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/transe.md",
+      "pr": 1292,
+      "original_head": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e"
+    },
+    "complex-directional-score": {
+      "page": "docs/theory/paradigms/symbolic-ai/knowledge-graphs/complex-embeddings.md",
+      "pr": 1292,
+      "original_head": "b8610cbd8d99ac87f192a68f95c8eb925ce7bf2e"
     }
   }
 }
