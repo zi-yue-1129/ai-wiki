@@ -153,6 +153,7 @@ TOPICS = {
     "svi-minibatch-global": "theory/paradigms/probabilistic/variational-inference/stochastic-variational-inference",
     "svi-batch-estimator-distribution": "theory/paradigms/probabilistic/variational-inference/stochastic-variational-inference",
     "svi-step-size-memory": "theory/paradigms/probabilistic/variational-inference/stochastic-variational-inference",
+    "svi-history-weight-allocation": "theory/paradigms/probabilistic/variational-inference/stochastic-variational-inference",
     "soap-eigenbasis-adam": "theory/optimization/adaptive/soap",
     "t5-span-corruption": "theory/models/transformer/architecture-families/t5/index",
     "deit-dual-head-distillation": "theory/models/transformer/vision-transformer/deit/index",
@@ -352,6 +353,7 @@ TOPICS = {
     "mean-field-coordinate-ascent": "theory/paradigms/probabilistic/variational-inference/mean-field",
     "mean-field-correlation-variance": "theory/paradigms/probabilistic/variational-inference/mean-field",
     "mean-field-cavi-rate": "theory/paradigms/probabilistic/variational-inference/mean-field",
+    "mean-field-parallel-divergence": "theory/paradigms/probabilistic/variational-inference/mean-field",
     "moe-top2-routing": "theory/models/mixture-of-experts/index",
     "cfg-extrapolation": "theory/paradigms/unsupervised/density-and-generative-models/diffusion/classifier-free-guidance",
     "gradient-norm-clipping": "theory/optimization/norm-clipping",
@@ -765,6 +767,7 @@ CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'mean-field-coordinate-ascent': '0 0 640 360',
  'mean-field-correlation-variance': '0 0 640 360',
  'mean-field-cavi-rate': '0 0 640 360',
+ 'mean-field-parallel-divergence': '0 0 640 360',
  'mean-teacher-ema-tracking': '0 0 640 360',
  'mf-als-alternating': '0 0 800 420',
  'mf-coupled-sgd': '0 0 800 420',
@@ -942,6 +945,7 @@ CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'svi-minibatch-global': '0 0 640 360',
  'svi-batch-estimator-distribution': '0 0 640 360',
  'svi-step-size-memory': '0 0 640 360',
+ 'svi-history-weight-allocation': '0 0 640 360',
  'svm-margin-hinge': '0 0 640 360',
  'swin-shifted-windows': '0 0 640 360',
  't5-span-corruption': '0 0 640 360',
@@ -1389,7 +1393,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"mean-field-correlation-variance", "svi-batch-estimator-distribution", "mean-field-cavi-rate", "svi-step-size-memory"}:
+            elif stem in {"mean-field-correlation-variance", "svi-batch-estimator-distribution", "mean-field-cavi-rate", "svi-step-size-memory", "mean-field-parallel-divergence", "svi-history-weight-allocation"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

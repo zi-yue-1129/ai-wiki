@@ -93,15 +93,34 @@ For a Gaussian target, the optimal factor variance is the reciprocal diagonal pr
 
 *Original instructional animation, CC BY-SA 4.0.* For the unit-marginal Gaussian above, the conditional mean of either variable is the correlation $r$ times the other variable. Exact sequential CAVI updates therefore give[^blei]
 
-$
+$$
 \begin{aligned}
 \mu_1^{(k+1)}&=r\mu_2^{(k)},\\
 \mu_2^{(k+1)}&=r\mu_1^{(k+1)},\\
 \mu_2^{(k)}&=(r^2)^k\mu_2^{(0)}.
 \end{aligned}
-$
+$$
 
 Starting with the second factor mean equal to one, the animation compares $r=0.5$ and $r=0.75$. After four complete sweeps the means are about 0.00391 and 0.10011, respectively. Larger absolute correlation means slower contraction in this example, even though both optimal means are zero. This is a property of this Gaussian and this sequential update order, not a universal convergence bound. Faint lines show the exact reference trajectory; moving markers interpolate between discrete sweep endpoints, not additional CAVI steps. These are calculated values, not measurements. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/mean-field-cavi-rate-still.svg).
+
+### Animated walkthrough: sequential versus simultaneous factor updates
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="Gaussian factor update order">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-parallel-divergence-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-parallel-divergence-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-parallel-divergence-still.svg" alt="Three signed factor-mean bars update one at a time on the left, while simultaneous updates on the right alternate signs with increasing magnitude." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Consider a separate zero-mean three-dimensional Gaussian with precision matrix defined by
+
+$$
+\begin{aligned}
+\Lambda_{ii}&=1,\quad \Lambda_{ij}=3/4\ (i\ne j),\\
+\mu_i^\star&=-\frac34\sum_{j\ne i}\mu_j.
+\end{aligned}
+$$
+
+The precision eigenvalues are 1/4, 1/4 and 5/2, so the target is proper. With unit factor variances, each exact single-factor mean update maximises the ELBO holding the other factors fixed.[^blei] Starting from $(1,1,1)$, sequential CAVI immediately reuses updated coordinates; the animation displays two sweeps, one coordinate at a time. Simultaneous updates instead use a frozen copy of all three means per sweep: the shared mean goes from 1 to −1.5 to 2.25, multiplying by −1.5 at each sweep. This synchronous iteration diverges in this example, although the precision is positive definite. The sequential ELBO gap attributable to the means decreases at every coordinate update. Parallel updates are not universally unstable; the example only shows why the sequential coordinate-ascent guarantee cannot be transferred to arbitrary synchronous updates. Bars jump at exact update events, and the progress line counts the six sequential coordinate updates. These are analytic values, not training measurements. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/mean-field-parallel-divergence-still.svg).
 
 ## Key methods
 

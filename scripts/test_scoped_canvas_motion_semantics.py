@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 477 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -795,6 +795,60 @@ class VariationalTeachingTracks(unittest.TestCase):
                 values.append((1-step)*values[-1] + step*estimate)
             sequences.append(values)
         check('svi-step-size-memory', sequences, 2)
+
+
+
+    def test_parallel_factor_order_and_history_weights(self):
+        from fractions import Fraction as F
+        tracks = self.tracks('mean-field-parallel-divergence')
+        sequential, simultaneous = [F(1)] * 3, [F(1)] * 3
+        def gap(values):
+            return (sum(x*x for x in values) + F(3,2)*sum(
+                values[i]*values[j] for i in range(3) for j in range(i+1,3)))/2
+        for k in range(8):
+            if 1 <= k <= 6:
+                j = (k-1) % 3
+                previous = gap(sequential)
+                sequential[j] = -F(3,4)*sum(x for i,x in enumerate(sequential) if i != j)
+                self.assertLessEqual(gap(sequential), previous)
+                if k % 3 == 0:
+                    simultaneous = [-F(3,4)*sum(x for i,x in enumerate(simultaneous) if i != j)
+                                    for j in range(3)]
+            for side, values in enumerate((sequential, simultaneous)):
+                for j, value in enumerate(values):
+                    self.assertAlmostEqual(tracks[(f'bar-{side}-{j}', 'y')][k],
+                                           float(190-40*max(value,0)), places=4)
+                    self.assertAlmostEqual(tracks[(f'bar-{side}-{j}', 'height')][k],
+                                           float(40*abs(value)), places=4)
+        self.assertEqual(simultaneous, [F(9,4)] * 3)
+        self.assertEqual(sequential, [F(-117,128), F(27,512), F(1323,2048)])
+        tracks = self.tracks('svi-history-weight-allocation')
+        for side in range(2):
+            weights = [F(1)] + [F(0)] * 6
+            for k in range(8):
+                if 1 <= k <= 6:
+                    rate = F(1,k) if side else F(1,2)
+                    weights = [w*(1-rate) for w in weights]
+                    weights[k] = rate
+                self.assertEqual(sum(weights), 1)
+                for j, value in enumerate(weights):
+                    self.assertAlmostEqual(tracks[(f'weight-{side}-{j}', 'height')][k],
+                                           float(160*value), places=4)
+                    self.assertAlmostEqual(tracks[(f'weight-{side}-{j}', 'y')][k],
+                                           float(260-160*value), places=4)
+
+    def test_variational_walkthrough_display_math(self):
+        import re
+        folder = ROOT / 'docs/theory/paradigms/probabilistic/variational-inference'
+        for stem in ('mean-field', 'stochastic-variational-inference'):
+            blocks = []
+            for suffix in ('.md', '.zh-TW.md'):
+                text = (folder / (stem + suffix)).read_text(encoding='utf-8')
+                self.assertIsNone(re.search(r'^\s*\$\s*$', text, re.M))
+                math = re.findall(r'^\$\$\s*\n(.*?)\n\$\$\s*$', text, re.M | re.S)
+                self.assertGreaterEqual(len(math), 3)
+                blocks.append(math[-3:])
+            self.assertEqual(blocks[0], blocks[1])
 
 
 if __name__ == '__main__':

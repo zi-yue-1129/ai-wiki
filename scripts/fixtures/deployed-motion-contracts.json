@@ -2408,6 +2408,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "mean-field-parallel-divergence": {
+      "origins": [
+        {
+          "origin_blob": "86f0f8f0977c5c6ae741efe48225d9c3c2a6ab45",
+          "origin_commit": "7aadb10815b817b9fb73c2579868c970c0defb63",
+          "path": "docs/assets/concept-animations/mean-field-parallel-divergence-motion.svg"
+        },
+        {
+          "origin_blob": "a715432738b36feb1998bacca1d0f8757c046370",
+          "origin_commit": "7aadb10815b817b9fb73c2579868c970c0defb63",
+          "path": "docs/assets/concept-animations/mean-field-parallel-divergence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "mean-field-cavi-rate": {
       "origins": [
         {
@@ -8670,6 +8685,21 @@
           "blob": "c707e6d804b4d708c052fedfaf8edb6e4afb4d5a"
         }
       ]
+    },
+    "svi-history-weight-allocation": {
+      "origins": [
+        {
+          "origin_blob": "35b6fef299aa841f448197af5beb8c92a9e943b5",
+          "origin_commit": "7aadb10815b817b9fb73c2579868c970c0defb63",
+          "path": "docs/assets/concept-animations/svi-history-weight-allocation-motion.svg"
+        },
+        {
+          "origin_blob": "9d0a1df047427056867252fb7e60ce846bc18e2c",
+          "origin_commit": "7aadb10815b817b9fb73c2579868c970c0defb63",
+          "path": "docs/assets/concept-animations/svi-history-weight-allocation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     },
     "svi-step-size-memory": {
       "origins": [

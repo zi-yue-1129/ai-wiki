@@ -25,7 +25,7 @@ Mean-field updates need a full pass over the data for each step, which becomes i
 
 - **Global and local variables**: global variables are shared across the dataset, and local variables are specific to each data point.
 - **Natural gradient**: a gradient rescaled by the geometry of the variational family. For exponential families it has a simple form that matches the conjugate updates.
-- **Robbins–Monro conditions**: step sizes \(\rho_t\) with \(\sum_t \rho_t = \infty\) and \(\sum_t \rho_t^2 < \infty\) guarantee convergence of noisy updates (Robbins & Monro, 1951).
+- **Robbins–Monro conditions**: step sizes \(\rho_t\) with \(\sum_t \rho_t = \infty\) and \(\sum_t \rho_t^2 < \infty\) are step-size requirements for stochastic approximation; convergence additionally needs assumptions on the noise and objective (Robbins & Monro, 1951).
 - **Minibatch scaling**: the minibatch estimate is multiplied by the ratio of dataset size to batch size, so its expectation equals the full update.
 
 ## How it works
@@ -86,12 +86,31 @@ For $B=1$, the totals 0 and 8 each have probability one half. For $B=2$, the six
 
 *Original instructional animation, CC BY-SA 4.0.* Isolate one scalar coordinate of the conjugate global update described by Hoffman et al. (2013). Starting at one, feed both recursions the same constructed sequence of estimates, zero and two alternately. Index updates by $t=1,2,\ldots$:
 
-$
+$$
 \lambda_t=(1-\rho_t)\lambda_{t-1}
 +\rho_t\widehat\lambda_t.
-$
+$$
 
 With constant step size $1/2$, earlier estimates receive exponentially decaying weights; in this alternating example the odd and even iterates approach $2/3$ and $4/3$. With $\rho_t=1/t$, the iterate is the arithmetic mean of the first $t$ estimates, approaching one. The red dashed horizontal reference is the mean of the two alternating inputs, not a measured optimum. At update six the two iterates are 1.328125 and 1. The faint lines show the reference trajectories; the markers interpolate between discrete updates. This deterministic sequence illustrates memory, not a stochastic experiment or a general SVI convergence proof. The Robbins–Monro step-size conditions also require suitable assumptions on the stochastic estimates and objective (see References). Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/svi-step-size-memory-still.svg).
+
+### Animated walkthrough: allocation of history weights
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="SVI history weight allocation">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/svi-history-weight-allocation-still.svg" data-motion-src="../../../../assets/concept-animations/svi-history-weight-allocation-motion.svg" data-still-src="../../../../assets/concept-animations/svi-history-weight-allocation-still.svg" alt="Two sets of seven bars compare how the initial parameter and six estimates are weighted; constant steps favour recent estimates while harmonic steps redistribute weight equally." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Unrolling the scalar global update gives the coefficient of the initial parameter and of estimate $i$ at time $t$, respectively:
+
+$$
+\begin{aligned}
+w_{t,0}&=\prod_{j=1}^{t}(1-\rho_j),\\
+w_{t,i}&=\rho_i\prod_{j=i+1}^{t}(1-\rho_j).
+\end{aligned}
+$$
+
+Here $1\le i\le t$, an empty product is one, and the coefficients sum to one. The grey bar is the initial value's coefficient. Starting with weight one on that value, the animation compares six updates with constant step $1/2$ and harmonic step $1/t$. At update six the constant-step weights for the initial value and six estimates are $(1,1,2,4,8,16,32)/64$; harmonic steps give zero to the initial value and $1/6$ to each estimate. The bar transitions interpolate coefficients between exact discrete updates, not additional estimates. This demonstrates the algebra of the global update in Hoffman et al. (2013), independent of the input values; it does not assert independence of real SVI estimates or guarantee convergence. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/svi-history-weight-allocation-still.svg).
 
 ## Key methods
 
@@ -119,7 +138,7 @@ With constant step size $1/2$, earlier estimates receive exponentially decaying 
 ### Seminal papers
 
 - Hoffman, M. D., Blei, D. M., Wang, C. & Paisley, J. (2013). Stochastic variational inference. *Journal of Machine Learning Research* 14. https://www.jmlr.org/papers/v14/hoffman13a.html — Introduces SVI with natural-gradient minibatch updates for large conjugate models.
-- Robbins, H. & Monro, S. (1951). A stochastic approximation method. *Annals of Mathematical Statistics* 22(3), 400–407. https://doi.org/10.1214/aoms/1177729586 — Gives the step-size conditions that ensure convergence of noisy updates.
+- Robbins, H. & Monro, S. (1951). A stochastic approximation method. *Annals of Mathematical Statistics* 22(3), 400–407. https://doi.org/10.1214/aoms/1177729586 — Introduces stochastic approximation and convergence under suitable conditions.
 - Ranganath, R., Gerrish, S. & Blei, D. M. (2014). Black box variational inference. *AISTATS*. https://proceedings.mlr.press/v33/ranganath14.html — Gives stochastic gradient estimators for VI that apply to models without conjugacy.
 
 ### Surveys and textbooks
