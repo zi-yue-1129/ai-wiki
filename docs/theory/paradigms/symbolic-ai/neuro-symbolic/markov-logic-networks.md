@@ -57,6 +57,22 @@ $
 
 The violating world $(1,0)$ still has conditional probability $0.25$: finite-weight rules are soft constraints. Fading rows represent conditioning, not deleting rules; the right-hand bars show normalized probabilities. This exact enumeration is schematic, not model measurements. Larger networks usually require approximate inference.
 
+### Conditional weight learning: observed minus expected count
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-still-src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/mln-conditional-gradient-motion.svg" alt="Given A equals one, the expected true-grounding count is 0.75; observing B true yields a positive gradient of 0.25 and observing B false yields a negative gradient of 0.75." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/mln-conditional-gradient-still.svg). Original art, **CC BY-SA 4.0**.
+
+Continue the single-rule example $A\Rightarrow B$ and condition on $A=1$. With label $b\in\{0,1\}$, the true-grounding count is $b$. The conditional log-likelihood is $\ell(w)=bw-\log(1+e^w)$, so
+
+$
+\frac{\partial\ell}{\partial w}=b-\frac{e^w}{1+e^w}.
+$
+
+At $w=\ln 3$ the conditional expected count is $0.75$. For the positive label $b=1$, the gradient is $+0.25$; for the negative label $b=0$, it is $-0.75$. The signed bars grow in opposite directions from zero, so gradient ascent increases the rule weight for the first observation and decreases it for the second. These are separate hypothetical observations at the same weight, not consecutive training steps. For negative log-likelihood minimization the gradient signs reverse. In a general MLN the expected count sums over the conditional world distribution; exact enumeration is not generally tractable. All values are schematic, not measured results.
+
 ## Variants
 
 - **Discriminative and generative weight learning** fit the weights to predict some atoms given others, or to model the full joint distribution.

@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "ltn-universal-gradient": "theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks",
+    "mln-conditional-gradient": "theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks",
     "ltn-pmean-error": "theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks",
     "mln-evidence-conditioning": "theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'ltn-pmean-error': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ltn-universal-gradient': '0 0 640 360',
+ 'mln-conditional-gradient': '0 0 640 360',
+ 'ltn-pmean-error': '0 0 640 360',
  'mln-evidence-conditioning': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1038,7 +1042,9 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'ltn-pmean-error',
+SOURCE_ALT_CONTRACT_STEMS = {'ltn-universal-gradient',
+ 'mln-conditional-gradient',
+ 'ltn-pmean-error',
  'mln-evidence-conditioning',
  'a3c-async-gradient',
  'a3c-nstep-return',
@@ -1131,7 +1137,9 @@ SOURCE_ALT_CONTRACT_STEMS = {'ltn-pmean-error',
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'ltn-pmean-error',
+STATIC_PREVIEW_LINK_STEMS = {'ltn-universal-gradient',
+ 'mln-conditional-gradient',
+ 'ltn-pmean-error',
  'mln-evidence-conditioning',
  'a3c-async-gradient',
  'a3c-nstep-return',

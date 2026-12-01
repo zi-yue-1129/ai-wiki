@@ -46,6 +46,22 @@ $
 
 違反規則的世界 $(1,0)$ 仍具有條件機率 $0.25$：有限權重規則是軟約束。淡出的列表示條件化而非刪除規則；右側長條呈現正規化機率。這是精確枚舉的示意算例，並非模型實測；較大的網路通常需要近似推論。
 
+### 條件式權重學習：觀測計數減去期望計數
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-still-src="../../../../assets/concept-animations/mln-conditional-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/mln-conditional-gradient-motion.svg" alt="在 A 為真時，成立計數的期望值為 0.75；觀測 B 為真得到正梯度 0.25，觀測 B 為假得到負梯度 −0.75。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/mln-conditional-gradient-still.svg). 原創圖，**CC BY-SA 4.0**.
+
+沿用單一規則 $A\Rightarrow B$ 的算例，並以 $A=1$ 為條件。對標籤 $b\in\{0,1\}$，成立計數即為 $b$。條件對數概似為 $\ell(w)=bw-\log(1+e^w)$，因此
+
+$
+\frac{\partial\ell}{\partial w}=b-\frac{e^w}{1+e^w}.
+$
+
+當 $w=\ln 3$ 時，條件期望計數為 $0.75$。正標籤 $b=1$ 的梯度為 $+0.25$，負標籤 $b=0$ 的梯度為 $-0.75$。帶符號的長條從零往相反方向延伸，因此梯度上升會對第一種觀測增加規則權重，對第二種觀測減少權重。這是相同權重下的兩種獨立假設觀測，而不是連續訓練步驟。最小化負對數概似時，梯度符號反轉。一般 MLN 的期望計數須對條件世界分布求期望，精確枚舉通常不可行。所有數值皆為示意而非模型實測。
+
 ## 變體
 
 - **判別式與生成式的權重學習**：分別為根據其他原子預測某些原子而擬合權重，或為建模完整的聯合分布而擬合權重。

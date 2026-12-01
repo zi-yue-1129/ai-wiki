@@ -49,6 +49,22 @@ $
 
 At $p=2$, squared errors are $0,0.04,0.64$; their mean is approximately $0.227$, its square root is approximately $0.476$, and aggregate truth is $0.524$. The arithmetic mean of the truths would be $0.667$. Increasing $p$ from 1 makes the aggregator more sensitive to low truth values; the limit is the minimum truth. The bars depict successive arithmetic operations, not optimization or measured model results.
 
+### How the universal aggregator distributes gradients
+
+<div role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ltn-universal-gradient-still.svg" data-still-src="../../../../assets/concept-animations/ltn-universal-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/ltn-universal-gradient-motion.svg" alt="Truth degrees 1, 0.8 and 0.2 produce error magnitudes 0, 0.2 and 0.8 and satisfaction derivatives 0, 0.140 and 0.560." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+On MkDocs use **Play/Pause** (mouse or keyboard); focus and scroll the diagram horizontally on narrow screens. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/ltn-universal-gradient-still.svg). Original art, **CC BY-SA 4.0**.
+
+For the preceding illustrative example with $p=2$, write $E=\sqrt{\frac{1}{3}\sum_j(1-u_j)^2}$ and $A=1-E$. For $E>0$, the chain rule gives
+
+$
+\frac{\partial A}{\partial u_j}=\frac{1-u_j}{3E}.
+$
+
+At $u=(1,0.8,0.2)$, $E\approx0.476$. The three derivatives are approximately $0$, $0.140$, and $0.560$. The last grounding receives four times the local satisfaction gradient of the second. The diagram first grows the truth and error bars, then the derivative bars (on a common gradient scale). These are derivatives with respect to truth degrees, not network parameters: the actual parameter gradient includes the predicate Jacobian and any other loss terms. Minimizing $1-A$ reverses the derivative signs. At zero error this unstabilized RMS expression is not differentiable in the unconstrained space; implementations may stabilize it. This is a schematic derivative calculation, not measured model performance.
+
 ## Key methods
 
 - [Markov logic networks](markov-logic-networks.md): weighted formulas that define a probability distribution over possible worlds. MLNs keep a probabilistic semantics, while LTNs use real truth degrees.

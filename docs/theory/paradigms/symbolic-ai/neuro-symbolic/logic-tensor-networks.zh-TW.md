@@ -39,6 +39,22 @@ $
 
 當 $p=2$，平方誤差為 $0,0.04,0.64$，平均約為 $0.227$，開根號約為 $0.476$，聚合真值約為 $0.524$。相對地，真值的算術平均為 $0.667$。從 1 提高 $p$ 會讓聚合對較低真值更敏感；其極限為最小真值。長條呈現逐步算術運算，並非最佳化軌跡或模型實測結果。
 
+### 全稱聚合器如何分配梯度
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ltn-universal-gradient-still.svg" data-still-src="../../../../assets/concept-animations/ltn-universal-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/ltn-universal-gradient-motion.svg" alt="真值 1、0.8、0.2 對應誤差 0、0.2、0.8，滿足度偏導數為 0、0.140、0.560。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦圖表並水平捲動。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/ltn-universal-gradient-still.svg). 原創圖，**CC BY-SA 4.0**.
+
+沿用前一個 $p=2$ 的示意算例，令 $E=\sqrt{\frac{1}{3}\sum_j(1-u_j)^2}$、$A=1-E$。當 $E>0$ 時，由鏈鎖律得到
+
+$
+\frac{\partial A}{\partial u_j}=\frac{1-u_j}{3E}.
+$
+
+在 $u=(1,0.8,0.2)$ 時，$E\approx0.476$，三個偏導數約為 $0$、$0.140$、$0.560$。第三個基底化實例的局部滿足度梯度是第二個的四倍。動畫依序展開真值、誤差及偏導數長條（梯度長條採共同尺度）。這是真值的偏導數而非網路參數梯度；實際參數梯度還取決於述詞的 Jacobian 及其他損失項。最小化 $1-A$ 時偏導數符號相反。當誤差為零，此未穩定化的 RMS 表達式在無約束空間不可微，實作可能加入數值穩定化。這是示意梯度計算，而非模型實測。
+
 ## 主要方法
 
 - [馬可夫邏輯網路](markov-logic-networks.md)：為給定公式附上權重，定義可能世界上的機率分布。MLN 保留機率語意，而 LTN 使用實數真值。
