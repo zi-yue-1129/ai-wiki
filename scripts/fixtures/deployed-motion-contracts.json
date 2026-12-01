@@ -255,6 +255,11 @@
       "pr": 1294,
       "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
     },
+    "ltn-quantifier-order": {
+      "original_head": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks.md",
+      "pr": 1294
+    },
     "ltn-universal-gradient": {
       "original_head": "97866955ba97644dd600171d8508c813ae0122e6",
       "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks.md",
@@ -304,6 +309,11 @@
       "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks.md",
       "pr": 1294,
       "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
+    },
+    "mln-gibbs-conditional": {
+      "original_head": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks.md",
+      "pr": 1294
     },
     "nomad-goal-mask-routing": {
       "page": "docs/applications/robotics/navigation/nomad.md",
@@ -5405,6 +5415,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "ltn-quantifier-order": {
+      "origins": [
+        {
+          "origin_blob": "9e83afd91020d691db7ce3c8a9392ac224cdf3be",
+          "origin_commit": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+          "path": "docs/assets/concept-animations/ltn-quantifier-order-motion.svg"
+        },
+        {
+          "origin_blob": "80756c8b40c11c3e92043ba2ad5408edc2041eaa",
+          "origin_commit": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+          "path": "docs/assets/concept-animations/ltn-quantifier-order-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ltn-universal-gradient": {
       "origins": [
         {
@@ -5991,6 +6016,21 @@
           "origin_blob": "a4b4b7632f6f51bcd0d4b3076a2e16004496570d",
           "origin_commit": "fdf6f12986a8c6538224297acfe9d161d5270a88",
           "path": "docs/assets/concept-animations/mln-evidence-conditioning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mln-gibbs-conditional": {
+      "origins": [
+        {
+          "origin_blob": "a959a6cf4b02ea3c1898f2d2ee0e37f2ab039254",
+          "origin_commit": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+          "path": "docs/assets/concept-animations/mln-gibbs-conditional-motion.svg"
+        },
+        {
+          "origin_blob": "6cb3bb5e55a13c3af072c2b6857da46b51dcabf0",
+          "origin_commit": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+          "path": "docs/assets/concept-animations/mln-gibbs-conditional-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"
@@ -10445,6 +10485,11 @@
       "pr": 1294,
       "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
     },
+    "ltn-quantifier-order": {
+      "original_head": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks.md",
+      "pr": 1294
+    },
     "ltn-universal-gradient": {
       "original_head": "97866955ba97644dd600171d8508c813ae0122e6",
       "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/logic-tensor-networks.md",
@@ -10499,6 +10544,11 @@
       "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks.md",
       "pr": 1294,
       "original_head": "fdf6f12986a8c6538224297acfe9d161d5270a88"
+    },
+    "mln-gibbs-conditional": {
+      "original_head": "0d5525f1136f592ddbeb01e3db62b655d12f57ad",
+      "page": "docs/theory/paradigms/symbolic-ai/neuro-symbolic/markov-logic-networks.md",
+      "pr": 1294
     },
     "nomad-goal-mask-routing": {
       "page": "docs/applications/robotics/navigation/nomad.md",
