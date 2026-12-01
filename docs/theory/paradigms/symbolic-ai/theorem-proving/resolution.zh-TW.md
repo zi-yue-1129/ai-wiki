@@ -26,7 +26,7 @@ translation_reviewed: 2026-11-14
 (A\lor B)\sigma.
 \]
 
-從公理的子句與否定的目標子句出發，證明器反覆加入歸結式。當導出空子句時證明成功。策略控制要歸結哪些配對。支持集（set-of-support）策略只允許涉及否定目標的配對，線性歸結則延伸最近的子句。兩者都能使搜尋聚焦，同時保持完備性。
+從公理的子句與否定的目標子句出發，證明器反覆加入歸結式。當導出空子句時證明成功。策略控制要歸結哪些配對。支持集（set-of-support）策略要求至少一個父子句屬於支持集（通常以否定目標起始，再納入其衍生子句）；一般的完備性結論假設支持集之外的子句可滿足。線性歸結以先前的歸結式為其中一個父子句。一階反駁完備性需要適當的搜尋條件與因子化（或包含因子化的 Robinson 規則），而非任意反覆進行二元歸結。
 
 **示例。**取子句 \(\neg p\lor q\) 與 \(p\)，以及否定的目標 \(\neg q\)。前兩個子句在 \(p\) 上歸結得到 \(q\)，再由 \(q\) 與 \(\neg q\) 歸結得到空子句，因此目標 \(q\) 得證。這是示意性的例子，並非來自特定系統。
 
@@ -53,6 +53,52 @@ translation_reviewed: 2026-11-14
 這是**人工設計的命題邏輯證明**，不是實際證明器執行軌跡、效能數據，也沒有展示一階邏輯的合一程序。手機閱讀時可聚焦圖像區塊並水平捲動，避免把圖內標籤縮到難以辨識。
 
 MkDocs 版支援滑鼠或鍵盤操作**播放／暫停**；降低動態效果與 GitHub Markdown 會顯示完整的靜態反駁過程。本原創圖以 **CC BY-SA 4.0** 授權，對應下方 Robinson（1965）的歸結規則文獻。
+
+### 動畫解說：一階合一與歸結
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的一階歸結動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-unification-still.svg" data-still-src="../../../../assets/concept-animations/resolution-unification-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-unification-motion.svg" alt="比對 P(x,f(y)) 與 P(a,f(b)) 的引數，將 x 代換為 a、y 代換為 b，再套用代換得到 Q(a) 或 R(b)。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[完整靜態預覽](../../../../assets/concept-animations/resolution-unification-still.svg)
+
+考慮 $P(x,f(y))\lor Q(x)$ 與 $\neg P(a,f(b))\lor R(b)$，其中 $a,b$ 是常數、$f$ 是一元函數符號，$x,y$ 是變數。一般情況下，應先將不同父子句的變數重新命名，使其互不共用。互補原子產生同時成立的方程式 $x=a$ 與 $f(y)=f(b)$；分解第二式得到 $y=b$。最一般合一子（MGU）為 $\sigma=\{x\mapsto a,y\mapsto b\}$。
+
+將 $\sigma$ 套用至**整個**父子句，而不只是選定文字。移除合一後互補的 $P$ 文字，保留 $Q(a)\lor R(b)$。此歸結式是父子句的邏輯後果，不表示其中任一析取項單獨為真。
+
+### 動畫解說：出現檢查（Occurs Check）
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的一階歸結動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-occurs-check-still.svg" data-still-src="../../../../assets/concept-animations/resolution-occurs-check-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-occurs-check-motion.svg" alt="比對 P(x,x) 與 P(y,f(y)) 得到 x 等於 y 及 x 等於 f(y)；代換後出現 y 等於 f(y)，因出現檢查而拒絕。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[完整靜態預覽](../../../../assets/concept-animations/resolution-occurs-check-still.svg)
+
+對互補的單位子句 $P(x,x)$ 與 $\neg P(y,f(y))$，引數方程式為 $x=y$ 與 $x=f(y)$。將 $x\mapsto y$ 套用至第二式得到 $y=f(y)$。出現檢查拒絕此代換：有限的語法項不可能等於包含自身的更大項。這是一階語法合一失敗，並非不可滿足性證明，也不是對任意模型中等式詮釋的主張。相對地，若將第二個原子換成 $P(y,y)$，則 $\{x\mapsto y\}$ 是可行的合一子。
+
+這兩個人工算例對應 Robinson（1965，下方參考文獻）的合一與歸結規則，並非定理證明器的效能數據或實際執行軌跡。MkDocs 版可用滑鼠或鍵盤播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。降低動態效果與 GitHub 皆提供完整靜態回退。本原創圖以 **CC BY-SA 4.0** 授權。
+
+### 動畫解說：子句內因子化（Factoring）
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的一階歸結動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-factoring-still.svg" data-still-src="../../../../assets/concept-animations/resolution-factoring-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-factoring-motion.svg" alt="在同一子句內合一 P(x) 與 P(a)，將整個子句的 x 代換為 a（包含 Q(x)），最後合併重複的 P(a)。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[完整靜態預覽](../../../../assets/concept-animations/resolution-factoring-still.svg)
+
+對隱含全稱量化的子句 $P(x)\lor P(a)\lor Q(x)$，同極性的文字 $P(x)$ 與 $P(a)$ 的最一般合一子為 $\{x\mapsto a\}$。將代換套用至**全部**文字，得到 $P(a)\lor P(a)\lor Q(a)$，再移除重複文字，得到因子 $P(a)\lor Q(a)$。因子化是可靠的推理規則（因子為父子句的邏輯後果），但因子不一定與原本全稱量化的父子句等價，不應任意取代父子句。
+
+### 動畫解說：變數標準化分離（Standardizing Apart）
+
+<div class="resolution-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的一階歸結動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/resolution-standardize-apart-still.svg" data-still-src="../../../../assets/concept-animations/resolution-standardize-apart-still.svg" data-motion-src="../../../../assets/concept-animations/resolution-standardize-apart-motion.svg" alt="將右側父子句的 x 重新命名為 y，合一 x 與 f(y)，最後歸結得到 Q(f(y)) 或 R(y)。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+[完整靜態預覽](../../../../assets/concept-animations/resolution-standardize-apart-still.svg)
+
+每個父子句都有獨立的隱含全稱量詞作用域。對 $P(x)\lor Q(x)$ 與 $\neg P(f(x))\lor R(x)$，先將第二個子句的變數重新命名為新的 $y$，再進行比對。此時方程式 $x=f(y)$ 的最一般合一子為 $\{x\mapsto f(y)\}$，歸結得到 $Q(f(y))\lor R(y)$。若誤將兩個父子句中同名的 $x$ 視為同一變數，反而會產生不正確的出現檢查失敗 $x=f(x)$。
+
+兩者均為一階歸結及因子化的人工算例（Robinson，1965，見下方參考文獻），並非證明器執行軌跡或實測數值。MkDocs 版可播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。降低動態效果及 GitHub 提供完整靜態預覽。原創圖以 **CC BY-SA 4.0** 授權。
 
 ## 變體
 

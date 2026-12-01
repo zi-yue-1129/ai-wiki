@@ -289,6 +289,7 @@ on:
       - "docs/stylesheets/symbolic-proof-labs.css"
       - "scripts/test_symbolic_proof_labs_browser.py"
       - "scripts/test_resolution_lab.cjs"
+      - "scripts/test_resolution_unification_examples.py"
       - "scripts/test_inference_player.cjs"
       - "scripts/test_navigation_player.cjs"
       - "scripts/test_motor_player.cjs"
@@ -436,6 +437,7 @@ jobs:
       - name: Check resolution inference and shared-player isolation
         run: |
           node scripts/test_resolution_lab.cjs
+          python scripts/test_resolution_unification_examples.py
           node scripts/test_inference_player.cjs
           node scripts/test_navigation_player.cjs
           node scripts/test_motor_player.cjs
