@@ -64,6 +64,23 @@ Each full sweep multiplies $\mu_2$ by $0.72$, so both means converge to zero. Th
 
 *Original instructional animation and GitHub fallback, CC BY-SA 4.0.*
 
+### Animated walkthrough: correlation and marginal variance
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="Mean-field variance animation">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-correlation-variance-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-correlation-variance-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-correlation-variance-still.svg" alt="As the target Gaussian correlation rises, its tilted contour elongates, while the optimal independent Gaussian contour and its marginal variance bar shrink." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In a separate constructed Gaussian example, both target marginal variances are one and the correlation $r$ varies from zero to 0.8. The covariance and optimal reverse-KL product approximation are
+
+$$
+\Sigma_r=\begin{pmatrix}1&r\\r&1\end{pmatrix},
+\qquad q^*=\mathcal N(0,(1-r^2)I).
+$$
+
+For a Gaussian target, the optimal factor variance is the reciprocal diagonal precision, so each factor has variance $1-r^2$, not the target marginal variance of one.[^blei] The solid contour uses the target covariance and the dashed contour uses the optimal independent covariance, both at the same Mahalanobis radius. At $r=0.8$ the factor variance is 0.36 although both means are correct. Intermediate frames interpolate analytic contour radii sampled every 0.05 in correlation; this parameter sweep is not a CAVI iteration or an empirical model result. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/mean-field-correlation-variance-still.svg).
+
 ## Key methods
 
 - [Stochastic variational inference](stochastic-variational-inference.md) estimates natural-gradient updates for global factors using subsets of observations and local factors fitted to those observations.[^svi]

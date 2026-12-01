@@ -49,6 +49,22 @@ translation_reviewed: 2026-11-13
 批次選取與作用列共用同一時鐘；僅目前批次估計值脈動，之後全域標記在精確離散更新間移動。移動只是視覺內插，不是額外最佳化步驟。小型歷史軌跡是三次更新的固定參考，不表示已觀測到未來資料。迴圈直接重設，不執行反向最佳化步驟。
 
 
+### 教學動畫：小批次無偏縮放與估計量變異數
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="小批次估計量分布教學動畫">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg" data-motion-src="../../../../assets/concept-animations/svi-batch-estimator-distribution-motion.svg" data-still-src="../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg" alt="依序標記四個數值的六組索引配對，每組配對將六分之一的機率加入縮放總和對應的長條，並與單筆估計量比較。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 固定局部貢獻為 $(0,0,2,2)$，在每個批次內均勻、不放回地抽取不同索引。完整總和為四，大小為 $B$ 的批次以此式估計總和：
+
+$$
+\widehat T_B=\frac4B\sum_{i\in S_B}u_i.
+$$
+
+當 $B=1$，總和 0 與 8 的機率皆為二分之一。當 $B=2$，六組等機率索引配對產生總和 $(0,4,4,4,4,8)$，故 0、4、8 的機率依序為 $(1/6,4/6,1/6)$。兩個估計量的期望皆為四，變異數分別為 16 與 $16/3$。綠色長條每列舉一組配對便累積六分之一的最終機率，因此在第六組配對之前總和不必為一。虛線是全資料平均估計值，而不是即時更新的估計值。這是 Hoffman 等人（2013）小批次縮放機制的固定統計量控制算例與精確列舉，不是實測訓練軌跡，也不表示所有 SVI 梯度估計量都無偏。以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg)。
+
 ## 主要方法
 
 - [平均場變分推論](mean-field.md)：全批次方法，SVI 以小批次近似其更新。

@@ -54,6 +54,23 @@ $$
 
 *原創教學動畫及 GitHub 靜態預覽，CC BY-SA 4.0。*
 
+### 教學動畫：相關性與邊際變異數
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="平均場變異數教學動畫">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/mean-field-correlation-variance-still.svg" data-motion-src="../../../../assets/concept-animations/mean-field-correlation-variance-motion.svg" data-still-src="../../../../assets/concept-animations/mean-field-correlation-variance-still.svg" alt="目標高斯分布的相關性逐漸上升，傾斜等高線拉長，而最佳獨立高斯近似的等高線與邊際變異數長條縮小。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 另一個控制高斯算例中，兩個目標邊際變異數皆為一，相關係數 $r$ 從零增加到 0.8。共變異數矩陣與最佳反向 KL 乘積近似為
+
+$$
+\Sigma_r=\begin{pmatrix}1&r\\r&1\end{pmatrix},
+\qquad q^*=\mathcal N(0,(1-r^2)I).
+$$
+
+對高斯目標而言，最佳因子變異數為精確矩陣對角元素的倒數，因此各因子變異數為 $1-r^2$，而不是目標邊際變異數一。[^blei] 實線與虛線等高線分別採用目標與最佳獨立近似的共變異數矩陣，使用相同的 Mahalanobis 半徑。當 $r=0.8$ 時，即使兩個均值都正確，因子變異數也只有 0.36。中間畫面每隔 0.05 取樣解析半徑再內插；這是參數掃描，不是 CAVI 迭代或模型實測結果。以 Tab 和 Enter 操作播放／暫停；窄螢幕可聚焦捲動區域後使用方向鍵，或以觸控滑動。[最終靜態預覽](../../../../assets/concept-animations/mean-field-correlation-variance-still.svg)。
+
 ## 主要方法
 
 - [隨機變分推論](stochastic-variational-inference.zh-TW.md)使用部分觀測值及其擬合的區域因子，估計全域因子的自然梯度更新。[^svi]

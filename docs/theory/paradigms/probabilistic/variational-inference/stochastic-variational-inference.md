@@ -60,6 +60,22 @@ For models that are not conjugate, SVI can use black-box gradient estimators in 
 The batch selection and active row share one clock. Only the active batch estimate pulses; the global marker then moves between exact discrete updates. This motion is visual interpolation, not additional optimisation steps. The small history is a fixed reference to the three updates, not already observed future data. The loop resets directly rather than taking a reverse optimisation step.
 
 
+### Animated walkthrough: unbiased minibatch scaling and estimator variance
+
+<div class="concept-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="Minibatch estimator distribution animation">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="display:block;width:640px;min-width:640px;max-width:none;height:auto" src="../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg" data-motion-src="../../../../assets/concept-animations/svi-batch-estimator-distribution-motion.svg" data-still-src="../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg" alt="Six pairs of four values are highlighted in turn; each pair adds one sixth of probability to the corresponding scaled-total bin, compared with the single-item estimator." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Fix the local contributions at $(0,0,2,2)$ and sample distinct indices uniformly without replacement within a batch. The full sum is four; a batch of size $B$ estimates it by
+
+$$
+\widehat T_B=\frac4B\sum_{i\in S_B}u_i.
+$$
+
+For $B=1$, the totals 0 and 8 each have probability one half. For $B=2$, the six equally likely index pairs produce totals $(0,4,4,4,4,8)$, giving probabilities $(1/6,4/6,1/6)$ at 0, 4 and 8. Both estimates have expectation four; their variances are 16 and $16/3$ respectively. The green bars accumulate one sixth of the final probability per enumerated pair, so before the sixth pair they need not sum to one. The dashed line is the full-data mean, not a running estimate. This is exact enumeration of a constructed fixed-statistic example of the minibatch scaling in Hoffman et al. (2013), not a training trajectory or a claim that every SVI gradient estimator is unbiased. Tab and Enter operate Play/Pause; focus the scroll region and use arrow keys or swipe on narrow screens. [Static final preview](../../../../assets/concept-animations/svi-batch-estimator-distribution-still.svg).
+
 ## Key methods
 
 - [Mean-field variational inference](mean-field.md): the full-batch method whose updates SVI approximates with minibatches.

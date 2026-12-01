@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -711,6 +711,65 @@ class KernelTeachingStates(unittest.TestCase):
                 for row, value in enumerate(expected):
                     self.assertEqual(cells[152+k*63,95+row*47], value)
             self.assertEqual(cells[14,321], f'Valid stores: {stored} / {N}')
+
+
+
+class VariationalTeachingTracks(unittest.TestCase):
+    def tracks(self, stem):
+        root = ET.parse(ASSETS / f'{stem}-motion.svg').getroot()
+        still = ET.parse(ASSETS / f'{stem}-still.svg').getroot()
+        tracks = {}
+        for node in root.iter():
+            for a in node.findall(v.NS + 'animate'):
+                key = (node.get('id'), a.get('attributeName'))
+                self.assertNotIn(key, tracks)
+                values = list(map(float, a.get('values').split(';')))
+                times = list(map(float, a.get('keyTimes').split(';')))
+                self.assertEqual(len(values), len(times))
+                self.assertEqual((times[0], times[-1]), (0, 1))
+                self.assertEqual(times, sorted(times))
+                self.assertEqual(a.get('dur'), '10s')
+                self.assertEqual(a.get('repeatCount'), 'indefinite')
+                fallback = next(e for e in still.iter() if e.get('id') == key[0])
+                self.assertAlmostEqual(float(fallback.get(key[1])), values[-1])
+                tracks[key] = values
+        return tracks
+
+    def test_mean_field_correlation_variance(self):
+        import math
+        t = self.tracks('mean-field-correlation-variance')
+        for i, r in enumerate([j * .05 for j in range(17)] + [.8]):
+            expected = 1-r*r
+            for key, value in {
+                ('target','rx'): 76*math.sqrt(1+r),
+                ('target','ry'): 76*math.sqrt(1-r),
+                ('factor','rx'): 76*math.sqrt(expected),
+                ('factor','ry'): 76*math.sqrt(expected),
+                ('corr','cx'): 368+220*r,
+                ('target-var','width'): 220,
+                ('factor-var','width'): 220*expected,
+            }.items():
+                self.assertAlmostEqual(t[key][i], value, places=4)
+
+    def test_svi_exact_pair_enumeration(self):
+        from itertools import combinations
+        t = self.tracks('svi-batch-estimator-distribution')
+        data = [0,0,2,2]
+        pairs = list(combinations(range(4), 2))
+        totals = [2*sum(data[i] for i in pair) for pair in pairs]
+        for k, n in enumerate([0,1,2,3,4,5,6,6]):
+            for i, total in enumerate([0,4,8]):
+                h = 24*totals[:n].count(total)
+                self.assertEqual(t[(f'bin-{i}','height')][k], h)
+                self.assertEqual(t[(f'bin-{i}','y')][k], 264-h)
+            for i in range(4):
+                self.assertEqual(t[(f'select-{i}','opacity')][k],
+                                 int(n > 0 and i in pairs[n-1]))
+            self.assertEqual(t[('estimate','opacity')][k], int(n > 0))
+            if n:
+                self.assertEqual(t[('estimate','cx')][k], 48+22*totals[n-1])
+        self.assertEqual(sum(totals)/6, 4)
+        self.assertAlmostEqual(sum((z-4)**2 for z in totals)/6, 16/3)
 
 
 if __name__ == '__main__':
