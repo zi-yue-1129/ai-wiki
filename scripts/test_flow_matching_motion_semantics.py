@@ -58,4 +58,45 @@ class Flow(unittest.TestCase):
     self.assertFalse(any('RectFlow' in x or '\\mathbb E' in x for x in inline))
    normalize=lambda s: re.sub(r'\s+','',s)
    self.assertEqual([normalize(x) for x in re.findall(r'\$\$(.*?)\$\$',texts[0],re.S)], [normalize(x) for x in re.findall(r'\$\$(.*?)\$\$',texts[1],re.S)])
+
+class CouplingAndBridge(unittest.TestCase):
+ def test_otcfm_pair_markers_and_costs(self):
+  r=root('otcfm-minibatch-coupling'); moving=next(g for g in r.iter(N+'g') if g.get('class')=='moving')
+  markers=list(moving.iter(N+'circle')); self.assertEqual(len(markers),4)
+  pairs=[(0,5),(4,1),(0,1),(4,5)]
+  for i,(marker,(x0,x1)) in enumerate(zip(markers,pairs)):
+   a={e.get('attributeName'):e for e in marker.iter(N+'animate')}; self.assertEqual(set(a),{'cx','cy'})
+   left=59 if i<2 else 367
+   self.assertEqual([float(v) for v in a['cx'].get('values').split(';')],[left,left+211,left+211])
+   self.assertEqual([float(v) for v in a['cy'].get('values').split(';')],[264-32*x0,264-32*x1,264-32*x1])
+   for e in a.values():
+    self.assertEqual([float(t) for t in e.get('keyTimes').split(';')],[0,.8,1]); self.assertEqual(e.get('dur'),'10s'); self.assertEqual(e.get('repeatCount'),'indefinite')
+  self.assertEqual(sum((b-a)**2 for a,b in pairs[:2])/2,17)
+  self.assertEqual(sum((b-a)**2 for a,b in pairs[2:])/2,1)
+  self.assertEqual([(a+b)/2 for a,b in pairs[:2]],[2.5,2.5])
+  targets=[b-a for a,b in pairs[:2]]
+  mean=sum(targets)/2
+  self.assertEqual(mean,1); self.assertEqual(sum((u-mean)**2 for u in targets)/2,16)
+ def test_interpolant_marker_samples(self):
+  r=root('interpolant-noise-bridge'); moving=next(g for g in r.iter(N+'g') if g.get('class')=='moving')
+  markers=list(moving.iter(N+'circle')); self.assertEqual(len(markers),3)
+  for marker,z in zip(markers,[-1,0,1]):
+   a={e.get('attributeName'):e for e in marker.iter(N+'animate')}; self.assertEqual(set(a),{'cx','cy'})
+   for axis,e in a.items():
+    times=[float(t) for t in e.get('keyTimes').split(';')]; vals=[float(v) for v in e.get('values').split(';')]
+    self.assertEqual(len(times),22); self.assertEqual(len(times),len(vals)); self.assertEqual(e.get('dur'),'10s'); self.assertEqual(e.get('repeatCount'),'indefinite')
+    for k,(clock,v) in enumerate(zip(times,vals)):
+     t=min(k/20,1); self.assertAlmostEqual(clock,min(.04*k,.8) if k<21 else 1)
+     expected=80+480*t if axis=='cx' else 188-90*(-1+2*t+2.4*t*(1-t)*z)
+     self.assertAlmostEqual(v,expected,delta=.0051)
+ def test_interpolant_bilingual_mobile_equation_source(self):
+  d=A.parents[1]/'theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching'
+  pages=[(d/f'stochastic-interpolants{suffix}.md').read_text() for suffix in ['', '.zh-TW']]
+  for s in pages:
+   self.assertFalse(any(len(x)>55 for x in re.findall(r'\\\((.*?)\\\)',s)))
+   self.assertNotRegex(s,r'\\\([^)]*\\mathcal L_[bs]')
+  normalize=lambda s: re.sub(r'\s+','',s)
+  blocks=[[normalize(x) for x in re.findall(r'\$\$(.*?)\$\$',s,re.S)] for s in pages]
+  self.assertEqual(blocks[0],blocks[1]); self.assertEqual(len(blocks[0]),7)
+
 if __name__=='__main__':unittest.main()

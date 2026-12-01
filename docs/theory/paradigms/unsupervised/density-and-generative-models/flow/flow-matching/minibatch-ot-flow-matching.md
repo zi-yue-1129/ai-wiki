@@ -52,6 +52,8 @@ The optimal transport batch need not match the optimisation batch size. When the
 
 For a two-point batch with equal mass, take source positions $0,4$ and target positions $1,5$. The crossed assignment $(0\to5,4\to1)$ has mean squared transport cost $(25+9)/2=17$; the sorted assignment $(0\to1,4\to5)$ costs $(1+1)/2=1$. The latter is the optimal assignment for this one-dimensional squared-distance example. Both panels trace straight conditional means $x_t=(1-t)x_0+tx_1$; the markers coincide at $t=0.5$ in the crossed case, despite conflicting conditional velocities $5$ and $-3$. The OT assignment has equal velocities $1,1$. The dashed vertical line is the current time, not another trajectory. The static view shows $t=0.35$. This is a schematic zero-noise limit of the conditional path, not a learned ODE or a measured speedup; a random independent pairing need not be crossed, and minibatch OT does not guarantee globally optimal transport. See Tong et al. (2024) in References.
 
+**Reading the figure: conditional versus marginal regression.** At the left-panel intersection $t=0.5$, $x=2.5$, the two conditional targets are 5 and −3. For this equal-weight, zero-noise example, the squared-error optimum at that shared input is their mean, 1, but the irreducible conditional mean squared error is 16. Both right-panel targets equal 1, so this conflict is absent there. This illustrates regression at the intersection only, not the variance of the entire continuous-time training objective or measured model performance.
+
 ## Key methods
 
 ### Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport (Tong et al., 2024)
