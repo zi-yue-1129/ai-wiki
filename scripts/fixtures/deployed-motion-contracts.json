@@ -474,6 +474,16 @@
       "original_head": "beed932f4603eb3769c89c30064cf146c54aeaae",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/stochastic-interpolants.md",
       "pr": 1297
+    },
+    "otcfm-noisy-regression": {
+      "original_head": "d792a2f1184d0796357b06d7988537f33e4d6407",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/minibatch-ot-flow-matching.md",
+      "pr": 1297
+    },
+    "interpolant-current-balance": {
+      "original_head": "d792a2f1184d0796357b06d7988537f33e4d6407",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/stochastic-interpolants.md",
+      "pr": 1297
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9758,6 +9768,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "otcfm-noisy-regression": {
+      "origins": [
+        {
+          "origin_blob": "128d767826c39662fcbc316c56e9581fc2c9f34b",
+          "origin_commit": "d792a2f1184d0796357b06d7988537f33e4d6407",
+          "path": "docs/assets/concept-animations/otcfm-noisy-regression-motion.svg"
+        },
+        {
+          "origin_blob": "5d1c5edc39a580ea8633d639a23df2a4df927df1",
+          "origin_commit": "d792a2f1184d0796357b06d7988537f33e4d6407",
+          "path": "docs/assets/concept-animations/otcfm-noisy-regression-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "interpolant-current-balance": {
+      "origins": [
+        {
+          "origin_blob": "87f6ce5c672110b097ad9c08d627c48969f37405",
+          "origin_commit": "d792a2f1184d0796357b06d7988537f33e4d6407",
+          "path": "docs/assets/concept-animations/interpolant-current-balance-motion.svg"
+        },
+        {
+          "origin_blob": "a923dab775c89157dafc69ede4e510cc17acb09d",
+          "origin_commit": "d792a2f1184d0796357b06d7988537f33e4d6407",
+          "path": "docs/assets/concept-animations/interpolant-current-balance-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10687,6 +10727,16 @@
     },
     "interpolant-score-velocity": {
       "original_head": "beed932f4603eb3769c89c30064cf146c54aeaae",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/stochastic-interpolants.md",
+      "pr": 1297
+    },
+    "otcfm-noisy-regression": {
+      "original_head": "d792a2f1184d0796357b06d7988537f33e4d6407",
+      "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/minibatch-ot-flow-matching.md",
+      "pr": 1297
+    },
+    "interpolant-current-balance": {
+      "original_head": "d792a2f1184d0796357b06d7988537f33e4d6407",
       "page": "docs/theory/paradigms/unsupervised/density-and-generative-models/flow/flow-matching/stochastic-interpolants.md",
       "pr": 1297
     }

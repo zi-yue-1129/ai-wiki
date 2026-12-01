@@ -1,6 +1,6 @@
 """Independent interpolation/Bezier checks; toy paths are not learned ODE samples."""
 from pathlib import Path
-import unittest,re,xml.etree.ElementTree as E
+import unittest,re,math,xml.etree.ElementTree as E
 N='{http://www.w3.org/2000/svg}';A=Path(__file__).resolve().parents[1]/'docs/assets/concept-animations'
 def root(stem,kind='motion'):return E.parse(A/f'{stem}-{kind}.svg').getroot()
 def point(poly,t):
@@ -97,7 +97,7 @@ class CouplingAndBridge(unittest.TestCase):
    self.assertNotRegex(s,r'\\\([^)]*\\mathcal L_[bs]')
   normalize=lambda s: re.sub(r'\s+','',s)
   blocks=[[normalize(x) for x in re.findall(r'\$\$(.*?)\$\$',s,re.S)] for s in pages]
-  self.assertEqual(blocks[0],blocks[1]); self.assertEqual(len(blocks[0]),8)
+  self.assertEqual(blocks[0],blocks[1]); self.assertEqual(len(blocks[0]),9)
 
 
 class PlanAndFields(unittest.TestCase):
@@ -133,5 +133,35 @@ class PlanAndFields(unittest.TestCase):
     x1=self.lerp(self.vals(e,'x1'),t);x2=self.lerp(self.vals(e,'x2'),t)
     x=(x1-320)/150
     self.assertAlmostEqual((x2-x1)/28,2 if name=='vhead' else -x/.36,delta=2e-6)
+
+
+class NoisyRegressionAndCurrent(unittest.TestCase):
+ def moving(self,stem):
+  return next(g for g in root(stem).iter(N+'g') if g.get('class')=='moving')
+ def vals(self,e,attr):
+  a=next(a for a in e.iter(N+'animate') if a.get('attributeName')==attr)
+  t=list(map(float,a.get('keyTimes').split(';'))); v=list(map(float,a.get('values').split(';')))
+  self.assertEqual(t,[i/20 for i in range(17)]+[1])
+  self.assertEqual(len(v),18); self.assertEqual(v[-1],v[-2])
+  self.assertEqual(a.get('dur'),'10s'); self.assertEqual(a.get('repeatCount'),'indefinite')
+  return v[:17]
+ def test_noisy_regression_keyframes(self):
+  g=self.moving('otcfm-noisy-regression'); cursor=g.find(N+'line'); red,blue=g.findall(N+'rect'); dot=g.find(N+'circle')
+  for i,(x,br,rr,rx,v) in enumerate(zip(self.vals(cursor,'x1'),self.vals(blue,'width'),self.vals(red,'width'),self.vals(red,'x'),self.vals(dot,'cx'))):
+   x=(x-120)/100; p=1/(1+math.exp(8*(x-2.25)))
+   self.assertAlmostEqual(x,1.25+i/8,delta=1e-7)
+   self.assertAlmostEqual(br/400,p,delta=2e-7)
+   self.assertAlmostEqual((br+rr)/400,1,delta=3e-7)
+   self.assertAlmostEqual(rx,175+br,delta=2e-4)
+   self.assertAlmostEqual((v-325)/50,-3+8*p,delta=2e-6)
+ def test_current_balance_keyframes(self):
+  g=self.moving('interpolant-current-balance'); cursor=g.find(N+'line'); drift,diff,net=g.findall(N+'rect')
+  for i,(x,d,w,u,j) in enumerate(zip(self.vals(cursor,'x1'),self.vals(drift,'width'),self.vals(diff,'width'),self.vals(diff,'x'),self.vals(net,'width'))):
+   x=(x-320)/150; d=d/90; diffval=(w if u>=310 else -w)/90; j=j/90
+   self.assertAlmostEqual(x,-1+i/8,delta=1e-7)
+   self.assertAlmostEqual(d,2-x,delta=1e-7)
+   self.assertAlmostEqual(diffval,x,delta=1e-7)
+   self.assertAlmostEqual(j,d+diffval,delta=1e-7)
+   self.assertEqual(j,2)
 
 if __name__=='__main__':unittest.main()
