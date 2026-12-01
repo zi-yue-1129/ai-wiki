@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "mh-stationary-flow": {
+      "origins": [
+        {
+          "origin_blob": "d9194662272f5374b16813bd212f215fea640fdf",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/mh-stationary-flow-motion.svg"
+        },
+        {
+          "origin_blob": "eeb1fee56132d7b019aa67fb55cd2d0f97ae0d1d",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/mh-stationary-flow-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmc-step-energy": {
+      "origins": [
+        {
+          "origin_blob": "99353ccfc6087803e5c063eed0f06d843707337e",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/hmc-step-energy-motion.svg"
+        },
+        {
+          "origin_blob": "ac26a646b89b827295a10e3ae802f90c92b7085e",
+          "origin_commit": "07e6cdb95d7a80f117a5b7991d750bb3c55dd63c",
+          "path": "docs/assets/concept-animations/hmc-step-energy-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
