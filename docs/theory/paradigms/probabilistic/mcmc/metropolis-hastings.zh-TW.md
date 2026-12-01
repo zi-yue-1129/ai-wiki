@@ -8,7 +8,7 @@ Metropolis–Hastings 先提出候選狀態，再套用接受規則，為目標�
 
 ## 提議與接受
 
-令 $\pi(x)=\tilde{\pi}(x)/Z$ 為可正規化的目標機率質量或密度，其中 $0<Z<\infty$ 可以未知。從目標值為正且有限的狀態起始。目前狀態為 $x$ 時，從 $q(\cdot\mid x)$ 抽取 $y$，並使用下列接受機率。
+令 $\pi(x)=\tilde{\pi}(x)/Z$ 為可正規化的目標機率質量或密度，其中 $0 < Z < \infty$ 可以未知。從目標值為正且有限的狀態起始。目前狀態為 $x$ 時，從 $q(\cdot\mid x)$ 抽取 $y$，並使用下列接受機率。
 
 $$
 \alpha(x,y)=\min\!\left(1,\frac{\tilde{\pi}(y)\,q(x\mid y)}
@@ -64,7 +64,11 @@ $A\to B$ 的接受比值是 $(3/4)(1/8)/[(1/4)(3/4)]=1/2$。穩態下兩個方�
 
 ### 動態示意：非對稱提議的流量平衡
 
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="MCMC 教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
 <img data-source-asset-urls src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" data-motion-src="../../../../assets/concept-animations/mh-stationary-flow-motion.svg" data-still-src="../../../../assets/concept-animations/mh-stationary-flow-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="不相等的穩態提議流量分割為相等的接受流量及返回 A 的拒絕質量。">
+</div>
+</div>
 
 [靜態回退預覽](../../../../assets/concept-animations/mh-stationary-flow-still.svg).
 
@@ -72,7 +76,7 @@ $A\to B$ 的接受比值是 $(3/4)(1/8)/[(1/4)(3/4)]=1/2$。穩態下兩個方�
 
 上述算例的提議流量分別為 $6/32$ 和 $3/32$。套用接受機率 $1/2$ 和 $1$ 後，兩個方向各剩 $3/32$。正向遭拒絕的質量 $3/32$ 留在 A，並加上原本提議停留在 A 的質量。因此即使提議機率與接受率不同，仍可達到細緻平衡。[^hastings]
 
-使用播放／暫停按鈕（Tab 後按 Enter）。數值皆為教學機率，並非實測頻率。
+使用播放／暫停按鈕（Tab 後按 Enter）。 在窄螢幕上，可聚焦圖框後用左右方向鍵水平捲動，也可使用觸控滑動。數值皆為教學機率，並非實測頻率。
 
 *原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
 

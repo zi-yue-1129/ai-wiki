@@ -60,7 +60,11 @@ $$
 
 ### 動態示意：步長與能量誤差
 
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="MCMC 教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
 <img data-source-asset-urls src="../../../../assets/concept-animations/hmc-step-energy-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-step-energy-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-step-energy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="兩條相空間蛙跳路徑比較較小與較大步長、能量誤差與接受機率。">
+</div>
+</div>
 
 [靜態回退預覽](../../../../assets/concept-animations/hmc-step-energy-still.svg).
 
@@ -72,7 +76,7 @@ $
 
 兩個面板分別展示步長 0.5 與 1.5 的相空間子步驟。淺色圓弧為初始精確等能量線的正動量部分；彩色虛線是數值積分子步驟，不是精確哈密頓軌跡。兩個終點的能量誤差為 0.0078125 和 0.6328125，Metropolis 接受機率分別約為 0.9922 與 0.5311。[^neal]
 
-本例固定初始狀態並只比較一步，不代表一般接受率的單調定律，也不是實測接受率。使用播放／暫停按鈕（Tab 後按 Enter）。
+本例固定初始狀態並只比較一步，不代表一般接受率的單調定律，也不是實測接受率。使用播放／暫停按鈕（Tab 後按 Enter）。 在窄螢幕上，可聚焦圖框後用左右方向鍵水平捲動，也可使用觸控滑動。
 
 *原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
 

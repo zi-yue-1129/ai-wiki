@@ -74,7 +74,11 @@ A separate one-dimensional example shows rejection. With $U(\theta)=\theta^2/2$,
 
 ### Animated walkthrough: step size and energy error
 
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="MCMC teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
 <img data-source-asset-urls src="../../../../assets/concept-animations/hmc-step-energy-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-step-energy-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-step-energy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Two phase-space leapfrog paths show a smaller and a larger step, their energy errors and acceptance probabilities.">
+</div>
+</div>
 
 [Static fallback preview](../../../../assets/concept-animations/hmc-step-energy-still.svg).
 
@@ -86,7 +90,7 @@ $
 
 The two panels show the phase-space substeps for step sizes 0.5 and 1.5. The pale arc is the positive-momentum portion of the initial exact energy contour; the coloured dashed segments show numerical substeps, not exact Hamiltonian trajectories. Their endpoints give energy errors 0.0078125 and 0.6328125, and Metropolis acceptance probabilities approximately 0.9922 and 0.5311.[^neal]
 
-The example isolates one step from a fixed initial state; it is not a general monotonic acceptance law or an empirical acceptance rate. Use Play/Pause (Tab, then Enter).
+The example isolates one step from a fixed initial state; it is not a general monotonic acceptance law or an empirical acceptance rate. Use Play/Pause (Tab, then Enter). On narrow screens, focus the diagram region and use the Left/Right arrow keys to scroll, or swipe horizontally.
 
 *Original instructional animation and fallback, CC BY-SA 4.0.*
 
