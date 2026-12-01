@@ -94,6 +94,30 @@ The example isolates one step from a fixed initial state; it is not a general mo
 
 *Original instructional animation and fallback, CC BY-SA 4.0.*
 
+### Animated walkthrough: Reversibility of a leapfrog proposal
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmc-reversible-proposal-still.svg" data-motion-src="../../../../assets/concept-animations/hmc-reversible-proposal-motion.svg" data-still-src="../../../../assets/concept-animations/hmc-reversible-proposal-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Phase-space marker follows leapfrog substeps and two momentum flips, returning to its initial position and momentum.">
+</div>
+</div>
+
+[Static fallback preview](../../../../assets/concept-animations/hmc-reversible-proposal-still.svg).
+
+Let $L$ be one leapfrog step and $R(\theta,p)=(\theta,-p)$ the momentum flip. Leapfrog satisfies $RLR=L^{-1}$, hence the proposal $T=RL$ is an involution:
+
+$$
+T^2=RLRL=I.
+$$
+
+With unit mass, $U(\theta)=\theta^2/2$ and step size 1, start at $(0,1)$. The first half-kick is zero, the drift reaches $(1,1)$ and the last half-kick gives $(1,0.5)$. Flip to $(1,-0.5)$: this is the first proposal. A second leapfrog step first gives $(1,-1)$, then $(0,-1)$; its last half-kick is zero. The final flip returns to $(0,1)$.
+
+Blue arrows show numerical substeps, and red dashed arrows depict discrete momentum flips (the continuous marker motion is only a visual interpolation). This is the reversible deterministic proposal on extended phase space before acceptance or rejection, not two actual HMC sampling transitions with refreshed momentum. Reversibility holds even though the first leapfrog step changes the energy from 0.5 to 0.625; the Metropolis rule handles that error.[^neal]
+
+Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and use the Left/Right arrow keys, or swipe horizontally. All values are constructed examples, not model measurements.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
+
 ## Key methods
 
 - [Metropolis–Hastings](metropolis-hastings.md) supplies the accept/reject construction. HMC builds its proposal by integrating a trajectory.[^neal]

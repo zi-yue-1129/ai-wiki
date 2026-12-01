@@ -80,6 +80,34 @@ $A\to B$ 的接受比值是 $(3/4)(1/8)/[(1/4)(3/4)]=1/2$。穩態下兩個方�
 
 *原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
 
+### 動態示意：從兩種初始分布收斂
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用左右方向鍵捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-law-convergence-still.svg" data-motion-src="../../../../assets/concept-animations/mh-law-convergence-motion.svg" data-still-src="../../../../assets/concept-animations/mh-law-convergence-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="從 A 與 B 出發的兩條曲線逐步趨近穩態機率 0.25，每一步與穩態的差距減半。">
+</div>
+</div>
+
+[靜態回退預覽](../../../../assets/concept-animations/mh-law-convergence-still.svg).
+
+沿用上述非對稱提議算例，令 $a_n=\Pr(X_n=A)$。利用接受後的轉移機率，每一步更新分布：
+
+$$
+a_{n+1}=\tfrac58 a_n+\tfrac18(1-a_n).
+$$
+
+扣除穩態值後可得
+
+$$
+a_n-\tfrac14=2^{-n}(a_0-\tfrac14).
+$$
+
+圓形標記追蹤從 A 出發的分布，方形標記追蹤從 B 出發的分布。經過四次轉移，位於 A 的機率分別為 $19/64$ 與 $15/64$；紅色虛線為不變機率 $1/4$。每一個整數步驟與穩態的差距減半；步驟之間的連線僅是視覺插值，並非額外的馬可夫轉移。本例為邊際分布的確定性計算，不是模擬抽樣軌跡、實測直方圖或普遍收斂速率。[^tierney]
+
+使用播放／暫停按鈕（Tab 後按 Enter）。窄螢幕可聚焦圖框後使用左右方向鍵或觸控滑動。數值皆為教學算例，並非模型實測值。
+
+*原創教學動畫與靜態回退圖，CC BY-SA 4.0。*
+
 ## 相關方法與實務限制
 
 - [吉布斯抽樣](gibbs-sampling.md)從精確的完整條件分布抽取一組變數。目標值與提議值在比率中相消，因此該組更新的接受機率為一。[^intro]

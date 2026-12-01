@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "mh-law-convergence": "theory/paradigms/probabilistic/mcmc/metropolis-hastings",
+    "hmc-reversible-proposal": "theory/paradigms/probabilistic/mcmc/hamiltonian-monte-carlo",
     "mh-stationary-flow": "theory/paradigms/probabilistic/mcmc/metropolis-hastings",
     "hmc-step-energy": "theory/paradigms/probabilistic/mcmc/hamiltonian-monte-carlo",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'mh-stationary-flow': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'mh-law-convergence': '0 0 640 360',
+ 'hmc-reversible-proposal': '0 0 640 360',
+ 'mh-stationary-flow': '0 0 640 360',
  'hmc-step-energy': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1385,7 +1389,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"mh-stationary-flow", "hmc-step-energy"}:
+            elif stem in {"mh-stationary-flow", "hmc-step-energy", "mh-law-convergence", "hmc-reversible-proposal"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

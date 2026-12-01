@@ -90,6 +90,34 @@ Use Play/Pause (Tab, then Enter). On narrow screens, focus the diagram region an
 
 *Original instructional animation and fallback, CC BY-SA 4.0.*
 
+### Animated walkthrough: Convergence from two initial laws
+
+<div class="reviewed-motion-scroll" role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mh-law-convergence-still.svg" data-motion-src="../../../../assets/concept-animations/mh-law-convergence-motion.svg" data-still-src="../../../../assets/concept-animations/mh-law-convergence-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Two curves start from A and B and approach stationary probability 0.25, halving their deviations at each discrete step.">
+</div>
+</div>
+
+[Static fallback preview](../../../../assets/concept-animations/mh-law-convergence-still.svg).
+
+Let $a_n=\Pr(X_n=A)$, using the asymmetric example above. One step propagates the law via the accepted transition probabilities:
+ 
+$$
+a_{n+1}=\tfrac58 a_n+\tfrac18(1-a_n).
+$$
+
+Subtracting the stationary value gives
+
+$$
+a_n-\tfrac14=2^{-n}(a_0-\tfrac14).
+$$
+
+The circle follows the law started at A, and the square follows the law started at B. After four transitions the probabilities of A are $19/64$ and $15/64$, respectively. The red dashed reference is the invariant probability $1/4$. Each integer step halves the deviation from equilibrium; the connecting segments are visual interpolation, not additional Markov steps. This is a deterministic calculation of marginal laws, not a simulated sample trace, an empirical histogram or a universal convergence rate.[^tierney]
+
+Use Play/Pause (Tab, then Enter). On narrow screens focus the diagram region and use the Left/Right arrow keys, or swipe horizontally. All values are constructed examples, not model measurements.
+
+*Original instructional animation and fallback, CC BY-SA 4.0.*
+
 ## Related methods and practical limits
 
 - [Gibbs sampling](gibbs-sampling.md) updates a block from its exact full conditional. The target and proposal factors cancel, giving acceptance probability one for that block update.[^intro]
