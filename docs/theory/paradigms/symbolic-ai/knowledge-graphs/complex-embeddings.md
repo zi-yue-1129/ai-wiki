@@ -57,6 +57,16 @@ For arbitrary scalar complex embeddings, the score difference is $2r_I(h_Rt_I-h_
 
 On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll the diagram horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/complex-directional-score-still.svg). Original art, **CC BY-SA 4.0**.
 
+### Animated walkthrough: cancellation across dimensions
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/complex-score-cancellation-still.svg" data-still-src="../../../../assets/concept-animations/complex-score-cancellation-still.svg" data-motion-src="../../../../assets/concept-animations/complex-score-cancellation-motion.svg" alt="Two dimensions contribute forward and reverse scores of plus or minus one; the running directional gap rises to two and returns to zero." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+Choose $h=(1,1)$, $r=(i,-i)$ and $t=(i,i)$. The first coordinate contributes forward $+1$ and reverse $-1$; the second contributes forward $-1$ and reverse $+1$. The blue marker accumulates their differences, $0\to 2\to 0$, while the two real scores both sum to zero. Nonzero imaginary components of a relation are not sufficient for unequal scores on every entity pair. The marker represents accumulation across coordinates, not training or time-varying embeddings. These are schematic scalar products, not model measurements; see Trouillon et al. (2016) below.
+
+On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/complex-score-cancellation-still.svg). Original art, **CC BY-SA 4.0**.
+
 ## Key methods
 
 - [TransE](transe.md): a translation model that is simple and fast, but whose score for a symmetric relation forces the relation vector toward zero. ComplEx keeps the same goal and changes the score to a complex product.

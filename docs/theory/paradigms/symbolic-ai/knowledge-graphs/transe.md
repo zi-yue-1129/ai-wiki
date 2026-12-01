@@ -71,6 +71,16 @@ TransE is judged by link prediction. For each test triple, the head (or the tail
 
 Because the scores depend on the benchmark and the protocol, results are compared only within a fixed setting. Later work has shown that some benchmarks contain inverse relations that make the task easier than it looks (Dettmers et al., 2018), which is why the open questions below matter.
 
+### Animated walkthrough: filtered candidate ranking
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="Scrollable concept diagram" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/transe-filtered-ranking-still.svg" data-still-src="../../../../assets/concept-animations/transe-filtered-ranking-still.svg" data-motion-src="../../../../assets/concept-animations/transe-filtered-ranking-motion.svg" alt="Four tails sorted by distance; removing known alternative A moves target C from rank 3 to rank 2 without changing scores." width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+For a fixed query $(h,r,?)$, let the target be C and another known true tail be A. The distances for A, B, C and D are 0.2, 0.4, 0.6 and 0.9. The raw rank of C is 3. Filtered evaluation removes other known true triples (from the dataset's train, validation and test facts under the standard protocol), but never the target triple itself. A fades out and the remaining candidates move up; C becomes rank 2. The scores do not change. Unobserved true facts may still be treated as negatives. This tie-free numerical example is schematic, not a benchmark measurement; the protocol is described by Bordes et al. (2013), cited below.
+
+On MkDocs use **Play/Pause** (mouse or keyboard); on narrow screens focus and scroll horizontally. Reduced-motion mode and GitHub use the complete static diagram. [Static preview](../../../../assets/concept-animations/transe-filtered-ranking-still.svg). Original art, **CC BY-SA 4.0**.
+
 ## Applications
 
 - **Completing knowledge graphs**: predicting missing facts for large public and enterprise graphs.

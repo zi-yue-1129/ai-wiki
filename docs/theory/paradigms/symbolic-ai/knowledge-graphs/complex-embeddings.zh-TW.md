@@ -46,6 +46,16 @@ $
 
 在 MkDocs 使用 **播放／暫停（Play/Pause）**，支援滑鼠及鍵盤；窄螢幕可聚焦後水平捲動圖表。減少動態效果模式與 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/complex-directional-score-still.svg)。原創圖，**CC BY-SA 4.0**。
 
+### 動態解說：跨維度的方向性分數抵消
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/complex-score-cancellation-still.svg" data-still-src="../../../../assets/concept-animations/complex-score-cancellation-still.svg" data-motion-src="../../../../assets/concept-animations/complex-score-cancellation-motion.svg" alt="兩個維度的正反向分數各為正一或負一；累積方向性差值先升至二再回到零。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+取 $h=(1,1)$、$r=(i,-i)$、$t=(i,i)$。第一維正向貢獻 $+1$、反向 $-1$，第二維正向 $-1$、反向 $+1$。藍色游標累積兩個差值，$0\to 2\to 0$，而正反向實部總分皆為零。關係含非零虛部不保證每一對實體的交換分數不同。游標表示跨維度累加，而非訓練更新或嵌入隨時間改變。數值為示意，非模型實測；參見下方 Trouillon 等人（2016）。
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦並水平捲動。減少動態效果模式及 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/complex-score-cancellation-still.svg). 原創圖像, **CC BY-SA 4.0**.
+
 ## 主要方法
 
 - [TransE](transe.md)：簡單且快速的平移模型，但對對稱關係而言，其關係向量會被迫趨近於零。ComplEx 保留相同的目標，並把分數改為複數乘積。

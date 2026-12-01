@@ -61,6 +61,16 @@ TransE 以連結預測來評估。對每個測試三元組，把主體（或客�
 
 由於分數取決於基準與評估協定，結果只在固定設定下比較。後續研究指出，某些基準含有反向關係，使任務比表面上容易（Dettmers 等人，2018），這也是下文開放問題的重點。
 
+### 動態解說：過濾式候選排名
+
+<div class="kg-source-scroll" role="region" tabindex="0" aria-label="可水平捲動的概念圖" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
+<img data-source-asset-urls src="../../../../assets/concept-animations/transe-filtered-ranking-still.svg" data-still-src="../../../../assets/concept-animations/transe-filtered-ranking-still.svg" data-motion-src="../../../../assets/concept-animations/transe-filtered-ranking-motion.svg" alt="四個尾實體依距離排序；移除已知正例 A 後，目標 C 從第三名升至第二名，分數保持不變。" width="640" height="360" loading="lazy" style="display:block;width:640px;min-width:640px;max-width:none;">
+</div>
+
+固定查詢 $(h,r,?)$，令 C 為目標尾實體，A 為另一個已知正例。A、B、C、D 的距離依序為 0.2、0.4、0.6、0.9，C 的原始排名為第 3 名。標準過濾式評估移除其他已知真三元組（依資料集訓練、驗證與測試事實），但保留目標三元組。動畫中 A 淡出，其餘候選上移，C 成為第 2 名，分數完全不變。尚未觀測到的真實事實仍可能被當作負例。此無平手數值為示意，非基準實測；評估協定見下方 Bordes 等人（2013）。
+
+在 MkDocs 使用 **播放／暫停**（滑鼠或鍵盤）；窄螢幕可聚焦並水平捲動。減少動態效果模式及 GitHub 使用完整靜態圖。 [靜態預覽](../../../../assets/concept-animations/transe-filtered-ranking-still.svg). 原創圖像, **CC BY-SA 4.0**.
+
 ## 應用
 
 - **補全知識圖譜**：為大型公開與企業圖譜預測缺少的事實。
