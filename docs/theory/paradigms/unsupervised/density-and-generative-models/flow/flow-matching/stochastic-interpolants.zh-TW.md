@@ -79,6 +79,29 @@ $$
 
 兩種箭頭採相同示意尺度，每單位場值對應 28 像素；分數箭頭在零附近淡出，以避免零長度時仍顯示箭頭尖端。即使位於平均值，速度仍為正；分數則指向平均值，在零點改變符號。靜態圖探測 $x=0.6$，分數約為 −1.667。這是兩個不同的解析條件場，並非粒子軌跡、隨機端點的無條件邊際場、SDE 漂移項或模型實測輸出。見參考文獻 Albergo、Boffi 與 Vanden-Eijnden（2023）。
 
+## 動畫解讀：漂移與擴散的機率通量平衡
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-current-balance-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-current-balance-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-current-balance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="空間游標掃過中點高斯分布，前向漂移與帶正負號的單位密度擴散通量隨位置改變，但兩者之和固定為 2。">
+</div>
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* [GitHub 可讀的靜態預覽](../../../../../../assets/concept-animations/interpolant-current-balance-still.svg)。MkDocs 的播放／暫停控制支援鍵盤操作；減少動態效果偏好會顯示靜態圖。
+
+對於雜訊振幅為 $\sqrt{2\varepsilon}$ 的前向 SDE，其前向漂移為 $b+\varepsilon s$。將 Fokker–Planck 方程寫為連續性方程，可得機率通量：
+
+$
+\begin{aligned}
+J&=(b+\varepsilon s)\rho-\varepsilon\partial_x\rho\\
+&=b\rho.
+\end{aligned}
+$
+
+此處 $\varepsilon$ 只依賴時間，且 $s=\partial_x\log\rho$。因此漂移中的分數修正與擴散通量互相抵消；在使用精確向量場及相同初始分布時，SDE 與機率流 ODE 具有相同的密度演化。
+
+在固定端點算例的中點，取 $\varepsilon=0.36$，此時 $b=2$ 且 $s=-x/0.36$。三條帶正負號的長條分別顯示前向漂移 $2-x$、單位密度擴散通量 $x$ 與單位密度總通量 2。游標探測固定時間的空間位置，而非樣本軌跡；密度曲線經垂直縮放。靜態圖選取 $x=0.5$，此時 1.5 + 0.5 = 2。這是解析條件算例，而非已訓練模型或數值 SDE 模擬。參見參考文獻 Albergo、Boffi 與 Vanden-Eijnden（2023）。
+
 ## 關鍵方法
 
 ### Building Normalizing Flows with Stochastic Interpolants（Albergo 與 Vanden-Eijnden，2023）

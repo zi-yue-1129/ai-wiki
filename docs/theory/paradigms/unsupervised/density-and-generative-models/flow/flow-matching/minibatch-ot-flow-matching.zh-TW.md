@@ -68,6 +68,27 @@ $$
 
 各長條以零至二分之一為尺度，表示矩陣元素的質量。每一橫列及直欄的總和均為二分之一，因此所有中間矩陣都是可行的耦合。四格平方距離成本依橫列順序為 1、25、9、1，故平均成本為 $17-16\lambda$，由 17 降至 1；靜態圖對應 $\lambda=0.5$、成本 9，亦即獨立均勻耦合。移動圓點表示成本而非傳輸中的粒子。這是可行傳輸計畫族的示意，並非特定 OT 求解器的迭代過程、已訓練的流或實測加速。OT-CFM 依傳輸計畫抽取端點配對；見參考文獻 Tong 等人（2024）。
 
+## 動畫解讀：條件路徑重疊下的回歸
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；聚焦後使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/otcfm-noisy-regression-still.svg" data-motion-src="../../../../../../assets/concept-animations/otcfm-noisy-regression-motion.svg" data-still-src="../../../../../../assets/concept-animations/otcfm-noisy-regression-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="空間游標掃過兩個高斯成分，改變速度目標 +5 與 -3 的後驗質量及其條件平均值。">
+</div>
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* [GitHub 可讀的靜態預覽](../../../../../../assets/concept-animations/otcfm-noisy-regression-still.svg)。MkDocs 的播放／暫停控制支援鍵盤操作；減少動態效果偏好會顯示靜態圖。
+
+回到第一張圖的交叉配對，改用固定條件標準差 0.5，並將時間固定在 $t=0.25$。兩個條件平均值為 1.25 和 3.25，速度目標分別為 +5 與 −3。在等先驗質量下，依貝氏法則得到第一組配對的後驗權重及最小平方誤差的最佳邊際速度：
+
+$
+\begin{aligned}
+p(x)&=\frac{1}{1+\exp(8(x-2.25))},\\
+v^*(x)&=5p(x)-3(1-p(x)).
+\end{aligned}
+$
+
+虛線探測空間位置，而非時間；兩條密度曲線採用相同的高度縮放。藍色與紅色區段代表後驗機率，其和為一；綠點顯示帶正負號的速度期望值。靜態圖在 $x=2.25$，兩個權重均為 0.5，平均速度為 1。即使兩個成分的平均值並未重合，此處的條件目標變異數仍為 16。與零雜訊交點不同，兩個條件高斯分布在中間位置已有重疊。動畫採 17 個解析取樣點之間的線性插值；這是等權混合的示意算例，而非模型實測值或 OT 求解器。參見參考文獻 Tong 等人（2024）。
+
 ## 關鍵方法
 
 ### Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport（Tong 等人，2024）

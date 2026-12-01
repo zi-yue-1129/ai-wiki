@@ -87,6 +87,29 @@ $$
 
 Arrow lengths use the same illustrative scale of 28 pixels per field unit; the score arrow fades near its zero to avoid an arrowhead at zero length. Velocity remains positive even at the mean, whereas score points toward the mean and changes sign at zero. The still probes $x=0.6$, giving score approximately −1.667. These are distinct analytic conditional fields, not a particle trajectory, unconditional random-endpoint marginal, SDE drift, or measured model output. See Albergo, Boffi and Vanden-Eijnden (2023) in References.
 
+## Visual walkthrough: drift and diffusion current balance
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/interpolant-current-balance-still.svg" data-motion-src="../../../../../../assets/concept-animations/interpolant-current-balance-motion.svg" data-still-src="../../../../../../assets/concept-animations/interpolant-current-balance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A spatial probe across the midpoint Gaussian changes the forward drift and signed diffusion current per density, while their sum stays constant at two.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/interpolant-current-balance-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+For the forward SDE with noise amplitude $\sqrt{2\varepsilon}$, the forward drift is $b+\varepsilon s$. Writing its Fokker–Planck equation as a continuity equation, the probability current is
+
+$
+\begin{aligned}
+J&=(b+\varepsilon s)\rho-\varepsilon\partial_x\rho\\
+&=b\rho.
+\end{aligned}
+$
+
+Here $\varepsilon$ depends only on time, and $s=\partial_x\log\rho$. Thus the score correction to drift cancels the diffusion current; the SDE and probability-flow ODE have the same density evolution when using the exact fields and matching initial distributions.
+
+At the midpoint of the fixed-endpoint example, take $\varepsilon=0.36$, so $b=2$ and $s=-x/0.36$. The three signed bars show the forward drift $2-x$, diffusion current per density $x$, and total current per density 2. The cursor probes spatial positions at fixed time, not sample trajectories; the density curve is vertically rescaled. The still selects $x=0.5$, where 1.5 + 0.5 = 2. This is an analytic conditional example, not a trained model or a numerical SDE simulation. See Albergo, Boffi and Vanden-Eijnden (2023) in References.
+
 ## Key methods
 
 ### Building Normalizing Flows with Stochastic Interpolants (Albergo & Vanden-Eijnden, 2023)

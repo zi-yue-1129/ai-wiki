@@ -77,6 +77,27 @@ $$
 
 The bars show each cell's mass on a scale from zero to one half. Every row and column sums to one half, so every intermediate matrix is a feasible coupling. The squared-distance costs of the four cells (row-major order) are 1, 25, 9, 1. Hence the mean cost is $17-16\lambda$, which decreases from 17 to 1; the static view shows $\lambda=0.5$ and cost 9, corresponding to the independent uniform coupling. The moving dot indicates the cost, not transported particles. This is a schematic family of feasible plans, not the iterations of a particular OT solver, a learned flow, or a measured speedup. OT-CFM samples endpoint pairs from the plan; see Tong et al. (2024) in References.
 
+## Visual walkthrough: regression with overlapping conditional paths
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; focus and use arrow keys to scroll">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../../../assets/concept-animations/otcfm-noisy-regression-still.svg" data-motion-src="../../../../../../assets/concept-animations/otcfm-noisy-regression-motion.svg" data-still-src="../../../../../../assets/concept-animations/otcfm-noisy-regression-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A spatial probe over two Gaussian components changes the posterior mass of the +5 and -3 velocity targets and moves their conditional mean.">
+</div>
+</div>
+
+*Original teaching visual, CC BY-SA 4.0.* [GitHub-readable static fallback](../../../../../../assets/concept-animations/otcfm-noisy-regression-still.svg). The MkDocs Play/Pause control is keyboard accessible; reduced-motion preferences show the static figure.
+
+Return to the crossed pairs from the first figure, but now use a constant conditional standard deviation of 0.5 and hold time at $t=0.25$. Their means are 1.25 and 3.25 and their target velocities are +5 and −3. With equal prior mass, Bayes' rule gives the posterior weight of the first pair and the least-squares optimal marginal velocity:
+
+$
+\begin{aligned}
+p(x)&=\frac{1}{1+\exp(8(x-2.25))},\\
+v^*(x)&=5p(x)-3(1-p(x)).
+\end{aligned}
+$
+
+The dashed line probes space, not time; the two density curves use a common rescaled height. The blue and red segments represent posterior probabilities, which sum to one. The green dot shows the velocity expectation on a signed scale. At the static probe $x=2.25$, both weights are 0.5, so the mean is 1. The conditional target variance there is 16, even though the component means no longer coincide. Unlike the zero-noise crossing, the two Gaussian conditionals overlap at interior positions. The animation linearly interpolates 17 analytic samples; this schematic equal-weight mixture is not a measured model output or an OT solver. See Tong et al. (2024) in References.
+
 ## Key methods
 
 ### Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport (Tong et al., 2024)
