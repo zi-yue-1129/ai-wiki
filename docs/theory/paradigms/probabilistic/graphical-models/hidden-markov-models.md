@@ -143,6 +143,48 @@ The synthetic expected counts are \(N\approx\begin{bmatrix}0.531473&0.517846\\0.
 
 The example has two hidden states, A and B, and three observations. Its **illustrative** initial distribution is \(\pi=(0.6,0.4)\), transition rows are \(A=(0.7,0.3)\) and \(B=(0.4,0.6)\), and the emission likelihoods for A/B are \((0.8,0.3)\), \((0.2,0.9)\), and \((0.7,0.4)\) at \(t=1,2,3\). Viterbi computes \(\delta_t(j)=p(x_t\mid z_t=j)\max_i[\delta_{t-1}(i)A_{ij}]\) and stores the maximising predecessor, rather than summing paths as in the forward algorithm. The scores shown in the nodes are rounded: at the last step, \(\delta_3(A)=0.036288\) and \(\delta_3(B)=0.031104\). Backtracking therefore gives **A → B → A**, the most probable *joint state path*, not a sequence of separately maximised marginal states. These are hand-calculated teaching values, **not measured model outputs** (Viterbi, 1967; Rabiner, 1989).
 
+### Animated walkthrough: Scaled forward messages
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-forward-scaling-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Selected sequence lengths from 1 to 324: negative log likelihood grows while normalized state probabilities approach one half; the unscaled likelihood underflows in float64.">
+</div>
+</div>
+
+*Original instructional SVG animation (10 seconds), CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-forward-scaling-still.svg). MkDocs provides **Play/Pause** (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+To avoid numerical underflow, normalize each forward message while retaining its normalization factor. For $t\ge2$, define $u_t(j)=B_j(x_t)\sum_i f_{t-1}(i)A_{ij}$; initialize $u_1(j)=\pi_j B_j(x_1)$. Then
+
+$
+c_t=\sum_j u_t(j),\qquad f_t(j)=u_t(j)/c_t,
+$
+
+$
+\log p(x_{1:T})=\sum_{t=1}^T\log c_t.
+$
+
+This convention assumes positive $c_t$; a zero factor indicates an impossible observation prefix in exact arithmetic. The normalized message is $f_t(j)=p(z_t=j\mid x_{1:t})$, not the sequence likelihood.
+
+For a separate synthetic example, let $\pi=(0.9,0.1)$, transition rows be $(0.75,0.25)$ and $(0.25,0.75)$, and the repeated observed symbol have likelihood 0.1 in both states. Thus $c_t=0.1$, $p(x_{1:T})=10^{-T}$, and $f_t(A)=0.5+0.4(0.5)^{t-1}$. At $T=324$ the exact positive sequence likelihood rounds to zero in IEEE binary64 (round-to-nearest), whereas the log likelihood $-324\log 10$ remains representable. The selected lengths are not uniformly spaced; bars interpolate between exact checkpoints for presentation. These are synthetic calculations, not measured model outputs (Rabiner, 1989). The remaining emission probability can be assigned to a second symbol.
+
+### Animated walkthrough: Incompatible marginal modes
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A joint posterior table accumulates row and column probabilities; the two marginal modes pick the zero-probability A-to-A cell, while joint MAP chooses A-to-B with probability 0.30.">
+</div>
+</div>
+
+*Original instructional SVG animation (10 seconds), CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg). MkDocs provides **Play/Pause** (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+Viterbi maximizes the probability of the entire hidden path, whereas marginal decoding independently chooses the most probable state at each time. Consider a separate two-step, three-state example with uninformative observations, initial distribution $(0.58,0.25,0.17)$ and transition rows $(0,15/29,14/29)$, $(1,0,0)$ and $(1,0,0)$. The joint posterior, rows indexed by $z_1$ and columns by $z_2$ in A, B, C order, is
+
+$
+J=\begin{bmatrix}0&0.30&0.28\\0.25&0&0\\0.17&0&0\end{bmatrix}.
+$
+
+Row sums $(0.58,0.25,0.17)$ and column sums $(0.42,0.30,0.28)$ each select A, so independent marginal decoding returns A → A with **zero** joint posterior. Joint MAP instead returns A → B (0.30), the unique largest cell. Marginal modes minimize expected per-position zero-one loss without a path constraint; joint MAP minimizes expected whole-path zero-one loss. The animation reveals row sums, column sums and then the two choices; bar interpolation is visual, not inference. These are synthetic arithmetic values, not measured outputs (Rabiner, 1989).
+
 ## Variants
 
 - **Discrete HMMs** emit from a finite alphabet, and **Gaussian HMMs** emit continuous vectors, usually from a mixture of Gaussians per state.

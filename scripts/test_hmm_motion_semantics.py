@@ -90,7 +90,7 @@ for e,value in zip(actual,sum(updated,[])):
 for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hidden-markov-models*.md'):
     s=p.read_text()
     assert '<div style="width:800px">' not in s
-    assert s.count('width:640px;min-width:640px;max-width:none;height:auto') == 4
+    assert s.count('width:640px;min-width:640px;max-width:none;height:auto') == 6
     for table in xi + [counts]:
         for row in table:
             for value in row:
@@ -104,3 +104,52 @@ print('HMM: 8-path likelihood, filtering, smoothing, pairwise marginals, EM coun
 import re
 for p in (Path(__file__).resolve().parents[1] / "docs/theory/paradigms/probabilistic/graphical-models").glob("hidden-markov-models*.md"):
     assert not re.search(r"^\$\s*$", p.read_text(), re.M), p
+
+# Scaled forward messages: compare geometry to actual normalized recursion.
+def track_values(root, ident):
+    node = next(e for e in root.iter() if e.get('id') == ident)
+    anim = node.find(NS + 'animate')
+    return float(node.get('width')), [float(v) for v in anim.get('values').split(';')] if anim is not None else []
+
+checkpoints = [1, 1, 2, 4, 8, 100, 324, 324]
+fwd = [.9, .1]
+history = {1: fwd}
+for step in range(2, 325):
+    raw = [.1 * (.75*fwd[0]+.25*fwd[1]), .1 * (.25*fwd[0]+.75*fwd[1])]
+    fwd = [x/sum(raw) for x in raw]
+    history[step] = fwd
+assert float('1e-324') == 0.0
+for ident, expected in [('log-mass', [576*k/324 for k in checkpoints])] + [
+    (f'state-{j}', [440*history[k][j] for k in checkpoints]) for j in range(2)
+]:
+    end, actual = track_values(svg('forward-scaling', 'motion'), ident)
+    assert len(actual) == len(expected)
+    for a, b in zip(actual, expected):
+        near(a, b)
+    near(end, expected[-1])
+    near(track_values(svg('forward-scaling', 'still'), ident)[0], expected[-1])
+
+# Independent enumeration of the two-step posterior; separate marginal modes
+# are incompatible even though each state is the unique marginal maximizer.
+initial = [.58, .25, .17]
+trans = [[0, 15/29, 14/29], [1,0,0], [1,0,0]]
+joint = [[initial[i]*trans[i][j] for j in range(3)] for i in range(3)]
+row_sums = [sum(row) for row in joint]
+col_sums = [sum(row[j] for row in joint) for j in range(3)]
+assert joint[max(range(3), key=row_sums.__getitem__)][max(range(3), key=col_sums.__getitem__)] == 0
+assert max((joint[i][j], i, j) for i,j in product(range(3), repeat=2)) == (.30, 0, 1)
+for prefix, scale, values in [('row', 204, row_sums), ('col', 70, col_sums)]:
+    for i, value in enumerate(values):
+        end, actual = track_values(svg('marginal-map-conflict','motion'), f'{prefix}-{i}')
+        assert len(actual) == 5
+        for a, b in zip(actual, [0, 0, scale*value, scale*value, scale*value]):
+            near(a, b)
+        near(end, scale*value)
+        near(track_values(svg('marginal-map-conflict','still'), f'{prefix}-{i}')[0], scale*value)
+for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hidden-markov-models*.md'):
+    source = p.read_text()
+    for stem in ('hmm-forward-scaling', 'hmm-marginal-map-conflict'):
+        for attr, kind in [('src','still'),('data-motion-src','motion'),('data-still-src','still')]:
+            assert f' {attr}="../../../../assets/concept-animations/{stem}-{kind}.svg"' in source
+        assert f'](../../../../assets/concept-animations/{stem}-still.svg)' in source
+print('HMM scaling and incompatible marginal decoding: SVG tracks and bilingual source links passed')

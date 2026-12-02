@@ -129,6 +129,48 @@ A_{ij}^{\mathrm{new}}=\frac{N_{ij}}{\sum_kN_{ik}}.
 
 範例包含 A、B 兩個隱藏狀態與三個觀測值。**教學示意**的初始分布為 \(\pi=(0.6,0.4)\)，轉移矩陣的 A、B 列分別為 \((0.7,0.3)\)、\((0.4,0.6)\)，三個時間點的 A/B 發射概似依序為 \((0.8,0.3)\)、\((0.2,0.9)\)、\((0.7,0.4)\)。Viterbi 遞迴 \(\delta_t(j)=p(x_t\mid z_t=j)\max_i[\delta_{t-1}(i)A_{ij}]\) 對每個狀態保留最佳前驅，而不是像前向演算法那樣對所有路徑求和。節點上的分數經過四捨五入；最後一步 \(\delta_3(A)=0.036288\)、\(\delta_3(B)=0.031104\)，回溯得到 **A → B → A**。這是最可能的**聯合狀態序列**，不是逐時間點獨立最大化邊際機率的結果。所有數值均為手算示意，**不是模型實測輸出**（Viterbi，1967；Rabiner，1989）。
 
+### 教學動畫：前向訊息縮放
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫，可用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-forward-scaling-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="選取序列長度 1 至 324：負對數概似持續累積，正規化狀態機率趨近各半；未縮放的概似在 float64 下溢為零。">
+</div>
+</div>
+
+*原創 SVG 教學動畫（10 秒），CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-forward-scaling-still.svg)。MkDocs 網站提供**播放／暫停**（Tab／Enter），偏好減少動態效果時顯示靜態圖；窄螢幕可聚焦圖面並使用左右方向鍵水平捲動。
+
+為避免數值下溢，每一步將前向訊息正規化，並保留正規化係數。對 $t\ge2$ 定義 $u_t(j)=B_j(x_t)\sum_i f_{t-1}(i)A_{ij}$，初始化 $u_1(j)=\pi_j B_j(x_1)$。則
+
+$
+c_t=\sum_j u_t(j),\qquad f_t(j)=u_t(j)/c_t,
+$
+
+$
+\log p(x_{1:T})=\sum_{t=1}^T\log c_t.
+$
+
+此定義假設 $c_t$ 為正；在精確算術下，零係數表示不可能的觀測前綴。正規化訊息是 $f_t(j)=p(z_t=j\mid x_{1:t})$，不是整段序列的概似。
+
+另取一組人工算例：$\pi=(0.9,0.1)$，轉移矩陣的兩列為 $(0.75,0.25)$、$(0.25,0.75)$，重複出現的觀測符號在兩個狀態下的概似皆為 0.1。因此 $c_t=0.1$、$p(x_{1:T})=10^{-T}$，且 $f_t(A)=0.5+0.4(0.5)^{t-1}$。當 $T=324$，精確且為正的序列概似在 IEEE binary64（捨入至最近值）中會捨入為零，但對數概似 $-324\log 10$ 仍可用浮點數近似表示。圖中的序列長度並非等距，長條在精確取樣點間的插值僅用於呈現。這些是人工計算，非模型實測值（Rabiner，1989）。剩餘發射機率可分配給另一個觀測符號。
+
+### 教學動畫：不相容的邊際眾數
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫，可用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="聯合後驗矩陣先累積各列與各欄機率；兩個邊際眾數選到機率為零的 A 到 A，聯合 MAP 則選擇機率 0.30 的 A 到 B。">
+</div>
+</div>
+
+*原創 SVG 教學動畫（10 秒），CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg)。MkDocs 網站提供**播放／暫停**（Tab／Enter），偏好減少動態效果時顯示靜態圖；窄螢幕可聚焦圖面並使用左右方向鍵水平捲動。
+
+Viterbi 最大化整條隱藏路徑的機率；邊際解碼則在每個時間點獨立選取最可能的狀態。另取兩時間點、三狀態的人工算例，觀測不提供狀態資訊，初始分布為 $(0.58,0.25,0.17)$，轉移矩陣各列為 $(0,15/29,14/29)$、$(1,0,0)$、$(1,0,0)$。聯合後驗矩陣的列對應 $z_1$、欄對應 $z_2$，順序皆為 A、B、C：
+
+$
+J=\begin{bmatrix}0&0.30&0.28\\0.25&0&0\\0.17&0&0\end{bmatrix}.
+$
+
+各列總和 $(0.58,0.25,0.17)$ 與各欄總和 $(0.42,0.30,0.28)$ 都以 A 為眾數，因此獨立邊際解碼得到 A → A，聯合後驗機率卻為 **0**。聯合 MAP 則選擇唯一最大元素 A → B（0.30）。無路徑限制時，邊際眾數最小化逐位置 0–1 損失的期望值；聯合 MAP 最小化整條路徑 0–1 損失的期望值。動畫依序揭露列總和、欄總和與兩種選擇，長條插值只是視覺呈現，並非推論。這些是人工計算，非模型實測值（Rabiner，1989）。
+
 ## 變體
 
 - **離散 HMM** 從有限字母表發出觀測值，**高斯 HMM** 則發出連續向量，通常每個狀態使用一個高斯混合。

@@ -1928,6 +1928,36 @@
       ],
       "viewBox": "0 0 800 420"
     },
+    "hmm-forward-scaling": {
+      "origins": [
+        {
+          "origin_blob": "40081163b327f06ac77a4a9ba01f50fa9f35c43d",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-forward-scaling-motion.svg"
+        },
+        {
+          "origin_blob": "e0c6a148de0c92956f8a7114a58728afb8035b94",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-forward-scaling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmm-marginal-map-conflict": {
+      "origins": [
+        {
+          "origin_blob": "6070781f7b4e70a9529202eba46c253b6bb1712e",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-marginal-map-conflict-motion.svg"
+        },
+        {
+          "origin_blob": "c83a22ff531a4b208bad7fd1494400b9f9e6fe38",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-marginal-map-conflict-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "hmm-pairwise-posterior": {
       "origins": [
         {
