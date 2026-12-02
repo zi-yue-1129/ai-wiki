@@ -82,9 +82,9 @@ In the schematic three-class example, the target is A and probabilities move fro
 
 A common additive shift of all logits leaves softmax and cross-entropy unchanged. Subtracting the maximum before exponentiation gives the equivalent expression
 
-$
+$$
 L(z,y)=\log\sum_k e^{z_k-m}-(z_y-m),\quad m=\max_k z_k.
-$
+$$
 
 In the analytical example, logits (0, −1, −2) shift together to (8, 7, 6). The centred logits remain (0, −1, −2), the probabilities remain approximately (0.665, 0.245, 0.090), and the target-A loss remains 0.408 nats. Dashed circles mark the starting logits. This is why subtracting the maximum is useful for stable log-sum-exp: all exponent arguments are nonpositive, avoiding overflow from exponentiating large positive logits. In finite precision very small terms may still underflow; the example illustrates exact arithmetic, **not measured floating-point behaviour**. Prefer a fused log-softmax or cross-entropy implementation over taking the logarithm of rounded probabilities.
 
@@ -100,9 +100,9 @@ In the analytical example, logits (0, −1, −2) shift together to (8, 7, 6). T
 
 For true conditional event probability $q$ and fixed positive class weights $w_+,w_-$, the conditional expected weighted binary loss is $-w_+q\ln p-w_-(1-q)\ln(1-p)$. Differentiating with respect to the reported probability gives the unique interior minimiser for a nondegenerate event rate:
 
-$
+$$
 p^*=\frac{w_+q}{w_+q+w_-(1-q)}.
-$
+$$
 
 In the illustrative example, the true rate is 0.20. Increasing the positive weight from 1 to 4 while keeping the negative weight at 1 raises the weighted positive mass from 0.20 to 0.80; negative mass remains 0.80. The middle row uses a mass scale from 0 to 1.60, not a probability scale. Normalising the two masses gives the optimal reported probability, rising from 0.20 to 0.50. Class weighting can be useful for cost-sensitive decisions, but unequal class weights generally change the population optimum away from the original posterior. This is an analytical conditional-risk example, **not measured model calibration or a training trajectory**; recovering calibrated probabilities requires separate assumptions or calibration.
 
