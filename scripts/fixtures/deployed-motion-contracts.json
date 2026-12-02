@@ -1928,6 +1928,96 @@
       ],
       "viewBox": "0 0 800 420"
     },
+    "hmm-emission-soft-counts": {
+      "origins": [
+        {
+          "origin_blob": "f23b189046dd4fa97631ce3bc9549e69d90770bc",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-emission-soft-counts-motion.svg"
+        },
+        {
+          "origin_blob": "8787df0386b3391b3307cdd751cb36822054f708",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-emission-soft-counts-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmm-feasible-posterior-decoding": {
+      "origins": [
+        {
+          "origin_blob": "ff1990942596ddcc0b9b793a702f3d1352319495",
+          "origin_commit": "b7ae5f920a4c28f12e6466d5a1d335af92d72d38",
+          "path": "docs/assets/concept-animations/hmm-feasible-posterior-decoding-motion.svg"
+        },
+        {
+          "origin_blob": "b7a7214b0028d80f3a7633a043b899f631446a5e",
+          "origin_commit": "b7ae5f920a4c28f12e6466d5a1d335af92d72d38",
+          "path": "docs/assets/concept-animations/hmm-feasible-posterior-decoding-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmm-gaussian-emission-update": {
+      "origins": [
+        {
+          "origin_blob": "052e5fb32498d10377ff7314e723c019aec99cee",
+          "origin_commit": "b7ae5f920a4c28f12e6466d5a1d335af92d72d38",
+          "path": "docs/assets/concept-animations/hmm-gaussian-emission-update-motion.svg"
+        },
+        {
+          "origin_blob": "75616e5a1a81bb3a7ebf8186c5d9b0e5c9a6f4bf",
+          "origin_commit": "b7ae5f920a4c28f12e6466d5a1d335af92d72d38",
+          "path": "docs/assets/concept-animations/hmm-gaussian-emission-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmm-duration-survival": {
+      "origins": [
+        {
+          "origin_blob": "739fc453041500d5f88f0da06ca85a0de7d7b434",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-duration-survival-motion.svg"
+        },
+        {
+          "origin_blob": "ea5bbbc5c69ea38df499642ddde34d465361ff68",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-duration-survival-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmm-forward-scaling": {
+      "origins": [
+        {
+          "origin_blob": "40081163b327f06ac77a4a9ba01f50fa9f35c43d",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-forward-scaling-motion.svg"
+        },
+        {
+          "origin_blob": "e0c6a148de0c92956f8a7114a58728afb8035b94",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-forward-scaling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmm-marginal-map-conflict": {
+      "origins": [
+        {
+          "origin_blob": "6070781f7b4e70a9529202eba46c253b6bb1712e",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-marginal-map-conflict-motion.svg"
+        },
+        {
+          "origin_blob": "c83a22ff531a4b208bad7fd1494400b9f9e6fe38",
+          "origin_commit": "d29ee297dd1411e7daf04c68dc1dd6a27684c9a6",
+          "path": "docs/assets/concept-animations/hmm-marginal-map-conflict-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "hmm-pairwise-posterior": {
       "origins": [
         {

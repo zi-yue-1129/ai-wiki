@@ -129,6 +129,133 @@ A_{ij}^{\mathrm{new}}=\frac{N_{ij}}{\sum_kN_{ik}}.
 
 範例包含 A、B 兩個隱藏狀態與三個觀測值。**教學示意**的初始分布為 \(\pi=(0.6,0.4)\)，轉移矩陣的 A、B 列分別為 \((0.7,0.3)\)、\((0.4,0.6)\)，三個時間點的 A/B 發射概似依序為 \((0.8,0.3)\)、\((0.2,0.9)\)、\((0.7,0.4)\)。Viterbi 遞迴 \(\delta_t(j)=p(x_t\mid z_t=j)\max_i[\delta_{t-1}(i)A_{ij}]\) 對每個狀態保留最佳前驅，而不是像前向演算法那樣對所有路徑求和。節點上的分數經過四捨五入；最後一步 \(\delta_3(A)=0.036288\)、\(\delta_3(B)=0.031104\)，回溯得到 **A → B → A**。這是最可能的**聯合狀態序列**，不是逐時間點獨立最大化邊際機率的結果。所有數值均為手算示意，**不是模型實測輸出**（Viterbi，1967；Rabiner，1989）。
 
+### 教學動畫：前向訊息縮放
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫，可用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-forward-scaling-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="選取序列長度 1 至 324：負對數概似持續累積，正規化狀態機率趨近各半；未縮放的概似在 float64 下溢為零。">
+</div>
+</div>
+
+*原創 SVG 教學動畫（10 秒），CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-forward-scaling-still.svg)。MkDocs 網站提供**播放／暫停**（Tab／Enter），偏好減少動態效果時顯示靜態圖；窄螢幕可聚焦圖面並使用左右方向鍵水平捲動。
+
+為避免數值下溢，每一步將前向訊息正規化，並保留正規化係數。對 $t\ge2$ 定義 $u_t(j)=B_j(x_t)\sum_i f_{t-1}(i)A_{ij}$，初始化 $u_1(j)=\pi_j B_j(x_1)$。則
+
+$$
+c_t=\sum_j u_t(j),\qquad f_t(j)=u_t(j)/c_t,
+$$
+
+$$
+\log p(x_{1:T})=\sum_{t=1}^T\log c_t.
+$$
+
+此定義假設 $c_t$ 為正；在精確算術下，零係數表示不可能的觀測前綴。正規化訊息是 $f_t(j)=p(z_t=j\mid x_{1:t})$，不是整段序列的概似。
+
+另取一組人工算例：$\pi=(0.9,0.1)$，轉移矩陣的兩列為 $(0.75,0.25)$、$(0.25,0.75)$，重複出現的觀測符號在兩個狀態下的概似皆為 0.1。因此 $c_t=0.1$、$p(x_{1:T})=10^{-T}$，且 $f_t(A)=0.5+0.4(0.5)^{t-1}$。當 $T=324$，精確且為正的序列概似在 IEEE binary64（捨入至最近值）中會捨入為零，但對數概似 $-324\log 10$ 仍可用浮點數近似表示。圖中的序列長度並非等距，長條在精確取樣點間的插值僅用於呈現。這些是人工計算，非模型實測值（Rabiner，1989）。剩餘發射機率可分配給另一個觀測符號。
+
+### 教學動畫：不相容的邊際眾數
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫，可用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="聯合後驗矩陣先累積各列與各欄機率；兩個邊際眾數選到機率為零的 A 到 A，聯合 MAP 則選擇機率 0.30 的 A 到 B。">
+</div>
+</div>
+
+*原創 SVG 教學動畫（10 秒），CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg)。MkDocs 網站提供**播放／暫停**（Tab／Enter），偏好減少動態效果時顯示靜態圖；窄螢幕可聚焦圖面並使用左右方向鍵水平捲動。
+
+Viterbi 最大化整條隱藏路徑的機率；邊際解碼則在每個時間點獨立選取最可能的狀態。另取兩時間點、三狀態的人工算例，觀測不提供狀態資訊，初始分布為 $(0.58,0.25,0.17)$，轉移矩陣各列為 $(0,15/29,14/29)$、$(1,0,0)$、$(1,0,0)$。聯合後驗矩陣的列對應 $z_1$、欄對應 $z_2$，順序皆為 A、B、C：
+
+$$
+J=\begin{bmatrix}0&0.30&0.28\\0.25&0&0\\0.17&0&0\end{bmatrix}.
+$$
+
+各列總和 $(0.58,0.25,0.17)$ 與各欄總和 $(0.42,0.30,0.28)$ 都以 A 為眾數，因此獨立邊際解碼得到 A → A，聯合後驗機率卻為 **0**。聯合 MAP 則選擇唯一最大元素 A → B（0.30）。無路徑限制時，邊際眾數最小化逐位置 0–1 損失的期望值；聯合 MAP 最小化整條路徑 0–1 損失的期望值。動畫依序揭露列總和、欄總和與兩種選擇，長條插值只是視覺呈現，並非推論。這些是人工計算，非模型實測值（Rabiner，1989）。
+
+### 教學動畫：類別發射機率的 M 步驟
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-emission-soft-counts-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="觀測符號 X、Y、X 依序標記，A、B 兩個狀態的分數期望次數逐步累積，再對各狀態獨立正規化為發射機率。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+對類別發射模型，E 步驟的後驗責任值 $\gamma_t(j)=p(z_t=j\mid x_{1:T})$ 提供各觀測符號 $k$ 的分數期望次數：
+
+$$
+C_{jk}=\sum_{t=1}^T\gamma_t(j)\mathbf{1}[x_t=k],\qquad
+B_j^{\mathrm{new}}(k)=\frac{C_{jk}}{\sum_l C_{jl}}.
+$$
+
+另設一個符號為 X、Y 的人工算例：初始機率 $(1/2,1/2)$，轉移矩陣各列為 $(3/4,1/4)$ 與 $(1/4,3/4)$，發射機率各列為 $(4/5,1/5)$ 與 $(1/5,4/5)$。對觀測序列 X、Y、X，枚舉全部八條隱藏路徑可得概似 $73/800$，以及 A 的平滑後驗機率 $(268,169,268)/365$。A 的發射期望次數為 $(536,169)/365$，B 則為 $(194,196)/365$。更新後的發射機率各列為 $(536,169)/705$ 與 $(97,98)/195$。動畫依序累積每個觀測符號的分數期望次數（左側每單位次數為 100 像素），再獨立正規化各狀態的列（右側總機率一對應 250 像素）。
+
+與 Viterbi 硬指派不同，每筆觀測依後驗責任值對兩個狀態貢獻分數次數。這只是單次 EM 迭代的類別發射參數 M 步驟，假設各狀態的期望占用次數為正且不使用虛擬計數。長條內插用於呈現累積及正規化，而非多次 EM 迭代。所有數值皆為人工算例，並非模型實測輸出（Baum et al., 1970；Rabiner, 1989）。
+
+### 教學動畫：幾何分布與顯式狀態停留時間
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-duration-survival-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="比較停留時間一至六步的存續機率：幾何分布逐步衰減，固定三步的停留時間則在第三步後降為零。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-duration-survival-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+在時間齊次 HMM 中，當 $A_{jj}<1$ 時，一次進入狀態 $j$ 後的連續停留步數 $D$ 服從幾何分布。對 $d\ge1$，存續機率及條件離開機率為
+
+$$
+P(D\ge d)=A_{jj}^{d-1},\qquad
+P(D=d\mid D\ge d)=1-A_{jj}.
+$$
+
+比較 $A_{jj}=2/3$ 的人工狀態與固定停留三步的顯式停留時間狀態。兩者平均停留時間皆為三步；前者的存續機率為 $(2/3)^{d-1}$，條件離開機率固定為 $1/3$，後者在 $d=3$ 以前（含第三步）的存續機率為一，之後為零，條件離開機率依序為 0、0、1（第三步後無定義）。動畫依序揭露六個停留時間的存續機率；長條是視覺呈現而非抽樣軌跡或估計值，幾何分布的尾端延伸至圖示範圍之外。
+
+這項差異說明為何隱半馬可夫模型使用顯式停留時間分布，或以 HMM 的額外子狀態編碼停留時間結構。相同平均值不代表相同停留時間分布。這些是解析教學分布，並非模型實測值（Rabiner, 1989）。
+
+### 教學動畫：相容路徑的後驗解碼
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="比較五條相容路徑的聯合機率與正確位置期望數；聯合 MAP 選擇 B 到 A，最小期望漢明損失選擇 A 到 B。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+獨立邊際解碼可能違反路徑限制。另一種決策方式是在聯合後驗為正的路徑限制下最小化期望漢明損失（Hamming loss）。正確位置的期望數為
+
+$$
+S(\hat z)=\sum_{t=1}^T\gamma_t(\hat z_t),\qquad
+\mathbb E[L_{\mathrm{Hamming}}(z,\hat z)\mid x]=T-S(\hat z).
+$$
+
+另設四狀態、兩時間點的人工 HMM，觀測不提供狀態資訊，初始機率為 $(0.60,0.25,0.15,0)$；A 到 B、C、D 的轉移機率為 $(21,20,19)/60$，B、C、D 到 A 的轉移機率均為一。五條聯合後驗為正的路徑 AB、AC、AD、BA、CA，機率依序為 $(0.21,0.20,0.19,0.25,0.15)$。邊際分布（A 至 D）分別為 $(0.60,0.25,0.15,0)$ 與 $(0.40,0.21,0.20,0.19)$。
+
+獨立邊際眾數選到不可能的 AA；聯合 MAP 選擇 BA（0.25）。AB、AC、AD、BA、CA 的正確位置期望數為 $(0.81,0.80,0.79,0.65,0.55)$，因此受限漢明解碼選擇 AB，其期望損失為 1.19，低於 BA 的 1.35。較長的鏈可使用動態規劃，沿相容邊最大化各位置後驗分數的總和，而非聯合路徑機率。兩組長條使用不同尺度，僅顯示圖上標示的範圍；中間的成長是視覺內插。數值皆為人工算例，非模型實測值。後驗量來自前向–後向演算法（Rabiner，1989），漢明目標則由期望值線性性質推得。
+
+### 教學動畫：高斯發射參數的 M 步驟
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="各狀態的三個觀測圓形面積與後驗責任值成正比；逐一納入觀測時，加權平均標記與一個標準差區間逐步移動。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+對純量高斯發射模型，若期望占用次數為正，最大概似 M 步驟使用固定的 E 步驟責任值：
+
+$$
+\mu_j^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)x_t}{\sum_t\gamma_t(j)},\qquad
+(\sigma_j^2)^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)(x_t-\mu_j^{\mathrm{new}})^2}{\sum_t\gamma_t(j)}.
+$$
+
+另設人工算例：觀測值 $(0,2,4)$，初始機率相等，轉移矩陣兩列皆為 $(1/2,1/2)$（狀態彼此獨立），舊高斯平均數為 $(0,4)$，共同變異數為 $8/\log 3$。A 的責任值為 $(3/4,1/2,1/4)$，B 為 $(1/4,1/2,3/4)$，各狀態責任值總和皆為 $3/2$。更新後平均數為 $(4/3,8/3)$，兩個變異數均為 $20/9$。
+
+圓形面積與責任值成正比，而非半徑。橘色標記及區間呈現逐一納入觀測後的加權平均數與一個標準差。第一筆觀測的部分變異數為零，這僅是部分充分統計量，並非已擬合的零變異數高斯分布。中間內插為視覺呈現；最終數值使用所有觀測及更新後的平均數。未使用變異數下限、先驗或多次 EM 迭代。數值皆為人工算例，非模型實測輸出（Baum et al., 1970；Rabiner, 1989）。
+
+
 ## 變體
 
 - **離散 HMM** 從有限字母表發出觀測值，**高斯 HMM** 則發出連續向量，通常每個狀態使用一個高斯混合。

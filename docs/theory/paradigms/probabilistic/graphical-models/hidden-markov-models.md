@@ -143,6 +143,133 @@ The synthetic expected counts are \(N\approx\begin{bmatrix}0.531473&0.517846\\0.
 
 The example has two hidden states, A and B, and three observations. Its **illustrative** initial distribution is \(\pi=(0.6,0.4)\), transition rows are \(A=(0.7,0.3)\) and \(B=(0.4,0.6)\), and the emission likelihoods for A/B are \((0.8,0.3)\), \((0.2,0.9)\), and \((0.7,0.4)\) at \(t=1,2,3\). Viterbi computes \(\delta_t(j)=p(x_t\mid z_t=j)\max_i[\delta_{t-1}(i)A_{ij}]\) and stores the maximising predecessor, rather than summing paths as in the forward algorithm. The scores shown in the nodes are rounded: at the last step, \(\delta_3(A)=0.036288\) and \(\delta_3(B)=0.031104\). Backtracking therefore gives **A → B → A**, the most probable *joint state path*, not a sequence of separately maximised marginal states. These are hand-calculated teaching values, **not measured model outputs** (Viterbi, 1967; Rabiner, 1989).
 
+### Animated walkthrough: Scaled forward messages
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-forward-scaling-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-forward-scaling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Selected sequence lengths from 1 to 324: negative log likelihood grows while normalized state probabilities approach one half; the unscaled likelihood underflows in float64.">
+</div>
+</div>
+
+*Original instructional SVG animation (10 seconds), CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-forward-scaling-still.svg). MkDocs provides **Play/Pause** (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+To avoid numerical underflow, normalize each forward message while retaining its normalization factor. For $t\ge2$, define $u_t(j)=B_j(x_t)\sum_i f_{t-1}(i)A_{ij}$; initialize $u_1(j)=\pi_j B_j(x_1)$. Then
+
+$$
+c_t=\sum_j u_t(j),\qquad f_t(j)=u_t(j)/c_t,
+$$
+
+$$
+\log p(x_{1:T})=\sum_{t=1}^T\log c_t.
+$$
+
+This convention assumes positive $c_t$; a zero factor indicates an impossible observation prefix in exact arithmetic. The normalized message is $f_t(j)=p(z_t=j\mid x_{1:t})$, not the sequence likelihood.
+
+For a separate synthetic example, let $\pi=(0.9,0.1)$, transition rows be $(0.75,0.25)$ and $(0.25,0.75)$, and the repeated observed symbol have likelihood 0.1 in both states. Thus $c_t=0.1$, $p(x_{1:T})=10^{-T}$, and $f_t(A)=0.5+0.4(0.5)^{t-1}$. At $T=324$ the exact positive sequence likelihood rounds to zero in IEEE binary64 (round-to-nearest), whereas the log likelihood $-324\log 10$ remains representable. The selected lengths are not uniformly spaced; bars interpolate between exact checkpoints for presentation. These are synthetic calculations, not measured model outputs (Rabiner, 1989). The remaining emission probability can be assigned to a second symbol.
+
+### Animated walkthrough: Incompatible marginal modes
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="A joint posterior table accumulates row and column probabilities; the two marginal modes pick the zero-probability A-to-A cell, while joint MAP chooses A-to-B with probability 0.30.">
+</div>
+</div>
+
+*Original instructional SVG animation (10 seconds), CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-marginal-map-conflict-still.svg). MkDocs provides **Play/Pause** (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+Viterbi maximizes the probability of the entire hidden path, whereas marginal decoding independently chooses the most probable state at each time. Consider a separate two-step, three-state example with uninformative observations, initial distribution $(0.58,0.25,0.17)$ and transition rows $(0,15/29,14/29)$, $(1,0,0)$ and $(1,0,0)$. The joint posterior, rows indexed by $z_1$ and columns by $z_2$ in A, B, C order, is
+
+$$
+J=\begin{bmatrix}0&0.30&0.28\\0.25&0&0\\0.17&0&0\end{bmatrix}.
+$$
+
+Row sums $(0.58,0.25,0.17)$ and column sums $(0.42,0.30,0.28)$ each select A, so independent marginal decoding returns A → A with **zero** joint posterior. Joint MAP instead returns A → B (0.30), the unique largest cell. Marginal modes minimize expected per-position zero-one loss without a path constraint; joint MAP minimizes expected whole-path zero-one loss. The animation reveals row sums, column sums and then the two choices; bar interpolation is visual, not inference. These are synthetic arithmetic values, not measured outputs (Rabiner, 1989).
+
+### Animated walkthrough: Categorical emission M-step
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-emission-soft-counts-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="The observations X, Y, X are highlighted in turn as fractional counts accumulate for states A and B, then each state's counts are normalized into emission probabilities.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+For a categorical emission model, the E-step posterior responsibilities $\gamma_t(j)=p(z_t=j\mid x_{1:T})$ supply fractional counts for each observed symbol $k$:
+
+$$
+C_{jk}=\sum_{t=1}^T\gamma_t(j)\mathbf{1}[x_t=k],\qquad
+B_j^{\mathrm{new}}(k)=\frac{C_{jk}}{\sum_l C_{jl}}.
+$$
+
+For a separate synthetic example with symbols X and Y, take initial probabilities $(1/2,1/2)$, transition rows $(3/4,1/4)$ and $(1/4,3/4)$, and emission rows $(4/5,1/5)$ and $(1/5,4/5)$. For the observed sequence X, Y, X, enumerating all eight hidden paths gives likelihood $73/800$ and the smoothed probabilities of A $(268,169,268)/365$. The expected emission counts for A are $(536,169)/365$ and for B are $(194,196)/365$. The new emission rows are $(536,169)/705$ and $(97,98)/195$. The animation accumulates fractional counts symbol by symbol (100 pixels per expected count on the left), then normalizes each state's row independently (250 pixels for total probability one on the right).
+
+Unlike hard Viterbi assignments, each observation contributes to both states according to its posterior responsibilities. This is only the categorical emission part of one EM M-step, with positive expected state occupancies and no pseudocounts. Interpolated bars depict accumulation and normalization, not repeated EM iterations. All numbers are synthetic arithmetic, not measured model outputs (Baum et al., 1970; Rabiner, 1989).
+
+### Animated walkthrough: Geometric versus explicit state duration
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-duration-survival-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="At durations one through six, geometric survival decreases gradually while the fixed-three-step duration survives through step three and drops to zero thereafter.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-duration-survival-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+In a time-homogeneous HMM, a visit to state $j$ lasts a geometrically distributed number of consecutive time steps $D$ when $A_{jj}<1$. For $d\ge1$, its survival and conditional exit probability are
+
+$$
+P(D\ge d)=A_{jj}^{d-1},\qquad
+P(D=d\mid D\ge d)=1-A_{jj}.
+$$
+
+Compare a synthetic state with $A_{jj}=2/3$ to an explicit-duration state that always lasts three steps. Both have mean duration three; the former has survival $(2/3)^{d-1}$ and constant exit hazard $1/3$, whereas the latter has survival one through $d=3$ and zero afterward, with exit hazards 0, 0, 1 (undefined after step three). The animation reveals survival probabilities at six successive durations; the bars are presentation, not sampled trajectories or estimates. The geometric tail continues beyond the displayed range.
+
+This distinction motivates hidden semi-Markov models with explicit duration distributions, or HMMs with additional substates to encode duration structure. Equal means do not imply equal duration distributions. These are analytic teaching distributions, not model measurements (Rabiner, 1989).
+
+### Animated walkthrough: Feasible posterior decoding
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Five feasible paths are compared by joint probability and expected number of correct positions; MAP selects B to A, while minimum expected Hamming loss selects A to B.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+Independent marginal decoding may violate path constraints. Another decision rule minimizes expected Hamming loss subject to a positive-posterior path constraint. The expected number of correct positions is
+
+$$
+S(\hat z)=\sum_{t=1}^T\gamma_t(\hat z_t),\qquad
+\mathbb E[L_{\mathrm{Hamming}}(z,\hat z)\mid x]=T-S(\hat z).
+$$
+
+For a separate four-state, two-step HMM with uninformative observations, take initial probabilities $(0.60,0.25,0.15,0)$ and nonzero transitions A to B, C, D with probabilities $(21,20,19)/60$, and B, C, D to A with probability one. The positive joint posterior masses for AB, AC, AD, BA, CA are $(0.21,0.20,0.19,0.25,0.15)$. Marginals in A–D order are $(0.60,0.25,0.15,0)$ and $(0.40,0.21,0.20,0.19)$.
+
+Independent modes select impossible AA; joint MAP selects BA (0.25). Expected matches for AB, AC, AD, BA, CA are $(0.81,0.80,0.79,0.65,0.55)$, so constrained Hamming decoding selects AB, with expected loss 1.19 rather than 1.35 for BA. For a longer chain, dynamic programming maximizes summed posterior rewards over feasible edges instead of joint path probability. The bars use separate scales restricted to the displayed ranges; growth is visual interpolation. Values are synthetic arithmetic, not model measurements. The posteriors follow forward–backward (Rabiner, 1989); the Hamming objective follows from linearity of expectation.
+
+### Animated walkthrough: Gaussian emission M-step
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Three observations per state have circle areas proportional to responsibilities; weighted mean and one-standard-deviation interval move as observations are included.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+For scalar Gaussian emissions with positive expected occupancy, the maximum-likelihood M-step uses fixed E-step responsibilities:
+
+$$
+\mu_j^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)x_t}{\sum_t\gamma_t(j)},\qquad
+(\sigma_j^2)^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)(x_t-\mu_j^{\mathrm{new}})^2}{\sum_t\gamma_t(j)}.
+$$
+
+For a separate synthetic example, observations are $(0,2,4)$, initial probabilities are equal, and both transition rows are $(1/2,1/2)$ (independent states). Old Gaussian means are $(0,4)$ with common variance $8/\log 3$. Responsibilities for A are $(3/4,1/2,1/4)$ and for B $(1/4,1/2,3/4)$. Both have total responsibility $3/2$. The updated means are $(4/3,8/3)$ and variances are both $20/9$.
+
+Circle area is proportional to responsibility, not radius. The orange marker and interval show weighted mean and one standard deviation as observations are included. After the first observation, partial variance is zero: this is a partial sufficient statistic, not a fitted zero-variance Gaussian. Intermediate interpolation is visual; final values use all observations and the updated mean. No variance floor, prior or repeated EM iterations are applied. Values are synthetic calculations, not model measurements (Baum et al., 1970; Rabiner, 1989).
+
+
 ## Variants
 
 - **Discrete HMMs** emit from a finite alphabet, and **Gaussian HMMs** emit continuous vectors, usually from a mixture of Gaussians per state.
