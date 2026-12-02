@@ -353,8 +353,11 @@ def check_ensemble_source_and_reveal() -> None:
             matching = [tag for tag in tags if f'data-motion-src="{motion}"' in tag]
             assert len(matching) == 1, (name, stem)
             tag = matching[0]
-            assert f'src="{still}"' in tag and f'data-still-src="{still}"' in tag
-            assert re.search(r'\balt="[^"]*\S[^"]*"', tag), (name, stem)
+            attrs = dict(re.findall(r'\s+([\w-]+)="([^"]*)"', tag))
+            assert attrs.get("src") == attrs.get("data-still-src") == still
+            assert attrs.get("data-motion-src") == motion
+            assert attrs.get("alt", "").strip(), (name, stem)
+            assert attrs.get("width") == "640" and attrs.get("height") == "360"
             assert f"]({still})" in text, (name, stem)
             for target in (still, motion):
                 assert (folder / target).is_file(), (name, target)

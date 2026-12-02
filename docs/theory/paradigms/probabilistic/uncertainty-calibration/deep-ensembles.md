@@ -67,7 +67,7 @@ $$
 
 The blue intervals are member means ± one standard deviation, with the dashed centre at zero. The upper case has means (0,0) and variances (2,2), giving 2+0=2; the lower case has means (-1,1) and variances (1,1), giving 1+1=2. The two mixtures have the same first two moments, not necessarily the same distribution. The teal bar accumulates mean member variance before the orange between-mean variance; intermediate bar lengths are a reading guide, not partial inference results. This is the variance formula used in Lakshminarayanan et al. (2017), with synthetic inputs.
 
-A moment-matched Gaussian is only an approximation to the mixture. In these examples the fourth raw moment is 12 for the upper mixture and 10 for the lower mixture: for a Gaussian with mean $\mu$ and variance $v$, it is $\mu^4+6\mu^2v+3v^2$. The mixture density and tail probabilities can therefore differ despite identical means and variances; the displayed member intervals are not mixture credible intervals.
+A moment-matched Gaussian need not equal the mixture. In these examples the fourth raw moment is 12 for the upper mixture and 10 for the lower mixture: for a Gaussian with mean $\mu$ and variance $v$, it is $\mu^4+6\mu^2v+3v^2$. The mixture density and tail probabilities can therefore differ despite identical means and variances; the displayed member intervals are not mixture credible intervals.
 
 ### Classification: predictive entropy versus disagreement
 
