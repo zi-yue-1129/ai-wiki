@@ -97,8 +97,10 @@ class Calibration(unittest.TestCase):
   D=A.parents[1]/'theory/paradigms/probabilistic/uncertainty-calibration'
   for lang in ['', '.zh-TW']:
    page=D/f'temperature-scaling{lang}.md';s=page.read_text()
-   self.assertFalse(any(line.strip()=='
- for line in s.splitlines()))
+   # Avoid relying on a bare delimiter literal in generated source.
+   delimiter=chr(36)
+   self.assertFalse(any(line.strip()==delimiter for line in s.splitlines()))
+   self.assertEqual(sum(line.strip()==delimiter*2 for line in s.splitlines()),2)
    parser=Images();parser.feed(s)
    for stem in ['temperature-inverse-nll','temperature-confidence-order']:
     matches=[e for e in parser.images if stem in e.get('data-motion-src','')]
