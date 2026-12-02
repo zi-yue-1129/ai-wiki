@@ -105,21 +105,8 @@ class PageContracts(unittest.TestCase):
             end = text.index('\n## ', start)
             walkthrough = text[start:end]
             with self.subTest(locale=suffix):
-                self.assertIsNone(re.search(r'(?m)^\s*\$\s*
-        for suffix in ('.md', '.zh-TW.md'):
-            page = ROOT / 'docs/theory/optimization' / ('cyclical-learning-rates' + suffix)
-            text = page.read_text()
-            pattern = r'(?<!!)\[[^]]+\]\(([^)]+/clr-triangular2-sweep-motion\.svg)\)'
-            mutation, count = re.subn(pattern, '', text)
-            self.assertEqual(count, 1)
-            self.assertIn('clr-triangular2-still.svg)', mutation)
-            self.assertIn('clr-triangular2-motion.svg)', mutation)
-            self.assertNotEqual(self.run_main_with_page(page, mutation), 0)
-
-if __name__ == '__main__':
-    unittest.main()
-, walkthrough))
-                blocks = re.findall(r'(?ms)^\$\$\n(.*?)\n\$\$', walkthrough)
+                self.assertIsNone(re.search(r'(?m)^\s*\$\s*$', walkthrough))
+                blocks = re.findall(r'(?ms)^\$\$\n(.*?)\n\$\$$', walkthrough)
                 self.assertEqual(blocks, expected)
 
     def test_clr_original_complete_animation_link_is_independent(self):
