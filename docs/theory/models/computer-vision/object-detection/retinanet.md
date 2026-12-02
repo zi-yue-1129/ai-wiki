@@ -42,6 +42,44 @@ where $p_t$ is the model's probability for the true binary label and $\alpha_t$ 
 
 The architecture is a ResNet backbone with a Feature Pyramid Network (FPN; Lin et al., 2017a) that produces features at five levels, P3 to P7. At each location there are **nine anchors**: three aspect ratios (1:2, 1:1 and 2:1) and three scales. Two small subnetworks sit on every level. One predicts a class score for each anchor and class. The other predicts four box offsets for each anchor. The two subnetworks do not share parameters with each other; each shares its own weights across pyramid levels. Classification uses independent sigmoid predictions with binary focal loss for each class. Its classification output starts from a foreground prior probability of 0.01. In the authors' standard-cross-entropy baseline, training diverged before this initialisation was added.[^focal]
 
+### Read the binary target before the score
+
+For one anchor/class pair, let $y\in\{0,1\}$ be its target and $p=\sigma(z)$ its sigmoid score, where $z$ is the logit (the value before the sigmoid). This page uses 0/1 labels; the paper uses $-1/+1$. The same definitions become[^focal-binary]
+
+$$
+\begin{aligned}
+p_t&=yp+(1-y)(1-p),\\
+\alpha_t&=y\alpha+(1-y)(1-\alpha).
+\end{aligned}
+$$
+
+A negative target with $p=0.1$ therefore has $p_t=0.9$: it is already classified confidently. With $\gamma>0$, the modulating factor reduces the loss for confident correct predictions of either binary label. $\alpha_t$ sets the positive/negative class weight, while $(1-p_t)^\gamma$ depends on the current prediction.
+
+### Worked loss and gradient example
+
+Take the constructed inputs $\alpha=0.25$ and $\gamma=2$. Positive targets have weight $0.25$ and negative targets have weight $0.75$. Use natural logarithms and compute each anchor/class term separately, before any aggregation or normalisation:
+
+| Binary case | $p$ | $p_t$ | Weighted CE | Focal loss |
+| --- | --- | --- | --- | --- |
+| Easy positive, $y=1$ | 0.9 | 0.9 | 0.026340 | 0.000263 |
+| Easy negative, $y=0$ | 0.1 | 0.9 | 0.079020 | 0.000790 |
+| Hard negative, $y=0$ | 0.9 | 0.1 | 1.726939 | 1.398820 |
+
+Values are rounded to six decimals. The two easy examples have the same loss multiplier $0.01$; the hard negative has multiplier $0.81$. These are analytic toy losses, not COCO measurements or a claim about their frequencies in a training batch.
+
+The multiplier also depends on the logit, so it contributes to the derivative. Differentiating the displayed loss, for $0<p_t<1$, gives
+
+$$
+\begin{aligned}
+r(p_t)&=(1-p_t)^{\gamma-1}\\
+&\quad{}\cdot[(1-p_t)-\gamma p_t\log(p_t)],\\
+\frac{\partial\operatorname{FL}}{\partial z}
+&=\alpha_t(p-y)r(p_t).
+\end{aligned}
+$$
+
+For the easy positive above, the weighted-CE logit gradient is $-0.025$, whereas the focal-loss gradient is approximately $-0.000724$. Their ratio is about $0.028965$, not the loss multiplier $0.01$. Holding that multiplier constant during differentiation would instead give $-0.000250$ and implement a different gradient. At $\gamma=0$, $r(p_t)=1$ and the derivative reduces to weighted cross-entropy, as expected.
+
 ## Key methods
 
 This page is the detail for one of the landmark methods in the [Object Detection](index.md) overview. Its closest relatives are:
@@ -66,6 +104,8 @@ The paper states these limits itself:[^focal]
 ## Connections
 
 RetinaNet reuses the feature pyramid design (Lin et al., 2016) and the anchor scheme used by the one-stage detectors in the [Object Detection](index.md) overview. The focal loss is a classification loss, so it is a more general idea than the detector: it can be useful in other settings dominated by easy negatives, but benefits must be evaluated for the task.
+
+[^focal-binary]: Lin et al. (below), §3, equations (2)–(5), define the target probability and class weight; Appendix B gives logit derivatives using signed labels. https://arxiv.org/pdf/1708.02002
 
 ## References
 
