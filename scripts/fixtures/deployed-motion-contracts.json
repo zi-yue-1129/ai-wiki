@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "kalman-missed-measurements": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/kalman-missed-measurements-motion.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "75718810e0f2ff27492420f429a4832394e10518"
+        },
+        {
+          "path": "docs/assets/concept-animations/kalman-missed-measurements-still.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "e65a853f6e2f2755890e2003af021cf97abad4da"
+        }
+      ]
+    },
+    "particle-resampling-count-variance": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/particle-resampling-count-variance-motion.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "d54d743bad9eef4242271c55a1e0857a002f2d90"
+        },
+        {
+          "path": "docs/assets/concept-animations/particle-resampling-count-variance-still.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "ed9eafc4e052688c9fb8073cb55922de7756ee6c"
+        }
+      ]
+    },
     "kalman-riccati-variance": {
       "viewBox": "0 0 640 360",
       "origins": [

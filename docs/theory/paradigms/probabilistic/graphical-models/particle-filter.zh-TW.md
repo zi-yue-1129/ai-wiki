@@ -65,6 +65,27 @@ $$
 
 反覆選取可能淘汰祖先軌跡，對軌跡平滑尤其重要。後續狀態轉移的雜訊可增加目前狀態的分散程度，卻無法在此固定譜系中恢復已淘汰的祖先路徑。縱向位置並非物理狀態；父節點索引只是可能選取結果的人工算例，並非實測退化率，也不代表每次重採樣必然退化（Kitagawa, 1996；Arulampalam 等人，2002）。
 
+## 教學動畫：兩種重採樣方法的子代數變異數
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學圖；使用左右方向鍵水平捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/particle-resampling-count-variance-still.svg" data-motion-src="../../../../assets/concept-animations/particle-resampling-count-variance-motion.svg" data-still-src="../../../../assets/concept-animations/particle-resampling-count-variance-still.svg" width="640" height="360" alt="精確機率質量逐步累積至多項式與系統性重採樣的子代數直方圖；兩者期望數皆為 1.5，但變異數不同。" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創 10 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 可讀靜態預覽](../../../../assets/concept-animations/particle-resampling-count-variance-still.svg)。MkDocs 提供播放／暫停（Tab、Enter 或空白鍵），減少動態效果偏好使用靜態回退。窄螢幕可聚焦圖形並以方向鍵水平捲動。
+
+令兩顆粒子 A、B 的正規化權重為 $(3/4,1/4)$，重採樣得到兩顆子代。令 $K$ 為 A 的複製數。多項式重採樣的兩次抽取相互獨立，因此 $K\sim\mathrm{Binomial}(2,3/4)$。
+
+以 A、B 為順序的系統性重採樣使用單一隨機位移 $U\sim\mathrm{Uniform}[0,1/2)$，門檻為 $U,U+1/2$。第一個門檻必定選到 A；第二個在 $U<1/4$ 時選到 A，否則選到 B。因此複製數 $0,1,2$ 的精確機率質量為：
+
+| 方法 | 0 | 1 | 2 | 變異數 |
+| --- | ---: | ---: | ---: | ---: |
+| 多項式 | 1/16 | 6/16 | 9/16 | 3/8 |
+| 系統性 | 0 | 1/2 | 1/2 | 1/4 |
+
+兩種方法均有 $\mathbb E[K]=3/2$。藍色長條累積四種有序結果 BB、BA、AB、AA；青綠色長條累積兩個位移區間的機率質量。中間長條是尚未完整正規化的累積機率質量，不是變動中的粒子權重或後驗分布。這是精確的有限合成算例，不是演算法實測效能，也不代表任意測試函數及粒子排列皆有相同的變異數排序。
+
 ## 互動計算：概似、ESS 與系統性重採樣
 
 調整人工**觀測值** $y$、概似標準差 $\sigma$，以及系統性重採樣偏移量 $u_0\in[0,0.1)$。逐步檢視預測樣本、概似權重、累積權重及所選後代。介面在重採樣前計算 $\mathrm{ESS}=1/\sum_i w_i^2$。改變 $u_0$ 可能改變祖先選擇，**卻不會改變正規化的重要性權重**；重複出現的後代只是複製祖先，並未加入新的轉移或雜訊。

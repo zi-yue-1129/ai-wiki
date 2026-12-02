@@ -84,6 +84,20 @@ $$
 
 橘色圓點表示預測變異數，青綠色方塊表示修正後的變異數。四次修正結果依序為 $5/7,\ 17/31,\ 65/127,\ 257/511$（約 0.714、0.548、0.512、0.503）。虛線為 $P^*=(P^*+0.5)/(P^*+1.5)$ 的正不動點 $P^*=0.5$，穩態預測變異數為 1。即使達到穩態，每次修正前仍會因過程雜訊而增加不確定性。線段內插離散計算結果，而非連續時間動態。這些是解析教學算例，並非實測軌跡誤差或一般多變量模型的收斂保證（Kalman, 1960）。
 
+## 教學動畫：缺少量測時的不確定性
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學圖；使用左右方向鍵水平捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-missed-measurements-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-missed-measurements-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-missed-measurements-still.svg" width="640" height="360" alt="連續三步缺少量測時後驗變異數增加，恢復量測後下降；每步皆有量測的基準維持 0.5。" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創 10 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 可讀靜態預覽](../../../../assets/concept-animations/kalman-missed-measurements-still.svg)。MkDocs 提供播放／暫停（Tab、Enter 或空白鍵），減少動態效果偏好使用靜態回退。窄螢幕可聚焦圖形並以方向鍵水平捲動。
+
+延續純量隨機漫步模型，從穩態後驗變異數 $P_0^+=0.5$ 開始，固定 $F=H=1$、$Q=0.5$ 與 $R=1$。量測不可用時僅執行預測而不修正，因此 $P_t^+=P_t^-=P_{t-1}^++Q$。此處假設量測缺失本身不提供狀態資訊。
+
+橘色軌跡在第 1–3 步略過量測，後驗變異數依序為 $1,\ 1.5,\ 2$。第 4 步恢復量測，得到 $P_4^-=2.5$ 與 $P_4^+=5/7$；下一步修正後為 $17/31$。每步皆有量測時，青綠色虛線基準維持 $0.5$。陰影區域標示缺少量測的步驟。線段僅內插離散計算結果；變異數為此合成算例的解析不確定性，而非實測追蹤誤差。缺少量測不等於量測值為零。
+
 ## 互動計算：卡爾曼增益與高斯修正
 
 調整**預測變異數** $P^-$、**量測變異數** $R$，或人工觀測值 $y$，並使用「上一步／下一步」與進度滑桿檢視預測、創新量和修正。圖表即時計算 $K=P^-/(P^-+R)$、$\hat x^+=3+K(y-3)$ 及 $P^+=(1-K)P^-$；預測平均值固定為 3。**三條曲線皆正規化至相同峰值**，用於比較形狀，不代表相同面積尺度的機率密度。提高 $R$ 會讓修正更偏向先驗；提高 $P^-$ 則讓修正更仰賴觀測。

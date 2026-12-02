@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -753,12 +753,50 @@ class FilterRecursionTracks(unittest.TestCase):
             self.assertEqual(1/sum(F(1,4)**2 for _ in range(4)), 4)
 
     def test_filter_source_pairs_and_previews(self):
-        for stem, page in [('kalman-riccati-variance','kalman-filter'), ('particle-ancestry-collapse','particle-filter')]:
+        for stem, page in [('kalman-riccati-variance','kalman-filter'), ('particle-ancestry-collapse','particle-filter'), ('kalman-missed-measurements','kalman-filter'), ('particle-resampling-count-variance','particle-filter')]:
             for suffix in ('.md', '.zh-TW.md'):
                 path = ROOT / 'docs/theory/paradigms/probabilistic/graphical-models' / (page+suffix)
                 source = path.read_text()
                 self.assertEqual(v.verify_source_pair(path, source, stem), [])
                 self.assertIn(f'](../../../../assets/concept-animations/{stem}-still.svg)', source)
+
+    def test_missing_measurements_and_resampling_count_distribution(self):
+        from fractions import Fraction as F
+        p = F(1, 2)
+        vals = [p]
+        for t in range(1, 6):
+            p += F(1, 2)
+            if t >= 4:
+                p /= p + 1
+            vals.append(p)
+        self.assertEqual(vals, [F(1,2), 1, F(3,2), 2, F(5,7), F(17,31)])
+        probs = [[F(1,16), F(6,16), F(9,16)], [0, F(1,2), F(1,2)]]
+        for method, pmf in enumerate(probs):
+            mean = sum(i*x for i,x in enumerate(pmf))
+            self.assertEqual(mean, F(3,2))
+            self.assertEqual(sum((i-mean)**2*x for i,x in enumerate(pmf)), [F(3,8), F(1,4)][method])
+        for kind in ('motion', 'still'):
+            root = ET.parse(ASSETS / f'kalman-missed-measurements-{kind}.svg').getroot()
+            for i, value in enumerate(vals):
+                point = root.find(f".//*[@id='gap-point-{i}']")
+                self.assertEqual(float(point.get('cx')), 80+108*i)
+                self.assertAlmostEqual(float(point.get('cy')), 284-85*float(value), places=4)
+            root = ET.parse(ASSETS / f'particle-resampling-count-variance-{kind}.svg').getroot()
+            for method, pmf in enumerate(probs):
+                for i, prob in enumerate(pmf):
+                    bar = root.find(f".//*[@id='pmf-{method}-{i}']")
+                    expected = 192*prob
+                    if kind == 'motion':
+                        anims = {a.get('attributeName'): a for a in bar.findall(v.NS+'animate')}
+                        heights = list(map(float, anims['height'].get('values').split(';')))
+                        ys = list(map(float, anims['y'].get('values').split(';')))
+                        self.assertEqual(heights[0], 0)
+                        self.assertEqual(heights[-1], expected)
+                        self.assertEqual(heights, sorted(heights))
+                        self.assertTrue(all(y+h == 278 for y,h in zip(ys,heights,strict=True)))
+                    else:
+                        self.assertEqual(float(bar.get('height')), expected)
+                        self.assertEqual(float(bar.get('y')), 278-expected)
 
 
 if __name__ == '__main__':

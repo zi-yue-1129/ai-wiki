@@ -77,6 +77,27 @@ The extending edges indicate selected ancestry links. Inherited initial labels i
 
 Repeated selection can discard ancestral trajectories, particularly relevant to trajectory smoothing. Subsequent transition noise can spread current states but cannot recover discarded ancestral paths in this fixed genealogy. Row positions are not physical states. The parent lists illustrate possible selections, not measured degeneracy rates or inevitable collapse in every run (Kitagawa, 1996; Arulampalam et al., 2002).
 
+## Animated example: offspring-count variance under two resampling schemes
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/particle-resampling-count-variance-still.svg" data-motion-src="../../../../assets/concept-animations/particle-resampling-count-variance-motion.svg" data-still-src="../../../../assets/concept-animations/particle-resampling-count-variance-still.svg" width="640" height="360" alt="Exact probability mass accumulates into offspring-count histograms for multinomial and systematic resampling; both have expected count 1.5 but different variance." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 10-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/particle-resampling-count-variance-still.svg). MkDocs provides Play/Pause (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+Take two particles A and B with normalized weights $(3/4,1/4)$ and resample two descendants. Let $K$ be the number of copies of A. With multinomial resampling the two draws are independent, so $K\sim\mathrm{Binomial}(2,3/4)$.
+
+For systematic resampling in the order A, B, draw a single offset $U\sim\mathrm{Uniform}[0,1/2)$ and use thresholds $U,U+1/2$. The first always selects A; the second selects A if $U<1/4$ and B otherwise. Hence the exact probability masses for counts $0,1,2$ are
+
+| Method | 0 | 1 | 2 | Variance |
+| --- | ---: | ---: | ---: | ---: |
+| Multinomial | 1/16 | 6/16 | 9/16 | 3/8 |
+| Systematic | 0 | 1/2 | 1/2 | 1/4 |
+
+Both methods have $\mathbb E[K]=3/2$. The blue bars accumulate the four ordered outcomes BB, BA, AB, AA; the teal bars accumulate the two offset intervals. Partial bar heights are unnormalised accumulated probability mass, not changing weights or a time-varying posterior. This is an exact finite synthetic example, not measured algorithm performance or a general variance ordering for arbitrary test functions and particle orderings.
+
 ## Interactive calculation: likelihoods, ESS and systematic resampling
 
 Adjust the **observation** $y$, likelihood standard deviation $\sigma$, and systematic offset $u_0\in[0,0.1)$. Step through predicted samples, likelihood weights, cumulative weights and selected descendants. The display computes $\mathrm{ESS}=1/\sum_i w_i^2$ before resampling. Changing $u_0$ can alter the selected ancestors **without altering the normalised importance weights**. A repeated descendant is a selected ancestor copy, not a new transition or added noise.

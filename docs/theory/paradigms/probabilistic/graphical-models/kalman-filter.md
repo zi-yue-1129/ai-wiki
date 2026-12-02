@@ -96,6 +96,20 @@ $$
 
 Orange circles show predicted variances; teal squares show corrected variances. The four corrected values are $5/7,\ 17/31,\ 65/127,\ 257/511$ (0.714, 0.548, 0.512, 0.503 approximately). The dashed line marks the positive fixed point $P^*=0.5$ of $P^*=(P^*+0.5)/(P^*+1.5)$; the steady predicted variance is 1. Even at steady state, process noise increases uncertainty before each correction. Segments interpolate discrete calculations, not continuous-time dynamics. These are analytic teaching values, not measured trajectory errors or a general multivariate convergence guarantee (Kalman, 1960).
 
+## Animated example: uncertainty during missing observations
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-missed-measurements-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-missed-measurements-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-missed-measurements-still.svg" width="640" height="360" alt="Posterior variance increases during three missed measurements and decreases when observations resume; the fully observed baseline stays at 0.5." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 10-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/kalman-missed-measurements-still.svg). MkDocs provides Play/Pause (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+Start the same scalar random walk at its steady posterior variance $P_0^+=0.5$, with $F=H=1$, $Q=0.5$ and $R=1$. When the measurement is unavailable, perform prediction but no correction, so $P_t^+=P_t^-=P_{t-1}^++Q$. This assumes that missingness itself provides no state information.
+
+The orange path skips observations at steps 1–3: the posterior variances are $1,\ 1.5,\ 2$. At step 4 a measurement returns, giving $P_4^-=2.5$ and $P_4^+=5/7$; the next corrected value is $17/31$. The dashed teal baseline remains at $0.5$ when every step has an observation. The shaded interval marks the missing observation steps. Segments interpolate discrete computations; the variances describe analytic uncertainty in this synthetic example, not observed tracking errors. Missing measurements are not zero-valued measurements.
+
 ## Interactive calculation: Kalman gain and Gaussian correction
 
 Change the **predicted variance** $P^-$, **measurement variance** $R$, or synthetic observation $y$. Use Previous/Next or the seek control to inspect prediction, innovation and correction. The graphic recomputes $K=P^-/(P^-+R)$, $\hat x^+=3+K(y-3)$ and $P^+=(1-K)P^-$ from the chosen inputs; the predicted mean is fixed at 3. **All three curves are peak-normalised** to compare shapes rather than absolute probability densities. Increasing $R$ makes the update trust the prior more; increasing $P^-$ increases its reliance on the observation.
