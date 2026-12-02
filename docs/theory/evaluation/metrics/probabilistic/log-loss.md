@@ -70,6 +70,42 @@ $$
 
 In the schematic three-class example, the target is A and probabilities move from $(0.20,0.50,0.30)$ to $(0.80,0.125,0.075)$. The corresponding logit gradients move from $(-0.80,0.50,0.30)$ to $(-0.20,0.125,0.075)$. Negative gradients favour increasing the target logit under gradient descent, while positive gradients favour decreasing the other logits. Their sum is zero because both the prediction and target sum to one. Unlike the probability-space derivative $-1/p_y$, the individual logit derivatives are bounded between minus one and one. This is an illustrative path through probability space, **not a measured training trajectory** or a bound on parameter gradients deeper in a network. Dashed ticks show initial values.
 
+## Animated explanation: common logit shifts and stable evaluation
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Instructional animation: focus here and scroll horizontally on narrow screens">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-shift-invariance-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-shift-invariance-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-shift-invariance-still.svg" alt="Three coloured logits translate together from (0, -1, -2) to (8, 7, 6); subtracting their maximum leaves the centred logits and probability bar unchanged.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. Use Play/Pause in MkDocs; keyboard-focus the illustration to scroll on mobile.* [Static preview](../../../../assets/concept-animations/log-loss-shift-invariance-still.svg) · [Full SVG animation](../../../../assets/concept-animations/log-loss-shift-invariance-motion.svg).
+
+A common additive shift of all logits leaves softmax and cross-entropy unchanged. Subtracting the maximum before exponentiation gives the equivalent expression
+
+$
+L(z,y)=\log\sum_k e^{z_k-m}-(z_y-m),\quad m=\max_k z_k.
+$
+
+In the analytical example, logits (0, −1, −2) shift together to (8, 7, 6). The centred logits remain (0, −1, −2), the probabilities remain approximately (0.665, 0.245, 0.090), and the target-A loss remains 0.408 nats. Dashed circles mark the starting logits. This is why subtracting the maximum is useful for stable log-sum-exp: all exponent arguments are nonpositive, avoiding overflow from exponentiating large positive logits. In finite precision very small terms may still underflow; the example illustrates exact arithmetic, **not measured floating-point behaviour**. Prefer a fused log-softmax or cross-entropy implementation over taking the logarithm of rounded probabilities.
+
+## Animated explanation: class weights shift the optimal forecast
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Instructional animation: focus here and scroll horizontally on narrow screens">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-class-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-class-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-class-weighting-still.svg" alt="The true positive rate stays at 0.20 while the positive weighted mass grows from 0.20 to 0.80 against constant negative mass 0.80; the optimal probability rises to 0.50.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. Use Play/Pause in MkDocs; keyboard-focus the illustration to scroll on mobile.* [Static preview](../../../../assets/concept-animations/log-loss-class-weighting-still.svg) · [Full SVG animation](../../../../assets/concept-animations/log-loss-class-weighting-motion.svg).
+
+For true conditional event probability $q$ and fixed positive class weights $w_+,w_-$, the conditional expected weighted binary loss is $-w_+q\ln p-w_-(1-q)\ln(1-p)$. Differentiating with respect to the reported probability gives the unique interior minimiser for a nondegenerate event rate:
+
+$
+p^*=\frac{w_+q}{w_+q+w_-(1-q)}.
+$
+
+In the illustrative example, the true rate is 0.20. Increasing the positive weight from 1 to 4 while keeping the negative weight at 1 raises the weighted positive mass from 0.20 to 0.80; negative mass remains 0.80. The middle row uses a mass scale from 0 to 1.60, not a probability scale. Normalising the two masses gives the optimal reported probability, rising from 0.20 to 0.50. Class weighting can be useful for cost-sensitive decisions, but unequal class weights generally change the population optimum away from the original posterior. This is an analytical conditional-risk example, **not measured model calibration or a training trajectory**; recovering calibrated probabilities requires separate assumptions or calibration.
+
 ## Interpretation
 
 Predicting $p = 0.5$ for every sample gives a log-loss of $\log 2 \approx 0.693$, a useful baseline. A confident wrong prediction, such as $p = 0.01$ for a true positive, costs $-\log 0.01 \approx 4.6$ on its own, so a few such cases can dominate the average. Lower is better, and the value depends on the class balance as well as on the model.

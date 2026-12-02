@@ -71,6 +71,42 @@ $$
 
 三類人工算例的真實類別為 A，預測機率由 $(0.20,0.50,0.30)$ 移至 $(0.80,0.125,0.075)$，對應 Logit 梯度由 $(-0.80,0.50,0.30)$ 移至 $(-0.20,0.125,0.075)$。梯度下降時，負梯度使目標 Logit 傾向增加，正梯度使其他 Logit 傾向下降。由於預測機率與目標向量的總和皆為一，梯度總和為零。不同於機率空間的導數 $-1/p_y$，各 Logit 的導數介於負一與一之間。這是機率空間的人工示意路徑，**不是模型實測訓練軌跡**，也不是網路深層參數梯度的上界。虛線標示初始值。
 
+## 動態解說：Logit 共同平移與穩定計算
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；窄螢幕可聚焦此區域並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-shift-invariance-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-shift-invariance-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-shift-invariance-still.svg" alt="三個彩色 Logit 標記由 (0, -1, -2) 共同平移至 (8, 7, 6)；減去最大值後的 Logit 與機率長條皆保持不變。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 播放器支援播放／暫停；手機可聚焦圖像區域並水平捲動。* [靜態預覽](../../../../assets/concept-animations/log-loss-shift-invariance-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/log-loss-shift-invariance-motion.svg).
+
+所有 Logit 加上相同常數，不會改變 Softmax 與交叉熵。先減去最大值再取指數，可以得到等價的式子：
+
+$
+L(z,y)=\log\sum_k e^{z_k-m}-(z_y-m),\quad m=\max_k z_k.
+$
+
+人工算例中，Logit 由 (0, −1, −2) 共同平移至 (8, 7, 6)。中心化後仍為 (0, −1, −2)，機率約為 (0.665, 0.245, 0.090)，目標類別 A 的損失保持 0.408 nats。虛線圓圈標示初始位置。這說明減去最大值如何穩定計算 log-sum-exp：指數的引數皆不大於零，可避免直接對很大的正 Logit 取指數而溢位。有限精度下極小項仍可能下溢；本例為精確算術示意，**不是浮點數實測結果**。實務宜使用整合式 log-softmax 或交叉熵實作，而非對已捨入的機率取對數。
+
+## 動態解說：類別權重改變最佳預測機率
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；窄螢幕可聚焦此區域並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-class-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-class-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-class-weighting-still.svg" alt="真實正類比例固定為 0.20；正類加權質量從 0.20 增至 0.80，負類質量固定為 0.80，最佳預測機率升至 0.50。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 播放器支援播放／暫停；手機可聚焦圖像區域並水平捲動。* [靜態預覽](../../../../assets/concept-animations/log-loss-class-weighting-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/log-loss-class-weighting-motion.svg).
+
+設條件事件機率為 $q$，正、負類的固定正值權重為 $w_+,w_-$，則條件期望加權二元損失為 $-w_+q\ln p-w_-(1-q)\ln(1-p)$。對預測機率微分，在非退化事件比例下可得唯一內部最小值：
+
+$
+p^*=\frac{w_+q}{w_+q+w_-(1-q)}.
+$
+
+人工算例的真實事件比例為 0.20。正類權重由 1 增至 4、負類權重維持 1，正類加權質量由 0.20 增至 0.80，負類質量保持 0.80。中間長條的質量刻度為 0 至 1.60，而非機率刻度。將兩類質量正規化後，最佳預測機率由 0.20 升至 0.50。類別加權有助於成本敏感的決策，但不等權重一般會使母體最佳預測偏離原始後驗機率。本例為條件風險的解析示意，**不是模型實測校準結果或訓練軌跡**；若要恢復校準機率，需要額外假設或另行校準。
+
 ## 解讀
 
 對每個樣本都預測 $p = 0.5$，對數損失為 $\log 2 \approx 0.693$，這是一個有用的基準。一個自信的錯誤預測，例如對真正例給出 $p = 0.01$，單獨就要付出 $-\log 0.01 \approx 4.6$ 的代價，因此少數這類案例就可能主導平均值。數值越低越好，而且數值同時取決於類別比例與模型本身。

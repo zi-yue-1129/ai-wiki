@@ -90,7 +90,64 @@ def check_log_loss_decomposition_and_gradient():
             assert source.count(' data-motion-src="' + prefix + '-motion.svg"') == 1
     print("Expected NLL and softmax logit gradient tracks: passed")
 
+
+def check_log_loss_shift_and_weighting(assets):
+    count = 0
+    for stem in ('log-loss-shift-invariance', 'log-loss-class-weighting'):
+        m = ET.parse(assets / f'{stem}-motion.svg').getroot()
+        s = ET.parse(assets / f'{stem}-still.svg').getroot()
+        def elem(root, id_):
+            return root.find(f'.//*[@id="{id_}"]')
+        def near(a, b, tol=.002):
+            nonlocal count
+            assert abs(a-b) < tol, (stem, a, b)
+            count += 1
+        def track(id_, attr):
+            e = elem(m, id_)
+            a, = [a for a in e.findall(NS+'animate') if a.get('attributeName') == attr]
+            values = list(map(float, a.get('values').split(';')))
+            times = list(map(float, a.get('keyTimes').split(';')))
+            assert len(values) == len(times) == 23 and times[0] == 0 and times[-1] == 1
+            assert all(x < y for x, y in zip(times, times[1:]))
+            assert a.get('dur') == '10s' and a.get('repeatCount') == 'indefinite'
+            near(float(e.get(attr)), values[0]); near(float(elem(s,id_).get(attr)),values[-1])
+            return values, times
+        def progress(t):
+            return max(0,min(1,(t-.12)/.66))
+        if stem.endswith('invariance'):
+            tracks = [track(f'z{i}', 'cx') for i in range(3)]
+            assert all(t[1] == tracks[0][1] for t in tracks)
+            for j,t in enumerate(tracks[0][1]):
+                z = [(v[0][j]-180)/39-2 for v in tracks]
+                shifted = [v-max(z) for v in z]
+                total = sum(math.exp(v) for v in shifted)
+                for i in range(3):
+                    near(z[i],-i+8*progress(t))
+                    near(float(elem(m,f'center{i}').get('cx')),180+39*(shifted[i]+2))
+                    near(float(elem(m,f'p{i}').get('width')),390*math.exp(shifted[i])/total)
+                near(math.log(total), .4076059644)
+        else:
+            mass, times = track('mass','width')
+            neg, nt = track('negative','x')
+            opt, ot = track('optimal','width')
+            assert times == nt == ot
+            near(float(elem(m,'negative').get('width')),180)
+            for a,b,c,t in zip(mass,neg,opt,times):
+                w = 1+3*progress(t)
+                near(a,360*.2*w/1.6)
+                near(b,210+a)
+                near(c,360*.2*w/(.2*w+.8))
+        for suffix in (".md", ".zh-TW.md"):
+            page = ROOT / ("docs/theory/evaluation/metrics/probabilistic/log-loss" + suffix)
+            source = page.read_text(encoding="utf-8")
+            prefix = "../../../../assets/concept-animations/" + stem
+            for attr, kind in (("src", "still"), ("data-still-src", "still"), ("data-motion-src", "motion")):
+                assert source.count(f' {attr}="{prefix}-{kind}.svg"') == 1
+            assert not any(line.strip() == chr(36) for line in source.splitlines())
+    print(f'Log-loss shift and weighting: {count} numeric checks passed')
+
 if __name__ == "__main__":
+    check_log_loss_shift_and_weighting(ROOT / "docs/assets/concept-animations")
     check_log_loss_decomposition_and_gradient()
     check("brier-expected-risk", 182, {
         "#007f85": lambda p: (1 - p) ** 2,
