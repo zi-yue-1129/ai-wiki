@@ -434,6 +434,8 @@ TOPICS = {
     "hmm-marginal-map-conflict": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
     "hmm-emission-soft-counts": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
     "hmm-duration-survival": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
+    "hmm-feasible-posterior-decoding": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
+    "hmm-gaussian-emission-update": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
     "hmm-filter-smooth": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
     "hmm-pairwise-posterior": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
     "hmm-baum-welch-transition": "theory/paradigms/probabilistic/graphical-models/hidden-markov-models",
@@ -715,6 +717,8 @@ CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'hmm-marginal-map-conflict': '0 0 640 360',
  'hmm-emission-soft-counts': '0 0 640 360',
  'hmm-duration-survival': '0 0 640 360',
+ 'hmm-feasible-posterior-decoding': '0 0 640 360',
+ 'hmm-gaussian-emission-update': '0 0 640 360',
  'hmm-pairwise-posterior': '0 0 800 420',
  'hnsw-layer-descent': '0 0 640 360',
  'hyperband-budget': '0 0 640 360',
@@ -1411,7 +1415,7 @@ def main() -> int:
                         errors.append(f"{page}: invalid GitHub static fallback")
                     if (page.parent / motion_link).resolve() != animated_path.resolve():
                         errors.append(f"{page}: invalid MkDocs motion link")
-            elif stem in {'hmm-emission-soft-counts', 'hmm-duration-survival', 'hmm-forward-scaling', 'hmm-marginal-map-conflict', 'a3c-async-gradient', 'a3c-nstep-return', 'alibi-content-recency', 'alibi-distance-softmax', 'alibi-head-prefix', 'cfm-conditional-bridge', 'deep-ensemble-spread', 'dreamer-lambda-bootstrap', 'dreamer-posterior-prior', 'ece-binned-calibration', 'fitnets-hint-then-output', 'hmm-baum-welch-transition', 'hmm-filter-smooth', 'hmm-forward-sum-product', 'hmm-pairwise-posterior', 'kd-soft-target-alignment', 'lion-sign-momentum', 'mbpo-horizon-error', 'mbpo-short-branches', 'muon-spectral-balancing', 'pets-cem-refit', 'pets-ensemble-particles', 'qk-norm-scale-sweep', 'rectified-reflow-coupling', 'rlhf-dpo-margin', 'rlhf-reward-sums', 'rope-axial-2d', 'rope-cache-reindex', 'rope-frequency-bands', 'rope-interpolation-angle', 'shaw-relative-clipping', 'shaw-relative-value', 'sigma-reparam-spectral-gain', 'sinusoidal-multiscale', 'trpo-kl-backtracking', 'trpo-ratio-surrogate', 'tsne-kl-embedding', 'umap-fuzzy-union', 'yarn-attention-temperature', 'yarn-frequency-ramp'}:
+            elif stem in {'hmm-feasible-posterior-decoding', 'hmm-gaussian-emission-update', 'hmm-emission-soft-counts', 'hmm-duration-survival', 'hmm-forward-scaling', 'hmm-marginal-map-conflict', 'a3c-async-gradient', 'a3c-nstep-return', 'alibi-content-recency', 'alibi-distance-softmax', 'alibi-head-prefix', 'cfm-conditional-bridge', 'deep-ensemble-spread', 'dreamer-lambda-bootstrap', 'dreamer-posterior-prior', 'ece-binned-calibration', 'fitnets-hint-then-output', 'hmm-baum-welch-transition', 'hmm-filter-smooth', 'hmm-forward-sum-product', 'hmm-pairwise-posterior', 'kd-soft-target-alignment', 'lion-sign-momentum', 'mbpo-horizon-error', 'mbpo-short-branches', 'muon-spectral-balancing', 'pets-cem-refit', 'pets-ensemble-particles', 'qk-norm-scale-sweep', 'rectified-reflow-coupling', 'rlhf-dpo-margin', 'rlhf-reward-sums', 'rope-axial-2d', 'rope-cache-reindex', 'rope-frequency-bands', 'rope-interpolation-angle', 'shaw-relative-clipping', 'shaw-relative-value', 'sigma-reparam-spectral-gain', 'sinusoidal-multiscale', 'trpo-kl-backtracking', 'trpo-ratio-surrogate', 'tsne-kl-embedding', 'umap-fuzzy-union', 'yarn-attention-temperature', 'yarn-frequency-ramp'}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem in {"ekfac-eigenvalue-correction", "kfc-patch-second-moment", "bernoulli-kl-direction", "binary-channel-information", "roc-cost-operating-point", "pr-random-ap-expectation", "f1-threshold-topk", "roc-randomized-operating-mix", "roc-tie-half-credit", "pr-ap-tied-threshold", "roc-pairwise-auc", "pr-ap-rectangles", "precision-recall-threshold", "f1-harmonic-gap", "accuracy-prevalence", "fbeta-recall-emphasis", "precision-base-rate", "f1-macro-micro-imbalance", "roc-partial-area", "pr-ap-trapezoid-gap", "confusion-condition-direction", "f1-averaging-rules", "roc-score-quantization", "roc-tie-group-step"}:
                 errors.extend(verify_source_pair(page, text, stem))

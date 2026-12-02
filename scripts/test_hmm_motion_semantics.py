@@ -90,7 +90,7 @@ for e,value in zip(actual,sum(updated,[])):
 for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hidden-markov-models*.md'):
     s=p.read_text()
     assert '<div style="width:800px">' not in s
-    assert s.count('width:640px;min-width:640px;max-width:none;height:auto') == 8
+    assert s.count('width:640px;min-width:640px;max-width:none;height:auto') == 10
     for table in xi + [counts]:
         for row in table:
             for value in row:
@@ -218,3 +218,60 @@ for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hid
     ):
         assert blocks.count(equation)==1,(p,equation)
 print('HMM emission soft counts and state duration survival: tracks and bilingual source passed')
+
+
+# Feasible posterior decoding: independent marginals and positive paths.
+joint={(0,1):F(21,100),(0,2):F(20,100),(0,3):F(19,100),
+       (1,0):F(25,100),(2,0):F(15,100)}
+assert sum(joint.values())==1
+row=[sum(v for (i,j),v in joint.items() if i==k) for k in range(4)]
+col=[sum(v for (i,j),v in joint.items() if j==k) for k in range(4)]
+scores={ij:row[ij[0]]+col[ij[1]] for ij in joint}
+assert (max(range(4),key=row.__getitem__),max(range(4),key=col.__getitem__)) not in joint
+assert max(joint,key=joint.__getitem__)==(1,0)
+assert max(scores,key=scores.__getitem__)==(0,1)
+for k,ij in enumerate(joint):
+    for prefix,value,scale in [('joint',joint[ij],F(1400,3)),('matches',scores[ij],140)]:
+        w=value*scale
+        check_track('feasible-posterior-decoding',f'{prefix}-{k}','width',[0,0,w,w])
+
+# Derive Gaussian responsibilities and verify actual mean/spread and area tracks.
+import math
+observations=(0,2,4)
+old_variance=8/math.log(3)
+resp=[]
+for x in observations:
+    density=[math.exp(-(x-mu)**2/(2*old_variance)) for mu in (0,4)]
+    resp.append([v/sum(density) for v in density])
+for j,expected in enumerate(((.75,.5,.25),(.25,.5,.75))):
+    weights=[v[j] for v in resp]
+    for i,(actual,w) in enumerate(zip(weights,expected)):
+        assert math.isclose(actual,w,abs_tol=1e-12)
+        radius=18*math.sqrt(w)
+        check_track('gaussian-emission-update',f'weight-{j}-{i}','r',[0,0,radius,radius])
+    partial=[]
+    for n in (1,2,3):
+        mass=sum(weights[:n])
+        mu=sum(x*w for x,w in zip(observations[:n],weights[:n]))/mass
+        variance=sum(w*(x-mu)**2 for x,w in zip(observations[:n],weights[:n]))/mass
+        sd=math.sqrt(variance)
+        partial.append((100+100*(mu-sd),100+100*mu,100+100*(mu+sd)))
+    assert math.isclose(mu,(4+4*j)/3,abs_tol=1e-12)
+    assert math.isclose(variance,20/9,abs_tol=1e-12)
+    for ident,attr,k in [(f'spread-{j}','x1',0),(f'mean-{j}','cx',1),(f'spread-{j}','x2',2)]:
+        values=[p[k] for p in partial]
+        check_track('gaussian-emission-update',ident,attr,[v for v in values for _ in range(2)])
+
+for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hidden-markov-models*.md'):
+    source=p.read_text()
+    for stem in ('hmm-feasible-posterior-decoding','hmm-gaussian-emission-update'):
+        for attr,kind in [('src','still'),('data-motion-src','motion'),('data-still-src','still')]:
+            assert f' {attr}="../../../../assets/concept-animations/{stem}-{kind}.svg"' in source
+        assert f'](../../../../assets/concept-animations/{stem}-still.svg)' in source
+    blocks=re.findall(r'^[ \t]*\$\$[ \t]*\n(.*?)\n[ \t]*\$\$[ \t]*$',source,re.M|re.S)
+    for equation in (
+        r'S(\hat z)=\sum_{t=1}^T\gamma_t(\hat z_t),\qquad'+'\n'+r'\mathbb E[L_{\mathrm{Hamming}}(z,\hat z)\mid x]=T-S(\hat z).',
+        r'\mu_j^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)x_t}{\sum_t\gamma_t(j)},\qquad'+'\n'+r'(\sigma_j^2)^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)(x_t-\mu_j^{\mathrm{new}})^2}{\sum_t\gamma_t(j)}.',
+    ):
+        assert blocks.count(equation)==1,(p,equation)
+print('HMM feasible posterior decoding and Gaussian emission moments: tracks and bilingual source passed')

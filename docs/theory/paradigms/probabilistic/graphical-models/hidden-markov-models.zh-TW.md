@@ -213,6 +213,49 @@ $$
 
 這項差異說明為何隱半馬可夫模型使用顯式停留時間分布，或以 HMM 的額外子狀態編碼停留時間結構。相同平均值不代表相同停留時間分布。這些是解析教學分布，並非模型實測值（Rabiner, 1989）。
 
+### 教學動畫：相容路徑的後驗解碼
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="比較五條相容路徑的聯合機率與正確位置期望數；聯合 MAP 選擇 B 到 A，最小期望漢明損失選擇 A 到 B。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+獨立邊際解碼可能違反路徑限制。另一種決策方式是在聯合後驗為正的路徑限制下最小化期望漢明損失（Hamming loss）。正確位置的期望數為
+
+$$
+S(\hat z)=\sum_{t=1}^T\gamma_t(\hat z_t),\qquad
+\mathbb E[L_{\mathrm{Hamming}}(z,\hat z)\mid x]=T-S(\hat z).
+$$
+
+另設四狀態、兩時間點的人工 HMM，觀測不提供狀態資訊，初始機率為 $(0.60,0.25,0.15,0)$；A 到 B、C、D 的轉移機率為 $(21,20,19)/60$，B、C、D 到 A 的轉移機率均為一。五條聯合後驗為正的路徑 AB、AC、AD、BA、CA，機率依序為 $(0.21,0.20,0.19,0.25,0.15)$。邊際分布（A 至 D）分別為 $(0.60,0.25,0.15,0)$ 與 $(0.40,0.21,0.20,0.19)$。
+
+獨立邊際眾數選到不可能的 AA；聯合 MAP 選擇 BA（0.25）。AB、AC、AD、BA、CA 的正確位置期望數為 $(0.81,0.80,0.79,0.65,0.55)$，因此受限漢明解碼選擇 AB，其期望損失為 1.19，低於 BA 的 1.35。較長的鏈可使用動態規劃，沿相容邊最大化各位置後驗分數的總和，而非聯合路徑機率。兩組長條使用不同尺度，僅顯示圖上標示的範圍；中間的成長是視覺內插。數值皆為人工算例，非模型實測值。後驗量來自前向–後向演算法（Rabiner，1989），漢明目標則由期望值線性性質推得。
+
+### 教學動畫：高斯發射參數的 M 步驟
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="各狀態的三個觀測圓形面積與後驗責任值成正比；逐一納入觀測時，加權平均標記與一個標準差區間逐步移動。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+對純量高斯發射模型，若期望占用次數為正，最大概似 M 步驟使用固定的 E 步驟責任值：
+
+$$
+\mu_j^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)x_t}{\sum_t\gamma_t(j)},\qquad
+(\sigma_j^2)^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)(x_t-\mu_j^{\mathrm{new}})^2}{\sum_t\gamma_t(j)}.
+$$
+
+另設人工算例：觀測值 $(0,2,4)$，初始機率相等，轉移矩陣兩列皆為 $(1/2,1/2)$（狀態彼此獨立），舊高斯平均數為 $(0,4)$，共同變異數為 $8/\log 3$。A 的責任值為 $(3/4,1/2,1/4)$，B 為 $(1/4,1/2,3/4)$，各狀態責任值總和皆為 $3/2$。更新後平均數為 $(4/3,8/3)$，兩個變異數均為 $20/9$。
+
+圓形面積與責任值成正比，而非半徑。橘色標記及區間呈現逐一納入觀測後的加權平均數與一個標準差。第一筆觀測的部分變異數為零，這僅是部分充分統計量，並非已擬合的零變異數高斯分布。中間內插為視覺呈現；最終數值使用所有觀測及更新後的平均數。未使用變異數下限、先驗或多次 EM 迭代。數值皆為人工算例，非模型實測輸出（Baum et al., 1970；Rabiner, 1989）。
+
+
 ## 變體
 
 - **離散 HMM** 從有限字母表發出觀測值，**高斯 HMM** 則發出連續向量，通常每個狀態使用一個高斯混合。

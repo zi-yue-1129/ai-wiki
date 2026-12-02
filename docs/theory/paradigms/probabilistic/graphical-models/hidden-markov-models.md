@@ -227,6 +227,49 @@ Compare a synthetic state with $A_{jj}=2/3$ to an explicit-duration state that a
 
 This distinction motivates hidden semi-Markov models with explicit duration distributions, or HMMs with additional substates to encode duration structure. Equal means do not imply equal duration distributions. These are analytic teaching distributions, not model measurements (Rabiner, 1989).
 
+### Animated walkthrough: Feasible posterior decoding
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Five feasible paths are compared by joint probability and expected number of correct positions; MAP selects B to A, while minimum expected Hamming loss selects A to B.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-feasible-posterior-decoding-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+Independent marginal decoding may violate path constraints. Another decision rule minimizes expected Hamming loss subject to a positive-posterior path constraint. The expected number of correct positions is
+
+$$
+S(\hat z)=\sum_{t=1}^T\gamma_t(\hat z_t),\qquad
+\mathbb E[L_{\mathrm{Hamming}}(z,\hat z)\mid x]=T-S(\hat z).
+$$
+
+For a separate four-state, two-step HMM with uninformative observations, take initial probabilities $(0.60,0.25,0.15,0)$ and nonzero transitions A to B, C, D with probabilities $(21,20,19)/60$, and B, C, D to A with probability one. The positive joint posterior masses for AB, AC, AD, BA, CA are $(0.21,0.20,0.19,0.25,0.15)$. Marginals in A–D order are $(0.60,0.25,0.15,0)$ and $(0.40,0.21,0.20,0.19)$.
+
+Independent modes select impossible AA; joint MAP selects BA (0.25). Expected matches for AB, AC, AD, BA, CA are $(0.81,0.80,0.79,0.65,0.55)$, so constrained Hamming decoding selects AB, with expected loss 1.19 rather than 1.35 for BA. For a longer chain, dynamic programming maximizes summed posterior rewards over feasible edges instead of joint path probability. The bars use separate scales restricted to the displayed ranges; growth is visual interpolation. Values are synthetic arithmetic, not model measurements. The posteriors follow forward–backward (Rabiner, 1989); the Hamming objective follows from linearity of expectation.
+
+### Animated walkthrough: Gaussian emission M-step
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="Three observations per state have circle areas proportional to responsibilities; weighted mean and one-standard-deviation interval move as observations are included.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-gaussian-emission-update-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+For scalar Gaussian emissions with positive expected occupancy, the maximum-likelihood M-step uses fixed E-step responsibilities:
+
+$$
+\mu_j^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)x_t}{\sum_t\gamma_t(j)},\qquad
+(\sigma_j^2)^{\mathrm{new}}=\frac{\sum_t\gamma_t(j)(x_t-\mu_j^{\mathrm{new}})^2}{\sum_t\gamma_t(j)}.
+$$
+
+For a separate synthetic example, observations are $(0,2,4)$, initial probabilities are equal, and both transition rows are $(1/2,1/2)$ (independent states). Old Gaussian means are $(0,4)$ with common variance $8/\log 3$. Responsibilities for A are $(3/4,1/2,1/4)$ and for B $(1/4,1/2,3/4)$. Both have total responsibility $3/2$. The updated means are $(4/3,8/3)$ and variances are both $20/9$.
+
+Circle area is proportional to responsibility, not radius. The orange marker and interval show weighted mean and one standard deviation as observations are included. After the first observation, partial variance is zero: this is a partial sufficient statistic, not a fitted zero-variance Gaussian. Intermediate interpolation is visual; final values use all observations and the updated mean. No variance floor, prior or repeated EM iterations are applied. Values are synthetic calculations, not model measurements (Baum et al., 1970; Rabiner, 1989).
+
+
 ## Variants
 
 - **Discrete HMMs** emit from a finite alphabet, and **Gaussian HMMs** emit continuous vectors, usually from a mixture of Gaussians per state.
