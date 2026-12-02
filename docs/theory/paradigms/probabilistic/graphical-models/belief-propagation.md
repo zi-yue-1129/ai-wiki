@@ -64,13 +64,13 @@ The binary factor tree is \(X_1-f_{12}-X_2-f_{23}-X_3\). For this **illustrative
 
 Consider three binary variables on a triangle, with identical unary weights $(2,1)$ and an edge potential equal to 3 for equal states and 1 otherwise. By symmetry, all six directed pairwise BP messages share the same odds $r_n=m_n(0)/m_n(1)$ when initialized uniformly. One synchronous round and the normalized node belief obey
 
-$
+$$
 r_{n+1}=\frac{6r_n+1}{2r_n+3},\quad r_0=1,
-$
+$$
 
-$
+$$
 b_n(0)=\frac{2r_n^2}{1+2r_n^2}.
-$
+$$
 
 The moving point follows the first five rounds; the lower-left bar is $r_n/2$. Connecting lines interpolate discrete updates for readability. Direct enumeration of all eight states yields total unnormalized weight 297 and weight 246 for any specified variable being zero, hence $P(X_i=0)=246/297\approx0.8283$. The positive fixed point is $r_*=(3+\sqrt{17})/4$, giving a belief of about 0.864, not the exact marginal. This is an explicit counterexample to confusing convergence with exactness on a cyclic graph (see Yedidia et al., 2005 in References). All values are calculated toy potentials, not measured model results.
 
@@ -86,9 +86,9 @@ The moving point follows the first five rounds; the lower-left bar is $r_n/2$. C
 
 For binary $X,Y$, take the unnormalized joint weights (rows $X$, columns $Y$)
 
-$
+$$
 W=\begin{bmatrix}4&3\\0.5&5\end{bmatrix}.
-$
+$$
 
 Sum-product eliminates $Y$ by adding the row entries: the resulting weights are $(7,5.5)$, or probabilities $(0.56,0.44)$ after dividing by 12.5. Max-product instead retains the best compatible entry in each row, $(4,5)$. Thus the marginal mode of $X$ is 0, but the unique joint MAP configuration is $(X,Y)=(1,1)$. The two colored sum segments accumulate, then the orange max bars select the larger value; outlines mark the winning rows. Intermediate lengths are visual interpolation, not additional probabilistic states. The weights are synthetic teaching values. On larger trees max-product recovers a joint optimum by tracing compatible maximizing assignments, not by interpreting max scores as normalized marginal probabilities (Kschischang et al., 2001 in References).
 
