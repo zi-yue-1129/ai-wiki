@@ -458,6 +458,66 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ece-non-top-classwise": {
+      "origins": [
+        {
+          "origin_blob": "bed07ad8b240a5019c2983613974de2a7e8dca82",
+          "origin_commit": "75832819b154efb9ed80ceacc2d369c035db164e",
+          "path": "docs/assets/concept-animations/ece-non-top-classwise-motion.svg"
+        },
+        {
+          "origin_blob": "ef942b76a1d9ab408412230ba9472ca953ab6730",
+          "origin_commit": "75832819b154efb9ed80ceacc2d369c035db164e",
+          "path": "docs/assets/concept-animations/ece-non-top-classwise-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ece-calibration-discrimination": {
+      "origins": [
+        {
+          "origin_blob": "cc9f4f772df77e7fd38e7d75a1465921c3c6bc92",
+          "origin_commit": "75832819b154efb9ed80ceacc2d369c035db164e",
+          "path": "docs/assets/concept-animations/ece-calibration-discrimination-motion.svg"
+        },
+        {
+          "origin_blob": "c3cdeec8248c2266fbe4fea56bb6201bc0e9ab40",
+          "origin_commit": "75832819b154efb9ed80ceacc2d369c035db164e",
+          "path": "docs/assets/concept-animations/ece-calibration-discrimination-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ece-predicted-class-cancellation": {
+      "origins": [
+        {
+          "origin_blob": "1e0f75a273e3664c1603b12efa74c91961602e05",
+          "origin_commit": "19ec7251d66db6dfcd665b9d2b060db6da5bfe2e",
+          "path": "docs/assets/concept-animations/ece-predicted-class-cancellation-motion.svg"
+        },
+        {
+          "origin_blob": "f6611761c8e48e17782ccc111f0e9b6f2cde416b",
+          "origin_commit": "19ec7251d66db6dfcd665b9d2b060db6da5bfe2e",
+          "path": "docs/assets/concept-animations/ece-predicted-class-cancellation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ece-finite-sample-bias": {
+      "origins": [
+        {
+          "origin_blob": "6aeaaa4500da267914b57d946ccef3358048a0cb",
+          "origin_commit": "19ec7251d66db6dfcd665b9d2b060db6da5bfe2e",
+          "path": "docs/assets/concept-animations/ece-finite-sample-bias-motion.svg"
+        },
+        {
+          "origin_blob": "52d49c7174d8b01990284e40db7722a661b57c61",
+          "origin_commit": "19ec7251d66db6dfcd665b9d2b060db6da5bfe2e",
+          "path": "docs/assets/concept-animations/ece-finite-sample-bias-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
