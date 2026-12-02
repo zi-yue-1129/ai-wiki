@@ -85,6 +85,10 @@ class Calibration(unittest.TestCase):
     self.assertEqual(sample(bar(r,'pooled').find(N+'animate'),.95),160)
   for lang in ['','.zh-TW']:
    source=(A.parents[1]/'theory/paradigms/probabilistic/uncertainty-calibration'/f'expected-calibration-error{lang}.md').read_text()
+   import re
+   self.assertIsNone(re.search(r'(?m)^[ \t]*\$[ \t]*$',source))
+   self.assertIn(r'\frac{3}{16}=0.1875.',source)
+   self.assertEqual(source.splitlines().count('$$'),2)
    for stem in ['ece-predicted-class-cancellation','ece-finite-sample-bias']:
     prefix='../../../../assets/concept-animations/'
     self.assertEqual(source.count(f'data-motion-src="{prefix}{stem}-motion.svg"'),1)

@@ -68,14 +68,14 @@ The squares encode correct and incorrect predictions; the accuracy bars grow tow
 
 For a binary predictor reporting equal probabilities, fix a deterministic tie-breaking rule and assume independent correctness indicators with probability one half. With four observations in one occupied confidence bin, the correct count $K$ has a binomial distribution. The empirical ECE is $|K/4-1/2|$, although the population gap is zero.
 
-$
+$$
 \begin{aligned}
 \mathbb E[\widehat{\mathrm{ECE}}]
 &=\sum_{k=0}^4\frac{\binom{4}{k}}{16}
   \left|\frac{k}{4}-\frac12\right|\\
 &=\frac{3}{16}=0.1875.
 \end{aligned}
-$
+$$
 
 <div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Finite-sample calibration error">
 <div style="width:640px">

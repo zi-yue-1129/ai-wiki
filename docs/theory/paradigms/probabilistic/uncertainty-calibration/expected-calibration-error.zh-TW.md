@@ -56,14 +56,14 @@ translation_reviewed: 2026-11-12
 
 對於兩類機率相等的二元分類器，固定平手時的決策規則，並假設各筆預測的正確指標相互獨立，正確機率為二分之一。四筆觀測落在同一個非空信心箱時，正確筆數 $K$ 服從二項分布；實證 ECE 為 $|K/4-1/2|$，即使母體校準差距為零。
 
-$
+$$
 \begin{aligned}
 \mathbb E[\widehat{\mathrm{ECE}}]
 &=\sum_{k=0}^4\frac{\binom{4}{k}}{16}
   \left|\frac{k}{4}-\frac12\right|\\
 &=\frac{3}{16}=0.1875.
 \end{aligned}
-$
+$$
 
 <div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="有限樣本校準誤差">
 <div style="width:640px">
