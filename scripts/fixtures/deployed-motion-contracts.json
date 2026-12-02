@@ -462,6 +462,14 @@
     "bp-sum-max-elimination": {
       "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
       "original_head": "91d47a5698c3ac58663765969dcfdbfa1f138565"
+    },
+    "bp-damped-oscillation": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "d2d3acdf94862dab92c16992727508b594e3ee53"
+    },
+    "bp-max-traceback": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "d2d3acdf94862dab92c16992727508b594e3ee53"
     }
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
@@ -9716,6 +9724,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "bp-damped-oscillation": {
+      "origins": [
+        {
+          "origin_blob": "161cf39c1ab4086345c6094fad68cc2c860fadba",
+          "origin_commit": "dbbedd8460d91d0a53367f195e22cfdbdb82f8e4",
+          "path": "docs/assets/concept-animations/bp-damped-oscillation-motion.svg"
+        },
+        {
+          "origin_blob": "f29330df0f2817f55ec8c39381bde37d3610e044",
+          "origin_commit": "dbbedd8460d91d0a53367f195e22cfdbdb82f8e4",
+          "path": "docs/assets/concept-animations/bp-damped-oscillation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "bp-max-traceback": {
+      "origins": [
+        {
+          "origin_blob": "bf9db411459ab5cb5e499f08efb237e226170440",
+          "origin_commit": "dbbedd8460d91d0a53367f195e22cfdbdb82f8e4",
+          "path": "docs/assets/concept-animations/bp-max-traceback-motion.svg"
+        },
+        {
+          "origin_blob": "991df835d4d59baa848357bcd8f39e53e2ee71b7",
+          "origin_commit": "dbbedd8460d91d0a53367f195e22cfdbdb82f8e4",
+          "path": "docs/assets/concept-animations/bp-max-traceback-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
@@ -10635,6 +10673,14 @@
     "bp-sum-max-elimination": {
       "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
       "original_head": "91d47a5698c3ac58663765969dcfdbfa1f138565"
+    },
+    "bp-damped-oscillation": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "d2d3acdf94862dab92c16992727508b594e3ee53"
+    },
+    "bp-max-traceback": {
+      "page": "docs/theory/paradigms/probabilistic/graphical-models/belief-propagation.md",
+      "original_head": "d2d3acdf94862dab92c16992727508b594e3ee53"
     }
   }
 }

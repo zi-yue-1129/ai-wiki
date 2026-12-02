@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -754,3 +754,40 @@ class BeliefPropagationTrackTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DampingTracebackTrackTests(unittest.TestCase):
+    def test_damped_message_probability_and_max_product_traceback(self):
+        from fractions import Fraction as F
+        from itertools import product
+
+        def track(root, element_id, attr):
+            element = root.find(f".//*[@id='{element_id}']")
+            self.assertIsNotNone(element)
+            motion = next(a for a in element.findall(v.NS + 'animate')
+                          if a.get('attributeName') == attr)
+            return [float(x) for x in motion.get('values').split(';')]
+
+        root = ET.parse(ASSETS / 'bp-damped-oscillation-motion.svg').getroot()
+        for label, multiplier in (('undamped', F(-1, 2)), ('damped', F(1, 4))):
+            probabilities = [F(1, 2) + F(2, 5)*multiplier**n for n in range(7)]
+            probabilities.append(probabilities[-1])
+            self.assertEqual(track(root, label, 'cx'), [70,150,230,310,390,470,550,550])
+            for actual, p in zip(track(root, label, 'cy'), probabilities, strict=True):
+                self.assertAlmostEqual(actual, float(280-190*p), delta=.0001)
+
+        root = ET.parse(ASSETS / 'bp-max-traceback-motion.svg').getroot()
+        ab, bc = ((4,1),(2,3)), ((1,5),(4,1))
+        scores = [max(ab[a][b] for a in range(2))*max(bc[b][c] for c in range(2))
+                  for b in range(2)]
+        self.assertEqual(scores, [20,12])
+        for i, score in enumerate(scores):
+            self.assertEqual(track(root, f'score{i}', 'width'), [0,0,0,7*score,7*score,7*score,7*score,7*score])
+        joint = {(a,b,c): ab[a][b]*bc[b][c] for a,b,c in product(range(2), repeat=3)}
+        self.assertEqual([s for s,w in joint.items() if w == max(joint.values())], [(0,0,1)])
+        for id_, x, y in (('back-a',52,164),('back-c',539,164)):
+            element = root.find(f".//*[@id='{id_}']")
+            self.assertEqual((int(element.get('x')),int(element.get('y'))), (x,y))
+            self.assertEqual(track(root,id_,'opacity'), [0,0,0,0,0,0,1,1])
+        self.assertEqual(track(root,'root-winner','opacity'), [0,0,0,0,1,1,1,1])
+
