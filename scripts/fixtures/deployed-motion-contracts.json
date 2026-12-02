@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "kalman-correlated-correction": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/kalman-correlated-correction-motion.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "ef391ebb5c78dbddde86c8581e98a1339c200164"
+        },
+        {
+          "path": "docs/assets/concept-animations/kalman-correlated-correction-still.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "a28aace3f4f6b25c7b43c035238feb08883d372c"
+        }
+      ]
+    },
+    "particle-adapted-proposal": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/particle-adapted-proposal-motion.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "436793e495a9b8479f97dc65f89770cb05959e99"
+        },
+        {
+          "path": "docs/assets/concept-animations/particle-adapted-proposal-still.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "13a11594e6bad817ff409061c8b77a2d0da74162"
+        }
+      ]
+    },
     "kalman-missed-measurements": {
       "viewBox": "0 0 640 360",
       "origins": [

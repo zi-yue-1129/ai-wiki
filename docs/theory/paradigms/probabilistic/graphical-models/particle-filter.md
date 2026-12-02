@@ -98,6 +98,26 @@ For systematic resampling in the order A, B, draw a single offset $U\sim\mathrm{
 
 Both methods have $\mathbb E[K]=3/2$. The blue bars accumulate the four ordered outcomes BB, BA, AB, AA; the teal bars accumulate the two offset intervals. Partial bar heights are unnormalised accumulated probability mass, not changing weights or a time-varying posterior. This is an exact finite synthetic example, not measured algorithm performance or a general variance ordering for arbitrary test functions and particle orderings.
 
+## Animated example: bootstrap versus observation-adapted proposal
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/particle-adapted-proposal-still.svg" data-motion-src="../../../../assets/concept-animations/particle-adapted-proposal-motion.svg" data-still-src="../../../../assets/concept-animations/particle-adapted-proposal-still.svg" width="640" height="360" alt="Two proposal distributions produce unequal versus constant importance weights and the same unnormalised target mass for states A and B." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 10-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/particle-adapted-proposal-still.svg). MkDocs provides Play/Pause (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+Condition on one fixed ancestor with a two-state transition $p=(0.8,0.2)$ and likelihood $\ell=(0.25,1)$ for a fixed observation. The unnormalised target mass is $p\ell=(0.2,0.2)$, so the conditional posterior is $(0.5,0.5)$. For a proposal $q$ with support on both states, the incremental importance weight is
+
+$$
+w(x)=\frac{p(x\mid x_{t-1})p(y_t\mid x)}{q(x\mid x_{t-1},y_t)}.
+$$
+
+The bootstrap proposal $q=p$ yields weights $(0.25,1)$, whereas the fully adapted conditional proposal $q=p\ell/\sum_x p(x)\ell(x)$ yields constant weights $(0.4,0.4)$. In both rows, multiplying the proposal mass by the weight reconstructs the same unnormalised target. The animation reveals the weights and products in order; intermediate bar lengths are visual interpolation, not repeated sampling.
+
+Under their respective proposals, the expected incremental weight is 0.4 in both cases, with variance 0.09 for bootstrap and zero for the adapted proposal. This is an exact finite example conditional on one ancestor. Different ancestors can still have different predictive likelihoods, and the adapted conditional proposal can be difficult to sample from. Equal conditional incremental weights do not imply zero global particle-filter error. These are schematic values rather than empirical performance measurements (Arulampalam et al., 2002; Doucet, 2006).
+
 ## Interactive calculation: likelihoods, ESS and systematic resampling
 
 Adjust the **observation** $y$, likelihood standard deviation $\sigma$, and systematic offset $u_0\in[0,0.1)$. Step through predicted samples, likelihood weights, cumulative weights and selected descendants. The display computes $\mathrm{ESS}=1/\sum_i w_i^2$ before resampling. Changing $u_0$ can alter the selected ancestors **without altering the normalised importance weights**. A repeated descendant is a selected ancestor copy, not a new transition or added noise.

@@ -86,6 +86,26 @@ $$
 
 兩種方法均有 $\mathbb E[K]=3/2$。藍色長條累積四種有序結果 BB、BA、AB、AA；青綠色長條累積兩個位移區間的機率質量。中間長條是尚未完整正規化的累積機率質量，不是變動中的粒子權重或後驗分布。這是精確的有限合成算例，不是演算法實測效能，也不代表任意測試函數及粒子排列皆有相同的變異數排序。
 
+## 教學動畫：Bootstrap 與觀測適應提議分布
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學圖；使用左右方向鍵水平捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/particle-adapted-proposal-still.svg" data-motion-src="../../../../assets/concept-animations/particle-adapted-proposal-motion.svg" data-still-src="../../../../assets/concept-animations/particle-adapted-proposal-still.svg" width="640" height="360" alt="兩種提議分布對 A、B 兩個狀態產生不同或相等的重要性權重，但重建相同的未正規化目標機率質量。" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創 10 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/particle-adapted-proposal-still.svg)。MkDocs 提供播放／暫停（Tab 聚焦，Enter 或空白鍵操作），減少動態效果偏好使用靜態回退。窄螢幕可聚焦圖形並以方向鍵水平捲動。
+
+固定一個祖先粒子，假設兩狀態轉移機率為 $p=(0.8,0.2)$，給定觀測的概似為 $\ell=(0.25,1)$。未正規化目標機率質量為 $p\ell=(0.2,0.2)$，因此條件後驗為 $(0.5,0.5)$。若提議分布 $q$ 的支撐包含兩個狀態，增量重要性權重為
+
+$$
+w(x)=\frac{p(x\mid x_{t-1})p(y_t\mid x)}{q(x\mid x_{t-1},y_t)}.
+$$
+
+Bootstrap 提議 $q=p$ 的權重為 $(0.25,1)$；完全適應的條件提議 $q=p\ell/\sum_x p(x)\ell(x)$ 則產生固定權重 $(0.4,0.4)$。兩列的提議機率質量乘上權重，都重建相同的未正規化目標質量。動畫依序揭露權重與乘積；中間長條長度僅為視覺內插，不代表反覆抽樣。
+
+在各自的提議分布下，增量權重的期望值皆為 0.4，Bootstrap 的變異數為 0.09，適應提議則為零。這是固定單一祖先條件下的精確有限算例；不同祖先仍可能具有不同的預測概似，且適應條件提議未必容易抽樣。條件增量權重相等不代表整體粒子濾波誤差為零。這些為示意數值，非實測效能（Arulampalam et al., 2002；Doucet, 2006）。
+
 ## 互動計算：概似、ESS 與系統性重採樣
 
 調整人工**觀測值** $y$、概似標準差 $\sigma$，以及系統性重採樣偏移量 $u_0\in[0,0.1)$。逐步檢視預測樣本、概似權重、累積權重及所選後代。介面在重採樣前計算 $\mathrm{ESS}=1/\sum_i w_i^2$。改變 $u_0$ 可能改變祖先選擇，**卻不會改變正規化的重要性權重**；重複出現的後代只是複製祖先，並未加入新的轉移或雜訊。

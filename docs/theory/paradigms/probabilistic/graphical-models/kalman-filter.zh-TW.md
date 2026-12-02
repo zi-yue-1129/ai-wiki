@@ -98,6 +98,31 @@ $$
 
 橘色軌跡在第 1–3 步略過量測，後驗變異數依序為 $1,\ 1.5,\ 2$。第 4 步恢復量測，得到 $P_4^-=2.5$ 與 $P_4^+=5/7$；下一步修正後為 $17/31$。每步皆有量測時，青綠色虛線基準維持 $0.5$。陰影區域標示缺少量測的步驟。線段僅內插離散計算結果；變異數為此合成算例的解析不確定性，而非實測追蹤誤差。缺少量測不等於量測值為零。
 
+## 教學動畫：相關狀態的量測修正
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學圖；使用左右方向鍵水平捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-correlated-correction-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-correlated-correction-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-correlated-correction-still.svg" width="640" height="360" alt="量測 x1 後共變異數橢圓收縮；未直接量測的 x2 邊際變異數也下降。" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創 10 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/kalman-correlated-correction-still.svg)。MkDocs 提供播放／暫停（Tab 聚焦，Enter 或空白鍵操作），減少動態效果偏好使用靜態回退。窄螢幕可聚焦圖形並以方向鍵水平捲動。
+
+考慮零均值的合成高斯先驗，量測 $y=0$、$H=(1,0)$、$R=0.25$。量測只直接觀測第一個座標，但先驗的兩個座標具有相關性：
+
+$$
+P^-=\begin{bmatrix}1&0.8\\0.8&1\end{bmatrix},
+\qquad K=\begin{bmatrix}0.8\\0.64\end{bmatrix}.
+$$
+
+由於 $P^+=P^- - P^-H^\top(HP^-H^\top+R)^{-1}HP^-$，修正後的共變異數為
+
+$$
+P^+=\begin{bmatrix}0.2&0.16\\0.16&0.488\end{bmatrix}.
+$$
+
+虛線先驗與青綠色後驗橢圓的馬氏距離半徑皆為 1（並非一維 68% 機率區間）。兩個邊際變異數長條的初始值皆為 1，最終分別為 0.2 與 0.488。交叉共變異數使量測資訊傳遞至未直接量測的座標；若先驗交叉共變異數為零，該座標的變異數在此次修正中不會改變。此量測值使後驗均值仍為零。中間橢圓與長條各自進行視覺內插，不代表額外量測、共變異數遞迴或精確的中間後驗。所有數值都是解析教學算例，並非感測器精度實測值（Kalman, 1960）。
+
 ## 互動計算：卡爾曼增益與高斯修正
 
 調整**預測變異數** $P^-$、**量測變異數** $R$，或人工觀測值 $y$，並使用「上一步／下一步」與進度滑桿檢視預測、創新量和修正。圖表即時計算 $K=P^-/(P^-+R)$、$\hat x^+=3+K(y-3)$ 及 $P^+=(1-K)P^-$；預測平均值固定為 3。**三條曲線皆正規化至相同峰值**，用於比較形狀，不代表相同面積尺度的機率密度。提高 $R$ 會讓修正更偏向先驗；提高 $P^-$ 則讓修正更仰賴觀測。

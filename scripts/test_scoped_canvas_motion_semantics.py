@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 477 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -753,7 +753,7 @@ class FilterRecursionTracks(unittest.TestCase):
             self.assertEqual(1/sum(F(1,4)**2 for _ in range(4)), 4)
 
     def test_filter_source_pairs_and_previews(self):
-        for stem, page in [('kalman-riccati-variance','kalman-filter'), ('particle-ancestry-collapse','particle-filter'), ('kalman-missed-measurements','kalman-filter'), ('particle-resampling-count-variance','particle-filter')]:
+        for stem, page in [('kalman-riccati-variance','kalman-filter'), ('particle-ancestry-collapse','particle-filter'), ('kalman-missed-measurements','kalman-filter'), ('particle-resampling-count-variance','particle-filter'), ('kalman-correlated-correction','kalman-filter'), ('particle-adapted-proposal','particle-filter')]:
             for suffix in ('.md', '.zh-TW.md'):
                 path = ROOT / 'docs/theory/paradigms/probabilistic/graphical-models' / (page+suffix)
                 source = path.read_text()
@@ -797,6 +797,54 @@ class FilterRecursionTracks(unittest.TestCase):
                     else:
                         self.assertEqual(float(bar.get('height')), expected)
                         self.assertEqual(float(bar.get('y')), 278-expected)
+
+
+    def test_correlated_correction_and_adapted_proposal(self):
+        import math
+        from fractions import Fraction as F
+        prior = (F(1), F(4,5), F(1))
+        a, b, d = prior
+        post = (a-a*a/(a+F(1,4)), b-a*b/(a+F(1,4)), d-b*b/(a+F(1,4)))
+        transition, likelihood = (F(4,5), F(1,5)), (F(1,4), F(1))
+        mass = tuple(p*l for p,l in zip(transition, likelihood))
+        proposals = (transition, tuple(m/sum(mass) for m in mass))
+        for kind in ('motion', 'still'):
+            root = ET.parse(ASSETS / f'kalman-correlated-correction-{kind}.svg').getroot()
+            ellipse = root.find(".//*[@id='posterior']")
+            def covariance(rx, ry, angle):
+                u, v_ = (rx/100)**2, (ry/100)**2
+                c, s = math.cos(math.radians(-angle)), math.sin(math.radians(-angle))
+                return (u*c*c+v_*s*s, (u-v_)*c*s, u*s*s+v_*c*c)
+            for got, want in zip(covariance(float(ellipse.get('rx')), float(ellipse.get('ry')), float(ellipse.get('transform').split('(')[1].split()[0])), post):
+                self.assertAlmostEqual(got, float(want), places=5)
+            if kind == 'motion':
+                tracks = {a_.get('attributeName'):a_ for a_ in ellipse}
+                rx, ry = (float(tracks[key].get('values').split(';')[0]) for key in ('rx','ry'))
+                angle = float(tracks['transform'].get('values').split(';')[0].split()[0])
+                for got, want in zip(covariance(rx,ry,angle), prior):
+                    self.assertAlmostEqual(got, float(want), places=5)
+            for i, var in enumerate((post[0],post[2])):
+                bar = root.find(f".//*[@id='var-{i}']")
+                self.assertAlmostEqual(float(bar.get('width')), float(160*var))
+                if kind == 'motion':
+                    track = list(map(float,bar.find(v.NS+'animate').get('values').split(';')))
+                    self.assertEqual(track[0],160)
+                    self.assertAlmostEqual(track[-1],float(160*var))
+            root = ET.parse(ASSETS / f'particle-adapted-proposal-{kind}.svg').getroot()
+            for row,q in enumerate(proposals):
+                w = tuple(m/p for m,p in zip(mass,q))
+                mean = sum(p*x for p,x in zip(q,w))
+                self.assertEqual(mean,F(2,5))
+                self.assertEqual(sum(p*(x-mean)**2 for p,x in zip(q,w)), (F(9,100),0)[row])
+                for col, values in enumerate((q,w,mass)):
+                    for i, value in enumerate(values):
+                        bar = root.find(f".//*[@id='bar-{row}-{col}-{i}']")
+                        self.assertAlmostEqual(float(bar.get('width')), float(106*value))
+                        if kind == 'motion' and col:
+                            track = list(map(float,bar.find(v.NS+'animate').get('values').split(';')))
+                            self.assertEqual(track[0],0)
+                            self.assertAlmostEqual(track[-1],float(106*value))
+                            self.assertEqual(track,sorted(track))
 
 
 if __name__ == '__main__':

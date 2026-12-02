@@ -17,10 +17,10 @@ class BayesianSvgTests(unittest.TestCase):
   for j,c in enumerate(cs):
    idx=next(i for i,f in enumerate(cdf) if f>.045+j/10);self.assertAlmostEqual(float(c.get('cx')),74+50*xs[idx]);an={a.get('attributeName'):a for a in c.findall(N+'animate')};self.assertEqual(an['cy'].get('values').split(';')[-2:],['302','302']);self.assertEqual(an['opacity'].get('calcMode'),'discrete');self.assertTrue(all(float(v) in [0,1] for v in an['opacity'].get('values').split(';')))
  def test_bilingual_hooks_and_shared_scope(self):
-  # Preserve all three motion pairs and all five original lab previews.
+  # Preserve all four motion pairs and all five original lab previews.
   expected={
-   'kalman':('kalman-gain-fusion','kalman-riccati-variance','kalman-missed-measurements','kalman-innovation-lab','kalman-nis','kalman-trust-weights','kalman-joseph-contributions','kalman-precision-addition'),
-   'particle':('particle-weight-resampling','particle-ancestry-collapse','particle-resampling-count-variance','particle-cdf-thresholds','particle-offspring','particle-mean-shift','particle-systematic-discrepancy','particle-ess-sensitivity'),
+   'kalman':('kalman-gain-fusion','kalman-riccati-variance','kalman-missed-measurements','kalman-correlated-correction','kalman-innovation-lab','kalman-nis','kalman-trust-weights','kalman-joseph-contributions','kalman-precision-addition'),
+   'particle':('particle-weight-resampling','particle-ancestry-collapse','particle-resampling-count-variance','particle-adapted-proposal','particle-cdf-thresholds','particle-offspring','particle-mean-shift','particle-systematic-discrepancy','particle-ess-sensitivity'),
   }
   prefix='../../../../assets/concept-animations/'
   for name,stems in expected.items():
@@ -35,7 +35,7 @@ class BayesianSvgTests(unittest.TestCase):
      for i,(a,stem) in enumerate(zip(attrs,stems)):
       self.assertTrue(a.get('alt','').strip(),stem)
       self.assertTrue((A/(stem+'-still.svg')).is_file(),stem)
-      if i<3:
+      if i<4:
        self.assertEqual(a.get('data-motion-src'),prefix+stem+'-motion.svg')
        self.assertEqual(a.get('data-still-src'),a['src'])
        self.assertTrue((A/(stem+'-motion.svg')).is_file(),stem)
