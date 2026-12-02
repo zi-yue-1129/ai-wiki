@@ -64,6 +64,43 @@ $$
 
 動畫先標示整體基準率的不確定性 $\bar y(1-\bar y)=0.25$，接著加上預測與分組觀察比例的平方差懲罰 $0.04$，最後扣除分組事件比例相對整體比例的解析度 $0.01$。逐筆計算十筆平方誤差的平均，也等於 $0.28$。**可靠度誤差愈小、解析度愈高，Brier 分數愈低**；解析度前面的負號具有實際意義。數字皆為人工示意，不是模型實測。此處每組預測機率完全相同；若任意合併不同機率，粗分箱分解可能出現近似誤差。
 
+## 動態解說：粗分箱可能改變 Brier 分數
+
+上述 Murphy 精確分解要求每組內的預測機率相同。若粗分箱包含不同機率，以分箱平均機率取代每筆預測，實際評估的是**不同的預測器**。所得分數不一定是原始分數的上界或下界。
+
+考慮兩筆人工示意預測（0.1、0.9）。若觀測結果為（0、1），原始 Brier 分數為 0.01；若結果反轉為（1、0），分數為 0.81。將兩筆預測皆取代為 0.5，兩種情況都得到 0.25。粗分箱保留相同的平均預測機率與事件頻率，卻失去原始預測機率與結果之間的對應資訊。
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="粗分箱改變 Brier 分數">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-coarse-grouping-still.svg" data-motion-src="../../../../assets/concept-animations/brier-coarse-grouping-motion.svg" data-still-src="../../../../assets/concept-animations/brier-coarse-grouping-still.svg" alt="兩筆預測從 0.1 與 0.9 移向共同平均 0.5；順向結果的分數由 0.01 上升至 0.25，反向結果的分數則由 0.81 降至 0.25。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* MkDocs 網站可播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。 [GitHub 靜態預覽](../../../../assets/concept-animations/brier-coarse-grouping-still.svg).
+
+移動標記示意預測機率連續向分箱平均靠攏，兩條分數長條共用零至一的尺度。虛線標示分組後的分數，原始分數則保留供比較。中間影格為精確算術取樣點之間的視覺插值，並非實際校準演算法的擬合過程。數值皆為人工示意，非模型實測。若以分組後的分數取代原始逐筆 Brier 分數，必須明確說明分組近似。
+
+## 動態解說：機率聚合與成員分歧
+
+對於**相同**二元結果的多個機率預測，平方損失具有精確的平均恆等式。令等權重成員預測為 $p_m$，平均為 $\bar p$，將各平方誤差以 $\bar p$ 為中心展開：
+
+$$
+\frac{1}{M}\sum_m(p_m-y)^2
+=(\bar p-y)^2+\frac{1}{M}\sum_m(p_m-\bar p)^2.
+$$
+
+由於各偏差的總和為零，交叉項消失。平均成員損失等於聚合後的損失加上成員預測的母體變異數（分母為 $M$，而非 $M-1$）。此恆等式逐筆成立，因此對評估樣本取平均後仍成立。
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Brier 機率聚合與成員分歧">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-pooling-gap-still.svg" data-motion-src="../../../../assets/concept-animations/brier-pooling-gap-motion.svg" data-still-src="../../../../assets/concept-animations/brier-pooling-gap-still.svg" alt="兩個成員預測由共同平均 0.5 向兩側分離至 0.1 與 0.9；聚合損失固定為 0.25，平均成員損失因分歧變異數增加至 0.41。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* MkDocs 網站可播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。 [GitHub 靜態預覽](../../../../assets/concept-animations/brier-pooling-gap-still.svg).
+
+設定人工示意結果為 1，動畫讓兩個預測以 0.5 為中心對稱分離。藍綠色區段是聚合 Brier 損失（固定為 0.25）；橘色區段是成員變異數，逐步增加至 0.16。平均成員損失最終為 0.41，而非聚合損失 0.25。長條共用零至一尺度，精確取樣點之間使用視覺插值。這是算術示例，而非模型實測。相同樣本下，機率聚合的 Brier 損失不會高於平均成員損失，但可能高於最佳成員，且不保證校準良好。
+
 ## 解讀
 
 由於平方誤差有上界，一次自信的錯誤至多只讓該樣本的損失為 1，而對數損失則沒有上限。Brier 分數是一個恰當的評分規則，因此回報真實機率時它會最小化。

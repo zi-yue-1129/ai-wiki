@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "brier-coarse-grouping": {
+      "origins": [
+        {
+          "origin_blob": "361402b33a57ac7c4d16a79faf36a54c7b040b91",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-coarse-grouping-motion.svg"
+        },
+        {
+          "origin_blob": "b7481ed7de79800d7f8ca301932f07029531c850",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-coarse-grouping-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "brier-pooling-gap": {
+      "origins": [
+        {
+          "origin_blob": "2ec6a48e8c9cb2c983882589d115348a0c914dd8",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-pooling-gap-motion.svg"
+        },
+        {
+          "origin_blob": "fcea5223c2c700ecc2c18e5590937ed319fee22b",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-pooling-gap-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

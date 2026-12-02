@@ -63,6 +63,43 @@ $$
 
 The diagram first identifies the base-rate uncertainty $\bar y(1-\bar y)=0.25$, then adds the squared forecast-versus-bin-frequency penalty $0.04$, and subtracts $0.01$ for the bin frequencies' separation from the overall rate. Directly averaging the ten casewise squared errors also gives $0.28$. **Lower reliability error and higher resolution improve the Brier score**; the negative sign on resolution is intentional. These are illustrative counts, not observed model performance. The exact identity here depends on grouping *identical* forecasts; arbitrary coarse bins can introduce a within-bin approximation.
 
+## Animated explanation: coarse grouping can change the score
+
+The exact Murphy decomposition above assumes identical forecasts within each group. If a coarse bin contains different forecasts, replacing each forecast by the bin mean evaluates a **different predictor**. The resulting score need not be either an upper or a lower bound for the original score.
+
+Take two illustrative forecasts (0.1, 0.9). With observed outcomes (0, 1), their raw Brier score is 0.01; with reversed outcomes (1, 0), it is 0.81. Replacing both forecasts by 0.5 yields 0.25 in both cases. The coarse summary retains the same mean forecast and event frequency, but loses the association between the original forecasts and outcomes.
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Coarse grouping changes the Brier score">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-coarse-grouping-still.svg" data-motion-src="../../../../assets/concept-animations/brier-coarse-grouping-motion.svg" data-still-src="../../../../assets/concept-animations/brier-coarse-grouping-still.svg" alt="Two forecasts move from 0.1 and 0.9 to their shared mean 0.5. The aligned-outcome score rises from 0.01 to 0.25, while the reversed-outcome score falls from 0.81 to 0.25." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* Use Play/Pause on MkDocs; focus the image region to scroll horizontally on narrow screens. [Static GitHub preview](../../../../assets/concept-animations/brier-coarse-grouping-still.svg).
+
+The moving forecast markers show a continuous illustrative shrinkage toward the group mean, while the two score bars use a common zero-to-one scale. The dashed line marks the grouped score, and the raw scores remain labelled for comparison. Intermediate frames interpolate between exact arithmetic samples, rather than showing a fitted calibration algorithm. These are constructed outcomes, not model measurements. Do not substitute the grouped score for the raw casewise Brier score without stating the grouping approximation.
+
+## Animated explanation: probability pooling and disagreement
+
+For multiple probability forecasts of the **same** binary outcome, squared loss has an exact averaging identity. With equally weighted forecasts $p_m$ and mean $\bar p$, expand each squared error around $\bar p$:
+
+$$
+\frac{1}{M}\sum_m(p_m-y)^2
+=(\bar p-y)^2+\frac{1}{M}\sum_m(p_m-\bar p)^2.
+$$
+
+The cross term vanishes because the deviations sum to zero. The mean member loss therefore equals the pooled loss plus the population variance across member forecasts (denominator $M$, not $M-1$). This identity holds case by case, so averaging over evaluation cases preserves it.
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Brier pooling and member disagreement">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-pooling-gap-still.svg" data-motion-src="../../../../assets/concept-animations/brier-pooling-gap-motion.svg" data-still-src="../../../../assets/concept-animations/brier-pooling-gap-still.svg" alt="Two member forecasts separate from their common mean 0.5 to 0.1 and 0.9; the pooled loss stays 0.25 and the mean member loss grows by the disagreement variance to 0.41." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* Use Play/Pause on MkDocs; focus the image region to scroll horizontally on narrow screens. [Static GitHub preview](../../../../assets/concept-animations/brier-pooling-gap-still.svg).
+
+For the illustrative outcome 1, the animation separates two forecasts symmetrically around 0.5. The teal segment is the pooled Brier loss (0.25 throughout); the orange segment is the member variance, which grows to 0.16. The mean member loss reaches 0.41, not the pooled loss of 0.25. Bars share a zero-to-one scale; values between exact samples are visually interpolated. This is an arithmetic example, not measured model performance. Pooling cannot be worse than the mean member Brier loss for the same cases, but it can be worse than the best member and does not guarantee calibration.
+
 ## Interpretation
 
 Because the squared error is bounded, a confident mistake costs at most 1 for that sample, while log-loss has no upper limit. The Brier score is a proper scoring rule, so it is minimised by reporting true probabilities.
