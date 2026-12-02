@@ -458,6 +458,66 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "brier-skill-prevalence": {
+      "origins": [
+        {
+          "origin_blob": "187bfc15c88e3de8ee6b8de5021234c3d2515e40",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-skill-prevalence-motion.svg"
+        },
+        {
+          "origin_blob": "5b0ac69e61eb93d5f31aa01a53c3d3cb5195d1aa",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-skill-prevalence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "brier-multiclass-redistribution": {
+      "origins": [
+        {
+          "origin_blob": "0dd87cf9828812c995d69299aea5fb3c37c796da",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-multiclass-redistribution-motion.svg"
+        },
+        {
+          "origin_blob": "8d1e8aa3c00ff240deb739bdce3be5748cac9b14",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-multiclass-redistribution-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "brier-coarse-grouping": {
+      "origins": [
+        {
+          "origin_blob": "361402b33a57ac7c4d16a79faf36a54c7b040b91",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-coarse-grouping-motion.svg"
+        },
+        {
+          "origin_blob": "b7481ed7de79800d7f8ca301932f07029531c850",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-coarse-grouping-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "brier-pooling-gap": {
+      "origins": [
+        {
+          "origin_blob": "2ec6a48e8c9cb2c983882589d115348a0c914dd8",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-pooling-gap-motion.svg"
+        },
+        {
+          "origin_blob": "fcea5223c2c700ecc2c18e5590937ed319fee22b",
+          "origin_commit": "b5bfc549ab8c33ff30dbf0c7c52ba011f97bc645",
+          "path": "docs/assets/concept-animations/brier-pooling-gap-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
