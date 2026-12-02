@@ -89,6 +89,36 @@ The blue bars give the exact binomial probability mass; the orange bars grow to 
 
 *Both original animations and still previews: CC BY-SA 4.0.* All values are schematic analytic examples, not model measurements. On MkDocs use Play/Pause (Tab, then Enter); focus the figure and use arrow keys to scroll on narrow screens.
 
+### Non-top classes can be miscalibrated
+
+Ten constructed three-class forecasts all output (0.6, 0.3, 0.1) for A, B and C. The observed counts are (6, 1, 3). Every top-label prediction is A, so the pooled and predicted-class-conditioned top-label gaps are both zero. But the one-versus-rest event frequencies for B and C differ from their forecast probabilities by 0.2 each. If classwise ECE gives each class equal weight and bins all probabilities for that class, each class has only one occupied bin here: the mean of the three absolute gaps is (0 + 0.2 + 0.2)/3 = 2/15.
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Non-top class calibration">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ece-non-top-classwise-still.svg" data-motion-src="../../../../assets/concept-animations/ece-non-top-classwise-motion.svg" data-still-src="../../../../assets/concept-animations/ece-non-top-classwise-still.svg" alt="Three forecast bars 0.6, 0.3, 0.1 are compared with frequencies 0.6, 0.1, 0.3. Top-label ECE is zero but equally weighted classwise ECE is about 0.133." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ece-non-top-classwise-still.svg).
+
+The frequency bars grow on the same scale as the forecasts before the absolute gaps appear. This extends the predicted-class conditioning example: even conditioning on A cannot detect errors in the other two probabilities. See Nixon et al. (2019) in References for classwise metrics; different class weighting or probability thresholds define different estimators.
+
+### Calibration is not discrimination
+
+Consider the same eight constructed binary outcomes: five positive and three negative. A constant predictor gives every case positive-class probability 5/8 = 0.625. A second predictor assigns 0.75 to four cases (three positives) and 0.50 to the other four (two positives). Both have zero empirical top-label ECE, with fixed positive-class tie-breaking at 0.5, whether the two confidence groups are kept separate or combined. Their ranking ability is different. Among the 5 × 3 = 15 positive-negative pairs, the constant predictor ties all pairs; the second predictor ranks six pairs correctly, ties seven and reverses two. With half credit for ties, ROC-AUC is 0.5 versus (6 + 7/2)/15 = 19/30.
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Calibration versus discrimination">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ece-calibration-discrimination-still.svg" data-motion-src="../../../../assets/concept-animations/ece-calibration-discrimination-motion.svg" data-still-src="../../../../assets/concept-animations/ece-calibration-discrimination-still.svg" alt="The same five positive and three negative outcomes are scored by a constant predictor or two calibrated groups. ROC-AUC is 0.500 and 0.633 while both empirical ECE values are zero." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ece-calibration-discrimination-still.svg).
+
+The signs encode the true binary outcomes, not predictions. The right panel reveals the same outcomes in two forecast groups; the AUC bars then accumulate strict wins (teal) and half-weighted ties (blue), divided by all 15 pairs. This is a constructed evaluation, not a procedure for fitting predictions from test labels. See the existing calibration and refinement discussion in References (DeGroot and Fienberg, 1983). A low ECE alone does not establish discrimination; report ranking and proper scoring metrics as appropriate.
+
+*Both additional original animations and still previews: CC BY-SA 4.0.* All numbers are schematic, not model measurements. On MkDocs use Play/Pause (Tab, then Enter); focus the figure and use arrow keys to scroll on narrow screens.
+
 ## Variants
 
 - **Maximum calibration error** takes the largest bin gap instead of the weighted average, which emphasises the worst bin.

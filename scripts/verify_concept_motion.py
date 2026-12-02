@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'ece-non-top-classwise': 'theory/paradigms/probabilistic/uncertainty-calibration/expected-calibration-error',
+    'ece-calibration-discrimination': 'theory/paradigms/probabilistic/uncertainty-calibration/expected-calibration-error',
     'ece-predicted-class-cancellation': 'theory/paradigms/probabilistic/uncertainty-calibration/expected-calibration-error',
     'ece-finite-sample-bias': 'theory/paradigms/probabilistic/uncertainty-calibration/expected-calibration-error',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'ece-predicted-class-cancellation': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ece-non-top-classwise': '0 0 640 360',
+ 'ece-calibration-discrimination': '0 0 640 360',
+ 'ece-predicted-class-cancellation': '0 0 640 360',
  'ece-finite-sample-bias': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',

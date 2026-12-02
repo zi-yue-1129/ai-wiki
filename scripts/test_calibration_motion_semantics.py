@@ -93,4 +93,53 @@ class Calibration(unittest.TestCase):
     prefix='../../../../assets/concept-animations/'
     self.assertEqual(source.count(f'data-motion-src="{prefix}{stem}-motion.svg"'),1)
     self.assertIn(f']({prefix}{stem}-still.svg)',source)
+ def test_non_top_class_and_discrimination(self):
+  from fractions import Fraction as F
+  for kind in ['motion','still']:
+   r=root('ece-non-top-classwise',kind)
+   by={e.get('id'):e for e in r.iter() if e.get('id')}
+   pred=[F(by[f'forecast-{i}'].get('width'))/160 for i in range(3)]
+   freq=[F(by[f'frequency-{i}'].get('width'))/160 for i in range(3)]
+   self.assertEqual(pred,[F(6,10),F(3,10),F(1,10)])
+   self.assertEqual(freq,[F(6,10),F(1,10),F(3,10)])
+   self.assertEqual(sum(pred),sum(freq))
+   self.assertEqual(pred[0],freq[0])
+   self.assertEqual(sum(abs(a-b) for a,b in zip(pred,freq))/3,F(2,15))
+   if kind=='motion':
+    for i,p in enumerate(freq):
+     a=by[f'frequency-{i}'].find(N+'animate')
+     self.assertEqual(sample(a,0),0)
+     self.assertAlmostEqual(sample(a,.95),float(p*160))
+   r=root('ece-calibration-discrimination',kind)
+   by={e.get('id'):e for e in r.iter() if e.get('id')}
+   y=[int(by[f'informative-case-{i}'].get('fill')=='#2864a0') for i in range(8)]
+   self.assertEqual(y,[int(by[f'constant-case-{i}'].get('fill')=='#2864a0') for i in range(8)])
+   self.assertEqual((sum(y[:4]),sum(y[4:])),(3,2))
+   scores=[F(3,4)]*4+[F(1,2)]*4
+   pairs=[(a,b) for a,u in zip(scores,y) if u for b,v in zip(scores,y) if not v]
+   wins=sum(a>b for a,b in pairs);ties=sum(a==b for a,b in pairs)
+   self.assertEqual((wins,ties,len(pairs)),(6,7,15))
+   expected={'constant-auc':F(1,2),'informative-wins':F(wins,15),'informative-ties':F(ties,30)}
+   for id,rate in expected.items():
+    b=by[id]
+    self.assertAlmostEqual(float(b.get('width'))/185,float(rate))
+    if kind=='motion':
+     a=b.find(N+'animate')
+     self.assertEqual(sample(a,.60),0)
+     self.assertAlmostEqual(sample(a,.95),float(rate*185))
+   self.assertEqual(F(by['informative-ties'].get('x')),350+F(by['informative-wins'].get('width')))
+   if kind=='motion':
+    self.assertEqual(sample(by['informative-ties'].find(N+'animate'),.66),0)
+  import re
+  D=A.parents[1]/'theory/paradigms/probabilistic/uncertainty-calibration'
+  prefix='../../../../assets/concept-animations/'
+  for lang in ['','.zh-TW']:
+   source=(D/f'expected-calibration-error{lang}.md').read_text()
+   for stem in ['ece-non-top-classwise','ece-calibration-discrimination']:
+    tags=[t for t in re.findall(r'<img\b[^>]*>',source) if f'{stem}-motion.svg' in t]
+    self.assertEqual(len(tags),1)
+    for attr,kind in [('src','still'),('data-still-src','still'),('data-motion-src','motion')]:
+     self.assertRegex(tags[0],rf'\s{attr}="{re.escape(prefix+stem+"-"+kind+".svg")}"')
+    self.assertRegex(tags[0],r'\salt="[^"]+"')
+    self.assertIn(f']({prefix}{stem}-still.svg)',source)
 if __name__=='__main__':unittest.main()

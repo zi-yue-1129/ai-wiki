@@ -77,6 +77,36 @@ $$
 
 *兩項原創動畫與靜態預覽：CC BY-SA 4.0。* 數值均為人工解析算例，非模型實測。MkDocs 可用 Play／Pause（Tab、Enter）；窄螢幕可聚焦圖框並用方向鍵水平捲動。
 
+### 非最高機率類別也可能校準不良
+
+十筆人工設定的三類預測，對 A、B、C 的機率皆為 (0.6, 0.3, 0.1)，實際觀測次數為 (6, 1, 3)。最高機率預測皆為 A，因此合併與依預測類別分組的最高類別校準差距均為零。但 B、C 的一對其餘類別事件頻率，各與預測機率相差 0.2。若類別別 ECE 對每個類別等權重平均，並對該類別的所有機率分箱，本例每個類別只有一個非空箱；三個絕對差距的平均為 (0 + 0.2 + 0.2)/3 = 2/15。
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="非最高機率類別的校準">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ece-non-top-classwise-still.svg" data-motion-src="../../../../assets/concept-animations/ece-non-top-classwise-motion.svg" data-still-src="../../../../assets/concept-animations/ece-non-top-classwise-still.svg" alt="三個預測機率長條 0.6、0.3、0.1 與實際頻率 0.6、0.1、0.3 比較。最高類別 ECE 為零，等權重類別別 ECE 約為 0.133。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ece-non-top-classwise-still.svg).
+
+頻率長條以與預測機率相同的尺度增長，再顯示絕對差距。本例延伸前面的預測類別條件校準：即使依 A 類分組，仍無法發現另外兩個類別的機率誤差。類別別指標可參考參考文獻中的 Nixon 等人（2019）；若採用不同類別權重或機率閾值，則是不同的估計量。
+
+### 校準不等於區分能力
+
+考慮同一批八筆人工設定的二元結果：五筆正類、三筆負類。常數預測器對每筆資料給定正類機率 5/8 = 0.625。另一預測器對四筆資料給定 0.75（其中三筆正類），其餘四筆給定 0.50（其中兩筆正類）。在 0.5 平手時固定預測正類，無論兩個信心群組分開或合併，兩者的實證最高類別 ECE 均為零，但排序能力不同。在 5 × 3 = 15 組正負樣本配對中，常數預測器全部平手；第二個預測器正確排序六組、平手七組、反向排序兩組。平手給半分時，ROC-AUC 分別為 0.5 及 (6 + 7/2)/15 = 19/30。
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="校準與區分能力">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ece-calibration-discrimination-still.svg" data-motion-src="../../../../assets/concept-animations/ece-calibration-discrimination-motion.svg" data-still-src="../../../../assets/concept-animations/ece-calibration-discrimination-still.svg" alt="同一批五筆正類與三筆負類由常數預測器或兩個校準群組評分。兩者實證 ECE 都為零，但 ROC-AUC 分別是 0.500 和 0.633。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ece-calibration-discrimination-still.svg).
+
+正負號代表真實二元標籤，而非預測結果。右圖依序揭露同一批結果的兩個預測群組；AUC 長條再累積正確排序（綠色）與半分平手（藍色）的貢獻，分母為全部十五組配對。這是人工建構的評估算例，而非利用測試集標籤擬合預測機率的程序。校準與精細度的討論可參考既有文獻 DeGroot 與 Fienberg（1983）。低 ECE 無法單獨證明區分能力，應視需求同時報告排序與適當評分指標。
+
+*以上兩項原創動畫及靜態預覽：CC BY-SA 4.0。* 數值均為人工示意，非模型實測。MkDocs 可用 Play／Pause（Tab、Enter）；窄螢幕可聚焦圖框並用方向鍵水平捲動。
+
 ## 變體
 
 - **最大校準誤差**取最大的箱差距，而非加權平均，因此強調最差的箱。
