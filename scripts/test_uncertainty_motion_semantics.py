@@ -326,8 +326,69 @@ def check_ensemble_decomposition(root=ROOT):
                     assert abs(float(rect.get('width')) / 194 - p) < 1e-9
 
 
+
+def check_ensemble_source_and_reveal() -> None:
+    """The bilingual pages must show both equations and share the same assets."""
+    import re
+    docs = ROOT.parents[1]
+    folder = docs / "theory/paradigms/probabilistic/uncertainty-calibration"
+    stems = ("ensemble-regression-variance", "ensemble-predictive-entropy")
+    equations = (
+        r"\operatorname{Var}(Y\mid x)&=\frac{1}{M}\sum_m\sigma_m^2",
+        r"&\quad+\frac{1}{M}\sum_m(\mu_m-\bar\mu)^2.",
+        r"H(\bar q)&=\frac{1}{M}\sum_m H(q_m)",
+        r"&\quad+\frac{1}{M}\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).",
+    )
+    for name in ("deep-ensembles.md", "deep-ensembles.zh-TW.md"):
+        text = (folder / name).read_text(encoding="utf-8")
+        assert not re.search(r"(?m)^[ \t]*\$[ \t]*$", text), name
+        blocks = re.findall(r"(?ms)^\$\$[ \t]*\n(.*?)^\$\$[ \t]*$", text)
+        for equation in equations:
+            assert sum(equation in block for block in blocks) == 1, (name, equation)
+        for stem in stems:
+            prefix = "../../../../assets/concept-animations/"
+            still = prefix + stem + "-still.svg"
+            motion = prefix + stem + "-motion.svg"
+            tags = re.findall(r"<img\b[^>]*>", text)
+            matching = [tag for tag in tags if f'data-motion-src="{motion}"' in tag]
+            assert len(matching) == 1, (name, stem)
+            tag = matching[0]
+            assert f'src="{still}"' in tag and f'data-still-src="{still}"' in tag
+            assert re.search(r'\balt="[^"]*\S[^"]*"', tag), (name, stem)
+            assert f"]({still})" in text, (name, stem)
+            for target in (still, motion):
+                assert (folder / target).is_file(), (name, target)
+
+    for stem in stems:
+        motion = ET.parse(ROOT / f"{stem}-motion.svg").getroot()
+        still = ET.parse(ROOT / f"{stem}-still.svg").getroot()
+        for svg in (motion, still):
+            assert svg.get("viewBox") == "0 0 640 360"
+            assert svg.get("aria-labelledby") == "title desc"
+            ids = [n.get("id") for n in svg.iter() if n.get("id")]
+            assert len(ids) == len(set(ids))
+            for node in svg.iter():
+                assert node.tag.rsplit("}", 1)[-1] not in ("script", "foreignObject", "image")
+                assert all(not key.rsplit("}", 1)[-1].lower().startswith("on") for key in node.attrib)
+        groups = [g for g in motion.findall(".//s:g", NS) if g.find("s:animate", NS) is not None]
+        assert len(groups) == 2, stem
+        still_text = [(t.text or "").strip() for t in still.findall(".//s:text", NS)]
+        for group in groups:
+            anim = group.find("s:animate", NS)
+            assert anim.get("attributeName") == "opacity"
+            assert anim.get("values") == "0;0;1;1"
+            keys = list(map(float, anim.get("keyTimes").split(";")))
+            assert keys[0] == 0 and keys[-1] == 1 and keys[1] >= .70
+            assert all(a < b for a, b in zip(keys, keys[1:]))
+            assert anim.get("dur") == "10s" and anim.get("repeatCount") == "indefinite"
+            label = (group.find("s:text", NS).text or "").strip()
+            assert still_text.count(label) == 1, (stem, label)
+        assert not still.findall(".//s:animate", NS)
+
+
 if __name__ == "__main__":
     check_ensemble_decomposition()
+    check_ensemble_source_and_reveal()
     check_temperature()
     check_temperature_timeline()
     check_conformal()

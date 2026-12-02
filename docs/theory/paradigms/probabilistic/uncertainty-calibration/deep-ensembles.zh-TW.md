@@ -36,11 +36,15 @@ Fort、Hu 與 Lakshminarayanan（2019）認為，集成成員的多樣性來自�
 
 ### 迴歸：預測變異數分解
 
-對具有平均數 \(\mu_m\) 與變異數 \(\sigma_m^2\) 的等權重預測分布，全變異數定律給出精確的混合變異數：
+對具有平均數 $\mu_m$ 與變異數 $\sigma_m^2$ 的等權重預測分布，全變異數定律給出精確的混合變異數：
 
-$
-\operatorname{Var}(Y\mid x)=\frac1M\sum_m\sigma_m^2+\frac1M\sum_m(\mu_m-\bar\mu)^2,\qquad \bar\mu=\frac1M\sum_m\mu_m.
-$
+$$
+\begin{aligned}
+\bar\mu &= \frac{1}{M}\sum_m\mu_m,\\
+\operatorname{Var}(Y\mid x)&=\frac{1}{M}\sum_m\sigma_m^2\\
+&\quad+\frac{1}{M}\sum_m(\mu_m-\bar\mu)^2.
+\end{aligned}
+$$
 
 <div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成預測變異數分解動畫">
 <div style="width:640px">
@@ -52,13 +56,18 @@ $
 
 藍色區間表示成員平均數 ± 一個標準差，虛線中心為零。上列平均數 (0,0)、變異數 (2,2)，得到 2+0=2；下列平均數 (-1,1)、變異數 (1,1)，得到 1+1=2。兩組混合分布的前兩階動差相同，但分布不一定相同。藍綠色長條先累積平均成員變異數，再加入橘色成員平均數之間的變異數；中間長度僅為閱讀引導，不是部分推論結果。此為 Lakshminarayanan 等人（2017）使用的變異數公式，輸入為人工示意。
 
+以動差配對的高斯分布近似混合分布時，並不保證兩者相同。本例上列混合分布的四階原點動差為 12，下列為 10；平均數為 $\mu$、變異數為 $v$ 的高斯分布，其四階原點動差為 $\mu^4+6\mu^2v+3v^2$。因此即使平均數與變異數相同，混合密度與尾端機率仍可能不同；圖中各成員的區間並非混合分布的可信區間。
+
 ### 分類：預測熵與成員分歧
 
-令 \(q_m\) 為各成員的類別分布，\(\bar q=M^{-1}\sum_m q_m\)。以二為對數底數，
+令 $q_m$ 為各成員的類別分布，$\bar q=M^{-1}\sum_m q_m$。以二為對數底數，
 
-$
-H(\bar q)=\frac1M\sum_m H(q_m)+\frac1M\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
-$
+$$
+\begin{aligned}
+H(\bar q)&=\frac{1}{M}\sum_m H(q_m)\\
+&\quad+\frac{1}{M}\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
+\end{aligned}
+$$
 
 <div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成預測熵分解動畫">
 <div style="width:640px">
@@ -69,6 +78,8 @@ $
 [GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg).
 
 深藍色代表第一類機率，淺藍色為其補數。上列成員機率 (0.5,0.5) 得到 1+0=1 位元；下列機率 (0.1,0.9) 得到約 0.469+0.531=1 位元。兩者混合熵相同，但成員分歧不同。第二項是等權重 Jensen–Shannon 散度，亦即均勻選取的成員索引與從該成員抽取的類別標籤之間的互資訊，不必然等同於貝氏參數後驗下的互資訊。動畫依序累積熵與分歧長條；數值為固定解析算例，非神經網路實測。若無額外假設，兩種分解都不能保證各分量是已校準的偶然不確定性或認知不確定性估計。
+
+評估已觀察到的類別時也必須區分兩者。若觀測標籤為第一類，兩組混合預測的負對數概似皆為 $-\ln(0.5)\approx0.693$ nats。下列的平均成員負對數概似則為 $-[\ln(0.1)+\ln(0.9)]/2\approx1.204$ nats，並非混合分布的損失。計算混合分布的評分時必須先平均機率再取對數；在各機率皆為正值時，Jensen 不等式保證混合損失不大於成員損失的平均。這是針對單一固定觀測標籤的比較，不是校準保證。
 
 *兩項原創動畫與靜態預覽：CC BY-SA 4.0。* 網站可透過 Play／Pause 控制（Tab、Enter），窄螢幕可聚焦圖框並用方向鍵水平捲動。靜態預覽直接呈現完成的計算，不需播放動畫。
 

@@ -47,11 +47,15 @@ Positions before arrival are a source-to-chart reading guide, not intermediate p
 
 ### Regression: predictive variance decomposition
 
-For equally weighted predictive distributions with means \(\mu_m\) and variances \(\sigma_m^2\), the law of total variance gives the exact mixture variance:
+For equally weighted predictive distributions with means $\mu_m$ and variances $\sigma_m^2$, the law of total variance gives the exact mixture variance:
 
-$
-\operatorname{Var}(Y\mid x)=\frac1M\sum_m\sigma_m^2+\frac1M\sum_m(\mu_m-\bar\mu)^2,\qquad \bar\mu=\frac1M\sum_m\mu_m.
-$
+$$
+\begin{aligned}
+\bar\mu &= \frac{1}{M}\sum_m\mu_m,\\
+\operatorname{Var}(Y\mid x)&=\frac{1}{M}\sum_m\sigma_m^2\\
+&\quad+\frac{1}{M}\sum_m(\mu_m-\bar\mu)^2.
+\end{aligned}
+$$
 
 <div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Ensemble predictive variance decomposition">
 <div style="width:640px">
@@ -63,13 +67,18 @@ $
 
 The blue intervals are member means ± one standard deviation, with the dashed centre at zero. The upper case has means (0,0) and variances (2,2), giving 2+0=2; the lower case has means (-1,1) and variances (1,1), giving 1+1=2. The two mixtures have the same first two moments, not necessarily the same distribution. The teal bar accumulates mean member variance before the orange between-mean variance; intermediate bar lengths are a reading guide, not partial inference results. This is the variance formula used in Lakshminarayanan et al. (2017), with synthetic inputs.
 
+A moment-matched Gaussian is only an approximation to the mixture. In these examples the fourth raw moment is 12 for the upper mixture and 10 for the lower mixture: for a Gaussian with mean $\mu$ and variance $v$, it is $\mu^4+6\mu^2v+3v^2$. The mixture density and tail probabilities can therefore differ despite identical means and variances; the displayed member intervals are not mixture credible intervals.
+
 ### Classification: predictive entropy versus disagreement
 
-Let \(q_m\) be each member's categorical distribution and \(\bar q=M^{-1}\sum_m q_m\). With base-two logarithms,
+Let $q_m$ be each member's categorical distribution and $\bar q=M^{-1}\sum_m q_m$. With base-two logarithms,
 
-$
-H(\bar q)=\frac1M\sum_m H(q_m)+\frac1M\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
-$
+$$
+\begin{aligned}
+H(\bar q)&=\frac{1}{M}\sum_m H(q_m)\\
+&\quad+\frac{1}{M}\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
+\end{aligned}
+$$
 
 <div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Ensemble predictive entropy decomposition">
 <div style="width:640px">
@@ -80,6 +89,8 @@ $
 [Static GitHub preview](../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg).
 
 Dark blue denotes class-one probability, light blue its complement. Upper probabilities (0.5,0.5) give 1+0=1 bit; lower probabilities (0.1,0.9) give approximately 0.469+0.531=1 bit. Both have the same mixture entropy, yet different disagreement. The second term is the equally weighted Jensen–Shannon divergence, or mutual information between the uniformly selected member index and a label drawn from that member, not generally mutual information under a Bayesian parameter posterior. The bars grow in sequence; the values are fixed analytic examples, not measured network outputs. Neither decomposition guarantees calibrated aleatoric or epistemic estimates without additional assumptions.
+
+The distinction also matters when scoring an observed label. For class one, both mixtures have negative log-likelihood $-\ln(0.5)\approx0.693$ nats. The mean member negative log-likelihood in the lower case is $-[\ln(0.1)+\ln(0.9)]/2\approx1.204$ nats, not the mixture loss. Averaging probabilities before taking the logarithm is required for the mixture score; Jensen's inequality gives a mixture loss no greater than the mean member loss when the probabilities are positive. This comparison concerns one fixed observed label, not a calibration guarantee.
 
 *Both original animations and still previews: CC BY-SA 4.0.* Use the site's Play/Pause control (Tab, then Enter); focus the figure and use arrow keys to scroll on narrow screens. Static previews show the completed calculation without motion.
 
