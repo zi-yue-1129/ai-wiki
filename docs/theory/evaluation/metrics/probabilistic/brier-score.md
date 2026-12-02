@@ -100,6 +100,46 @@ The cross term vanishes because the deviations sum to zero. The mean member loss
 
 For the illustrative outcome 1, the animation separates two forecasts symmetrically around 0.5. The teal segment is the pooled Brier loss (0.25 throughout); the orange segment is the member variance, which grows to 0.16. The mean member loss reaches 0.41, not the pooled loss of 0.25. Bars share a zero-to-one scale; values between exact samples are visually interpolated. This is an arithmetic example, not measured model performance. Pooling cannot be worse than the mean member Brier loss for the same cases, but it can be worse than the best member and does not guarantee calibration.
 
+## Animated explanation: skill depends on the reference
+
+A low raw score can be misleading for rare events. Compare a model against a specified reference forecast on the same cases:
+
+$$
+\mathrm{BSS}=1-\frac{\mathrm{BS}}{\mathrm{BS}_{\mathrm{ref}}}.
+$$
+
+For a constant forecast equal to the empirical event fraction $q$ on the evaluated cases, the reference score is exactly $q(1-q)$. In the illustration the model score is fixed at 0.04, while the event fraction varies from 0.05 to 0.50.
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Event rate rises from 0.05 to 0.50; the reference score increases from 0.0475 to 0.25 while the model stays at 0.04. Skill rises from 0.158 to 0.840.">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-skill-prevalence-still.svg" data-motion-src="../../../../assets/concept-animations/brier-skill-prevalence-motion.svg" data-still-src="../../../../assets/concept-animations/brier-skill-prevalence-still.svg" alt="Event rate rises from 0.05 to 0.50; the reference score increases from 0.0475 to 0.25 while the model stays at 0.04. Skill rises from 0.158 to 0.840." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* Use Play/Pause on MkDocs; focus the image region to scroll horizontally on narrow screens. [Static GitHub preview](../../../../assets/concept-animations/brier-skill-prevalence-still.svg).
+
+Follow the event-rate marker, the changing reference bar, and the resulting skill bar. The dashed markers retain the starting values. At $q=0.05$ the skill is $3/19$ (about 0.158); at $q=0.50$ it is 0.84. These are schematic comparisons with a stipulated model loss, not measurements of one model under distribution shift. Intermediate frames interpolate between arithmetic samples. A skill score of zero matches the reference, a negative score is worse, and the score is undefined for a zero-loss reference. The plotted range is only the positive range used in this example. A deployed baseline should be fitted without test-label leakage; if its forecast differs from the evaluated event fraction, compute its actual casewise score instead of substituting $q(1-q)$. Skill values across different references are not directly interchangeable.
+
+## Animated explanation: multiclass probability redistribution
+
+For one observed class $y$ among $K$ classes, use the summed (unscaled) multiclass convention
+
+$$
+\mathrm{BS}_{K}=\sum_{k=1}^{K}(p_k-\mathbf{1}[y=k])^2.
+$$
+
+This lies in [0, 2]; for two classes it is twice the binary one-coordinate score defined above. Other conventions divide by two or by the number of classes, so report the normalization when comparing results.
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Class A is observed and its probability stays 0.6. Probability transfers from class B to C, from (0.6, 0.4, 0) to (0.6, 0.2, 0.2); summed Brier loss decreases from 0.32 to 0.24, while log loss is unchanged.">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-multiclass-redistribution-still.svg" data-motion-src="../../../../assets/concept-animations/brier-multiclass-redistribution-motion.svg" data-still-src="../../../../assets/concept-animations/brier-multiclass-redistribution-still.svg" alt="Class A is observed and its probability stays 0.6. Probability transfers from class B to C, from (0.6, 0.4, 0) to (0.6, 0.2, 0.2); summed Brier loss decreases from 0.32 to 0.24, while log loss is unchanged." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* Use Play/Pause on MkDocs; focus the image region to scroll horizontally on narrow screens. [Static GitHub preview](../../../../assets/concept-animations/brier-multiclass-redistribution-still.svg).
+
+The two wrong-class probabilities move in opposite directions while the true-class probability remains fixed. The per-class squared errors and their sum change together. For the schematic forecasts $(0.6,0.4,0)$ and $(0.6,0.2,0.2)$ with observed class A, the summed loss decreases from 0.32 to 0.24; log loss remains $-\log(0.6)$. More generally, with true-class probability fixed, spreading the remaining mass equally among the other classes minimizes the sum of their squared probabilities. This is a casewise comparison, not a recommendation to flatten a trained model's wrong-class probabilities; both Brier and log loss are strictly proper in expectation under their usual conventions. Intermediate frames interpolate between arithmetic samples. No model was trained or evaluated.
+
 ## Interpretation
 
 Because the squared error is bounded, a confident mistake costs at most 1 for that sample, while log-loss has no upper limit. The Brier score is a proper scoring rule, so it is minimised by reporting true probabilities.

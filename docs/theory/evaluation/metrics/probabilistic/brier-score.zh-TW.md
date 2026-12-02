@@ -101,6 +101,46 @@ $$
 
 設定人工示意結果為 1，動畫讓兩個預測以 0.5 為中心對稱分離。藍綠色區段是聚合 Brier 損失（固定為 0.25）；橘色區段是成員變異數，逐步增加至 0.16。平均成員損失最終為 0.41，而非聚合損失 0.25。長條共用零至一尺度，精確取樣點之間使用視覺插值。這是算術示例，而非模型實測。相同樣本下，機率聚合的 Brier 損失不會高於平均成員損失，但可能高於最佳成員，且不保證校準良好。
 
+## 動態解說：技能分數取決於參考預測
+
+在稀有事件中，原始 Brier 分數低可能具有誤導性。應在相同案例上將模型與指定的參考預測比較：
+
+$$
+\mathrm{BSS}=1-\frac{\mathrm{BS}}{\mathrm{BS}_{\mathrm{ref}}}.
+$$
+
+若固定預測機率等於評估案例的實證事件比例 $q$，參考分數恰為 $q(1-q)$。動畫將模型分數固定在 0.04，事件比例從 0.05 變為 0.50。
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="事件比例由 0.05 增至 0.50，參考分數由 0.0475 增至 0.25，模型分數固定 0.04，技能分數由 0.158 增至 0.840。">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-skill-prevalence-still.svg" data-motion-src="../../../../assets/concept-animations/brier-skill-prevalence-motion.svg" data-still-src="../../../../assets/concept-animations/brier-skill-prevalence-still.svg" alt="事件比例由 0.05 增至 0.50，參考分數由 0.0475 增至 0.25，模型分數固定 0.04，技能分數由 0.158 增至 0.840。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* MkDocs 網站可播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。 [GitHub 靜態預覽](../../../../assets/concept-animations/brier-skill-prevalence-still.svg).
+
+觀察事件比例標記、變動的參考分數長條與技能分數長條；虛線保留起始值。當 $q=0.05$ 時，技能分數為 $3/19$（約 0.158）；當 $q=0.50$ 時則為 0.84。這是指定模型損失的人工比較，而非同一模型在分布偏移下的實測結果。中間影格使用算術取樣點之間的插值。技能分數為零代表與參考相同，負值代表較差；參考損失為零時此分數無定義。圖中只顯示本例的正值範圍。部署基準應避免使用測試標籤擬合；若參考預測不等於評估資料的事件比例，應直接計算其逐筆分數，不能代入 $q(1-q)$。不同參考基準的技能分數不能直接互換。
+
+## 動態解說：多類別機率重新分配
+
+對 $K$ 個類別中的單一觀測類別 $y$，採用不縮放、對各類別加總的多類別定義：
+
+$$
+\mathrm{BS}_{K}=\sum_{k=1}^{K}(p_k-\mathbf{1}[y=k])^2.
+$$
+
+其值域為 [0, 2]；二元分類時等於前述單一座標二元分數的兩倍。其他慣例可能除以二或類別數，比較時應明確交代正規化方式。
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="真實類別為 A，其機率固定 0.6。機率由 B 移向 C，從（0.6、0.4、0）變為（0.6、0.2、0.2）；加總 Brier 損失由 0.32 降至 0.24，對數損失不變。">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/brier-multiclass-redistribution-still.svg" data-motion-src="../../../../assets/concept-animations/brier-multiclass-redistribution-motion.svg" data-still-src="../../../../assets/concept-animations/brier-multiclass-redistribution-still.svg" alt="真實類別為 A，其機率固定 0.6。機率由 B 移向 C，從（0.6、0.4、0）變為（0.6、0.2、0.2）；加總 Brier 損失由 0.32 降至 0.24，對數損失不變。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* MkDocs 網站可播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。 [GitHub 靜態預覽](../../../../assets/concept-animations/brier-multiclass-redistribution-still.svg).
+
+兩個非真實類別的機率反向變動，真實類別機率保持固定；各類別平方誤差及加總分數同步改變。當人工預測分布為 $(0.6,0.4,0)$ 與 $(0.6,0.2,0.2)$ 且觀測類別為 A 時，加總損失由 0.32 降至 0.24；對數損失維持 $-\log(0.6)$。更一般而言，固定真實類別的機率時，將剩餘機率均分於其他類別會使其平方和最小。這是逐筆算例，不代表應將訓練後模型的非真實類別機率攤平；在通常定義下，Brier 分數與對數損失皆為期望意義下的嚴格恰當評分規則。中間影格使用算術取樣點之間的插值，數字並非模型訓練或評估結果。
+
 ## 解讀
 
 由於平方誤差有上界，一次自信的錯誤至多只讓該樣本的損失為 1，而對數損失則沒有上限。Brier 分數是一個恰當的評分規則，因此回報真實機率時它會最小化。

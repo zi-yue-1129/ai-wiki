@@ -109,7 +109,82 @@ def check_brier_grouping_and_pooling():
                 assert (page.parent / matches[0][attr]).resolve() == (assets / f"{stem}-{kind}.svg").resolve()
     print("Brier grouping and pooling: exact keyframes, final fallback and bilingual source hooks passed")
 
+
+def check_brier_skill_and_multiclass():
+    """Check sampled SVG geometry against independent rational arithmetic."""
+    from fractions import Fraction as F
+    from html.parser import HTMLParser
+
+    assets = ROOT / "docs/assets/concept-animations"
+    steps = [F(i, 10) for i in range(11)] + [F(1)]
+
+    def verify(stem, expected):
+        motion = ET.parse(assets / f"{stem}-motion.svg").getroot()
+        still = ET.parse(assets / f"{stem}-still.svg").getroot()
+        for root in (motion, still):
+            assert root.get("viewBox") == "0 0 640 360"
+            ids = [e.get("id") for e in root.iter() if e.get("id")]
+            assert len(ids) == len(set(ids))
+        for (identifier, attr), vals in expected.items():
+            node = next(e for e in motion.iter() if e.get("id") == identifier)
+            fallback = next(e for e in still.iter() if e.get("id") == identifier)
+            track = node.find(NS + "animate")
+            if track is None:
+                actual = [F(node.get(attr))] * len(steps)
+            else:
+                assert track.get("attributeName") == attr
+                assert track.get("repeatCount") == "indefinite" and track.get("dur") == "10s"
+                assert [F(t) for t in track.get("keyTimes").split(";")] == [F(i*7,100) for i in range(11)] + [F(1)]
+                actual = [F(v) for v in track.get("values").split(";")]
+            assert len(actual) == len(vals) == len(steps)
+            assert all(abs(a-b) <= F(1,1000000) for a,b in zip(actual, vals))
+            assert F(fallback.get(attr)) == actual[-1]
+        assert not list(still.iter(NS + "animate"))
+
+    q = [F(1,20) + F(9,20)*s for s in steps]
+    baseline = [v*(1-v) for v in q]
+    assert baseline[0] == F(19,400) and baseline[-1] == F(1,4)
+    verify("brier-skill-prevalence", {
+        ("prevalence", "cx"): [190+400*v for v in q],
+        ("reference", "width"): [1600*v for v in baseline],
+        ("model", "width"): [F(64)]*len(steps),
+        ("skill", "width"): [400*(1-F(1,25)/v) for v in baseline],
+    })
+    p = [(F(3,5), F(2,5)-F(1,5)*s, F(1,5)*s) for s in steps]
+    assert all(sum(row)==1 for row in p)
+    losses = [[(v-int(i==0))**2 for i,v in enumerate(row)] for row in p]
+    assert sum(losses[0]) == F(8,25) and sum(losses[-1]) == F(6,25)
+    expected = {("sum","width"): [1065*sum(row) for row in losses]}
+    for i, k in enumerate("ABC"):
+        expected[("p-"+k, "width")] = [row[i]*200 for row in p]
+        expected[("l-"+k, "width")] = [row[i]*445 for row in losses]
+    verify("brier-multiclass-redistribution", expected)
+
+    class Images(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.images = []
+        def handle_starttag(self, tag, attrs):
+            if tag == "img":
+                self.images.append(dict(attrs))
+
+    for suffix in (".md", ".zh-TW.md"):
+        page = ROOT / ("docs/theory/evaluation/metrics/probabilistic/brier-score"+suffix)
+        source = page.read_text(encoding="utf-8")
+        assert not any(line.strip() == chr(36) for line in source.splitlines())
+        assert source.count(chr(36)*2) % 2 == 0
+        parser = Images()
+        parser.feed(source)
+        for stem in ("brier-skill-prevalence", "brier-multiclass-redistribution"):
+            matches = [img for img in parser.images if stem in img.get("data-motion-src", "")]
+            assert len(matches) == 1 and matches[0].get("alt", "").strip()
+            for attr, kind in (("src", "still"), ("data-still-src", "still"), ("data-motion-src", "motion")):
+                assert (page.parent / matches[0][attr]).resolve() == (assets / f"{stem}-{kind}.svg").resolve()
+    print("Brier skill and multiclass: keyframes, final fallback and bilingual source hooks passed")
+
+
 if __name__ == "__main__":
+    check_brier_skill_and_multiclass()
     check_brier_grouping_and_pooling()
     check("brier-expected-risk", 182, {
         "#007f85": lambda p: (1 - p) ** 2,

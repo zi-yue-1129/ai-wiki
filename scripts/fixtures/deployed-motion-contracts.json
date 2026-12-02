@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "brier-skill-prevalence": {
+      "origins": [
+        {
+          "origin_blob": "187bfc15c88e3de8ee6b8de5021234c3d2515e40",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-skill-prevalence-motion.svg"
+        },
+        {
+          "origin_blob": "5b0ac69e61eb93d5f31aa01a53c3d3cb5195d1aa",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-skill-prevalence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "brier-multiclass-redistribution": {
+      "origins": [
+        {
+          "origin_blob": "0dd87cf9828812c995d69299aea5fb3c37c796da",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-multiclass-redistribution-motion.svg"
+        },
+        {
+          "origin_blob": "8d1e8aa3c00ff240deb739bdce3be5748cac9b14",
+          "origin_commit": "daf3a7344ebc9fb9c42ab05b99273bae615a4cdc",
+          "path": "docs/assets/concept-animations/brier-multiclass-redistribution-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "brier-coarse-grouping": {
       "origins": [
         {
