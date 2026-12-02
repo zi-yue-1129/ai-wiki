@@ -65,6 +65,25 @@ $$
 
 虛線分別表示先驗與形似概似函數的觀測資訊，實線則逐漸變成修正後的高斯信念。**為了比較形狀，三條曲線都將峰值正規化，而非以相同機率密度面積比例繪製。** 轉場是視覺插值，**不是額外的濾波迭代，也不是模型實測結果**；觀測曲線是以隱藏狀態為變數的概似，不是另一個後驗分布。
 
+## 教學動畫：反覆預測與修正的共變異數
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學圖；使用左右方向鍵捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-riccati-variance-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-riccati-variance-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-riccati-variance-still.svg" width="640" height="360" alt="四次預測與修正循環逐漸接近穩態後驗變異數 0.5。" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/kalman-riccati-variance-still.svg)。MkDocs 提供**播放／暫停**（Tab 與 Enter／空白鍵），減少動態效果偏好使用靜態回退。窄螢幕可聚焦圖形後按左右方向鍵水平捲動。
+
+考慮純示意的純量隨機漫步模型（$F=H=1$），設定 $Q=0.5$、$R=1$ 與 $P_0^+=2$。在固定模型參數與獨立高斯雜訊下，共變異數遞迴與實際量測值無關：
+
+$$
+P_t^-=P_{t-1}^++Q,\qquad
+P_t^+=\frac{RP_t^-}{P_t^-+R}.
+$$
+
+橘色圓點表示預測變異數，青綠色方塊表示修正後的變異數。四次修正結果依序為 $5/7,\ 17/31,\ 65/127,\ 257/511$（約 0.714、0.548、0.512、0.503）。虛線為 $P^*=(P^*+0.5)/(P^*+1.5)$ 的正不動點 $P^*=0.5$，穩態預測變異數為 1。即使達到穩態，每次修正前仍會因過程雜訊而增加不確定性。線段內插離散計算結果，而非連續時間動態。這些是解析教學算例，並非實測軌跡誤差或一般多變量模型的收斂保證（Kalman, 1960）。
+
 ## 互動計算：卡爾曼增益與高斯修正
 
 調整**預測變異數** $P^-$、**量測變異數** $R$，或人工觀測值 $y$，並使用「上一步／下一步」與進度滑桿檢視預測、創新量和修正。圖表即時計算 $K=P^-/(P^-+R)$、$\hat x^+=3+K(y-3)$ 及 $P^+=(1-K)P^-$；預測平均值固定為 3。**三條曲線皆正規化至相同峰值**，用於比較形狀，不代表相同面積尺度的機率密度。提高 $R$ 會讓修正更偏向先驗；提高 $P^-$ 則讓修正更仰賴觀測。

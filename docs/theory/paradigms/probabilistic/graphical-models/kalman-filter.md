@@ -77,6 +77,25 @@ $$
 
 The dashed curves show the prior and a likelihood-shaped observation profile; the solid curve morphs toward the corrected Gaussian belief. **All curves are peak-normalised for visual comparison, not drawn to a common probability-density area scale.** The intermediate morph is visual interpolation, **not extra filtering iterations or measured model behaviour**. In particular, the observation curve is a likelihood in the latent state, not a second posterior.
 
+## Animated example: repeated covariance prediction and correction
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-riccati-variance-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-riccati-variance-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-riccati-variance-still.svg" width="640" height="360" alt="Four prediction-correction cycles approach a steady posterior variance of 0.5." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/kalman-riccati-variance-still.svg). MkDocs provides **Play/Pause** (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+For a synthetic scalar random walk ($F=H=1$), use $Q=0.5$, $R=1$ and $P_0^+=2$. With fixed model parameters and independent Gaussian noises, the covariance recursion is independent of measured values:
+
+$$
+P_t^-=P_{t-1}^++Q,\qquad
+P_t^+=\frac{RP_t^-}{P_t^-+R}.
+$$
+
+Orange circles show predicted variances; teal squares show corrected variances. The four corrected values are $5/7,\ 17/31,\ 65/127,\ 257/511$ (0.714, 0.548, 0.512, 0.503 approximately). The dashed line marks the positive fixed point $P^*=0.5$ of $P^*=(P^*+0.5)/(P^*+1.5)$; the steady predicted variance is 1. Even at steady state, process noise increases uncertainty before each correction. Segments interpolate discrete calculations, not continuous-time dynamics. These are analytic teaching values, not measured trajectory errors or a general multivariate convergence guarantee (Kalman, 1960).
+
 ## Interactive calculation: Kalman gain and Gaussian correction
 
 Change the **predicted variance** $P^-$, **measurement variance** $R$, or synthetic observation $y$. Use Previous/Next or the seek control to inspect prediction, innovation and correction. The graphic recomputes $K=P^-/(P^-+R)$, $\hat x^+=3+K(y-3)$ and $P^+=(1-K)P^-$ from the chosen inputs; the predicted mean is fixed at 3. **All three curves are peak-normalised** to compare shapes rather than absolute probability densities. Increasing $R$ makes the update trust the prior more; increasing $P^-$ increases its reliance on the observation.

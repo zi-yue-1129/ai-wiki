@@ -61,6 +61,22 @@ $$
 
 The animation moves each selected descendant from its ancestor to the lower row; tiny horizontal offsets separate identical descendants **only for visibility** and are **not process noise or sample mutation**. The ten positions, measurement, and selected indices are artificial teaching values, **not real observations, an empirical posterior, or a stochastic trajectory measurement**.
 
+## Animated example: genealogical degeneracy across resampling rounds
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/particle-ancestry-collapse-still.svg" data-motion-src="../../../../assets/concept-animations/particle-ancestry-collapse-motion.svg" data-still-src="../../../../assets/concept-animations/particle-ancestry-collapse-still.svg" width="640" height="360" alt="Four particles per column with initial ancestor labels; selected parent edges reduce distinct initial ancestors from four to one despite equal weights." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/particle-ancestry-collapse-still.svg). MkDocs provides **Play/Pause** (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+Weight-based ESS describes concentration of **current weights**, not diversity of ancestral trajectories. Consider four initially equal-weight particles labelled A, B, C and D. Three successive resampling rounds use fixed zero-based parent-index lists $(0,0,2,2)$, $(0,1,1,3)$ and $(1,1,2,2)$, each indexing the immediately preceding column.
+
+The extending edges indicate selected ancestry links. Inherited initial labels in the four columns are ABCD, AACC, AAAC and AAAA; the distinct initial ancestor counts are $4,2,2,1$. Yet with equal post-resampling weights $w_i=1/4$, the weight-based ESS is always $1/\sum_i w_i^2=4$, including the initial equal-weight column.
+
+Repeated selection can discard ancestral trajectories, particularly relevant to trajectory smoothing. Subsequent transition noise can spread current states but cannot recover discarded ancestral paths in this fixed genealogy. Row positions are not physical states. The parent lists illustrate possible selections, not measured degeneracy rates or inevitable collapse in every run (Kitagawa, 1996; Arulampalam et al., 2002).
+
 ## Interactive calculation: likelihoods, ESS and systematic resampling
 
 Adjust the **observation** $y$, likelihood standard deviation $\sigma$, and systematic offset $u_0\in[0,0.1)$. Step through predicted samples, likelihood weights, cumulative weights and selected descendants. The display computes $\mathrm{ESS}=1/\sum_i w_i^2$ before resampling. Changing $u_0$ can alter the selected ancestors **without altering the normalised importance weights**. A repeated descendant is a selected ancestor copy, not a new transition or added noise.

@@ -49,6 +49,22 @@ $$
 
 動畫把每個被選中的後代，由祖先所在位置移往下方；為了看清重複粒子，圖中加上一點水平位移，**純粹是畫面錯開，不是程序雜訊或粒子突變**。所有數值與抽樣結果都只是教學示意，**不代表實際觀測、實測後驗或模型運算軌跡**。
 
+## 教學動畫：反覆重採樣造成的祖先譜系退化
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="教學圖；使用左右方向鍵捲動">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/particle-ancestry-collapse-still.svg" data-motion-src="../../../../assets/concept-animations/particle-ancestry-collapse-motion.svg" data-still-src="../../../../assets/concept-animations/particle-ancestry-collapse-still.svg" width="640" height="360" alt="每欄四顆粒子以初始祖先標記；即使等權重，不同初始祖先數仍由四降為一。" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/particle-ancestry-collapse-still.svg)。MkDocs 提供**播放／暫停**（Tab 與 Enter／空白鍵），減少動態效果偏好使用靜態回退。窄螢幕可聚焦圖形後按左右方向鍵水平捲動。
+
+權重式 ESS 衡量的是**目前權重**的集中程度，而非祖先軌跡的多樣性。考慮四顆初始等權重粒子，標記為 A、B、C、D。連續三輪重採樣採用固定的零起始父節點索引 $(0,0,2,2)$、$(0,1,1,3)$ 與 $(1,1,2,2)$，每組索引皆指向前一欄。
+
+逐步延伸的連線代表選出的父子關係。四欄繼承的初始祖先標記依序為 ABCD、AACC、AAAC、AAAA，不同初始祖先數為 $4,2,2,1$。然而重採樣後權重皆為 $w_i=1/4$，權重式 ESS 始終為 $1/\sum_i w_i^2=4$，初始等權重欄亦然。
+
+反覆選取可能淘汰祖先軌跡，對軌跡平滑尤其重要。後續狀態轉移的雜訊可增加目前狀態的分散程度，卻無法在此固定譜系中恢復已淘汰的祖先路徑。縱向位置並非物理狀態；父節點索引只是可能選取結果的人工算例，並非實測退化率，也不代表每次重採樣必然退化（Kitagawa, 1996；Arulampalam 等人，2002）。
+
 ## 互動計算：概似、ESS 與系統性重採樣
 
 調整人工**觀測值** $y$、概似標準差 $\sigma$，以及系統性重採樣偏移量 $u_0\in[0,0.1)$。逐步檢視預測樣本、概似權重、累積權重及所選後代。介面在重採樣前計算 $\mathrm{ESS}=1/\sum_i w_i^2$。改變 $u_0$ 可能改變祖先選擇，**卻不會改變正規化的重要性權重**；重複出現的後代只是複製祖先，並未加入新的轉移或雜訊。

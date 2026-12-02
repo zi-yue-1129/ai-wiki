@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "kalman-riccati-variance": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/kalman-riccati-variance-motion.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "e5d7e578a0f06f4c1459d7daf7b2768b4bb8b96b"
+        },
+        {
+          "path": "docs/assets/concept-animations/kalman-riccati-variance-still.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "0307b28a1f2a06f0c91d040e92454b764aea4b4e"
+        }
+      ]
+    },
+    "particle-ancestry-collapse": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/particle-ancestry-collapse-motion.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "f456678c336ae942b88fc8c16d8485eb788f2c25"
+        },
+        {
+          "path": "docs/assets/concept-animations/particle-ancestry-collapse-still.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "41e5992880de496de59a2046308d44e17dc3082e"
+        }
+      ]
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

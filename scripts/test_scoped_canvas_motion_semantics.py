@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -711,6 +711,54 @@ class KernelTeachingStates(unittest.TestCase):
                 for row, value in enumerate(expected):
                     self.assertEqual(cells[152+k*63,95+row*47], value)
             self.assertEqual(cells[14,321], f'Valid stores: {stored} / {N}')
+
+
+
+class FilterRecursionTracks(unittest.TestCase):
+    def test_covariance_edges_and_particle_ancestry(self):
+        from fractions import Fraction as F
+        import re
+        for kind in ('motion', 'still'):
+            root = ET.parse(ASSETS / f'kalman-riccati-variance-{kind}.svg').getroot()
+            p = F(2)
+            values = [p]
+            for _ in range(4):
+                pred = p + F(1, 2)
+                p = pred / (pred + 1)
+                values.extend([pred, p])
+            self.assertEqual(p, F(257, 511))
+            for i in range(1, 9):
+                edge = root.find(f".//*[@id='variance-edge-{i}']")
+                coords = [float(x) for x in re.findall(r'-?\d+(?:\.\d+)?', edge.get('d'))]
+                expected = [76+65*(i-1), 285-80*float(values[i-1]),
+                            76+65*i, 285-80*float(values[i])]
+                for got, want in zip(coords, expected, strict=True):
+                    self.assertAlmostEqual(got, want, places=4)
+                if kind == 'motion':
+                    a = edge.find(v.NS + 'animate')
+                    self.assertEqual(a.get('attributeName'), 'stroke-dashoffset')
+                    self.assertEqual(a.get('values'), '1;1;0;0')
+            root = ET.parse(ASSETS / f'particle-ancestry-collapse-{kind}.svg').getroot()
+            parents = [(0,0,2,2), (0,1,1,3), (1,1,2,2)]
+            labels = list('ABCD')
+            for t in range(4):
+                if t:
+                    labels = [labels[i] for i in parents[t-1]]
+                    for i, j in enumerate(parents[t-1]):
+                        edge = root.find(f".//*[@id='ancestor-{t}-{i}']")
+                        self.assertEqual(edge.get('d'), f'M{92+152*(t-1)+17} {110+50*j}L{92+152*t-17} {110+50*i}')
+                group = root.find(f".//*[@id='generation-{t}']")
+                self.assertEqual([n.text for n in group.findall(v.NS+'text')], labels + [str(len(set(labels)))])
+            self.assertEqual(labels, list('AAAA'))
+            self.assertEqual(1/sum(F(1,4)**2 for _ in range(4)), 4)
+
+    def test_filter_source_pairs_and_previews(self):
+        for stem, page in [('kalman-riccati-variance','kalman-filter'), ('particle-ancestry-collapse','particle-filter')]:
+            for suffix in ('.md', '.zh-TW.md'):
+                path = ROOT / 'docs/theory/paradigms/probabilistic/graphical-models' / (page+suffix)
+                source = path.read_text()
+                self.assertEqual(v.verify_source_pair(path, source, stem), [])
+                self.assertIn(f'](../../../../assets/concept-animations/{stem}-still.svg)', source)
 
 
 if __name__ == '__main__':
