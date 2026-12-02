@@ -10,7 +10,7 @@ TOPICS={
  'theory/math/probability-statistics/maximum-a-posteriori':1,
  'theory/math/probability-statistics/maximum-likelihood':1,
  'theory/paradigms/probabilistic/uncertainty-calibration/conformal-prediction':9,
- 'theory/paradigms/probabilistic/uncertainty-calibration/temperature-scaling':1,
+ 'theory/paradigms/probabilistic/uncertainty-calibration/temperature-scaling':3,
  'theory/paradigms/unsupervised/clustering/k-means':4,
 }
 class DOM(HTMLParser):

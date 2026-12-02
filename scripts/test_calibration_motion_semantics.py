@@ -55,4 +55,57 @@ class Calibration(unittest.TestCase):
   for topic in ['expected-calibration-error','deep-ensembles']:
    for lang in ['', '.zh-TW']:
     s=(D/f'{topic}{lang}.md').read_text();self.assertIn('<img data-source-asset-urls',s);self.assertIn('data-still-src=',s);self.assertIn('tabindex="0"',s)
+
+ def test_temperature_inverse_nll_and_confidence_order(self):
+  from math import exp, log, log1p
+  for kind in ['motion','still']:
+   r=root('temperature-inverse-nll',kind)
+   c=next(r.iter(N+'circle'))
+   def seq(e,a):
+    return [float(v) for v in next(x for x in e if x.get('attributeName')==a).get('values').split(';')] if kind=='motion' else [float(e.get(a))]
+   bx=seq(c,'cx'); by=seq(c,'cy')
+   bar=next(e for e in r.iter(N+'rect') if e.get('x')=='445' and e.get('fill')=='#2864a0')
+   widths=seq(bar,'width')
+   self.assertEqual(len(bx),len(by));self.assertEqual(len(bx),len(widths))
+   for x,y,w in zip(bx,by,widths):
+    beta=(x-78)/106
+    p=1/(1+exp(-beta*log(3)))
+    loss=log1p(exp(-beta*log(3)))+beta*log(3)/4
+    self.assertAlmostEqual(y,268-450*(loss-.5),delta=.002)
+    self.assertAlmostEqual(w,150*p,delta=.002)
+   self.assertAlmostEqual(bx[-1],184);self.assertAlmostEqual(widths[-1],112.5)
+   r=root('temperature-confidence-order',kind)
+   dots=list(r.iter(N+'circle'))
+   self.assertEqual(len(dots),2)
+   curves=[lambda t:1/(1+2*exp(-1/t)),lambda t:1/(1+exp(-.5/t)+exp(-4/t))]
+   bars=[next(e for e in r.iter(N+'rect') if e.get('x')=='445' and e.get('fill')==color) for color in ['#2864a0','#a34e29']]
+   for dot,fn,bar in zip(dots,curves,bars):
+    xs,ys,ws=seq(dot,'cx'),seq(dot,'cy'),seq(bar,'width')
+    self.assertEqual(len(xs),len(ys));self.assertEqual(len(xs),len(ws))
+    for x,y,w in zip(xs,ys,ws):
+     t=.25+(x-78)*3.75/318
+     self.assertAlmostEqual(y,268-180*fn(t),delta=.003)
+     self.assertAlmostEqual(w,150*fn(t),delta=.003)
+   self.assertGreater(curves[0](.25),curves[1](.25))
+   self.assertLess(curves[0](4),curves[1](4))
+  from html.parser import HTMLParser
+  class Images(HTMLParser):
+   def __init__(self):
+    super().__init__();self.images=[]
+   def handle_starttag(self,tag,attrs):
+    if tag=='img': self.images.append(dict(attrs))
+  D=A.parents[1]/'theory/paradigms/probabilistic/uncertainty-calibration'
+  for lang in ['', '.zh-TW']:
+   page=D/f'temperature-scaling{lang}.md';s=page.read_text()
+   # Avoid relying on a bare delimiter literal in generated source.
+   delimiter=chr(36)
+   self.assertFalse(any(line.strip()==delimiter for line in s.splitlines()))
+   self.assertEqual(sum(line.strip()==delimiter*2 for line in s.splitlines()),2)
+   parser=Images();parser.feed(s)
+   for stem in ['temperature-inverse-nll','temperature-confidence-order']:
+    matches=[e for e in parser.images if stem in e.get('data-motion-src','')]
+    self.assertEqual(len(matches),1);e=matches[0];self.assertTrue(e.get('alt','').strip())
+    for attr,suffix in [('src','still'),('data-still-src','still'),('data-motion-src','motion')]:
+     self.assertEqual((page.parent/e[attr]).resolve(),(A/f'{stem}-{suffix}.svg').resolve())
+
 if __name__=='__main__':unittest.main()

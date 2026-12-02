@@ -47,6 +47,43 @@ The parameter \(T\) is chosen to minimise the NLL of the labels on a held-out va
 
 *Original animated teaching visual (CC BY-SA 4.0).* Fixed schematic logits (3, 1, 0) are converted to softmax probabilities as the temperature varies from 0.5 to 2 and back. The animation computes 41 exact softmax samples and interpolates between them for visual continuity; intermediate interpolated frames are not independent model calculations. The argmax remains A for all positive temperatures. **These are illustrative logits, not fitted calibration parameters or measured model outputs.** On the MkDocs site use Play/Pause; the [static GitHub preview](../../../../assets/concept-animations/temperature-softmax-still.svg) shows T=1. On narrow screens, scroll the figure horizontally. See Guo et al. (2017) in References.
 
+### Fitting the temperature: a convex objective in inverse temperature
+
+The validation objective is convex in the inverse temperature $\beta=1/T>0$, not necessarily in $T$ itself. For fixed logits, each example contributes a log-sum-exp of $\beta z$ minus a linear term for the observed class. Its second derivative is the variance of the logits under the scaled softmax, which is nonnegative.
+
+For a schematic binary validation set of four cases, let the winning logit margin be $\log 3$ for every case, with three correct predictions and one incorrect prediction. The confidence is $p(\beta)=1/(1+3^{-\beta})$. The mean NLL in nats is
+
+$$
+L(\beta)=\log(1+3^{-\beta})+\frac{\beta\log3}{4}.
+$$
+
+The derivative is $(p(\beta)-3/4)\log3$, so the minimum occurs at $\beta=1$ (equivalently $T=1$), where $p=0.75$ and $L\approx0.562335$. At $\beta=0$ the curve shows the limiting uniform distribution, not a finite temperature. This is an illustrative sweep of the objective, not a trace of gradient descent or a measured calibration result.
+
+<div class="reviewed-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="Inverse temperature validation objective">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/temperature-inverse-nll-still.svg" data-motion-src="../../../../assets/concept-animations/temperature-inverse-nll-motion.svg" data-still-src="../../../../assets/concept-animations/temperature-inverse-nll-still.svg" alt="The NLL cursor sweeps along a convex curve and returns to beta 1, while the confidence bar changes and the observed accuracy stays at 0.75." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/temperature-inverse-nll-still.svg).
+
+*Original animated teaching visual (CC BY-SA 4.0).* The cursor and predicted-confidence bar move together; the fixed observed-accuracy bar and dashed minimum provide reference points. Sampled values are computed analytically and intermediate frames are interpolated. Use Play/Pause on the MkDocs site; scroll horizontally on narrow screens. See Guo et al. (2017) in References for the held-out NLL fitting method.
+
+### Within-example argmax versus between-example confidence ranking
+
+Positive temperature scaling preserves the ordering of logits **within** each example. It need not preserve the ordering of maximum softmax probabilities **between** different multiclass examples. For example, take fixed illustrative logits A = (0, −1, −1) and B = (0, −0.5, −4). Both always predict the first class. At T = 0.25, A has higher confidence; at T = 4, B has higher confidence. The nonwinning logits all contribute to the softmax denominator. Consequently, multiclass selective prediction based on maximum confidence may change its ranking even though ordinary argmax accuracy does not. This differs from binary maximum confidence, which is a monotone function of the absolute logit margin at fixed positive temperature.
+
+<div class="reviewed-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="Multiclass confidence ranking reversal">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/temperature-confidence-order-still.svg" data-motion-src="../../../../assets/concept-animations/temperature-confidence-order-motion.svg" data-still-src="../../../../assets/concept-animations/temperature-confidence-order-still.svg" alt="Two top-probability curves cross as temperature increases; synchronized bars change order while both examples retain the first class as argmax." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/temperature-confidence-order-still.svg).
+
+*Original animated teaching visual (CC BY-SA 4.0).* The two colored markers follow their corresponding softmax confidence curves, and a moving vertical cursor aligns them at the same temperature. The bars use the same probability scale. The fixed illustrative logits and 31 sampled temperatures from 0.25 to 4 are not model measurements; intervening frames are interpolated. Use Play/Pause and scroll horizontally when needed. The static fallback shows T = 4.
+
+
 ## Variants
 
 - **Vector scaling** uses a separate scale and bias for each class, which is more flexible but needs more data.

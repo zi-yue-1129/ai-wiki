@@ -1,11 +1,13 @@
 // Actual shared-player JS with a structural DOM. No computed layout or native-key claim.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 // Also works after commit, independent of git diff.
-const topics=['theory/math/calculus/lagrange-multipliers','theory/math/calculus/newtons-method','theory/math/probability-statistics/maximum-a-posteriori','theory/math/probability-statistics/maximum-likelihood','theory/paradigms/probabilistic/uncertainty-calibration/conformal-prediction','theory/paradigms/probabilistic/uncertainty-calibration/temperature-scaling','theory/paradigms/unsupervised/clustering/k-means'];
+const topics={"theory/math/calculus/lagrange-multipliers":1,"theory/math/calculus/newtons-method":1,"theory/math/probability-statistics/maximum-a-posteriori":1,"theory/math/probability-statistics/maximum-likelihood":1,"theory/paradigms/probabilistic/uncertainty-calibration/conformal-prediction":9,"theory/paradigms/probabilistic/uncertainty-calibration/temperature-scaling":3,"theory/paradigms/unsupervised/clustering/k-means":4};
 let count=0;
-for(const topic of topics)for(const lang of ['', '.zh-TW']){
+for(const [topic,expectedRegions] of Object.entries(topics))for(const lang of ['', '.zh-TW']){
  const source=fs.readFileSync('docs/'+topic+lang+'.md','utf8');
- for(const regionSource of source.matchAll(/<div class="reviewed-motion-scroll"[^>]*>[\s\S]*?<\/div>/g))for(const reduce of [false,true]){
+ const regions=[...source.matchAll(/<div class="reviewed-motion-scroll"[^>]*>[\s\S]*?<\/div>/g)];
+ assert.equal(regions.length,expectedRegions,topic+lang+' reviewed scroll regions');
+ for(const regionSource of regions)for(const reduce of [false,true]){
   const raw=regionSource[0].match(/<img\b[^>]*data-source-asset-urls[^>]*>/);
   const made=[];class El{
    constructor(tag){this.tag=tag;this.attrs={};this.dataset={};this.children=[];this.events={};made.push(this);}
@@ -26,4 +28,4 @@ for(const topic of topics)for(const lang of ['', '.zh-TW']){
   const n=made.length;sub();assert.equal(made.length,n);assert.equal(img.parent.parent,region);count++;
  }
 }
-assert.equal(count,72);console.log(`PASS ${count} actual shared-player structural DOM cases; focusable ancestor preserved, bilingual/reduced/toggle/reentry. Not a browser layout test.`);
+assert.equal(count,Object.values(topics).reduce((sum,n)=>sum+n,0)*4);console.log(`PASS ${count} actual shared-player structural DOM cases; focusable ancestor preserved, bilingual/reduced/toggle/reentry. Not a browser layout test.`);
