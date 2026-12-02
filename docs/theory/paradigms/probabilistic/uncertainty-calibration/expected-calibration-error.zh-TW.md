@@ -38,6 +38,45 @@ translation_reviewed: 2026-11-12
 
 此例為多類別的最高類別信心；0.25 不是二元分類的最高類別信心。移動的小點只連接箱差距與其加權項，不表示新樣本或校準訓練。聚焦圖框後可用左右方向鍵捲動。
 
+### 依預測類別進行條件校準
+
+即使信心值完全相同，合併不同預測類別仍可能掩蓋校準偏差。考慮 20 筆人工設定的二元分類預測，最高類別信心均為 0.8。預測為 A 的十筆全對；預測為 B 的十筆有六筆正確。合併後的準確率為 16/20 = 0.8，因此實證最高類別 ECE 為零。若依預測類別分組，準確率減信心的帶符號差距分別為 +0.2 與 −0.2；先取絕對值再對兩個等大小群組平均，得到 0.2。
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="依預測類別進行條件校準">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ece-predicted-class-cancellation-still.svg" data-motion-src="../../../../assets/concept-animations/ece-predicted-class-cancellation-motion.svg" data-still-src="../../../../assets/concept-animations/ece-predicted-class-cancellation-still.svg" alt="20 筆信心均為 0.80 的預測，A 類預測十筆正確，B 類預測六筆正確；兩組帶符號差距分別為正負 0.20，合併後為零。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ece-predicted-class-cancellation-still.svg).
+
+方塊表示預測正確或錯誤；準確率長條逐步增長至觀察值，並與虛線信心基準比較。合併同一批樣本會使正負差距互相抵消。本例是依**預測**類別而非真實標籤分組，不等同使用所有類別預測機率的一般類別別 ECE 估計量。校準變體可參考 References 的 Nixon 等人（2019）。這與[合併信心分箱](../../../evaluation/metrics/probabilistic/calibration-error.md)不同：此處信心不變，分組變數是預測類別。
+
+### 母體完美校準時的有限樣本誤差
+
+對於兩類機率相等的二元分類器，固定平手時的決策規則，並假設各筆預測的正確指標相互獨立，正確機率為二分之一。四筆觀測落在同一個非空信心箱時，正確筆數 $K$ 服從二項分布；實證 ECE 為 $|K/4-1/2|$，即使母體校準差距為零。
+
+$
+\begin{aligned}
+\mathbb E[\widehat{\mathrm{ECE}}]
+&=\sum_{k=0}^4\frac{\binom{4}{k}}{16}
+  \left|\frac{k}{4}-\frac12\right|\\
+&=\frac{3}{16}=0.1875.
+\end{aligned}
+$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="有限樣本校準誤差">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ece-finite-sample-bias-still.svg" data-motion-src="../../../../assets/concept-animations/ece-finite-sample-bias-motion.svg" data-still-src="../../../../assets/concept-animations/ece-finite-sample-bias-still.svg" alt="正確筆數零至四的五種情形，二項機率分別為 1、4、6、4、1 除以 16，機率加權絕對差距總和為 0.1875，即使母體差距為零。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ece-finite-sample-bias-still.svg).
+
+藍色長條表示精確二項機率質量；橘色長條逐步增長至機率乘以絕對差距。實證差距為零的機率是 6/16，但實證誤差的期望值為正。圖中列舉的是可能的樣本結果，不是訓練過程或模型實測。這說明此固定分箱在完美校準下的向上抽樣偏差，並非任意分箱的一般偏差修正。
+
+*兩項原創動畫與靜態預覽：CC BY-SA 4.0。* 數值均為人工解析算例，非模型實測。MkDocs 可用 Play／Pause（Tab、Enter）；窄螢幕可聚焦圖框並用方向鍵水平捲動。
+
 ## 變體
 
 - **最大校準誤差**取最大的箱差距，而非加權平均，因此強調最差的箱。

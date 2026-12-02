@@ -55,4 +55,38 @@ class Calibration(unittest.TestCase):
   for topic in ['expected-calibration-error','deep-ensembles']:
    for lang in ['', '.zh-TW']:
     s=(D/f'{topic}{lang}.md').read_text();self.assertIn('<img data-source-asset-urls',s);self.assertIn('data-still-src=',s);self.assertIn('tabindex="0"',s)
+ def test_class_conditioning_and_finite_sample_bias(self):
+  from fractions import Fraction
+  from math import comb
+  for kind in ['motion','still']:
+   r=root('ece-predicted-class-cancellation',kind)
+   def bar(doc,id):
+    return next(e for e in doc.iter(N+'rect') if e.get('id')==id)
+   acc=[Fraction(10,10),Fraction(6,10)]
+   for i,a in enumerate(acc):
+    b=bar(r,f'accuracy-{i}')
+    self.assertEqual(Fraction(b.get('width'))/200,a)
+   pooled=sum(acc)/2
+   self.assertEqual(Fraction(bar(r,'pooled').get('width'))/200,pooled)
+   self.assertEqual(pooled,Fraction(4,5))
+   self.assertEqual(sum(abs(a-Fraction(4,5)) for a in acc)/2,Fraction(1,5))
+   f=root('ece-finite-sample-bias',kind)
+   terms=[Fraction(comb(4,k),16)*abs(Fraction(k,4)-Fraction(1,2)) for k in range(5)]
+   self.assertEqual(sum(terms),Fraction(3,16))
+   for k,v in enumerate(terms):
+    b=bar(f,f'term-{k}')
+    self.assertEqual(Fraction(b.get('width'))/1600,v)
+    if kind=='motion' and v:
+     track=b.find(N+'animate')
+     self.assertEqual(sample(track,0),0)
+     self.assertAlmostEqual(sample(track,.95),float(v*1600))
+   if kind=='motion':
+    self.assertEqual(sample(bar(r,'pooled').find(N+'animate'),.4),0)
+    self.assertEqual(sample(bar(r,'pooled').find(N+'animate'),.95),160)
+  for lang in ['','.zh-TW']:
+   source=(A.parents[1]/'theory/paradigms/probabilistic/uncertainty-calibration'/f'expected-calibration-error{lang}.md').read_text()
+   for stem in ['ece-predicted-class-cancellation','ece-finite-sample-bias']:
+    prefix='../../../../assets/concept-animations/'
+    self.assertEqual(source.count(f'data-motion-src="{prefix}{stem}-motion.svg"'),1)
+    self.assertIn(f']({prefix}{stem}-still.svg)',source)
 if __name__=='__main__':unittest.main()
