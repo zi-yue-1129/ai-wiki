@@ -36,6 +36,43 @@ translation_reviewed: 2026-10-30
 
 *原創教學動畫（CC BY-SA 4.0）。* 以固定示意 logits（3、1、0）計算溫度由 0.5 增至 2 再返回時的 softmax 機率。動畫計算 41 個精確取樣點，點與點之間採視覺插值，**插值影格不是額外的模型運算結果**；所有正溫度下的 argmax 均為 A。**數值並非實際模型輸出，也不是透過驗證集擬合的校準溫度。** MkDocs 網站可播放／暫停；[GitHub 靜態預覽](../../../../assets/concept-animations/temperature-softmax-still.svg) 顯示 T=1。手機可水平捲動查看原尺寸圖。理論來源見參考文獻中的 Guo 等人（2017）。
 
+### 擬合溫度：逆溫度下的凸目標函數
+
+驗證集目標函數對逆溫度 $\beta=1/T>0$ 為凸函數，但對 $T$ 本身不一定為凸函數。固定 logits 時，每筆樣本的損失為 $\beta z$ 的 log-sum-exp 減去真實類別的線性項；二階導數為縮放後 softmax 分布下 logits 的變異數，因此非負。
+
+考慮四筆人工設定的二元分類驗證樣本，每筆最高 logit 與另一個 logit 的差皆為 $\log 3$，其中三筆預測正確、一筆錯誤。信心為 $p(\beta)=1/(1+3^{-\beta})$。以自然對數計算的平均負對數概似（nats）為
+
+$
+L(\beta)=\log(1+3^{-\beta})+\frac{\beta\log3}{4}.
+$
+
+其導數為 $(p(\beta)-3/4)\log3$，所以最小值位於 $\beta=1$（即 $T=1$），此時 $p=0.75$、$L\approx0.562335$。曲線上的 $\beta=0$ 表示均勻分布的極限，而非有限溫度。這是目標函數的解析示意掃描，不是梯度下降軌跡或實際校準結果。
+
+<div class="reviewed-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="逆溫度驗證集目標函數">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/temperature-inverse-nll-still.svg" data-motion-src="../../../../assets/concept-animations/temperature-inverse-nll-motion.svg" data-still-src="../../../../assets/concept-animations/temperature-inverse-nll-still.svg" alt="負對數概似標記沿凸曲線掃描後返回逆溫度一，信心長條隨之變化，觀測準確率固定為零點七五。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/temperature-inverse-nll-still.svg).
+
+*原創教學動畫（CC BY-SA 4.0）。* 標記與預測信心長條同步變化，固定的觀測準確率長條與最小值虛線提供參照。取樣值由解析式計算，中間影格為視覺插值。MkDocs 網站可播放／暫停；窄螢幕可水平捲動。驗證集 NLL 擬合方法見參考文獻 Guo 等人（2017）。
+
+### 單筆樣本的 argmax 與跨樣本信心排序
+
+正溫度縮放保留**同一筆樣本內**的 logit 排序，但不一定保留不同多類別樣本之間的最大 softmax 機率排序。例如，固定示意 logits 為 A = (0, −1, −1) 與 B = (0, −0.5, −4)，兩筆始終預測第一類。T = 0.25 時 A 的信心較高；T = 4 時 B 的信心較高。所有非最高 logit 都會影響 softmax 分母。因此，多類別模型若以最高信心進行選擇性預測，可能改變排序，即使一般 argmax 準確率維持不變。二元分類則不同：固定正溫度時，最大信心是絕對 logit 差距的單調函數。
+
+<div class="reviewed-motion-scroll" tabindex="0" style="max-width:100%;overflow-x:auto" role="region" aria-label="多類別跨樣本信心排序反轉">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/temperature-confidence-order-still.svg" data-motion-src="../../../../assets/concept-animations/temperature-confidence-order-motion.svg" data-still-src="../../../../assets/concept-animations/temperature-confidence-order-still.svg" alt="兩條最高類別機率曲線隨溫度增加而交叉，長條同步改變排序，但兩筆樣本皆維持第一類為 argmax。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/temperature-confidence-order-still.svg).
+
+*原創教學動畫（CC BY-SA 4.0）。* 兩個不同顏色的標記沿對應 softmax 信心曲線移動，垂直游標使兩者對齊於相同溫度。長條使用相同機率尺度。固定示意 logits 與 0.25 至 4 的 31 個取樣溫度不是模型實測值，中間影格為插值。網站可播放／暫停，窄螢幕可水平捲動。靜態回退圖顯示 T = 4。
+
+
 ## 變體
 
 - **向量縮放**為每個類別使用各自的尺度與偏置，較有彈性，但需要更多資料。

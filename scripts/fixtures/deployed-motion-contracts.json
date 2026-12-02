@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "temperature-inverse-nll": {
+      "origins": [
+        {
+          "origin_blob": "0114d7b4e638f0434115aca3ebf0b596695b077c",
+          "origin_commit": "c0cb27c2b8d804473adc359f46f0ed38df9be71b",
+          "path": "docs/assets/concept-animations/temperature-inverse-nll-motion.svg"
+        },
+        {
+          "origin_blob": "adff08c8dcb786500c80e6e6e5b2c8dd978fbbfd",
+          "origin_commit": "c0cb27c2b8d804473adc359f46f0ed38df9be71b",
+          "path": "docs/assets/concept-animations/temperature-inverse-nll-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "temperature-confidence-order": {
+      "origins": [
+        {
+          "origin_blob": "e989a2eabc9dc5746ea10463b5ce9c23ae3d5806",
+          "origin_commit": "c0cb27c2b8d804473adc359f46f0ed38df9be71b",
+          "path": "docs/assets/concept-animations/temperature-confidence-order-motion.svg"
+        },
+        {
+          "origin_blob": "7813614da9f43da4ca47dbb994e705aa6c02f821",
+          "origin_commit": "c0cb27c2b8d804473adc359f46f0ed38df9be71b",
+          "path": "docs/assets/concept-animations/temperature-confidence-order-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
