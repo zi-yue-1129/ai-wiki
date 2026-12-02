@@ -38,6 +38,34 @@ $$R^2 = 1 - \frac{\sum_{i}(y_i - \hat{y}_i)^2}{\sum_{i}(y_i - \bar{y})^2}$$
 
 預測點下方的 **TSS** 與 **RSS** 長條使用相同的固定尺度，垂直虛線標示 TSS = 5。當 $k=1$，兩條等長（$\mathrm{RSS}=\mathrm{TSS}$，故 $R^2=0$）；當 $k>1$，RSS 超過 TSS，$R^2$ 因而變成負數。這些長條代表平方和，**不是實測評分軌跡**。
 
+## 完美相關不代表決定係數良好
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="可使用鍵盤水平捲動的決定係數動畫">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-correlation-offset-still.svg" data-still-src="../../../../assets/concept-animations/r2-correlation-offset-still.svg" data-motion-src="../../../../assets/concept-animations/r2-correlation-offset-motion.svg" alt="四個固定目標值為零至三，所有預測值共同增加 1.5；Pearson 相關係數維持一，RSS 從零增至九，決定係數從一降至負 0.8。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 可播放／暫停；減少動態效果時使用靜態回退。窄螢幕可聚焦圖面後使用方向鍵水平捲動。* [GitHub 靜態預覽](../../../../assets/concept-animations/r2-correlation-offset-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/r2-correlation-offset-motion.svg).
+
+在此人工算例中，目標值為 (0, 1, 2, 3)，每筆預測值等於目標值加上共同偏移量 c。藍點位於恆等線上，橘點起初與其重合，再沿垂直方向移動；連接線代表殘差。當 0 ≤ c ≤ 1.5 時，TSS = 5、RSS = 4c²、R² = 1 − 4c²/5。由於加上常數不改變相關性，目標值與預測值的 Pearson 相關係數始終為 1。當 c = 1.5 時，RSS = 9、R² = −0.8。圖中的決定係數指標隨殘差改變，但相關係數不變。
+
+任意預測值與目標值的相關係數平方不必然等於決定係數。含截距的普通最小平方法於訓練資料上的等式，不適用於所有預測器或保留評估資料。以上為人工示意而非模型實測；非線性動畫軌跡使用解析取樣值進行線性插值。
+
+## 相同 RMSE，不同目標值離散程度
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="可使用鍵盤水平捲動的決定係數動畫">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-target-spread-still.svg" data-still-src="../../../../assets/concept-animations/r2-target-spread-still.svg" data-motion-src="../../../../assets/concept-animations/r2-target-spread-motion.svg" alt="兩筆目標從負一與正一移至負二與正二，每筆預測始終高於目標一個單位。RSS 維持二，TSS 從二增至八，RMSE 維持一，而決定係數從零增至 0.75。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 可播放／暫停；減少動態效果時使用靜態回退。窄螢幕可聚焦圖面後使用方向鍵水平捲動。* [GitHub 靜態預覽](../../../../assets/concept-animations/r2-target-spread-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/r2-target-spread-motion.svg).
+
+比較人工評估集：目標值為 (−s, s)，預測值為 (−s + 1, s + 1)，其中 s 從 1 增至 2。每筆殘差的絕對值皆為 1，因此 MAE = RMSE = 1，RSS = 2 始終不變。平均數維持零，TSS = 2s²，因此 R² = 1 − 1/s²，隨目標值分散程度增加而由 0 上升至 0.75。虛線刻度代表起始目標位置；藍色 TSS 長條增加，橘色 RSS 長條在相同尺度下不變。
+
+分數改善僅代表相對於變動的平均數基準有所提升，並非絕對誤差縮小。這是不同人工目標集合的比較，不是模型訓練軌跡，也不能保證真實分布偏移下有相同效果。非線性動畫軌跡由解析取樣值插值。
+
 ## 解讀
 
 $R^2$ 回答的問題與 MAE 或 RMSE 不同。後兩者說明誤差有多大；$R^2$ 說明模型是否比平均值做得更好。當目標值的變異很小時，即使 RMSE 也很小，$R^2$ 仍可能很低，因此兩者應一起解讀。

@@ -37,6 +37,34 @@ Adjust $k$ between 0 and 1.5 to recompute all four predictions, the residual sum
 
 Below the changing predictions, **TSS** and **RSS** bars use the same fixed scale, and the vertical dashed reference marks TSS = 5. At $k=1$, the bars are equal ($\mathrm{RSS}=\mathrm{TSS}$, so $R^2=0$); for $k>1$, RSS extends past TSS and $R^2$ becomes negative. These bars represent sums of squares, not an empirical score trace.
 
+## Perfect correlation does not guarantee a good R²
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Keyboard-scrollable coefficient of determination animation">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-correlation-offset-still.svg" data-still-src="../../../../assets/concept-animations/r2-correlation-offset-still.svg" data-motion-src="../../../../assets/concept-animations/r2-correlation-offset-motion.svg" alt="Four fixed targets from zero to three; all predictions move up by a common offset of 1.5. Pearson correlation stays one, RSS rises from zero to nine and R squared drops from one to minus 0.8." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. MkDocs provides Play/Pause and a reduced-motion still; on narrow screens focus the figure to scroll horizontally with the arrow keys.* [GitHub static preview](../../../../assets/concept-animations/r2-correlation-offset-still.svg) · [Full SVG animation](../../../../assets/concept-animations/r2-correlation-offset-motion.svg).
+
+In this constructed example, targets are (0, 1, 2, 3), and each prediction equals its target plus the same offset c. The blue points lie on the identity line; the orange points initially coincide with them, then move vertically. Their connecting segments show residuals. For 0 ≤ c ≤ 1.5, TSS = 5, RSS = 4c², and R² = 1 − 4c²/5. Pearson correlation between targets and predictions remains 1 because adding a constant does not change correlation. At c = 1.5, RSS = 9 and R² = −0.8. The horizontal gauge moves while correlation stays fixed.
+
+Squaring the correlation is not generally equivalent to the coefficient of determination for arbitrary predictions. The equality for an ordinary least-squares fit with an intercept on its training data does not extend to every predictor or held-out sample. These numbers are illustrative, not measured model performance. The nonlinear tracks use sampled analytic values with linear interpolation.
+
+## Equal RMSE with different target spread
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Keyboard-scrollable coefficient of determination animation">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-target-spread-still.svg" data-still-src="../../../../assets/concept-animations/r2-target-spread-still.svg" data-motion-src="../../../../assets/concept-animations/r2-target-spread-motion.svg" alt="Two targets move from minus one and plus one to minus two and plus two; their predictions stay one unit above them. RSS stays two, TSS grows from two to eight, and R squared rises from zero to 0.75 while RMSE stays one." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. MkDocs provides Play/Pause and a reduced-motion still; on narrow screens focus the figure to scroll horizontally with the arrow keys.* [GitHub static preview](../../../../assets/concept-animations/r2-target-spread-still.svg) · [Full SVG animation](../../../../assets/concept-animations/r2-target-spread-motion.svg).
+
+Compare constructed evaluation sets with targets (−s, s) and predictions (−s + 1, s + 1), where s moves from 1 to 2. Each residual has magnitude 1, so MAE = RMSE = 1 and RSS = 2 at every position. The mean stays zero and TSS = 2s². Therefore R² = 1 − 1/s²: it moves from 0 to 0.75 as the targets spread apart. The dashed ticks mark the starting target values; the blue TSS bar grows while the orange RSS bar stays fixed on the same scale.
+
+The score improves only in relation to a changing mean baseline, not because absolute errors shrink. This is a comparison across constructed target sets, not a model-training trajectory or a guarantee under real distribution shift. The nonlinear tracks interpolate analytic samples.
+
 ## Interpretation
 
 $R^2$ answers a different question from MAE or RMSE. Those tell how large the errors are; $R^2$ tells whether the model does better than the mean. A low $R^2$ with a small RMSE can happen when the target has little variance, so both should be read together.

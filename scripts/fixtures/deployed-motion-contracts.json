@@ -3188,6 +3188,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "r2-correlation-offset": {
+      "origins": [
+        {
+          "origin_blob": "71f02605cc68d2090ed1c7c87fb2ef43f7ee35ef",
+          "origin_commit": "0a9d0a360f8f36314b6d3b02dc79179a5f0d9ec3",
+          "path": "docs/assets/concept-animations/r2-correlation-offset-motion.svg"
+        },
+        {
+          "origin_blob": "c46fc23e69b5959a8cf9c8c88cb5b8e8440c97bf",
+          "origin_commit": "0a9d0a360f8f36314b6d3b02dc79179a5f0d9ec3",
+          "path": "docs/assets/concept-animations/r2-correlation-offset-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "r2-target-spread": {
+      "origins": [
+        {
+          "origin_blob": "e43b0129a233cbf28c8cd529fc822125f2dfdfb0",
+          "origin_commit": "0a9d0a360f8f36314b6d3b02dc79179a5f0d9ec3",
+          "path": "docs/assets/concept-animations/r2-target-spread-motion.svg"
+        },
+        {
+          "origin_blob": "6d799d94b18313d0ff0eb55cf9a9313767b4e863",
+          "origin_commit": "0a9d0a360f8f36314b6d3b02dc79179a5f0d9ec3",
+          "path": "docs/assets/concept-animations/r2-target-spread-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "r2-mean-baseline": {
       "origins": [
         {

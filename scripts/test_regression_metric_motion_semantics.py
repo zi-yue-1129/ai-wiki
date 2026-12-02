@@ -195,5 +195,55 @@ class RegressionMetricMotionTests(unittest.TestCase):
                     self.assertEqual(verify_source_pair(page, content, stem), [])
 
 
+    def test_r2_correlation_offset_and_spread(self):
+        # Check actual SVG tracks at their analytic knots, and the static peak.
+        for stem in ("r2-correlation-offset", "r2-target-spread"):
+            root = svg(stem)
+            still = svg(stem, "still")
+            tracks = {n.get("id"): n for n in root.iter() if n.get("id")}
+            fallback = {n.get("id"): n for n in still.iter() if n.get("id")}
+            reference = animation(tracks["r2"], "cx")
+            times = numbers(reference.get("keyTimes"))
+            progress = [0] + [i / 20 for i in range(21)] + [1] + [i / 20 for i in range(19, -1, -1)] + [0]
+            self.assertEqual(len(times), len(progress))
+            self.assertEqual((times[0], times[-1]), (0, 1))
+            self.assertTrue(all(a < b for a, b in zip(times, times[1:])))
+            for node in tracks.values():
+                for a in node.findall(NS + "animate"):
+                    self.assertEqual(numbers(a.get("keyTimes")), times)
+                    self.assertEqual(a.get("dur"), "10s")
+                    self.assertEqual(a.get("repeatCount"), "indefinite")
+                    attr = a.get("attributeName")
+                    vals = numbers(a.get("values"))
+                    self.assertEqual(len(vals), len(times))
+                    self.assertEqual(vals[0], vals[-1])
+                    self.assertAlmostEqual(float(node.get(attr)), vals[0])
+                    self.assertAlmostEqual(float(fallback[node.get("id")].get(attr)), vals[22], places=5)
+            for phase, u in zip(times, progress):
+                def check(key, attr, expected):
+                    self.assertAlmostEqual(sample(tracks[key], attr, phase), expected, delta=0.00002)
+                if stem == "r2-correlation-offset":
+                    for i in range(4):
+                        y = 280 - 44*i - 66*u
+                        check(f"pred-{i}", "cy", y)
+                        check(f"error-{i}", "y2", y)
+                    check("rss", "width", 216*u*u)
+                    check("r2", "cx", 372 + 112*(2-1.8*u*u))
+                else:
+                    for i, sign in enumerate((-1, 1)):
+                        x = 60 + 40*(sign*(1+u)+2)
+                        check(f"target-{i}", "cx", x)
+                        check(f"pred-{i}", "cx", x+40)
+                        check(f"error-{i}", "x1", x)
+                        check(f"error-{i}", "x2", x+40)
+                    check("tss", "width", 60*(1+u)**2)
+                    check("r2", "cx", 372+224*(1-1/(1+u)**2))
+            for suffix in ("", ".zh-TW"):
+                page = DOCS / f"theory/evaluation/metrics/regression/r-squared{suffix}.md"
+                body = page.read_text(encoding="utf-8")
+                self.assertEqual(verify_source_pair(page, body, stem), [])
+                self.assertIn(f"](../../../../assets/concept-animations/{stem}-still.svg)", body)
+
+
 if __name__ == "__main__":
     unittest.main()
