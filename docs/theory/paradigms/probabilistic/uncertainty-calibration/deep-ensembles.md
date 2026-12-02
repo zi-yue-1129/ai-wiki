@@ -45,6 +45,44 @@ Fort, Hu and Lakshminarayanan (2019) argue that the diversity of ensemble member
 
 Positions before arrival are a source-to-chart reading guide, not intermediate prediction probabilities. The mean and shaded min–max range appear only after arrival; that range is not a confidence interval. The rows are different inputs, not a controlled experiment changing only disagreement. Focus the figure and use the arrow keys to scroll.
 
+### Regression: predictive variance decomposition
+
+For equally weighted predictive distributions with means \(\mu_m\) and variances \(\sigma_m^2\), the law of total variance gives the exact mixture variance:
+
+$
+\operatorname{Var}(Y\mid x)=\frac1M\sum_m\sigma_m^2+\frac1M\sum_m(\mu_m-\bar\mu)^2,\qquad \bar\mu=\frac1M\sum_m\mu_m.
+$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Ensemble predictive variance decomposition">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-regression-variance-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" alt="Two equal-weight Gaussian ensembles have mean zero and variance two. The first has coincident means and member variances two; the second has means minus one and one and member variances one. Within-member variance grows before between-member variance." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ensemble-regression-variance-still.svg).
+
+The blue intervals are member means ± one standard deviation, with the dashed centre at zero. The upper case has means (0,0) and variances (2,2), giving 2+0=2; the lower case has means (-1,1) and variances (1,1), giving 1+1=2. The two mixtures have the same first two moments, not necessarily the same distribution. The teal bar accumulates mean member variance before the orange between-mean variance; intermediate bar lengths are a reading guide, not partial inference results. This is the variance formula used in Lakshminarayanan et al. (2017), with synthetic inputs.
+
+### Classification: predictive entropy versus disagreement
+
+Let \(q_m\) be each member's categorical distribution and \(\bar q=M^{-1}\sum_m q_m\). With base-two logarithms,
+
+$
+H(\bar q)=\frac1M\sum_m H(q_m)+\frac1M\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
+$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Ensemble predictive entropy decomposition">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-predictive-entropy-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" alt="Both binary ensembles average to class-one probability one half. Members predict one half each in the first case and 0.1 and 0.9 in the second. Mean member entropy and Jensen-Shannon disagreement sum to one bit." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg).
+
+Dark blue denotes class-one probability, light blue its complement. Upper probabilities (0.5,0.5) give 1+0=1 bit; lower probabilities (0.1,0.9) give approximately 0.469+0.531=1 bit. Both have the same mixture entropy, yet different disagreement. The second term is the equally weighted Jensen–Shannon divergence, or mutual information between the uniformly selected member index and a label drawn from that member, not generally mutual information under a Bayesian parameter posterior. The bars grow in sequence; the values are fixed analytic examples, not measured network outputs. Neither decomposition guarantees calibrated aleatoric or epistemic estimates without additional assumptions.
+
+*Both original animations and still previews: CC BY-SA 4.0.* Use the site's Play/Pause control (Tab, then Enter); focus the figure and use arrow keys to scroll on narrow screens. Static previews show the completed calculation without motion.
+
 ## Variants
 
 - **Snapshot ensembles** collect models from different points along one training run, which costs less but gives less diversity.

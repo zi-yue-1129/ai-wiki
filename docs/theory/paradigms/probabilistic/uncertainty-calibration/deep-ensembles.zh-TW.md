@@ -34,6 +34,44 @@ Fort、Hu 與 Lakshminarayanan（2019）認為，集成成員的多樣性來自�
 
 點在抵達前的位置只是由來源送入圖表的閱讀引導，不是中間預測機率；抵達後才顯示平均與最小至最大值的範圍，該範圍不是信賴區間。兩列是不同輸入，不能把列間差異解讀為只改變分歧的控制實驗。聚焦圖框後可用左右方向鍵捲動。
 
+### 迴歸：預測變異數分解
+
+對具有平均數 \(\mu_m\) 與變異數 \(\sigma_m^2\) 的等權重預測分布，全變異數定律給出精確的混合變異數：
+
+$
+\operatorname{Var}(Y\mid x)=\frac1M\sum_m\sigma_m^2+\frac1M\sum_m(\mu_m-\bar\mu)^2,\qquad \bar\mu=\frac1M\sum_m\mu_m.
+$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成預測變異數分解動畫">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-regression-variance-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" alt="兩組等權重高斯集成的平均皆為零、變異數皆為二；第一組平均相同、成員變異數皆為二，第二組平均為負一與一、變異數皆為一。先累積成員內變異，再累積成員間變異。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-regression-variance-still.svg).
+
+藍色區間表示成員平均數 ± 一個標準差，虛線中心為零。上列平均數 (0,0)、變異數 (2,2)，得到 2+0=2；下列平均數 (-1,1)、變異數 (1,1)，得到 1+1=2。兩組混合分布的前兩階動差相同，但分布不一定相同。藍綠色長條先累積平均成員變異數，再加入橘色成員平均數之間的變異數；中間長度僅為閱讀引導，不是部分推論結果。此為 Lakshminarayanan 等人（2017）使用的變異數公式，輸入為人工示意。
+
+### 分類：預測熵與成員分歧
+
+令 \(q_m\) 為各成員的類別分布，\(\bar q=M^{-1}\sum_m q_m\)。以二為對數底數，
+
+$
+H(\bar q)=\frac1M\sum_m H(q_m)+\frac1M\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
+$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成預測熵分解動畫">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-predictive-entropy-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" alt="兩組二元分類集成的第一類平均機率皆為二分之一。第一組成員皆預測二分之一；第二組分別預測 0.1 與 0.9。平均成員熵與 Jensen-Shannon 分歧皆合計為一位元。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg).
+
+深藍色代表第一類機率，淺藍色為其補數。上列成員機率 (0.5,0.5) 得到 1+0=1 位元；下列機率 (0.1,0.9) 得到約 0.469+0.531=1 位元。兩者混合熵相同，但成員分歧不同。第二項是等權重 Jensen–Shannon 散度，亦即均勻選取的成員索引與從該成員抽取的類別標籤之間的互資訊，不必然等同於貝氏參數後驗下的互資訊。動畫依序累積熵與分歧長條；數值為固定解析算例，非神經網路實測。若無額外假設，兩種分解都不能保證各分量是已校準的偶然不確定性或認知不確定性估計。
+
+*兩項原創動畫與靜態預覽：CC BY-SA 4.0。* 網站可透過 Play／Pause 控制（Tab、Enter），窄螢幕可聚焦圖框並用方向鍵水平捲動。靜態預覽直接呈現完成的計算，不需播放動畫。
+
 ## 變體
 
 - **快照集成**從同一次訓練的不同時點收集模型，成本較低，但多樣性較少。

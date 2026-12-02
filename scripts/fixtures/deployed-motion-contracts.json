@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ensemble-regression-variance": {
+      "origins": [
+        {
+          "origin_blob": "790acee0bd9a11188344ef44681b4d2c109bbbe0",
+          "origin_commit": "3cd2a9adab32cc3dfd4d9fadf0190a0643178b70",
+          "path": "docs/assets/concept-animations/ensemble-regression-variance-motion.svg"
+        },
+        {
+          "origin_blob": "42031f564b139c5e63ac2dfd34f42b8fb60347cb",
+          "origin_commit": "3cd2a9adab32cc3dfd4d9fadf0190a0643178b70",
+          "path": "docs/assets/concept-animations/ensemble-regression-variance-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ensemble-predictive-entropy": {
+      "origins": [
+        {
+          "origin_blob": "b11603c1a7739aa2c682396dccbd658461b56506",
+          "origin_commit": "3cd2a9adab32cc3dfd4d9fadf0190a0643178b70",
+          "path": "docs/assets/concept-animations/ensemble-predictive-entropy-motion.svg"
+        },
+        {
+          "origin_blob": "c4adbac8d9d8d79170495dfcb70bcef149029e9c",
+          "origin_commit": "3cd2a9adab32cc3dfd4d9fadf0190a0643178b70",
+          "path": "docs/assets/concept-animations/ensemble-predictive-entropy-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

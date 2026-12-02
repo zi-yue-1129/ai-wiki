@@ -288,7 +288,46 @@ def check_motion_accessibility_and_safety() -> None:
             assert abs(times[0]) < 1e-9 and abs(times[-1] - 1) < 1e-9
             assert all(0 <= a < b <= 1 for a, b in zip(times, times[1:])), filename
 
+
+def check_ensemble_decomposition(root=ROOT):
+    """Validate actual geometry and sequencing, independently of the SVG generator."""
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    h = -sum(p * math.log2(p) for p in (.1, .9))
+    for stem, expected in [('ensemble-regression-variance', [(2, 0), (1, 1)]), ('ensemble-predictive-entropy', [(1, 0), (h, 1-h)])]:
+        for suffix in ('motion', 'still'):
+            svg = ET.parse(root / f'{stem}-{suffix}.svg').getroot()
+            scale = 128 if 'variance' in stem else 256
+            for i, (within, between) in enumerate(expected):
+                a, b = [svg.find(f".//s:rect[@id='{name}-{i}']", ns) for name in ('within', 'between')]
+                for bar, value in ((a, within), (b, between)):
+                    width = float(bar.get('width'))
+                    assert abs(width - scale*value) < .001
+                    track = bar.find('s:animate', ns)
+                    if suffix == 'motion' and width:
+                        assert track is not None and track.get('attributeName') == 'width'
+                        assert list(map(float, track.get('values').split(';'))) == [0, 0, width, width]
+                        times = list(map(float, track.get('keyTimes').split(';')))
+                        assert times == ([0, .1, .38, 1] if bar is a else [0, .43, .70, 1])
+                    else:
+                        assert track is None
+                assert abs(float(a.get('x')) + float(a.get('width')) - float(b.get('x'))) < .001
+                assert abs(float(a.get('width')) + float(b.get('width')) - 256) < .001
+            if 'variance' in stem:
+                markers = svg.findall('.//s:circle', ns)
+                intervals = [l for l in svg.findall('.//s:line', ns) if l.get('stroke-width') == '4']
+                assert len(markers) == len(intervals) == 4
+                for c, line, mu, var in zip(markers, intervals, (0, 0, -1, 1), (2, 2, 1, 1)):
+                    assert abs(float(c.get('cx')) - (155+46*mu)) < .001
+                    assert abs(float(line.get('x2'))-float(line.get('x1'))-92*math.sqrt(var)) < .001
+            else:
+                inputs = [r for r in svg.findall('.//s:rect', ns) if r.get('fill') == '#2864a0']
+                assert len(inputs) == 4
+                for rect, p in zip(inputs, (.5, .5, .1, .9)):
+                    assert abs(float(rect.get('width')) / 194 - p) < 1e-9
+
+
 if __name__ == "__main__":
+    check_ensemble_decomposition()
     check_temperature()
     check_temperature_timeline()
     check_conformal()
