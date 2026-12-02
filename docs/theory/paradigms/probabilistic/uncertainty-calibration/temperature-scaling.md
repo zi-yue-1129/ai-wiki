@@ -53,9 +53,9 @@ The validation objective is convex in the inverse temperature $\beta=1/T>0$, not
 
 For a schematic binary validation set of four cases, let the winning logit margin be $\log 3$ for every case, with three correct predictions and one incorrect prediction. The confidence is $p(\beta)=1/(1+3^{-\beta})$. The mean NLL in nats is
 
-$
+$$
 L(\beta)=\log(1+3^{-\beta})+\frac{\beta\log3}{4}.
-$
+$$
 
 The derivative is $(p(\beta)-3/4)\log3$, so the minimum occurs at $\beta=1$ (equivalently $T=1$), where $p=0.75$ and $L\approx0.562335$. At $\beta=0$ the curve shows the limiting uniform distribution, not a finite temperature. This is an illustrative sweep of the objective, not a trace of gradient descent or a measured calibration result.
 
