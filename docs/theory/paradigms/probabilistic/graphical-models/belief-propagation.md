@@ -92,6 +92,34 @@ $$
 
 Sum-product eliminates $Y$ by adding the row entries: the resulting weights are $(7,5.5)$, or probabilities $(0.56,0.44)$ after dividing by 12.5. Max-product instead retains the best compatible entry in each row, $(4,5)$. Thus the marginal mode of $X$ is 0, but the unique joint MAP configuration is $(X,Y)=(1,1)$. The two colored sum segments accumulate, then the orange max bars select the larger value; outlines mark the winning rows. Intermediate lengths are visual interpolation, not additional probabilistic states. The weights are synthetic teaching values. On larger trees max-product recovers a joint optimum by tracing compatible maximizing assignments, not by interpreting max scores as normalized marginal probabilities (Kschischang et al., 2001 in References).
 
+### Animated walkthrough: damping oscillatory messages
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/bp-damped-oscillation-still.svg" data-motion-src="../../../../assets/concept-animations/bp-damped-oscillation-motion.svg" data-still-src="../../../../assets/concept-animations/bp-damped-oscillation-still.svg" alt="Normalized binary message probabilities with and without damping; undamped values alternate around one half while damped values approach it monotonically" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0.* [GitHub static preview](../../../../assets/concept-animations/bp-damped-oscillation-still.svg). In MkDocs, use Tab and Enter for Play/Pause; on narrow screens focus the figure and scroll with the arrow keys or swipe. Reduced-motion mode displays the static preview.
+
+Consider a symmetric binary triangle with unit unary potentials and pair weights 1 for equal states and 3 for unequal states. Initialize all six directed messages to the same normalized vector $(p_0,1-p_0)=(0.9,0.1)$. The undamped synchronous update is $F(p)=(p+3(1-p))/4=0.75-0.5p$. Mixing equal parts of the previous normalized message and the new normalized message instead gives $G(p)=0.5p+0.5F(p)=0.375+0.25p$. Both have fixed point $p_*=0.5$, but the error multiplier is $-0.5$ without damping and $0.25$ with damping.
+
+The blue solid curve alternates above and below the fixed point; the teal dashed curve approaches it from above. Moving markers follow six synchronous rounds, with linear interpolation between discrete updates. The vertical axis is a **message component**, not a node marginal. This analytic toy example demonstrates that damping can reduce oscillations; it is neither an empirical measurement nor a general guarantee of convergence or improved marginal accuracy. The choice of normalization and probability-space damping matters.
+
+### Animated walkthrough: max-product traceback
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/bp-max-traceback-still.svg" data-motion-src="../../../../assets/concept-animations/bp-max-traceback-motion.svg" data-still-src="../../../../assets/concept-animations/bp-max-traceback-still.svg" alt="Two binary pairwise tables send maximum scores to root B; the winning root state is traced back to compatible leaf assignments A equals zero and C equals one" style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0.* [GitHub static preview](../../../../assets/concept-animations/bp-max-traceback-still.svg). In MkDocs, use Tab and Enter for Play/Pause; on narrow screens focus the figure and scroll with the arrow keys or swipe. Reduced-motion mode displays the static preview.
+
+Take the binary chain $A-B-C$ with unit unary weights. The pairwise weight table for $AB$ (rows A, columns B) is $((4,1),(2,3))$, and the table for $BC$ (rows B, columns C) is $((1,5),(4,1))$. First maximize each incoming factor over its leaf state and store the maximizing argument for each possible root state. The unnormalized incoming max messages to B are $(4,3)$ from A and $(5,4)$ from C. Their componentwise product gives root scores $(20,12)$, so choose $B=0$.
+
+The return sweep follows the stored arguments conditional on the chosen root: the winning cell in column B0 of AB gives $A=0$, and the winning cell in row B0 of BC gives $C=1$. The unique joint optimum is $(0,0,1)$ with unnormalized weight 20. The colored outlines first mark conditional maxima, then the orange outlines mark the compatible traceback choices; moving dots show inward and outward information flow. The root scores are max weights, not marginal probabilities, and tie cases require compatible choices. These are synthetic exact teaching values, not empirical results. The exact tree computation follows the sum/max framework of Kschischang et al. (2001) in References.
+
 ## Variants
 
 - **Max-product** and its log-space version, **min-sum**, compute the most probable configuration on trees and are used in decoding.

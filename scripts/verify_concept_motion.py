@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "bp-damped-oscillation": "theory/paradigms/probabilistic/graphical-models/belief-propagation",
+    "bp-max-traceback": "theory/paradigms/probabilistic/graphical-models/belief-propagation",
     "bp-loopy-triangle": "theory/paradigms/probabilistic/graphical-models/belief-propagation",
     "bp-sum-max-elimination": "theory/paradigms/probabilistic/graphical-models/belief-propagation",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'bp-loopy-triangle': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'bp-damped-oscillation': '0 0 640 360',
+ 'bp-max-traceback': '0 0 640 360',
+ 'bp-loopy-triangle': '0 0 640 360',
  'bp-sum-max-elimination': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1038,7 +1042,7 @@ def expected_viewbox(path: Path) -> str | None:
 
 
 # Independently restored original page contracts; never inferred from image URLs.
-SOURCE_ALT_CONTRACT_STEMS = {'bp-loopy-triangle', 'bp-sum-max-elimination', 'a3c-async-gradient',
+SOURCE_ALT_CONTRACT_STEMS = {'bp-damped-oscillation', 'bp-max-traceback', 'bp-loopy-triangle', 'bp-sum-max-elimination', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1129,7 +1133,7 @@ SOURCE_ALT_CONTRACT_STEMS = {'bp-loopy-triangle', 'bp-sum-max-elimination', 'a3c
  'vint-goal-waypoint-flow',
  'watermark-greenlist-score',
  'weak-supervision-vote-fusion'}
-STATIC_PREVIEW_LINK_STEMS = {'bp-loopy-triangle', 'bp-sum-max-elimination', 'a3c-async-gradient',
+STATIC_PREVIEW_LINK_STEMS = {'bp-damped-oscillation', 'bp-max-traceback', 'bp-loopy-triangle', 'bp-sum-max-elimination', 'a3c-async-gradient',
  'a3c-nstep-return',
  'act-cvae-train-deploy',
  'act-temporal-ensemble',
@@ -1385,7 +1389,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum", "bp-loopy-triangle", "bp-sum-max-elimination"}:
+            elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum", "bp-loopy-triangle", "bp-sum-max-elimination", "bp-damped-oscillation", "bp-max-traceback"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
