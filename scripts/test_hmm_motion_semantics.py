@@ -90,7 +90,7 @@ for e,value in zip(actual,sum(updated,[])):
 for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hidden-markov-models*.md'):
     s=p.read_text()
     assert '<div style="width:800px">' not in s
-    assert s.count('width:640px;min-width:640px;max-width:none;height:auto') == 6
+    assert s.count('width:640px;min-width:640px;max-width:none;height:auto') == 8
     for table in xi + [counts]:
         for row in table:
             for value in row:
@@ -164,3 +164,57 @@ for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hid
             assert f' {attr}="../../../../assets/concept-animations/{stem}-{kind}.svg"' in source
         assert f'](../../../../assets/concept-animations/{stem}-still.svg)' in source
 print('HMM scaling and incompatible marginal decoding: SVG tracks and bilingual source links passed')
+
+# Emission M-step: enumerate all eight paths under a valid categorical HMM.
+from fractions import Fraction as F
+obs = (0,1,0)
+trans = ((F(3,4),F(1,4)),(F(1,4),F(3,4)))
+emit = ((F(4,5),F(1,5)),(F(1,5),F(4,5)))
+weighted = []
+for path in product(range(2),repeat=3):
+    mass = F(1,2)*emit[path[0]][obs[0]]
+    for t in range(1,3):
+        mass *= trans[path[t-1]][path[t]]*emit[path[t]][obs[t]]
+    weighted.append((path,mass))
+z = sum(p for _,p in weighted)
+g = [[sum(p for path,p in weighted if path[t]==j)/z for t in range(3)] for j in range(2)]
+assert z == F(73,800)
+def check_track(stem, ident, attr, expected):
+    for kind in ('motion','still'):
+        node = next(e for e in svg(stem,kind).iter() if e.get('id')==ident)
+        assert abs(float(node.get(attr))-float(expected[-1]))<1e-5, (ident,attr,kind)
+        if kind=='motion':
+            a = next(e for e in node.findall(NS+'animate') if e.get('attributeName')==attr)
+            values = list(map(float,a.get('values').split(';')))
+            assert len(values)==len(expected)
+            for x,y in zip(values,expected):
+                assert abs(x-float(y))<1e-5,(ident,attr,x,y)
+for j,(u,v,w) in enumerate(g):
+    xs=[0,0,u,u,u,u,u+w,u+w]
+    ys=[0,0,0,0,v,v,v,v]
+    check_track('emission-soft-counts',f'count-x-{j}','width',[100*x for x in xs])
+    check_track('emission-soft-counts',f'count-y-{j}','width',[100*y for y in ys])
+    check_track('emission-soft-counts',f'count-y-{j}','x',[60+100*x for x in xs])
+    p=250*(u+w)/(u+v+w)
+    check_track('emission-soft-counts',f'prob-x-{j}','width',[0,0,p,p])
+    check_track('emission-soft-counts',f'prob-y-{j}','width',[0,0,250-p,250-p])
+    check_track('emission-soft-counts',f'prob-y-{j}','x',[358,358,358+p,358+p])
+# Duration survival is analytic; geometric mean = fixed duration = 3.
+for d in range(1,7):
+    for j,p in enumerate((F(2,3)**(d-1),F(int(d<=3)))):
+        h=156*p
+        check_track('duration-survival',f'survive-{j}-{d}','height',[0,0,h,h])
+        check_track('duration-survival',f'survive-{j}-{d}','y',[264,264,264-h,264-h])
+for p in (ROOT/'docs/theory/paradigms/probabilistic/graphical-models').glob('hidden-markov-models*.md'):
+    source=p.read_text()
+    for stem in ('hmm-emission-soft-counts','hmm-duration-survival'):
+        for attr,kind in [('src','still'),('data-motion-src','motion'),('data-still-src','still')]:
+            assert f' {attr}="../../../../assets/concept-animations/{stem}-{kind}.svg"' in source
+        assert f'](../../../../assets/concept-animations/{stem}-still.svg)' in source
+    blocks=re.findall(r'^[ \t]*\$\$[ \t]*\n(.*?)\n[ \t]*\$\$[ \t]*$',source,re.M|re.S)
+    for equation in (
+        r'C_{jk}=\sum_{t=1}^T\gamma_t(j)\mathbf{1}[x_t=k],\qquad'+'\n'+r'B_j^{\mathrm{new}}(k)=\frac{C_{jk}}{\sum_l C_{jl}}.',
+        r'P(D\ge d)=A_{jj}^{d-1},\qquad'+'\n'+r'P(D=d\mid D\ge d)=1-A_{jj}.',
+    ):
+        assert blocks.count(equation)==1,(p,equation)
+print('HMM emission soft counts and state duration survival: tracks and bilingual source passed')

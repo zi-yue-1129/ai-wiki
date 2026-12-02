@@ -185,6 +185,48 @@ $$
 
 Row sums $(0.58,0.25,0.17)$ and column sums $(0.42,0.30,0.28)$ each select A, so independent marginal decoding returns A → A with **zero** joint posterior. Joint MAP instead returns A → B (0.30), the unique largest cell. Marginal modes minimize expected per-position zero-one loss without a path constraint; joint MAP minimizes expected whole-path zero-one loss. The animation reveals row sums, column sums and then the two choices; bar interpolation is visual, not inference. These are synthetic arithmetic values, not measured outputs (Rabiner, 1989).
 
+### Animated walkthrough: Categorical emission M-step
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-emission-soft-counts-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="The observations X, Y, X are highlighted in turn as fractional counts accumulate for states A and B, then each state's counts are normalized into emission probabilities.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+For a categorical emission model, the E-step posterior responsibilities $\gamma_t(j)=p(z_t=j\mid x_{1:T})$ supply fractional counts for each observed symbol $k$:
+
+$$
+C_{jk}=\sum_{t=1}^T\gamma_t(j)\mathbf{1}[x_t=k],\qquad
+B_j^{\mathrm{new}}(k)=\frac{C_{jk}}{\sum_l C_{jl}}.
+$$
+
+For a separate synthetic example with symbols X and Y, take initial probabilities $(1/2,1/2)$, transition rows $(3/4,1/4)$ and $(1/4,3/4)$, and emission rows $(4/5,1/5)$ and $(1/5,4/5)$. For the observed sequence X, Y, X, enumerating all eight hidden paths gives likelihood $73/800$ and the smoothed probabilities of A $(268,169,268)/365$. The expected emission counts for A are $(536,169)/365$ and for B are $(194,196)/365$. The new emission rows are $(536,169)/705$ and $(97,98)/195$. The animation accumulates fractional counts symbol by symbol (100 pixels per expected count on the left), then normalizes each state's row independently (250 pixels for total probability one on the right).
+
+Unlike hard Viterbi assignments, each observation contributes to both states according to its posterior responsibilities. This is only the categorical emission part of one EM M-step, with positive expected state occupancies and no pseudocounts. Interpolated bars depict accumulation and normalization, not repeated EM iterations. All numbers are synthetic arithmetic, not measured model outputs (Baum et al., 1970; Rabiner, 1989).
+
+### Animated walkthrough: Geometric versus explicit state duration
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="Teaching animation; use arrow keys to scroll horizontally">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-duration-survival-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="At durations one through six, geometric survival decreases gradually while the fixed-three-step duration survives through step three and drops to zero thereafter.">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [Static GitHub preview](../../../../assets/concept-animations/hmm-duration-survival-still.svg). MkDocs provides Play/Pause (Tab/Enter), a static reduced-motion fallback, and keyboard scrolling of the focused figure on narrow screens.
+
+In a time-homogeneous HMM, a visit to state $j$ lasts a geometrically distributed number of consecutive time steps $D$ when $A_{jj}<1$. For $d\ge1$, its survival and conditional exit probability are
+
+$$
+P(D\ge d)=A_{jj}^{d-1},\qquad
+P(D=d\mid D\ge d)=1-A_{jj}.
+$$
+
+Compare a synthetic state with $A_{jj}=2/3$ to an explicit-duration state that always lasts three steps. Both have mean duration three; the former has survival $(2/3)^{d-1}$ and constant exit hazard $1/3$, whereas the latter has survival one through $d=3$ and zero afterward, with exit hazards 0, 0, 1 (undefined after step three). The animation reveals survival probabilities at six successive durations; the bars are presentation, not sampled trajectories or estimates. The geometric tail continues beyond the displayed range.
+
+This distinction motivates hidden semi-Markov models with explicit duration distributions, or HMMs with additional substates to encode duration structure. Equal means do not imply equal duration distributions. These are analytic teaching distributions, not model measurements (Rabiner, 1989).
+
 ## Variants
 
 - **Discrete HMMs** emit from a finite alphabet, and **Gaussian HMMs** emit continuous vectors, usually from a mixture of Gaussians per state.

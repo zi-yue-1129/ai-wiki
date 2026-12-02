@@ -1928,6 +1928,36 @@
       ],
       "viewBox": "0 0 800 420"
     },
+    "hmm-emission-soft-counts": {
+      "origins": [
+        {
+          "origin_blob": "f23b189046dd4fa97631ce3bc9549e69d90770bc",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-emission-soft-counts-motion.svg"
+        },
+        {
+          "origin_blob": "8787df0386b3391b3307cdd751cb36822054f708",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-emission-soft-counts-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hmm-duration-survival": {
+      "origins": [
+        {
+          "origin_blob": "739fc453041500d5f88f0da06ca85a0de7d7b434",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-duration-survival-motion.svg"
+        },
+        {
+          "origin_blob": "ea5bbbc5c69ea38df499642ddde34d465361ff68",
+          "origin_commit": "bb8448f696ab6c85c564de89addc6bf6b5c8955f",
+          "path": "docs/assets/concept-animations/hmm-duration-survival-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "hmm-forward-scaling": {
       "origins": [
         {

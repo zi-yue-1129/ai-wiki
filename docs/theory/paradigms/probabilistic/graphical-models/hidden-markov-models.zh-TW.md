@@ -171,6 +171,48 @@ $$
 
 各列總和 $(0.58,0.25,0.17)$ 與各欄總和 $(0.42,0.30,0.28)$ 都以 A 為眾數，因此獨立邊際解碼得到 A → A，聯合後驗機率卻為 **0**。聯合 MAP 則選擇唯一最大元素 A → B（0.30）。無路徑限制時，邊際眾數最小化逐位置 0–1 損失的期望值；聯合 MAP 最小化整條路徑 0–1 損失的期望值。動畫依序揭露列總和、欄總和與兩種選擇，長條插值只是視覺呈現，並非推論。這些是人工計算，非模型實測值（Rabiner，1989）。
 
+### 教學動畫：類別發射機率的 M 步驟
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-emission-soft-counts-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="觀測符號 X、Y、X 依序標記，A、B 兩個狀態的分數期望次數逐步累積，再對各狀態獨立正規化為發射機率。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-emission-soft-counts-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+對類別發射模型，E 步驟的後驗責任值 $\gamma_t(j)=p(z_t=j\mid x_{1:T})$ 提供各觀測符號 $k$ 的分數期望次數：
+
+$$
+C_{jk}=\sum_{t=1}^T\gamma_t(j)\mathbf{1}[x_t=k],\qquad
+B_j^{\mathrm{new}}(k)=\frac{C_{jk}}{\sum_l C_{jl}}.
+$$
+
+另設一個符號為 X、Y 的人工算例：初始機率 $(1/2,1/2)$，轉移矩陣各列為 $(3/4,1/4)$ 與 $(1/4,3/4)$，發射機率各列為 $(4/5,1/5)$ 與 $(1/5,4/5)$。對觀測序列 X、Y、X，枚舉全部八條隱藏路徑可得概似 $73/800$，以及 A 的平滑後驗機率 $(268,169,268)/365$。A 的發射期望次數為 $(536,169)/365$，B 則為 $(194,196)/365$。更新後的發射機率各列為 $(536,169)/705$ 與 $(97,98)/195$。動畫依序累積每個觀測符號的分數期望次數（左側每單位次數為 100 像素），再獨立正規化各狀態的列（右側總機率一對應 250 像素）。
+
+與 Viterbi 硬指派不同，每筆觀測依後驗責任值對兩個狀態貢獻分數次數。這只是單次 EM 迭代的類別發射參數 M 步驟，假設各狀態的期望占用次數為正且不使用虛擬計數。長條內插用於呈現累積及正規化，而非多次 EM 迭代。所有數值皆為人工算例，並非模型實測輸出（Baum et al., 1970；Rabiner, 1989）。
+
+### 教學動畫：幾何分布與顯式狀態停留時間
+
+<div role="group" tabindex="0" style="max-width:100%;overflow-x:auto" aria-label="教學動畫；使用方向鍵水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" data-motion-src="../../../../assets/concept-animations/hmm-duration-survival-motion.svg" data-still-src="../../../../assets/concept-animations/hmm-duration-survival-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" alt="比較停留時間一至六步的存續機率：幾何分布逐步衰減，固定三步的停留時間則在第三步後降為零。">
+</div>
+</div>
+
+*原創 12 秒教學 SVG 動畫，CC BY-SA 4.0。* [GitHub 靜態預覽](../../../../assets/concept-animations/hmm-duration-survival-still.svg). MkDocs 提供播放／暫停（Tab／Enter）、減少動態效果的靜態回退；窄螢幕可聚焦圖形後使用方向鍵水平捲動。
+
+在時間齊次 HMM 中，當 $A_{jj}<1$ 時，一次進入狀態 $j$ 後的連續停留步數 $D$ 服從幾何分布。對 $d\ge1$，存續機率及條件離開機率為
+
+$$
+P(D\ge d)=A_{jj}^{d-1},\qquad
+P(D=d\mid D\ge d)=1-A_{jj}.
+$$
+
+比較 $A_{jj}=2/3$ 的人工狀態與固定停留三步的顯式停留時間狀態。兩者平均停留時間皆為三步；前者的存續機率為 $(2/3)^{d-1}$，條件離開機率固定為 $1/3$，後者在 $d=3$ 以前（含第三步）的存續機率為一，之後為零，條件離開機率依序為 0、0、1（第三步後無定義）。動畫依序揭露六個停留時間的存續機率；長條是視覺呈現而非抽樣軌跡或估計值，幾何分布的尾端延伸至圖示範圍之外。
+
+這項差異說明為何隱半馬可夫模型使用顯式停留時間分布，或以 HMM 的額外子狀態編碼停留時間結構。相同平均值不代表相同停留時間分布。這些是解析教學分布，並非模型實測值（Rabiner, 1989）。
+
 ## 變體
 
 - **離散 HMM** 從有限字母表發出觀測值，**高斯 HMM** 則發出連續向量，通常每個狀態使用一個高斯混合。
