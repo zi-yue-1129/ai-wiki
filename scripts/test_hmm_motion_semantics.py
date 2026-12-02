@@ -103,7 +103,18 @@ print('HMM: 8-path likelihood, filtering, smoothing, pairwise marginals, EM coun
 # A lone dollar delimiter across lines is rendered literally by Markdown.
 import re
 for p in (Path(__file__).resolve().parents[1] / "docs/theory/paradigms/probabilistic/graphical-models").glob("hidden-markov-models*.md"):
-    assert not re.search(r"^\$\s*$", p.read_text(), re.M), p
+    source = p.read_text()
+    assert not re.search(r"^[ \t]*\$(?!\$)[ \t]*$", source, re.M), p
+    # Validate the three new display blocks, not just the absence of lone dollars.
+    # Keep the test independent of the translated headings.
+    expected = (
+        r'c_t=\sum_j u_t(j),\qquad f_t(j)=u_t(j)/c_t,',
+        r'\log p(x_{1:T})=\sum_{t=1}^T\log c_t.',
+        r'J=\begin{bmatrix}0&0.30&0.28\\0.25&0&0\\0.17&0&0\end{bmatrix}.',
+    )
+    blocks = re.findall(r'^[ \t]*\$\$[ \t]*\n(.*?)\n[ \t]*\$\$[ \t]*$', source, re.M | re.S)
+    for equation in expected:
+        assert blocks.count(equation) == 1, (p, equation)
 
 # Scaled forward messages: compare geometry to actual normalized recursion.
 def track_values(root, ident):

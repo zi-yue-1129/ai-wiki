@@ -155,13 +155,13 @@ The example has two hidden states, A and B, and three observations. Its **illust
 
 To avoid numerical underflow, normalize each forward message while retaining its normalization factor. For $t\ge2$, define $u_t(j)=B_j(x_t)\sum_i f_{t-1}(i)A_{ij}$; initialize $u_1(j)=\pi_j B_j(x_1)$. Then
 
-$
+$$
 c_t=\sum_j u_t(j),\qquad f_t(j)=u_t(j)/c_t,
-$
+$$
 
-$
+$$
 \log p(x_{1:T})=\sum_{t=1}^T\log c_t.
-$
+$$
 
 This convention assumes positive $c_t$; a zero factor indicates an impossible observation prefix in exact arithmetic. The normalized message is $f_t(j)=p(z_t=j\mid x_{1:t})$, not the sequence likelihood.
 
@@ -179,9 +179,9 @@ For a separate synthetic example, let $\pi=(0.9,0.1)$, transition rows be $(0.75
 
 Viterbi maximizes the probability of the entire hidden path, whereas marginal decoding independently chooses the most probable state at each time. Consider a separate two-step, three-state example with uninformative observations, initial distribution $(0.58,0.25,0.17)$ and transition rows $(0,15/29,14/29)$, $(1,0,0)$ and $(1,0,0)$. The joint posterior, rows indexed by $z_1$ and columns by $z_2$ in A, B, C order, is
 
-$
+$$
 J=\begin{bmatrix}0&0.30&0.28\\0.25&0&0\\0.17&0&0\end{bmatrix}.
-$
+$$
 
 Row sums $(0.58,0.25,0.17)$ and column sums $(0.42,0.30,0.28)$ each select A, so independent marginal decoding returns A → A with **zero** joint posterior. Joint MAP instead returns A → B (0.30), the unique largest cell. Marginal modes minimize expected per-position zero-one loss without a path constraint; joint MAP minimizes expected whole-path zero-one loss. The animation reveals row sums, column sums and then the two choices; bar interpolation is visual, not inference. These are synthetic arithmetic values, not measured outputs (Rabiner, 1989).
 
