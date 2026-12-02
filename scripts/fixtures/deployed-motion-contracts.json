@@ -458,6 +458,96 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "log-loss-smoothed-target-gradient": {
+      "origins": [
+        {
+          "origin_blob": "05d93bd08a2dc6d7998ff3d39269ebf9f97be8f9",
+          "origin_commit": "44a9ec9eac36e3833f644d72fec58b8319ed74bc",
+          "path": "docs/assets/concept-animations/log-loss-smoothed-target-gradient-motion.svg"
+        },
+        {
+          "origin_blob": "bc46f6a25ea3abf6c52f043b0b7bfc975162cd4c",
+          "origin_commit": "44a9ec9eac36e3833f644d72fec58b8319ed74bc",
+          "path": "docs/assets/concept-animations/log-loss-smoothed-target-gradient-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "log-loss-conditional-information": {
+      "origins": [
+        {
+          "origin_blob": "00e84a7eb4f8e89f8a108dc697e62219ea0eed75",
+          "origin_commit": "44a9ec9eac36e3833f644d72fec58b8319ed74bc",
+          "path": "docs/assets/concept-animations/log-loss-conditional-information-motion.svg"
+        },
+        {
+          "origin_blob": "0f08dcc77cfdf3910add84e4e096f58337c1775f",
+          "origin_commit": "44a9ec9eac36e3833f644d72fec58b8319ed74bc",
+          "path": "docs/assets/concept-animations/log-loss-conditional-information-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "log-loss-shift-invariance": {
+      "origins": [
+        {
+          "origin_blob": "543e4d10a495a53ce99d091369fa072d7710b15b",
+          "origin_commit": "2bbb8e57e2600da08bd0028d75a7e9d65fad79dc",
+          "path": "docs/assets/concept-animations/log-loss-shift-invariance-motion.svg"
+        },
+        {
+          "origin_blob": "f550f873864db99e80740723414c8d19116cfa49",
+          "origin_commit": "2bbb8e57e2600da08bd0028d75a7e9d65fad79dc",
+          "path": "docs/assets/concept-animations/log-loss-shift-invariance-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "log-loss-class-weighting": {
+      "origins": [
+        {
+          "origin_blob": "30f9f408fa4406ddeee54beeadca64beb5921a7a",
+          "origin_commit": "2bbb8e57e2600da08bd0028d75a7e9d65fad79dc",
+          "path": "docs/assets/concept-animations/log-loss-class-weighting-motion.svg"
+        },
+        {
+          "origin_blob": "dcd62cfa28b62c6c6406d7fabb2e6d6c0057a1a8",
+          "origin_commit": "2bbb8e57e2600da08bd0028d75a7e9d65fad79dc",
+          "path": "docs/assets/concept-animations/log-loss-class-weighting-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "log-loss-entropy-kl": {
+      "origins": [
+        {
+          "origin_blob": "9d37c896478d20d8917c4e8e8e6d9ba5c86862f4",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-entropy-kl-motion.svg"
+        },
+        {
+          "origin_blob": "322509a64f05163be534057bd7c9fb4542253551",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-entropy-kl-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "log-loss-logit-gradient": {
+      "origins": [
+        {
+          "origin_blob": "5001c54946f3c8193b3df87f08b4c1b0883b33ec",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-logit-gradient-motion.svg"
+        },
+        {
+          "origin_blob": "b2ecf788856818209db1600f1a8ae340e6f9faf3",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-logit-gradient-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
