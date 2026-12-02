@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "log-loss-smoothed-target-gradient": "theory/evaluation/metrics/probabilistic/log-loss",
+    "log-loss-conditional-information": "theory/evaluation/metrics/probabilistic/log-loss",
     "log-loss-shift-invariance": "theory/evaluation/metrics/probabilistic/log-loss",
     "log-loss-class-weighting": "theory/evaluation/metrics/probabilistic/log-loss",
     "log-loss-entropy-kl": "theory/evaluation/metrics/probabilistic/log-loss",
@@ -499,7 +501,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'log-loss-shift-invariance': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'log-loss-smoothed-target-gradient': '0 0 640 360',
+ 'log-loss-conditional-information': '0 0 640 360',
+ 'log-loss-shift-invariance': '0 0 640 360',
  'log-loss-class-weighting': '0 0 640 360',
  'log-loss-entropy-kl': '0 0 640 360',
  'log-loss-logit-gradient': '0 0 640 360',

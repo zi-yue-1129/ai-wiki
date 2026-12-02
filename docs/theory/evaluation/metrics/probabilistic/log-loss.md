@@ -106,6 +106,44 @@ $$
 
 In the illustrative example, the true rate is 0.20. Increasing the positive weight from 1 to 4 while keeping the negative weight at 1 raises the weighted positive mass from 0.20 to 0.80; negative mass remains 0.80. The middle row uses a mass scale from 0 to 1.60, not a probability scale. Normalising the two masses gives the optimal reported probability, rising from 0.20 to 0.50. Class weighting can be useful for cost-sensitive decisions, but unequal class weights generally change the population optimum away from the original posterior. This is an analytical conditional-risk example, **not measured model calibration or a training trajectory**; recovering calibrated probabilities requires separate assumptions or calibration.
 
+## Animated explanation: label smoothing can reverse a gradient
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Instructional animation: focus here and scroll horizontally on narrow screens">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-smoothed-target-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-smoothed-target-gradient-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-smoothed-target-gradient-still.svg" alt="At fixed prediction (0.8, 0.1, 0.1), target A shrinks from 1 to 0.7 while targets B and C grow to 0.15. Signed logit gradients cross zero at smoothing weight 0.30.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. Use Play/Pause in MkDocs; keyboard-focus the illustration to scroll on narrow screens.* [Static preview](../../../../assets/concept-animations/log-loss-smoothed-target-gradient-still.svg) · [Full SVG animation](../../../../assets/concept-animations/log-loss-smoothed-target-gradient-motion.svg).
+
+Uniform label smoothing mixes a one-hot target with the uniform distribution over K classes, using the convention of Szegedy et al. (2016).[^label-smoothing] For soft target probabilities q and model probabilities p, the cross-entropy gradient becomes
+
+$$
+q_k=(1-\epsilon)y_k+\epsilon/K,\qquad \frac{\partial L}{\partial z_k}=p_k-q_k.
+$$
+
+In this analytical example the fixed prediction is (0.8, 0.1, 0.1). As the smoothing weight rises from 0 to 0.45, the target moves from (1, 0, 0) to (0.7, 0.15, 0.15). All three gradients vanish at 0.30, then reverse: the target-A gradient changes from −0.20 to +0.10, and each other gradient changes from +0.10 to −0.05. The dashed ticks mark the original hard target, and the solid vertical line is the zero-gradient axis. A positive logit gradient favours decreasing that logit in a direct gradient-descent update. These are illustrative derivatives at fixed predictions, **not a measured training trajectory**, and do not guarantee improved calibration.
+
+[^label-smoothing]: Szegedy et al. (2016), section 7, [Rethinking the Inception Architecture for Computer Vision](https://openaccess.thecvf.com/content_cvpr_2016/html/Szegedy_Rethinking_the_Inception_CVPR_2016_paper.html).
+
+## Animated explanation: conditional versus marginal log loss
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Instructional animation: focus here and scroll horizontally on narrow screens">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-conditional-information-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-conditional-information-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-conditional-information-still.svg" alt="Two equally weighted groups have true event rates 0.1 and 0.9. Both forecasts start at 0.5 and approach their group rates. Expected NLL shrinks from 0.693 to 0.325 nats as excess loss disappears.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. Use Play/Pause in MkDocs; keyboard-focus the illustration to scroll on narrow screens.* [Static preview](../../../../assets/concept-animations/log-loss-conditional-information-still.svg) · [Full SVG animation](../../../../assets/concept-animations/log-loss-conditional-information-motion.svg).
+
+Let X identify two equally frequent groups A and B, with true positive rates 0.10 and 0.90. Ignoring X, the optimal constant forecast is 0.50, with population expected log loss of 0.693147 nats. Using the true conditional probabilities lowers this to 0.325083 nats. For population-optimal forecasts the reduction equals mutual information:
+
+$$
+H(Y)-H(Y\mid X)=I(X;Y).
+$$
+
+Here the reduction is 0.368064 nats. The blue bars move from the marginal forecast (dashed ticks) to the conditional rates (solid green ticks); the green loss segment is the conditional entropy and the orange segment is the mean conditional KL excess. The latter is sampled at 13 distinct forecast points and interpolated between them. This is an analytical population comparison, **not measured model outcomes** or a guarantee that an estimated model with more features will improve on held-out data.
+
 ## Interpretation
 
 Predicting $p = 0.5$ for every sample gives a log-loss of $\log 2 \approx 0.693$, a useful baseline. A confident wrong prediction, such as $p = 0.01$ for a true positive, costs $-\log 0.01 \approx 4.6$ on its own, so a few such cases can dominate the average. Lower is better, and the value depends on the class balance as well as on the model.
@@ -142,6 +180,8 @@ The [Brier score](brier-score.md) is the squared-error counterpart. The family o
 - scikit-learn contributors. *Metrics and scoring: quantifying the quality of predictions*. https://scikit-learn.org/stable/modules/model_evaluation.html — Places log-loss among the scorers that use predicted probabilities.
 
 ### Additional sources
+
+- Szegedy, C. et al. (2016). *Rethinking the Inception Architecture for Computer Vision*. CVPR. https://openaccess.thecvf.com/content_cvpr_2016/html/Szegedy_Rethinking_the_Inception_CVPR_2016_paper.html — Section 7 defines uniform label smoothing and its logit gradient.
 
 - Murphy, K. P. *Probabilistic Machine Learning: An Introduction*. MIT Press, 2022. https://probml.github.io/pml-book/book1.html — Textbook with a free online draft on probabilistic machine learning.
 - Guo, C. et al. (2017). On calibration of modern neural networks. ICML. https://arxiv.org/abs/1706.04599 — Shows that modern networks are overconfident and that temperature scaling corrects it.

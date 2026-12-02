@@ -107,6 +107,44 @@ $$
 
 人工算例的真實事件比例為 0.20。正類權重由 1 增至 4、負類權重維持 1，正類加權質量由 0.20 增至 0.80，負類質量保持 0.80。中間長條的質量刻度為 0 至 1.60，而非機率刻度。將兩類質量正規化後，最佳預測機率由 0.20 升至 0.50。類別加權有助於成本敏感的決策，但不等權重一般會使母體最佳預測偏離原始後驗機率。本例為條件風險的解析示意，**不是模型實測校準結果或訓練軌跡**；若要恢復校準機率，需要額外假設或另行校準。
 
+## 動態解說：標籤平滑可能反轉梯度
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；窄螢幕可聚焦此區域並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-smoothed-target-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-smoothed-target-gradient-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-smoothed-target-gradient-still.svg" alt="固定預測為 (0.8, 0.1, 0.1)，A 的目標機率從 1 降至 0.7，B、C 的目標機率增至 0.15；平滑權重為 0.30 時，帶符號的 Logit 梯度穿越零點。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 播放器支援播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。* [靜態預覽](../../../../assets/concept-animations/log-loss-smoothed-target-gradient-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/log-loss-smoothed-target-gradient-motion.svg).
+
+均勻標籤平滑（Label Smoothing）依 Szegedy 等人（2016）的定義，將 one-hot 目標與 K 類別的均勻分布混合。[^label-smoothing] 對軟目標機率 q 與模型機率 p，交叉熵的梯度為：
+
+$$
+q_k=(1-\epsilon)y_k+\epsilon/K,\qquad \frac{\partial L}{\partial z_k}=p_k-q_k.
+$$
+
+人工算例固定預測為 (0.8, 0.1, 0.1)。平滑權重由 0 增至 0.45 時，目標由 (1, 0, 0) 移至 (0.7, 0.15, 0.15)。權重為 0.30 時三個梯度皆為零，之後方向反轉：目標類別 A 的梯度由 −0.20 變成 +0.10，其餘兩類各由 +0.10 變成 −0.05。虛線標示原始硬標籤，實線為梯度零點。直接對 Logit 執行梯度下降時，正梯度傾向降低該 Logit。這是固定預測下的解析導數示意，**不是模型實測訓練軌跡**，亦不保證校準改善。
+
+[^label-smoothing]: Szegedy 等人（2016），第 7 節，[Rethinking the Inception Architecture for Computer Vision](https://openaccess.thecvf.com/content_cvpr_2016/html/Szegedy_Rethinking_the_Inception_CVPR_2016_paper.html)。
+
+## 動態解說：條件預測與邊際預測的對數損失
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；窄螢幕可聚焦此區域並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-conditional-information-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-conditional-information-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-conditional-information-still.svg" alt="兩個等權重群組的真實事件比例為 0.1 與 0.9。兩組預測從 0.5 移向各自的真實比例，期望負對數概似由 0.693 降至 0.325 nats，額外損失逐漸消失。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 播放器支援播放／暫停；窄螢幕可聚焦圖像區域並水平捲動。* [靜態預覽](../../../../assets/concept-animations/log-loss-conditional-information-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/log-loss-conditional-information-motion.svg).
+
+令 X 表示兩個等頻率的群組 A、B，其真實正類比例分別為 0.10 與 0.90。忽略 X 時，最佳常數預測為 0.50，母體期望對數損失為 0.693147 nats；若使用真實條件機率，則降至 0.325083 nats。對兩種母體最佳預測而言，損失降低量等於互資訊：
+
+$$
+H(Y)-H(Y\mid X)=I(X;Y).
+$$
+
+本例的降低量為 0.368064 nats。藍色長條從邊際預測（虛線）移向條件事件比例（綠色實線）；綠色損失分量為條件熵，橘色分量為平均條件 KL 額外損失。後者使用 13 個不同預測點取樣並進行插值。本例為母體解析比較，**不是模型實測結果**，亦不保證加入特徵的估計模型能在保留資料上改善。
+
 ## 解讀
 
 對每個樣本都預測 $p = 0.5$，對數損失為 $\log 2 \approx 0.693$，這是一個有用的基準。一個自信的錯誤預測，例如對真正例給出 $p = 0.01$，單獨就要付出 $-\log 0.01 \approx 4.6$ 的代價，因此少數這類案例就可能主導平均值。數值越低越好，而且數值同時取決於類別比例與模型本身。
@@ -143,6 +181,8 @@ $$
 - scikit-learn contributors. *Metrics and scoring: quantifying the quality of predictions*. https://scikit-learn.org/stable/modules/model_evaluation.html — 說明對數損失屬於使用預測機率的評分器。
 
 ### 補充來源
+
+- Szegedy, C. et al. (2016). *Rethinking the Inception Architecture for Computer Vision*. CVPR. https://openaccess.thecvf.com/content_cvpr_2016/html/Szegedy_Rethinking_the_Inception_CVPR_2016_paper.html — 第 7 節定義均勻標籤平滑及其 Logit 梯度。
 
 - Murphy, K. P. *Probabilistic Machine Learning: An Introduction*. MIT Press, 2022. https://probml.github.io/pml-book/book1.html — 提供免費線上草稿的機率機器學習教科書。
 - Guo, C. et al. (2017). On calibration of modern neural networks. ICML. https://arxiv.org/abs/1706.04599 — 顯示現代網路過度自信，並說明溫度縮放可以修正這一點。
