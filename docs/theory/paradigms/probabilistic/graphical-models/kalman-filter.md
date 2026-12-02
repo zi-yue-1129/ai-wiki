@@ -77,6 +77,64 @@ $$
 
 The dashed curves show the prior and a likelihood-shaped observation profile; the solid curve morphs toward the corrected Gaussian belief. **All curves are peak-normalised for visual comparison, not drawn to a common probability-density area scale.** The intermediate morph is visual interpolation, **not extra filtering iterations or measured model behaviour**. In particular, the observation curve is a likelihood in the latent state, not a second posterior.
 
+## Animated example: repeated covariance prediction and correction
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-riccati-variance-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-riccati-variance-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-riccati-variance-still.svg" width="640" height="360" alt="Four prediction-correction cycles approach a steady posterior variance of 0.5." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 12-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/kalman-riccati-variance-still.svg). MkDocs provides **Play/Pause** (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+For a synthetic scalar random walk ($F=H=1$), use $Q=0.5$, $R=1$ and $P_0^+=2$. With fixed model parameters and independent Gaussian noises, the covariance recursion is independent of measured values:
+
+$$
+P_t^-=P_{t-1}^++Q,\qquad
+P_t^+=\frac{RP_t^-}{P_t^-+R}.
+$$
+
+Orange circles show predicted variances; teal squares show corrected variances. The four corrected values are $5/7,\ 17/31,\ 65/127,\ 257/511$ (0.714, 0.548, 0.512, 0.503 approximately). The dashed line marks the positive fixed point $P^*=0.5$ of $P^*=(P^*+0.5)/(P^*+1.5)$; the steady predicted variance is 1. Even at steady state, process noise increases uncertainty before each correction. Segments interpolate discrete calculations, not continuous-time dynamics. These are analytic teaching values, not measured trajectory errors or a general multivariate convergence guarantee (Kalman, 1960).
+
+## Animated example: uncertainty during missing observations
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-missed-measurements-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-missed-measurements-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-missed-measurements-still.svg" width="640" height="360" alt="Posterior variance increases during three missed measurements and decreases when observations resume; the fully observed baseline stays at 0.5." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 10-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/kalman-missed-measurements-still.svg). MkDocs provides Play/Pause (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+Start the same scalar random walk at its steady posterior variance $P_0^+=0.5$, with $F=H=1$, $Q=0.5$ and $R=1$. When the measurement is unavailable, perform prediction but no correction, so $P_t^+=P_t^-=P_{t-1}^++Q$. This assumes that missingness itself provides no state information.
+
+The orange path skips observations at steps 1–3: the posterior variances are $1,\ 1.5,\ 2$. At step 4 a measurement returns, giving $P_4^-=2.5$ and $P_4^+=5/7$; the next corrected value is $17/31$. The dashed teal baseline remains at $0.5$ when every step has an observation. The shaded interval marks the missing observation steps. Segments interpolate discrete computations; the variances describe analytic uncertainty in this synthetic example, not observed tracking errors. Missing measurements are not zero-valued measurements.
+
+## Animated example: observing a correlated state
+
+<div class="concept-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Illustration; use left/right arrows to scroll">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/kalman-correlated-correction-still.svg" data-motion-src="../../../../assets/concept-animations/kalman-correlated-correction-motion.svg" data-still-src="../../../../assets/concept-animations/kalman-correlated-correction-still.svg" width="640" height="360" alt="A covariance ellipse contracts after observing x1; the marginal variance of unobserved x2 also decreases." style="width:640px;min-width:640px;max-width:none;height:auto">
+</div>
+</div>
+
+*Original 10-second instructional SVG animation, CC BY-SA 4.0.* [GitHub-readable static preview](../../../../assets/concept-animations/kalman-correlated-correction-still.svg). MkDocs provides Play/Pause (Tab and Enter/Space), with a static reduced-motion fallback. Focus the figure and use arrow keys to scroll horizontally on narrow screens.
+
+Consider a zero-mean synthetic Gaussian prior with observation $y=0$, $H=(1,0)$ and $R=0.25$. The measurement directly observes only the first coordinate, but the prior coordinates are correlated:
+
+$$
+P^-=\begin{bmatrix}1&0.8\\0.8&1\end{bmatrix},
+\qquad K=\begin{bmatrix}0.8\\0.64\end{bmatrix}.
+$$
+
+Since $P^+=P^- - P^-H^\top(HP^-H^\top+R)^{-1}HP^-$, the corrected covariance is
+
+$$
+P^+=\begin{bmatrix}0.2&0.16\\0.16&0.488\end{bmatrix}.
+$$
+
+The dashed prior and teal posterior ellipses have unit Mahalanobis radius (not a one-dimensional 68% probability interval). The marginal variance bars start at 1 and end at 0.2 and 0.488. The cross-covariance couples measurement information into the unobserved coordinate; if the prior cross-covariance were zero, its variance would not change in this update. The mean remains zero for this observation. The intermediate ellipse and bars are independently interpolated for visibility, not additional observations, a covariance recursion, or exact intermediate posteriors. All values are analytic teaching values, not measured sensor accuracy (Kalman, 1960).
+
 ## Interactive calculation: Kalman gain and Gaussian correction
 
 Change the **predicted variance** $P^-$, **measurement variance** $R$, or synthetic observation $y$. Use Previous/Next or the seek control to inspect prediction, innovation and correction. The graphic recomputes $K=P^-/(P^-+R)$, $\hat x^+=3+K(y-3)$ and $P^+=(1-K)P^-$ from the chosen inputs; the predicted mean is fixed at 3. **All three curves are peak-normalised** to compare shapes rather than absolute probability densities. Increasing $R$ makes the update trust the prior more; increasing $P^-$ increases its reliance on the observation.

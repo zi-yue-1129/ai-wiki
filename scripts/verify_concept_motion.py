@@ -15,6 +15,12 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'kalman-correlated-correction': 'theory/paradigms/probabilistic/graphical-models/kalman-filter',
+    'particle-adapted-proposal': 'theory/paradigms/probabilistic/graphical-models/particle-filter',
+    'kalman-missed-measurements': 'theory/paradigms/probabilistic/graphical-models/kalman-filter',
+    'particle-resampling-count-variance': 'theory/paradigms/probabilistic/graphical-models/particle-filter',
+    'kalman-riccati-variance': 'theory/paradigms/probabilistic/graphical-models/kalman-filter',
+    'particle-ancestry-collapse': 'theory/paradigms/probabilistic/graphical-models/particle-filter',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',
@@ -495,7 +501,14 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
+CANONICAL_VIEWBOXES = {
+ 'kalman-correlated-correction': '0 0 640 360',
+ 'particle-adapted-proposal': '0 0 640 360',
+ 'kalman-missed-measurements': '0 0 640 360',
+ 'particle-resampling-count-variance': '0 0 640 360',
+ 'kalman-riccati-variance': '0 0 640 360',
+ 'particle-ancestry-collapse': '0 0 640 360',
+ 'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
  'kfc-patch-second-moment': '0 0 640 360',
  'brier-murphy-decomposition': '0 0 640 360',
@@ -1381,6 +1394,11 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
+            elif stem in {"kalman-riccati-variance", "particle-ancestry-collapse", "kalman-missed-measurements", "particle-resampling-count-variance", "kalman-correlated-correction", "particle-adapted-proposal"}:
+                errors.extend(verify_source_pair(page, text, stem))
+                preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
+                if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
+                    errors.append(f"{page}: missing GitHub static preview link for {stem}")
             elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)

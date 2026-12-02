@@ -458,6 +458,96 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "kalman-correlated-correction": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/kalman-correlated-correction-motion.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "ef391ebb5c78dbddde86c8581e98a1339c200164"
+        },
+        {
+          "path": "docs/assets/concept-animations/kalman-correlated-correction-still.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "a28aace3f4f6b25c7b43c035238feb08883d372c"
+        }
+      ]
+    },
+    "particle-adapted-proposal": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/particle-adapted-proposal-motion.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "436793e495a9b8479f97dc65f89770cb05959e99"
+        },
+        {
+          "path": "docs/assets/concept-animations/particle-adapted-proposal-still.svg",
+          "origin_commit": "ac39ac9a0c4222120219b494b7824ea9c2cf8053",
+          "origin_blob": "13a11594e6bad817ff409061c8b77a2d0da74162"
+        }
+      ]
+    },
+    "kalman-missed-measurements": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/kalman-missed-measurements-motion.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "75718810e0f2ff27492420f429a4832394e10518"
+        },
+        {
+          "path": "docs/assets/concept-animations/kalman-missed-measurements-still.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "e65a853f6e2f2755890e2003af021cf97abad4da"
+        }
+      ]
+    },
+    "particle-resampling-count-variance": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/particle-resampling-count-variance-motion.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "d54d743bad9eef4242271c55a1e0857a002f2d90"
+        },
+        {
+          "path": "docs/assets/concept-animations/particle-resampling-count-variance-still.svg",
+          "origin_commit": "494950a4b9d6390b2781a80e655ad6b20648ee75",
+          "origin_blob": "ed9eafc4e052688c9fb8073cb55922de7756ee6c"
+        }
+      ]
+    },
+    "kalman-riccati-variance": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/kalman-riccati-variance-motion.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "e5d7e578a0f06f4c1459d7daf7b2768b4bb8b96b"
+        },
+        {
+          "path": "docs/assets/concept-animations/kalman-riccati-variance-still.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "0307b28a1f2a06f0c91d040e92454b764aea4b4e"
+        }
+      ]
+    },
+    "particle-ancestry-collapse": {
+      "viewBox": "0 0 640 360",
+      "origins": [
+        {
+          "path": "docs/assets/concept-animations/particle-ancestry-collapse-motion.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "f456678c336ae942b88fc8c16d8485eb788f2c25"
+        },
+        {
+          "path": "docs/assets/concept-animations/particle-ancestry-collapse-still.svg",
+          "origin_commit": "1b8d912a8e14300eaa96b3973e394cc6cfb293fd",
+          "origin_blob": "41e5992880de496de59a2046308d44e17dc3082e"
+        }
+      ]
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

@@ -17,9 +17,34 @@ class BayesianSvgTests(unittest.TestCase):
   for j,c in enumerate(cs):
    idx=next(i for i,f in enumerate(cdf) if f>.045+j/10);self.assertAlmostEqual(float(c.get('cx')),74+50*xs[idx]);an={a.get('attributeName'):a for a in c.findall(N+'animate')};self.assertEqual(an['cy'].get('values').split(';')[-2:],['302','302']);self.assertEqual(an['opacity'].get('calcMode'),'discrete');self.assertTrue(all(float(v) in [0,1] for v in an['opacity'].get('values').split(';')))
  def test_bilingual_hooks_and_shared_scope(self):
-  for name in ['kalman','particle']:
+  # Preserve all four motion pairs and all five original lab previews.
+  expected={
+   'kalman':('kalman-gain-fusion','kalman-riccati-variance','kalman-missed-measurements','kalman-correlated-correction','kalman-innovation-lab','kalman-nis','kalman-trust-weights','kalman-joseph-contributions','kalman-precision-addition'),
+   'particle':('particle-weight-resampling','particle-ancestry-collapse','particle-resampling-count-variance','particle-adapted-proposal','particle-cdf-thresholds','particle-offspring','particle-mean-shift','particle-systematic-discrepancy','particle-ess-sensitivity'),
+  }
+  prefix='../../../../assets/concept-animations/'
+  for name,stems in expected.items():
    for lang in ['', '.zh-TW']:
-    s=(ROOT/f'docs/theory/paradigms/probabilistic/graphical-models/{name}-filter{lang}.md').read_text();self.assertEqual(s.count('data-source-asset-urls'),6);self.assertIn('width:640px;min-width:640px',s);self.assertNotRegex(s,r'(?m)^\$$');self.assertNotIn('![' ,s)
+    with self.subTest(page=name,lang=lang):
+     s=(ROOT/f'docs/theory/paradigms/probabilistic/graphical-models/{name}-filter{lang}.md').read_text()
+     tags=re.findall(r'(?m)^<img data-source-asset-urls\b[^>]*>',s)
+     self.assertEqual(s.count('data-source-asset-urls'),len(stems))
+     self.assertEqual(len(tags),len(stems))
+     attrs=[dict(re.findall(r'([\w-]+)="([^"]*)"',tag)) for tag in tags]
+     self.assertEqual([a.get('src') for a in attrs],[prefix+stem+'-still.svg' for stem in stems])
+     for i,(a,stem) in enumerate(zip(attrs,stems)):
+      self.assertTrue(a.get('alt','').strip(),stem)
+      self.assertTrue((A/(stem+'-still.svg')).is_file(),stem)
+      if i<4:
+       self.assertEqual(a.get('data-motion-src'),prefix+stem+'-motion.svg')
+       self.assertEqual(a.get('data-still-src'),a['src'])
+       self.assertTrue((A/(stem+'-motion.svg')).is_file(),stem)
+      else:
+       self.assertNotIn('data-motion-src',a)
+       self.assertNotIn('data-still-src',a)
+     self.assertIn('width:640px;min-width:640px',s)
+     self.assertNotRegex(s,r'(?m)^\$$')
+     self.assertNotIn('![',s)
  def test_shared_player_scope_behavior(self):
   player=(ROOT/'docs/javascripts/concept-motion.js').read_text()
   harness=r"""
