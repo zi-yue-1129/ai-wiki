@@ -389,7 +389,63 @@ def check_ensemble_source_and_reveal() -> None:
         assert not still.findall(".//s:animate", NS)
 
 
+
+def check_ensemble_error_correlation_and_pooling() -> None:
+    """Check actual bar geometry, averaging coordinates, and causal reveal."""
+    for suffix in ("motion", "still"):
+        error = ET.parse(ROOT / f"ensemble-correlated-errors-{suffix}.svg").getroot()
+        pooling = ET.parse(ROOT / f"ensemble-probability-logit-pooling-{suffix}.svg").getroot()
+        for m in (1, 2, 4, 8):
+            baseline = error.find(f".//s:rect[@id='independent-{m}']", NS)
+            extra = error.find(f".//s:rect[@id='correlated-{m}']", NS)
+            assert math.isclose(float(baseline.get("width")) / 380, 1 / m)
+            if m == 1:
+                assert extra is None
+            else:
+                assert math.isclose(float(extra.get("width")) / 380, .5 * (1 - 1/m))
+                assert math.isclose(float(extra.get("x")), float(baseline.get("x")) + float(baseline.get("width")))
+                if suffix == "motion":
+                    a, b = baseline.find("s:animate", NS), extra.find("s:animate", NS)
+                    assert float(a.get("keyTimes").split(";")[2]) < float(b.get("keyTimes").split(";")[1])
+                    assert float(b.get("values").split(";")[2]) == float(extra.get("width"))
+            if suffix == "motion":
+                a = baseline.find("s:animate", NS)
+                assert list(map(float, a.get("values").split(";"))) == [0, 0, 380/m, 380/m]
+        p = (.9, .5)
+        log_odds = tuple(math.log(x/(1-x)) for x in p)
+        outcomes = (sum(p)/2, 1/(1+math.exp(-sum(log_odds)/2)))
+        for i, value in enumerate(outcomes):
+            bar = pooling.find(f".//s:rect[@id='output-{i}']", NS)
+            assert math.isclose(float(bar.get("width")) / 180, value)
+            if suffix == "motion":
+                a = bar.find("s:animate", NS)
+                assert list(map(float, a.get("values").split(";"))) == [0, 0, 180*value, 180*value]
+        markers = [c for c in pooling.findall(".//s:circle", NS) if c.get("r") == "6"]
+        assert len(markers) == 4
+        for i, start in enumerate((315, 199, 344, 54)):
+            c = markers[i]
+            expected = 257 if i < 2 else 199
+            assert float(c.get("cx")) == expected
+            if suffix == "motion":
+                a = c.find("s:animate", NS)
+                assert list(map(float, a.get("values").split(";"))) == [start, start, expected, expected]
+                bar = pooling.find(f".//s:rect[@id='output-{i//2}']/s:animate", NS)
+                assert float(a.get("keyTimes").split(";")[2]) < float(bar.get("keyTimes").split(";")[1])
+        if suffix == "still":
+            assert not error.findall(".//s:animate", NS)
+            assert not pooling.findall(".//s:animate", NS)
+    folder = ROOT.parents[1] / "theory/paradigms/probabilistic/uncertainty-calibration"
+    for name in ("deep-ensembles.md", "deep-ensembles.zh-TW.md"):
+        source = (folder / name).read_text(encoding="utf-8")
+        for stem in ("ensemble-correlated-errors", "ensemble-probability-logit-pooling"):
+            still = "../../../../assets/concept-animations/" + stem + "-still.svg"
+            motion = "../../../../assets/concept-animations/" + stem + "-motion.svg"
+            assert source.count(f'data-motion-src="{motion}"') == 1
+            assert source.count(f'data-still-src="{still}"') == 1
+            assert f"]({still})" in source
+
 if __name__ == "__main__":
+    check_ensemble_error_correlation_and_pooling()
     check_ensemble_decomposition()
     check_ensemble_source_and_reveal()
     check_temperature()

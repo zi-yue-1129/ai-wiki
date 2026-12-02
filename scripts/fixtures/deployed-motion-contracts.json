@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ensemble-correlated-errors": {
+      "origins": [
+        {
+          "origin_blob": "cf53552fe7c0b0e2a245637bade70b38b5b80ddd",
+          "origin_commit": "c04b95de395609ca3399c7f9e3bbf02ba9aae434",
+          "path": "docs/assets/concept-animations/ensemble-correlated-errors-motion.svg"
+        },
+        {
+          "origin_blob": "4483ff03fdafecbcd800b62e56ccde97661e60b6",
+          "origin_commit": "c04b95de395609ca3399c7f9e3bbf02ba9aae434",
+          "path": "docs/assets/concept-animations/ensemble-correlated-errors-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ensemble-probability-logit-pooling": {
+      "origins": [
+        {
+          "origin_blob": "2ead102e01ed78eb795c2b60018e07f8c13b1ef4",
+          "origin_commit": "c04b95de395609ca3399c7f9e3bbf02ba9aae434",
+          "path": "docs/assets/concept-animations/ensemble-probability-logit-pooling-motion.svg"
+        },
+        {
+          "origin_blob": "096e6217b2acc322567bdab69ed15ef9424359c9",
+          "origin_commit": "c04b95de395609ca3399c7f9e3bbf02ba9aae434",
+          "path": "docs/assets/concept-animations/ensemble-probability-logit-pooling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ensemble-regression-variance": {
       "origins": [
         {

@@ -81,7 +81,39 @@ $$
 
 評估已觀察到的類別時也必須區分兩者。若觀測標籤為第一類，兩組混合預測的負對數概似皆為 $-\ln(0.5)\approx0.693$ nats。下列的平均成員負對數概似則為 $-[\ln(0.1)+\ln(0.9)]/2\approx1.204$ nats，並非混合分布的損失。計算混合分布的評分時必須先平均機率再取對數；在各機率皆為正值時，Jensen 不等式保證混合損失不大於成員損失的平均。這是針對單一固定觀測標籤的比較，不是校準保證。
 
-*兩項原創動畫與靜態預覽：CC BY-SA 4.0。* 網站可透過 Play／Pause 控制（Tab、Enter），窄螢幕可聚焦圖框並用方向鍵水平捲動。靜態預覽直接呈現完成的計算，不需播放動畫。
+### 誤差相關性與平均的效益
+
+假設在指定的輸入與目標分布下，各成員的純量預測誤差具有相同變異數 $v$，且任兩成員的誤差相關係數皆為 $\rho$。其算術平均誤差的變異數為
+
+$$
+\operatorname{Var}(\bar e)=v\left[\frac1M+\rho\left(1-\frac1M\right)\right].
+$$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成誤差相關性與變異數">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-correlated-errors-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-correlated-errors-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-correlated-errors-still.svg" alt="成員誤差變異數為一，成員數依序為一、二、四、八；獨立基準由一縮至八分之一，相關係數為二分之一時額外共變異數項使總變異數依序為一、0.75、0.625、約 0.563。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-correlated-errors-still.svg).
+
+藍綠色長條是誤差獨立時的變異數，橘色延伸區段是 $\rho=0.5$ 時額外的共變異數貢獻。各列依序累積 $M=1,2,4,8$ 且 $v=1$ 的兩項分量；八位成員的總變異數精確為 0.5625。固定非負相關係數時，成員數增加會使變異數趨近 $v\rho$。此為人工設定的二階動差計算，非模型誤差實測、非預測混合分布變異數，也不代表所有網路都具有相同誤差相關性。此恆等式不會消除偏差：均方誤差還包含偏差平方項。
+
+### 機率平均與 logit 平均
+
+將深度集成視為混合分布時，平均的是機率而非 logit。兩個二元分類器的第一類機率為 0.9 與 0.5 時，機率平均為 0.70；其對數勝算（log odds）平均則為 $(\ln9+0)/2=\ln3$，經 sigmoid 轉換後得到 $3/(1+3)=0.75$。
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="機率平均與 logit 平均比較">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg" alt="上列機率軸的 0.9 與 0.5 移向平均值 0.70；下列對數勝算軸的 ln 9 與零移向 ln 3，經 sigmoid 得第一類機率 0.75。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg).
+
+空心標記保留成員原始輸入，實心標記在兩種座標系中各自收斂至算術平均；中間位置僅為閱讀引導，不是預測值。平均完成後才顯示輸出長條。對多類別 softmax 而言，在 logit 有限且類別順序一致的前提下，先平均 logit 再套用 softmax，等價於成員機率的正規化幾何平均，而非算術混合。兩種聚合規則不具有普遍的校準優劣保證。所有機率皆為人工解析算例，非模型實測。
+
+*四項原創動畫與靜態預覽：CC BY-SA 4.0。* 網站可透過 Play／Pause 控制（Tab、Enter），窄螢幕可聚焦圖框並用方向鍵水平捲動。靜態預覽直接呈現完成的計算，不需播放動畫。
 
 ## 變體
 

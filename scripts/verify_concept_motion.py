@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "ensemble-correlated-errors": "theory/paradigms/probabilistic/uncertainty-calibration/deep-ensembles",
+    "ensemble-probability-logit-pooling": "theory/paradigms/probabilistic/uncertainty-calibration/deep-ensembles",
     "ensemble-regression-variance": "theory/paradigms/probabilistic/uncertainty-calibration/deep-ensembles",
     "ensemble-predictive-entropy": "theory/paradigms/probabilistic/uncertainty-calibration/deep-ensembles",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'ensemble-regression-variance': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ensemble-correlated-errors': '0 0 640 360',
+ 'ensemble-probability-logit-pooling': '0 0 640 360',
+ 'ensemble-regression-variance': '0 0 640 360',
  'ensemble-predictive-entropy': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1385,7 +1389,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum", "ensemble-regression-variance", "ensemble-predictive-entropy"}:
+            elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum", "ensemble-regression-variance", "ensemble-predictive-entropy", "ensemble-correlated-errors", "ensemble-probability-logit-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
