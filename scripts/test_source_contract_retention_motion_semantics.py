@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = json.loads((ROOT / 'scripts/fixtures/deployed-motion-contracts.json').read_text())
 EXPECTED_ALT = CONTRACTS['alt']
 EXPECTED_PREVIEWS = CONTRACTS['static_preview']
-assert len(EXPECTED_ALT) == 91 and len(EXPECTED_PREVIEWS) == 125
+assert len(EXPECTED_ALT) == 95 and len(EXPECTED_PREVIEWS) == 129
 
 
 class PageContracts(unittest.TestCase):
@@ -91,6 +91,23 @@ class PageContracts(unittest.TestCase):
                     self.assertIn('data-still-src=', mutation)
                     with self.subTest(stem=stem, locale=suffix, replacement=str(replacement)):
                         self.assertNotEqual(self.run_main_with_page(page, mutation), 0)
+
+    def test_bp_walkthrough_display_math_contract(self):
+        expected = [
+            r'r_{n+1}=\frac{6r_n+1}{2r_n+3},\quad r_0=1,',
+            r'b_n(0)=\frac{2r_n^2}{1+2r_n^2}.',
+            r'W=\begin{bmatrix}4&3\\0.5&5\end{bmatrix}.',
+        ]
+        for suffix in ('.md', '.zh-TW.md'):
+            page = ROOT / 'docs/theory/paradigms/probabilistic/graphical-models' / ('belief-propagation' + suffix)
+            text = page.read_text()
+            start = text.index('bp-loopy-triangle-still.svg')
+            end = text.index('\n## ', start)
+            walkthrough = text[start:end]
+            with self.subTest(locale=suffix):
+                self.assertIsNone(re.search(r'(?m)^\s*\$\s*$', walkthrough))
+                blocks = re.findall(r'(?ms)^\$\$\n(.*?)\n\$\$$', walkthrough)
+                self.assertEqual(blocks, expected)
 
     def test_clr_original_complete_animation_link_is_independent(self):
         for suffix in ('.md', '.zh-TW.md'):

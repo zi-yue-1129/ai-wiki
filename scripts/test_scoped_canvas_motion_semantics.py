@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -713,5 +713,81 @@ class KernelTeachingStates(unittest.TestCase):
             self.assertEqual(cells[14,321], f'Valid stores: {stored} / {N}')
 
 
+class BeliefPropagationTrackTests(unittest.TestCase):
+    def test_loopy_triangle_and_sum_max_tracks(self):
+        from fractions import Fraction as F
+        from itertools import product
+
+        def track(root, element_id, attr):
+            element = root.find(f".//*[@id='{element_id}']")
+            self.assertIsNotNone(element)
+            motion = next(a for a in element.findall(v.NS + 'animate')
+                          if a.get('attributeName') == attr)
+            return [float(x) for x in motion.get('values').split(';')]
+
+        root = ET.parse(ASSETS / 'bp-loopy-triangle-motion.svg').getroot()
+        odds = [F(1)]
+        for _ in range(5):
+            r = odds[-1]
+            odds.append((6*r+1)/(2*r+3))
+        odds.append(odds[-1])
+        for actual, r in zip(track(root, 'odds-bar', 'width'), odds, strict=True):
+            self.assertAlmostEqual(actual, float(62*r), delta=.001)
+        for actual, r in zip(track(root, 'belief', 'cy'), odds, strict=True):
+            p = 2*r*r/(1+2*r*r)
+            self.assertAlmostEqual(actual, 285-700*(float(p)-.6), delta=.001)
+        weights = {s: 2**s.count(0)*3**sum(s[i] == s[(i+1)%3] for i in range(3))
+                   for s in product((0, 1), repeat=3)}
+        self.assertEqual(sum(weights.values()), 297)
+        self.assertEqual(sum(w for s, w in weights.items() if s[0] == 0), 246)
+        self.assertGreater(2*odds[-1]**2/(1+2*odds[-1]**2), F(246, 297))
+
+        root = ET.parse(ASSETS / 'bp-sum-max-elimination-motion.svg').getroot()
+        rows = [(4, 3), (.5, 5)]
+        for i, (a, b) in enumerate(rows):
+            self.assertEqual(track(root, f'sum-{i}-a', 'width'), [0, a*20, a*20, a*20, a*20, a*20])
+            self.assertEqual(track(root, f'sum-{i}-b', 'width'), [0, 0, b*20, b*20, b*20, b*20])
+            self.assertEqual(track(root, f'max-{i}', 'width'), [0, 0, 0, a*20, max(a,b)*20, max(a,b)*20])
+        self.assertGreater(sum(rows[0]), sum(rows[1]))
+        self.assertLess(max(rows[0]), max(rows[1]))
+
+
 if __name__ == '__main__':
     unittest.main()
+
+
+class DampingTracebackTrackTests(unittest.TestCase):
+    def test_damped_message_probability_and_max_product_traceback(self):
+        from fractions import Fraction as F
+        from itertools import product
+
+        def track(root, element_id, attr):
+            element = root.find(f".//*[@id='{element_id}']")
+            self.assertIsNotNone(element)
+            motion = next(a for a in element.findall(v.NS + 'animate')
+                          if a.get('attributeName') == attr)
+            return [float(x) for x in motion.get('values').split(';')]
+
+        root = ET.parse(ASSETS / 'bp-damped-oscillation-motion.svg').getroot()
+        for label, multiplier in (('undamped', F(-1, 2)), ('damped', F(1, 4))):
+            probabilities = [F(1, 2) + F(2, 5)*multiplier**n for n in range(7)]
+            probabilities.append(probabilities[-1])
+            self.assertEqual(track(root, label, 'cx'), [70,150,230,310,390,470,550,550])
+            for actual, p in zip(track(root, label, 'cy'), probabilities, strict=True):
+                self.assertAlmostEqual(actual, float(280-190*p), delta=.0001)
+
+        root = ET.parse(ASSETS / 'bp-max-traceback-motion.svg').getroot()
+        ab, bc = ((4,1),(2,3)), ((1,5),(4,1))
+        scores = [max(ab[a][b] for a in range(2))*max(bc[b][c] for c in range(2))
+                  for b in range(2)]
+        self.assertEqual(scores, [20,12])
+        for i, score in enumerate(scores):
+            self.assertEqual(track(root, f'score{i}', 'width'), [0,0,0,7*score,7*score,7*score,7*score,7*score])
+        joint = {(a,b,c): ab[a][b]*bc[b][c] for a,b,c in product(range(2), repeat=3)}
+        self.assertEqual([s for s,w in joint.items() if w == max(joint.values())], [(0,0,1)])
+        for id_, x, y in (('back-a',52,164),('back-c',539,164)):
+            element = root.find(f".//*[@id='{id_}']")
+            self.assertEqual((int(element.get('x')),int(element.get('y'))), (x,y))
+            self.assertEqual(track(root,id_,'opacity'), [0,0,0,0,0,0,1,1])
+        self.assertEqual(track(root,'root-winner','opacity'), [0,0,0,0,1,1,1,1])
+
