@@ -32,6 +32,45 @@ $$L_{\log}(y, p) = -\big(y \log p + (1 - y) \log(1 - p)\big)$$
 
 對單筆**人工示意**的真正例（$y=1$），圖中以**相同的縱軸刻度**比較 $-\ln p$ 與 $(1-p)^2$，並讓預測正例機率 $p$ 從 0.95 降到 0.01。在 $p=0.10$ 時，對數損失為 $2.303$、Brier 損失為 $0.81$；在 $p=0.01$ 時則分別為 $4.605$ 與 $0.9801$。兩條曲線沒有另外縮放以誇大差異。圖形止於 $p=0.01$，因為 $p\to0^+$ 時 $-\ln p\to\infty$，Brier 損失則不超過 1。所有數字均為解析式計算，**不是模型實測結果**。
 
+## 動態解說：熵與額外對數損失
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；窄螢幕可聚焦此區域並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-entropy-kl-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-entropy-kl-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-entropy-kl-still.svg" alt="預測機率由 0.25 移向真實事件比例 0.75；期望負對數概似的熵分量保持不變，KL 額外損失逐漸消失。虛線標示初始值。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 播放器支援播放／暫停；手機可聚焦圖像區域並水平捲動。* [靜態預覽](../../../../assets/concept-animations/log-loss-entropy-kl-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/log-loss-entropy-kl-motion.svg).
+
+若伯努利事件的真實機率為 $q$、預測機率為 $p$，期望負對數概似可拆解為熵與額外風險：
+
+$$
+\begin{aligned}
+R(p)&=-q\ln p-(1-q)\ln(1-p)\\
+&=H(q)+D_{\mathrm{KL}}(\mathrm{Bern}(q)\Vert\mathrm{Bern}(p)).
+\end{aligned}
+$$
+
+人工示意中 $q=0.75$，預測機率由 $0.25$ 移向 $0.75$。期望損失由 $1.112$ 降至 $0.562$ nats，KL 額外損失由 $0.549$ 降至零。熵下界取決於真實事件分布，而非預測值。由於 KL 散度非負且僅在分布相同時為零，本例唯一最佳解為 $p=q$。這是母體期望值，不保證特定有限樣本的損失也相同。虛線標示初始值。所有數值均為解析式計算，**不是模型實測結果**。
+
+## 動態解說：從機率到 Logit 梯度
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；窄螢幕可聚焦此區域並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-logit-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-logit-gradient-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-logit-gradient-still.svg" alt="真實類別為 A，其預測機率由 0.20 增至 0.80，B、C 的機率下降。帶符號的 Logit 梯度幅度縮小，且每一步總和皆為零；虛線標示初始值。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 播放器支援播放／暫停；手機可聚焦圖像區域並水平捲動。* [靜態預覽](../../../../assets/concept-animations/log-loss-logit-gradient-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/log-loss-logit-gradient-motion.svg).
+
+對單筆硬標籤樣本，令 $p_k=\operatorname{softmax}(z)_k$，$y_k$ 為 one-hot 目標。對 $L=-\sum_k y_k\ln p_k$ 微分可得：
+
+$$
+\frac{\partial L}{\partial z_k}=p_k-y_k.
+$$
+
+三類人工算例的真實類別為 A，預測機率由 $(0.20,0.50,0.30)$ 移至 $(0.80,0.125,0.075)$，對應 Logit 梯度由 $(-0.80,0.50,0.30)$ 移至 $(-0.20,0.125,0.075)$。梯度下降時，負梯度使目標 Logit 傾向增加，正梯度使其他 Logit 傾向下降。由於預測機率與目標向量的總和皆為一，梯度總和為零。不同於機率空間的導數 $-1/p_y$，各 Logit 的導數介於負一與一之間。這是機率空間的人工示意路徑，**不是模型實測訓練軌跡**，也不是網路深層參數梯度的上界。虛線標示初始值。
+
 ## 解讀
 
 對每個樣本都預測 $p = 0.5$，對數損失為 $\log 2 \approx 0.693$，這是一個有用的基準。一個自信的錯誤預測，例如對真正例給出 $p = 0.01$，單獨就要付出 $-\log 0.01 \approx 4.6$ 的代價，因此少數這類案例就可能主導平均值。數值越低越好，而且數值同時取決於類別比例與模型本身。

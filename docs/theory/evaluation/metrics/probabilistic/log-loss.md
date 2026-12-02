@@ -31,6 +31,45 @@ The reported value is the mean over all samples. It is the same quantity that lo
 
 For one **illustrative** positive observation ($y=1$), the chart compares $-\ln p$ with $(1-p)^2$ on the **same vertical scale** as the predicted positive probability $p$ falls from 0.95 to 0.01. At $p=0.10$, log loss is $2.303$ while Brier is $0.81$; at $p=0.01$, they are $4.605$ and $0.9801$ respectively. Neither score is rescaled to make the curves look different. The plot stops at $p=0.01$ because $-\ln p\to\infty$ as $p\to0^+$, whereas Brier remains at most 1. These are analytical calculations, **not measured model outcomes**.
 
+## Animated explanation: entropy and excess log loss
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Instructional animation: focus here and scroll horizontally on narrow screens">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-entropy-kl-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-entropy-kl-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-entropy-kl-still.svg" alt="A forecast bar moves from 0.25 to the true rate 0.75; the entropy part of expected NLL remains fixed while the KL excess vanishes. Dashed ticks show the initial values.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. Use Play/Pause in MkDocs; keyboard-focus the illustration to scroll on mobile.* [Static preview](../../../../assets/concept-animations/log-loss-entropy-kl-still.svg) · [Full SVG animation](../../../../assets/concept-animations/log-loss-entropy-kl-motion.svg).
+
+For a Bernoulli outcome with true event probability $q$ and forecast $p$, the expected negative log-likelihood splits into entropy and excess risk:
+
+$$
+\begin{aligned}
+R(p)&=-q\ln p-(1-q)\ln(1-p)\\
+&=H(q)+D_{\mathrm{KL}}(\mathrm{Bern}(q)\Vert\mathrm{Bern}(p)).
+\end{aligned}
+$$
+
+In the illustrative example $q=0.75$, the forecast moves from $0.25$ to $0.75$. The expected loss falls from $1.112$ to $0.562$ nats, and the KL excess falls from $0.549$ to zero. The entropy floor is fixed by the outcome distribution, not the forecast. Since KL divergence is nonnegative and vanishes at equality, the unique optimum is $p=q$ for this example. This is a population expectation, not a guarantee about the loss of any particular finite sample. The dashed ticks mark the initial values. These are analytical values, **not measured model outcomes**.
+
+## Animated explanation: from probabilities to logit gradients
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Instructional animation: focus here and scroll horizontally on narrow screens">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/log-loss-logit-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/log-loss-logit-gradient-motion.svg" data-still-src="../../../../assets/concept-animations/log-loss-logit-gradient-still.svg" alt="With target A, the probability of A increases from 0.20 to 0.80 while the probabilities of B and C fall. The signed logit gradients shrink toward zero and sum to zero at every step; dashed ticks mark the initial values.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. Use Play/Pause in MkDocs; keyboard-focus the illustration to scroll on mobile.* [Static preview](../../../../assets/concept-animations/log-loss-logit-gradient-still.svg) · [Full SVG animation](../../../../assets/concept-animations/log-loss-logit-gradient-motion.svg).
+
+For a single hard-label observation, let $p_k=\operatorname{softmax}(z)_k$ and $y_k$ be the one-hot target. Differentiating $L=-\sum_k y_k\ln p_k$ gives
+
+$$
+\frac{\partial L}{\partial z_k}=p_k-y_k.
+$$
+
+In the schematic three-class example, the target is A and probabilities move from $(0.20,0.50,0.30)$ to $(0.80,0.125,0.075)$. The corresponding logit gradients move from $(-0.80,0.50,0.30)$ to $(-0.20,0.125,0.075)$. Negative gradients favour increasing the target logit under gradient descent, while positive gradients favour decreasing the other logits. Their sum is zero because both the prediction and target sum to one. Unlike the probability-space derivative $-1/p_y$, the individual logit derivatives are bounded between minus one and one. This is an illustrative path through probability space, **not a measured training trajectory** or a bound on parameter gradients deeper in a network. Dashed ticks show initial values.
+
 ## Interpretation
 
 Predicting $p = 0.5$ for every sample gives a log-loss of $\log 2 \approx 0.693$, a useful baseline. A confident wrong prediction, such as $p = 0.01$ for a true positive, costs $-\log 0.01 \approx 4.6$ on its own, so a few such cases can dominate the average. Lower is better, and the value depends on the class balance as well as on the model.

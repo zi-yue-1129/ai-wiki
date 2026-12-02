@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "log-loss-entropy-kl": {
+      "origins": [
+        {
+          "origin_blob": "9d37c896478d20d8917c4e8e8e6d9ba5c86862f4",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-entropy-kl-motion.svg"
+        },
+        {
+          "origin_blob": "322509a64f05163be534057bd7c9fb4542253551",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-entropy-kl-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "log-loss-logit-gradient": {
+      "origins": [
+        {
+          "origin_blob": "5001c54946f3c8193b3df87f08b4c1b0883b33ec",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-logit-gradient-motion.svg"
+        },
+        {
+          "origin_blob": "b2ecf788856818209db1600f1a8ae340e6f9faf3",
+          "origin_commit": "e2474e1dd56c055a657971bd87dd24681c14148d",
+          "path": "docs/assets/concept-animations/log-loss-logit-gradient-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

@@ -33,7 +33,65 @@ def check(stem, scale, losses):
     print(f"{stem}: {checked} keyframe/interpolated coordinates passed")
 
 
+
+def check_log_loss_decomposition_and_gradient():
+    assets = ROOT / "docs/assets/concept-animations"
+    stems = ("log-loss-entropy-kl", "log-loss-logit-gradient")
+    for stem in stems:
+        moving = ET.parse(assets / f"{stem}-motion.svg").getroot()
+        still = ET.parse(assets / f"{stem}-still.svg").getroot()
+        assert moving.get("viewBox") == still.get("viewBox") == "0 0 640 360"
+
+        def track(id_, attr):
+            e = moving.find(f'.//*[@id="{id_}"]')
+            f = still.find(f'.//*[@id="{id_}"]')
+            a, = [a for a in e.findall(NS + "animate") if a.get("attributeName") == attr]
+            vals = list(map(float, a.get("values").split(";")))
+            times = list(map(float, a.get("keyTimes").split(";")))
+            assert len(vals) == len(times) == 23 and times[0] == 0 and times[-1] == 1
+            assert all(x < y for x, y in zip(times, times[1:]))
+            assert a.get("dur") == "10s" and a.get("repeatCount") == "indefinite"
+            assert float(e.get(attr)) == vals[0] and float(f.get(attr)) == vals[-1]
+            return vals, times
+
+        def near(actual, expected):
+            assert abs(actual - expected) < .02, (stem, actual, expected)
+
+        if stem == stems[0]:
+            w, times = track("forecast", "width")
+            kl, kt = track("kl", "width")
+            assert times == kt
+            entropy = -.75 * math.log(.75) - .25 * math.log(.25)
+            for a, b, t in zip(w, kl, times):
+                p = .25 + .5 * max(0, min(1, (t - .12) / .66))
+                near(a, 420 * p)
+                near(b, 350 * (-.75 * math.log(p) - .25 * math.log(1-p) - entropy))
+        else:
+            p = [track(f"p{i}", "width") for i in range(3)]
+            g = [track(f"g{i}", "width") for i in range(3)]
+            x = [track(f"g{i}", "x") for i in range(3)]
+            assert all(v[1] == p[0][1] for v in p + g + x)
+            for j, t in enumerate(p[0][1]):
+                a = max(0, min(1, (t - .12) / .66))
+                probs = [.2 + .6*a, .5 - .375*a, .3 - .225*a]
+                grads = [v - (i == 0) for i, v in enumerate(probs)]
+                near(sum(v[0][j] / 220 for v in p), 1)
+                near(sum((-1 if i == 0 else 1) * v[0][j] / 128 for i, v in enumerate(g)), 0)
+                for i in range(3):
+                    near(p[i][0][j], 220*probs[i])
+                    near(g[i][0][j], 128*abs(grads[i]))
+                    near(x[i][0][j], 466+128*min(0, grads[i]))
+        for suffix in (".md", ".zh-TW.md"):
+            page = ROOT / ("docs/theory/evaluation/metrics/probabilistic/log-loss" + suffix)
+            source = page.read_text(encoding="utf-8")
+            prefix = "../../../../assets/concept-animations/" + stem
+            for attr, kind in (("src", "still"), ("data-still-src", "still"), ("data-motion-src", "motion")):
+                assert f' {attr}="{prefix}-{kind}.svg"' in source
+            assert source.count(' data-motion-src="' + prefix + '-motion.svg"') == 1
+    print("Expected NLL and softmax logit gradient tracks: passed")
+
 if __name__ == "__main__":
+    check_log_loss_decomposition_and_gradient()
     check("brier-expected-risk", 182, {
         "#007f85": lambda p: (1 - p) ** 2,
         "#c36d33": lambda p: p ** 2,
