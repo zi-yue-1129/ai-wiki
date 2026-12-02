@@ -288,7 +288,166 @@ def check_motion_accessibility_and_safety() -> None:
             assert abs(times[0]) < 1e-9 and abs(times[-1] - 1) < 1e-9
             assert all(0 <= a < b <= 1 for a, b in zip(times, times[1:])), filename
 
+
+def check_ensemble_decomposition(root=ROOT):
+    """Validate actual geometry and sequencing, independently of the SVG generator."""
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    h = -sum(p * math.log2(p) for p in (.1, .9))
+    for stem, expected in [('ensemble-regression-variance', [(2, 0), (1, 1)]), ('ensemble-predictive-entropy', [(1, 0), (h, 1-h)])]:
+        for suffix in ('motion', 'still'):
+            svg = ET.parse(root / f'{stem}-{suffix}.svg').getroot()
+            scale = 128 if 'variance' in stem else 256
+            for i, (within, between) in enumerate(expected):
+                a, b = [svg.find(f".//s:rect[@id='{name}-{i}']", ns) for name in ('within', 'between')]
+                for bar, value in ((a, within), (b, between)):
+                    width = float(bar.get('width'))
+                    assert abs(width - scale*value) < .001
+                    track = bar.find('s:animate', ns)
+                    if suffix == 'motion' and width:
+                        assert track is not None and track.get('attributeName') == 'width'
+                        assert list(map(float, track.get('values').split(';'))) == [0, 0, width, width]
+                        times = list(map(float, track.get('keyTimes').split(';')))
+                        assert times == ([0, .1, .38, 1] if bar is a else [0, .43, .70, 1])
+                    else:
+                        assert track is None
+                assert abs(float(a.get('x')) + float(a.get('width')) - float(b.get('x'))) < .001
+                assert abs(float(a.get('width')) + float(b.get('width')) - 256) < .001
+            if 'variance' in stem:
+                markers = svg.findall('.//s:circle', ns)
+                intervals = [l for l in svg.findall('.//s:line', ns) if l.get('stroke-width') == '4']
+                assert len(markers) == len(intervals) == 4
+                for c, line, mu, var in zip(markers, intervals, (0, 0, -1, 1), (2, 2, 1, 1)):
+                    assert abs(float(c.get('cx')) - (155+46*mu)) < .001
+                    assert abs(float(line.get('x2'))-float(line.get('x1'))-92*math.sqrt(var)) < .001
+            else:
+                inputs = [r for r in svg.findall('.//s:rect', ns) if r.get('fill') == '#2864a0']
+                assert len(inputs) == 4
+                for rect, p in zip(inputs, (.5, .5, .1, .9)):
+                    assert abs(float(rect.get('width')) / 194 - p) < 1e-9
+
+
+
+def check_ensemble_source_and_reveal() -> None:
+    """The bilingual pages must show both equations and share the same assets."""
+    import re
+    docs = ROOT.parents[1]
+    folder = docs / "theory/paradigms/probabilistic/uncertainty-calibration"
+    stems = ("ensemble-regression-variance", "ensemble-predictive-entropy")
+    equations = (
+        r"\operatorname{Var}(Y\mid x)&=\frac{1}{M}\sum_m\sigma_m^2",
+        r"&\quad+\frac{1}{M}\sum_m(\mu_m-\bar\mu)^2.",
+        r"H(\bar q)&=\frac{1}{M}\sum_m H(q_m)",
+        r"&\quad+\frac{1}{M}\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).",
+    )
+    for name in ("deep-ensembles.md", "deep-ensembles.zh-TW.md"):
+        text = (folder / name).read_text(encoding="utf-8")
+        assert not re.search(r"(?m)^[ \t]*\$[ \t]*$", text), name
+        blocks = re.findall(r"(?ms)^\$\$[ \t]*\n(.*?)^\$\$[ \t]*$", text)
+        for equation in equations:
+            assert sum(equation in block for block in blocks) == 1, (name, equation)
+        for stem in stems:
+            prefix = "../../../../assets/concept-animations/"
+            still = prefix + stem + "-still.svg"
+            motion = prefix + stem + "-motion.svg"
+            tags = re.findall(r"<img\b[^>]*>", text)
+            matching = [tag for tag in tags if f'data-motion-src="{motion}"' in tag]
+            assert len(matching) == 1, (name, stem)
+            tag = matching[0]
+            attrs = dict(re.findall(r'\s+([\w-]+)="([^"]*)"', tag))
+            assert attrs.get("src") == attrs.get("data-still-src") == still
+            assert attrs.get("data-motion-src") == motion
+            assert attrs.get("alt", "").strip(), (name, stem)
+            assert attrs.get("width") == "640" and attrs.get("height") == "360"
+            assert f"]({still})" in text, (name, stem)
+            for target in (still, motion):
+                assert (folder / target).is_file(), (name, target)
+
+    for stem in stems:
+        motion = ET.parse(ROOT / f"{stem}-motion.svg").getroot()
+        still = ET.parse(ROOT / f"{stem}-still.svg").getroot()
+        for svg in (motion, still):
+            assert svg.get("viewBox") == "0 0 640 360"
+            assert svg.get("aria-labelledby") == "title desc"
+            ids = [n.get("id") for n in svg.iter() if n.get("id")]
+            assert len(ids) == len(set(ids))
+            for node in svg.iter():
+                assert node.tag.rsplit("}", 1)[-1] not in ("script", "foreignObject", "image")
+                assert all(not key.rsplit("}", 1)[-1].lower().startswith("on") for key in node.attrib)
+        groups = [g for g in motion.findall(".//s:g", NS) if g.find("s:animate", NS) is not None]
+        assert len(groups) == 2, stem
+        still_text = [(t.text or "").strip() for t in still.findall(".//s:text", NS)]
+        for group in groups:
+            anim = group.find("s:animate", NS)
+            assert anim.get("attributeName") == "opacity"
+            assert anim.get("values") == "0;0;1;1"
+            keys = list(map(float, anim.get("keyTimes").split(";")))
+            assert keys[0] == 0 and keys[-1] == 1 and keys[1] >= .70
+            assert all(a < b for a, b in zip(keys, keys[1:]))
+            assert anim.get("dur") == "10s" and anim.get("repeatCount") == "indefinite"
+            label = (group.find("s:text", NS).text or "").strip()
+            assert still_text.count(label) == 1, (stem, label)
+        assert not still.findall(".//s:animate", NS)
+
+
+
+def check_ensemble_error_correlation_and_pooling() -> None:
+    """Check actual bar geometry, averaging coordinates, and causal reveal."""
+    for suffix in ("motion", "still"):
+        error = ET.parse(ROOT / f"ensemble-correlated-errors-{suffix}.svg").getroot()
+        pooling = ET.parse(ROOT / f"ensemble-probability-logit-pooling-{suffix}.svg").getroot()
+        for m in (1, 2, 4, 8):
+            baseline = error.find(f".//s:rect[@id='independent-{m}']", NS)
+            extra = error.find(f".//s:rect[@id='correlated-{m}']", NS)
+            assert math.isclose(float(baseline.get("width")) / 380, 1 / m)
+            if m == 1:
+                assert extra is None
+            else:
+                assert math.isclose(float(extra.get("width")) / 380, .5 * (1 - 1/m))
+                assert math.isclose(float(extra.get("x")), float(baseline.get("x")) + float(baseline.get("width")))
+                if suffix == "motion":
+                    a, b = baseline.find("s:animate", NS), extra.find("s:animate", NS)
+                    assert float(a.get("keyTimes").split(";")[2]) < float(b.get("keyTimes").split(";")[1])
+                    assert float(b.get("values").split(";")[2]) == float(extra.get("width"))
+            if suffix == "motion":
+                a = baseline.find("s:animate", NS)
+                assert list(map(float, a.get("values").split(";"))) == [0, 0, 380/m, 380/m]
+        p = (.9, .5)
+        log_odds = tuple(math.log(x/(1-x)) for x in p)
+        outcomes = (sum(p)/2, 1/(1+math.exp(-sum(log_odds)/2)))
+        for i, value in enumerate(outcomes):
+            bar = pooling.find(f".//s:rect[@id='output-{i}']", NS)
+            assert math.isclose(float(bar.get("width")) / 180, value)
+            if suffix == "motion":
+                a = bar.find("s:animate", NS)
+                assert list(map(float, a.get("values").split(";"))) == [0, 0, 180*value, 180*value]
+        markers = [c for c in pooling.findall(".//s:circle", NS) if c.get("r") == "6"]
+        assert len(markers) == 4
+        for i, start in enumerate((315, 199, 344, 54)):
+            c = markers[i]
+            expected = 257 if i < 2 else 199
+            assert float(c.get("cx")) == expected
+            if suffix == "motion":
+                a = c.find("s:animate", NS)
+                assert list(map(float, a.get("values").split(";"))) == [start, start, expected, expected]
+                bar = pooling.find(f".//s:rect[@id='output-{i//2}']/s:animate", NS)
+                assert float(a.get("keyTimes").split(";")[2]) < float(bar.get("keyTimes").split(";")[1])
+        if suffix == "still":
+            assert not error.findall(".//s:animate", NS)
+            assert not pooling.findall(".//s:animate", NS)
+    folder = ROOT.parents[1] / "theory/paradigms/probabilistic/uncertainty-calibration"
+    for name in ("deep-ensembles.md", "deep-ensembles.zh-TW.md"):
+        source = (folder / name).read_text(encoding="utf-8")
+        for stem in ("ensemble-correlated-errors", "ensemble-probability-logit-pooling"):
+            still = "../../../../assets/concept-animations/" + stem + "-still.svg"
+            motion = "../../../../assets/concept-animations/" + stem + "-motion.svg"
+            assert source.count(f'data-motion-src="{motion}"') == 1
+            assert source.count(f'data-still-src="{still}"') == 1
+            assert f"]({still})" in source
+
 if __name__ == "__main__":
+    check_ensemble_error_correlation_and_pooling()
+    check_ensemble_decomposition()
+    check_ensemble_source_and_reveal()
     check_temperature()
     check_temperature_timeline()
     check_conformal()

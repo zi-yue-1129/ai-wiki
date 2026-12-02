@@ -34,6 +34,87 @@ Fort、Hu 與 Lakshminarayanan（2019）認為，集成成員的多樣性來自�
 
 點在抵達前的位置只是由來源送入圖表的閱讀引導，不是中間預測機率；抵達後才顯示平均與最小至最大值的範圍，該範圍不是信賴區間。兩列是不同輸入，不能把列間差異解讀為只改變分歧的控制實驗。聚焦圖框後可用左右方向鍵捲動。
 
+### 迴歸：預測變異數分解
+
+對具有平均數 $\mu_m$ 與變異數 $\sigma_m^2$ 的等權重預測分布，全變異數定律給出精確的混合變異數：
+
+$$
+\begin{aligned}
+\bar\mu &= \frac{1}{M}\sum_m\mu_m,\\
+\operatorname{Var}(Y\mid x)&=\frac{1}{M}\sum_m\sigma_m^2\\
+&\quad+\frac{1}{M}\sum_m(\mu_m-\bar\mu)^2.
+\end{aligned}
+$$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成預測變異數分解動畫">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-regression-variance-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" alt="兩組等權重高斯集成的平均皆為零、變異數皆為二；第一組平均相同、成員變異數皆為二，第二組平均為負一與一、變異數皆為一。先累積成員內變異，再累積成員間變異。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-regression-variance-still.svg).
+
+藍色區間表示成員平均數 ± 一個標準差，虛線中心為零。上列平均數 (0,0)、變異數 (2,2)，得到 2+0=2；下列平均數 (-1,1)、變異數 (1,1)，得到 1+1=2。兩組混合分布的前兩階動差相同，但分布不一定相同。藍綠色長條先累積平均成員變異數，再加入橘色成員平均數之間的變異數；中間長度僅為閱讀引導，不是部分推論結果。此為 Lakshminarayanan 等人（2017）使用的變異數公式，輸入為人工示意。
+
+以動差配對的高斯分布近似混合分布時，並不保證兩者相同。本例上列混合分布的四階原點動差為 12，下列為 10；平均數為 $\mu$、變異數為 $v$ 的高斯分布，其四階原點動差為 $\mu^4+6\mu^2v+3v^2$。因此即使平均數與變異數相同，混合密度與尾端機率仍可能不同；圖中各成員的區間並非混合分布的可信區間。
+
+### 分類：預測熵與成員分歧
+
+令 $q_m$ 為各成員的類別分布，$\bar q=M^{-1}\sum_m q_m$。以二為對數底數，
+
+$$
+\begin{aligned}
+H(\bar q)&=\frac{1}{M}\sum_m H(q_m)\\
+&\quad+\frac{1}{M}\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
+\end{aligned}
+$$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成預測熵分解動畫">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-predictive-entropy-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" alt="兩組二元分類集成的第一類平均機率皆為二分之一。第一組成員皆預測二分之一；第二組分別預測 0.1 與 0.9。平均成員熵與 Jensen-Shannon 分歧皆合計為一位元。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg).
+
+深藍色代表第一類機率，淺藍色為其補數。上列成員機率 (0.5,0.5) 得到 1+0=1 位元；下列機率 (0.1,0.9) 得到約 0.469+0.531=1 位元。兩者混合熵相同，但成員分歧不同。第二項是等權重 Jensen–Shannon 散度，亦即均勻選取的成員索引與從該成員抽取的類別標籤之間的互資訊，不必然等同於貝氏參數後驗下的互資訊。動畫依序累積熵與分歧長條；數值為固定解析算例，非神經網路實測。若無額外假設，兩種分解都不能保證各分量是已校準的偶然不確定性或認知不確定性估計。
+
+評估已觀察到的類別時也必須區分兩者。若觀測標籤為第一類，兩組混合預測的負對數概似皆為 $-\ln(0.5)\approx0.693$ nats。下列的平均成員負對數概似則為 $-[\ln(0.1)+\ln(0.9)]/2\approx1.204$ nats，並非混合分布的損失。計算混合分布的評分時必須先平均機率再取對數；在各機率皆為正值時，Jensen 不等式保證混合損失不大於成員損失的平均。這是針對單一固定觀測標籤的比較，不是校準保證。
+
+### 誤差相關性與平均的效益
+
+假設在指定的輸入與目標分布下，各成員的純量預測誤差具有相同變異數 $v$，且任兩成員的誤差相關係數皆為 $\rho$。其算術平均誤差的變異數為
+
+$$
+\operatorname{Var}(\bar e)=v\left[\frac1M+\rho\left(1-\frac1M\right)\right].
+$$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="集成誤差相關性與變異數">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-correlated-errors-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-correlated-errors-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-correlated-errors-still.svg" alt="成員誤差變異數為一，成員數依序為一、二、四、八；獨立基準由一縮至八分之一，相關係數為二分之一時額外共變異數項使總變異數依序為一、0.75、0.625、約 0.563。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-correlated-errors-still.svg).
+
+藍綠色長條是誤差獨立時的變異數，橘色延伸區段是 $\rho=0.5$ 時額外的共變異數貢獻。各列依序累積 $M=1,2,4,8$ 且 $v=1$ 的兩項分量；八位成員的總變異數精確為 0.5625。固定非負相關係數時，成員數增加會使變異數趨近 $v\rho$。此為人工設定的二階動差計算，非模型誤差實測、非預測混合分布變異數，也不代表所有網路都具有相同誤差相關性。此恆等式不會消除偏差：均方誤差還包含偏差平方項。
+
+### 機率平均與 logit 平均
+
+將深度集成視為混合分布時，平均的是機率而非 logit。兩個二元分類器的第一類機率為 0.9 與 0.5 時，機率平均為 0.70；其對數勝算（log odds）平均則為 $(\ln9+0)/2=\ln3$，經 sigmoid 轉換後得到 $3/(1+3)=0.75$。
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="機率平均與 logit 平均比較">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg" alt="上列機率軸的 0.9 與 0.5 移向平均值 0.70；下列對數勝算軸的 ln 9 與零移向 ln 3，經 sigmoid 得第一類機率 0.75。" width="640" height="360">
+</div>
+</div>
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg).
+
+空心標記保留成員原始輸入，實心標記在兩種座標系中各自收斂至算術平均；中間位置僅為閱讀引導，不是預測值。平均完成後才顯示輸出長條。對多類別 softmax 而言，在 logit 有限且類別順序一致的前提下，先平均 logit 再套用 softmax，等價於成員機率的正規化幾何平均，而非算術混合。兩種聚合規則不具有普遍的校準優劣保證。所有機率皆為人工解析算例，非模型實測。
+
+*四項原創動畫與靜態預覽：CC BY-SA 4.0。* 網站可透過 Play／Pause 控制（Tab、Enter），窄螢幕可聚焦圖框並用方向鍵水平捲動。靜態預覽直接呈現完成的計算，不需播放動畫。
+
 ## 變體
 
 - **快照集成**從同一次訓練的不同時點收集模型，成本較低，但多樣性較少。

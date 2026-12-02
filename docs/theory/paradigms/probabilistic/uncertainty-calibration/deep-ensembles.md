@@ -45,6 +45,87 @@ Fort, Hu and Lakshminarayanan (2019) argue that the diversity of ensemble member
 
 Positions before arrival are a source-to-chart reading guide, not intermediate prediction probabilities. The mean and shaded min–max range appear only after arrival; that range is not a confidence interval. The rows are different inputs, not a controlled experiment changing only disagreement. Focus the figure and use the arrow keys to scroll.
 
+### Regression: predictive variance decomposition
+
+For equally weighted predictive distributions with means $\mu_m$ and variances $\sigma_m^2$, the law of total variance gives the exact mixture variance:
+
+$$
+\begin{aligned}
+\bar\mu &= \frac{1}{M}\sum_m\mu_m,\\
+\operatorname{Var}(Y\mid x)&=\frac{1}{M}\sum_m\sigma_m^2\\
+&\quad+\frac{1}{M}\sum_m(\mu_m-\bar\mu)^2.
+\end{aligned}
+$$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Ensemble predictive variance decomposition">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-regression-variance-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-regression-variance-still.svg" alt="Two equal-weight Gaussian ensembles have mean zero and variance two. The first has coincident means and member variances two; the second has means minus one and one and member variances one. Within-member variance grows before between-member variance." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ensemble-regression-variance-still.svg).
+
+The blue intervals are member means ± one standard deviation, with the dashed centre at zero. The upper case has means (0,0) and variances (2,2), giving 2+0=2; the lower case has means (-1,1) and variances (1,1), giving 1+1=2. The two mixtures have the same first two moments, not necessarily the same distribution. The teal bar accumulates mean member variance before the orange between-mean variance; intermediate bar lengths are a reading guide, not partial inference results. This is the variance formula used in Lakshminarayanan et al. (2017), with synthetic inputs.
+
+A moment-matched Gaussian need not equal the mixture. In these examples the fourth raw moment is 12 for the upper mixture and 10 for the lower mixture: for a Gaussian with mean $\mu$ and variance $v$, it is $\mu^4+6\mu^2v+3v^2$. The mixture density and tail probabilities can therefore differ despite identical means and variances; the displayed member intervals are not mixture credible intervals.
+
+### Classification: predictive entropy versus disagreement
+
+Let $q_m$ be each member's categorical distribution and $\bar q=M^{-1}\sum_m q_m$. With base-two logarithms,
+
+$$
+\begin{aligned}
+H(\bar q)&=\frac{1}{M}\sum_m H(q_m)\\
+&\quad+\frac{1}{M}\sum_m D_{\mathrm{KL}}(q_m\Vert\bar q).
+\end{aligned}
+$$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Ensemble predictive entropy decomposition">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-predictive-entropy-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg" alt="Both binary ensembles average to class-one probability one half. Members predict one half each in the first case and 0.1 and 0.9 in the second. Mean member entropy and Jensen-Shannon disagreement sum to one bit." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ensemble-predictive-entropy-still.svg).
+
+Dark blue denotes class-one probability, light blue its complement. Upper probabilities (0.5,0.5) give 1+0=1 bit; lower probabilities (0.1,0.9) give approximately 0.469+0.531=1 bit. Both have the same mixture entropy, yet different disagreement. The second term is the equally weighted Jensen–Shannon divergence, or mutual information between the uniformly selected member index and a label drawn from that member, not generally mutual information under a Bayesian parameter posterior. The bars grow in sequence; the values are fixed analytic examples, not measured network outputs. Neither decomposition guarantees calibrated aleatoric or epistemic estimates without additional assumptions.
+
+The distinction also matters when scoring an observed label. For class one, both mixtures have negative log-likelihood $-\ln(0.5)\approx0.693$ nats. The mean member negative log-likelihood in the lower case is $-[\ln(0.1)+\ln(0.9)]/2\approx1.204$ nats, not the mixture loss. Averaging probabilities before taking the logarithm is required for the mixture score; Jensen's inequality gives a mixture loss no greater than the mean member loss when the probabilities are positive. This comparison concerns one fixed observed label, not a calibration guarantee.
+
+### Correlated errors and the benefit of averaging
+
+Suppose the scalar prediction errors across a specified distribution of inputs and targets have equal variance $v$ and common pairwise correlation $\rho$. The variance of their arithmetic mean is
+
+$$
+\operatorname{Var}(\bar e)=v\left[\frac1M+\rho\left(1-\frac1M\right)\right].
+$$
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Correlated ensemble error variance">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-correlated-errors-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-correlated-errors-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-correlated-errors-still.svg" alt="For one, two, four and eight members with unit error variance, the independent baseline shrinks from one to one eighth. At correlation one half, a growing covariance contribution leaves total variances one, 0.75, 0.625 and approximately 0.563." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ensemble-correlated-errors-still.svg).
+
+The teal bar is the variance under independent errors, and the orange extension is the extra covariance contribution at $\rho=0.5$. The rows accumulate those terms for $M=1,2,4,8$ with $v=1$; the final variance for eight members is exactly 0.5625. With fixed nonnegative correlation the variance tends to $v\rho$ as the number of members grows. This is a constructed second-moment calculation, not measured model errors, not predictive mixture variance, and not a claim that all networks share the same correlation. Bias is not removed by this identity: mean squared error also contains squared bias.
+
+### Probability averaging versus logit averaging
+
+A deep ensemble as a mixture averages probabilities, not logits. For two binary predictors with class-one probabilities 0.9 and 0.5, the probability mean is 0.70, while the mean of their log odds is $(\ln9+0)/2=\ln3$. Applying the sigmoid to that mean produces $3/(1+3)=0.75$.
+
+<div class="reviewed-motion-scroll" style="max-width:100%;overflow-x:auto" tabindex="0" role="group" aria-label="Probability versus logit pooling">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg" alt="The upper probability axis moves member probabilities 0.9 and 0.5 toward their mean 0.70. The lower log-odds axis moves ln 9 and zero toward ln 3, then the sigmoid produces class-one probability 0.75." width="640" height="360">
+</div>
+</div>
+
+[Static GitHub preview](../../../../assets/concept-animations/ensemble-probability-logit-pooling-still.svg).
+
+The hollow markers retain the member inputs and the filled markers converge to their arithmetic mean in each coordinate system; intermediate positions are a reading guide, not predictions. The output bars appear after averaging. For multiclass softmax, averaging logits and then applying softmax gives a normalized geometric mean of the member probabilities (assuming finite logits and a shared class ordering), not the arithmetic mixture. Neither operation is universally better calibrated; they represent different aggregation rules. All probabilities are synthetic analytic examples, not empirical outputs.
+
+*The four original animations and still previews: CC BY-SA 4.0.* Use the site's Play/Pause control (Tab, then Enter); focus the figure and use arrow keys to scroll on narrow screens. Static previews show the completed calculation without motion.
+
 ## Variants
 
 - **Snapshot ensembles** collect models from different points along one training run, which costs less but gives less diversity.
