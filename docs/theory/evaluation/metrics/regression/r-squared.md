@@ -65,6 +65,36 @@ Compare constructed evaluation sets with targets (−s, s) and predictions (−s
 
 The score improves only in relation to a changing mean baseline, not because absolute errors shrink. This is a comparison across constructed target sets, not a model-training trajectory or a guarantee under real distribution shift. The nonlinear tracks interpolate analytic samples.
 
+## Multioutput R²: uniform and variance-weighted aggregation
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Keyboard-scrollable coefficient of determination animation">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-multioutput-weighting-still.svg" data-still-src="../../../../assets/concept-animations/r2-multioutput-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/r2-multioutput-weighting-motion.svg" alt="Output A has R squared zero; output B has R squared 0.75. Rescaling output B increases its TSS and RSS while its own score remains fixed. The variance-weighted aggregate moves from 0.375 to 0.675; the uniform aggregate remains 0.375." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. MkDocs provides Play/Pause and a reduced-motion still; on narrow screens focus the figure to scroll horizontally with the arrow keys.* [GitHub static preview](../../../../assets/concept-animations/r2-multioutput-weighting-still.svg) · [Full SVG animation](../../../../assets/concept-animations/r2-multioutput-weighting-motion.svg).
+
+Consider two outputs measured on the same two observations. Both initially have targets (−1, 1); predictions for A are (0, 0) and for B are (−0.5, 0.5). The individual scores are 0 and 0.75. Multiply both targets and predictions of B by the same positive factor s, moving from 1 to 3. A retains TSS = RSS = 2; B has TSS = 2s² and RSS = 0.5s². Each output's own R² is invariant. The three left bars use the same sum-of-squares scale.
+
+The uniform average remains 0.375. With equal sample counts and no sample weights, weighting scores by target variance is equivalent to weighting by TSS. The variance-weighted score is 0.75s²/(1+s²), increasing from 0.375 to 0.675. This is why scikit-learn exposes raw per-output scores, uniform averaging and variance-weighted averaging as different options (see the existing r2_score reference). Changing the units of one output can change the weighted aggregate even though none of the per-output scores changes. Report the aggregation convention and check individual outputs; different physical units may make variance weighting inappropriate.
+
+## Pooled R² versus within-group prediction
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Keyboard-scrollable coefficient of determination animation">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-pooled-group-separation-still.svg" data-still-src="../../../../assets/concept-animations/r2-pooled-group-separation-still.svg" data-motion-src="../../../../assets/concept-animations/r2-pooled-group-separation-motion.svg" alt="Two groups of two targets move apart around their group means. Each prediction is its group mean, keeping absolute residuals at one. Within-group R squared stays zero; pooled R squared rises to 0.8 as between-group TSS grows." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. MkDocs provides Play/Pause and a reduced-motion still; on narrow screens focus the figure to scroll horizontally with the arrow keys.* [GitHub static preview](../../../../assets/concept-animations/r2-pooled-group-separation-still.svg) · [Full SVG animation](../../../../assets/concept-animations/r2-pooled-group-separation-motion.svg).
+
+In a constructed data set, group A has targets (−d−1, −d+1) and group B has targets (d−1, d+1). The predictions are the group constants −d and d, respectively. As d moves from 0 to 2, every absolute residual remains 1, hence RSS = 4. Within each group, TSS = 2 and R² = 0. The pooled target mean is zero.
+
+Pooled TSS decomposes into the sum of within-group TSS (4) and between-group TSS (4d²). The stacked bar shows these two terms; the orange RSS bar stays fixed on the same scale. Pooled R² = 1 − 1/(1+d²), increasing from 0 to 0.8 even though there is no ability to distinguish the two observations within either group. The global score reflects useful between-group separation but can conceal weak within-group predictions. A group-level prediction used in practice must be available independently of held-out labels; the constants here are specified in advance as part of the toy data-generating construction, not estimated from test data.
+
+Both examples are schematic analytic calculations, not measured model performance. The nonlinear animation tracks interpolate sampled analytic values.
+
 ## Interpretation
 
 $R^2$ answers a different question from MAE or RMSE. Those tell how large the errors are; $R^2$ tells whether the model does better than the mean. A low $R^2$ with a small RMSE can happen when the target has little variance, so both should be read together.

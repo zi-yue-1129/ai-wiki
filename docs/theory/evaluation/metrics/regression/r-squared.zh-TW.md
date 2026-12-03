@@ -66,6 +66,36 @@ $$R^2 = 1 - \frac{\sum_{i}(y_i - \hat{y}_i)^2}{\sum_{i}(y_i - \bar{y})^2}$$
 
 分數改善僅代表相對於變動的平均數基準有所提升，並非絕對誤差縮小。這是不同人工目標集合的比較，不是模型訓練軌跡，也不能保證真實分布偏移下有相同效果。非線性動畫軌跡由解析取樣值插值。
 
+## 多輸出決定係數：等權平均與變異數加權
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="可使用鍵盤水平捲動的決定係數動畫">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-multioutput-weighting-still.svg" data-still-src="../../../../assets/concept-animations/r2-multioutput-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/r2-multioutput-weighting-motion.svg" alt="輸出 A 的決定係數為零，B 為 0.75。放大 B 的尺度使其 TSS 與 RSS 增加，個別分數不變。變異數加權總分從 0.375 增至 0.675，等權平均維持 0.375。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 可播放／暫停；減少動態效果時使用靜態回退。窄螢幕可聚焦圖面後以方向鍵水平捲動。* [GitHub 靜態預覽](../../../../assets/concept-animations/r2-multioutput-weighting-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/r2-multioutput-weighting-motion.svg).
+
+考慮同一組兩筆觀測的兩個輸出，初始目標皆為 (−1, 1)，A 的預測為 (0, 0)，B 的預測為 (−0.5, 0.5)。個別決定係數分別為 0 與 0.75。將 B 的目標與預測同時乘以正比例因子 s，令 s 由 1 增至 3。A 的 TSS = RSS = 2 不變；B 的 TSS = 2s²、RSS = 0.5s²。每個輸出的個別決定係數皆不變。左側三條長條採用同一平方和尺度。
+
+等權平均維持 0.375。在樣本數相同且無樣本權重的情況下，以目標變異數加權等同於以 TSS 加權。變異數加權分數為 0.75s²/(1+s²)，由 0.375 增至 0.675。這就是 scikit-learn 提供個別輸出分數、等權平均與變異數加權平均等不同選項的原因（見既有 r2_score 參考文獻）。改變其中一個輸出的單位即可改變加權總分，即使所有個別分數都不變。應報告聚合方式並檢查各輸出；不同物理單位可能使變異數加權不適合。
+
+## 合併決定係數與群組內預測
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="可使用鍵盤水平捲動的決定係數動畫">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-pooled-group-separation-still.svg" data-still-src="../../../../assets/concept-animations/r2-pooled-group-separation-still.svg" data-motion-src="../../../../assets/concept-animations/r2-pooled-group-separation-motion.svg" alt="兩個各含兩筆目標的群組隨群組平均數逐漸分離。每筆預測皆為所屬群組平均數，殘差絕對值維持一。群組內決定係數維持零，合併決定係數因群組間 TSS 增加而上升至 0.8。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 可播放／暫停；減少動態效果時使用靜態回退。窄螢幕可聚焦圖面後以方向鍵水平捲動。* [GitHub 靜態預覽](../../../../assets/concept-animations/r2-pooled-group-separation-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/r2-pooled-group-separation-motion.svg).
+
+人工資料中，A 組目標為 (−d−1, −d+1)，B 組為 (d−1, d+1)，預測分別固定為群組常數 −d 與 d。當 d 由 0 增至 2，每筆殘差絕對值皆為 1，因此 RSS = 4。每組的 TSS = 2，群組內決定係數皆為 0；合併資料的目標平均數維持零。
+
+合併 TSS 可分解為群組內 TSS 之和（4）及群組間 TSS（4d²）。堆疊長條呈現兩者，橘色 RSS 長條在相同尺度下保持固定。合併決定係數為 1 − 1/(1+d²)，由 0 增至 0.8，但預測器在任一群組內都無法區分兩筆觀測。整體分數反映群組間的有效區分資訊，卻可能掩蓋群組內預測不足。實務上的群組預測值必須能獨立於保留資料標籤取得；這裡的常數是人工資料生成時預先指定的，而非用測試資料估計。
+
+兩個例子皆為人工解析算例，而非模型實測；非線性動畫軌跡採解析取樣值插值。
+
 ## 解讀
 
 $R^2$ 回答的問題與 MAE 或 RMSE 不同。後兩者說明誤差有多大；$R^2$ 說明模型是否比平均值做得更好。當目標值的變異很小時，即使 RMSE 也很小，$R^2$ 仍可能很低，因此兩者應一起解讀。
