@@ -62,6 +62,18 @@ $$\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |\hat{y}_i - y_i|$$
 
 考慮兩筆**人工示意**的正目標值 $(8,s)$ 與預測值 $(9,s+1)$，讓 $s$ 從 8 降至 2 再返回。兩筆帶符號殘差皆為 +1，因此 MAE 固定為 1。平均絕對百分比誤差（MAPE）為 $50(1/8+1/s)\%$，從 12.5% 升至 31.25%。堆疊長條的每段表示該筆資料對平均值的貢獻（百分點）：第一筆固定為 6.25，第二筆從 6.25 增至 25。圖中數字為端點比較，並非即時讀值。以目標值絕對值為分母，等同以目標值大小的倒數加權絕對誤差再取平均，因此小目標值的影響較大。目標值為零時原始數學式無定義，故動畫不移至零。這是人工資料集的比較，不是模型實測表現。
 
+## 動畫解讀：MAE 的最佳解可以是一整段區間
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mae-median-interval-still.svg" data-motion-src="../../../../assets/concept-animations/mae-median-interval-motion.svg" data-still-src="../../../../assets/concept-animations/mae-median-interval-still.svg" alt="四個目標值為 1、3、5、9；預測由 2 移至 6，MAE 曲線在 3 至 5 之間保持水平。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/mae-median-interval-motion.svg) · [靜態預覽](../../../../assets/concept-animations/mae-median-interval-still.svg).
+
+對四個**人工示意**目標值 (1, 3, 5, 9)，將共同預測值由 2 移至 6 再返回。在 [3, 5] 內，預測值兩側各有兩筆目標（端點允許相等），絕對距離總和為 10，MAE 固定為 2.5。區間之外的損失較大，例如預測為 2 或 6 時 MAE 為 3。陰影表示完整的最小化解區間，而非不確定性區間。一般而言，偶數筆等權觀測的兩個中央順序統計量之間，任一點皆可最小化絕對損失；兩者的算術平均只是其中一個解。曲線僅顯示動畫掃過的範圍，而非整條實數軸。數值為人工算例，不是模型實測結果。
+
 ## 解讀
 
 由於 MAE 隨每個誤差線性增長，少數非常大的誤差只會按比例影響結果，而不會佔主導地位。它的最小化者是誤差的中位數，因此以 MAE 訓練的模型會預測接近條件中位數的值，而不是平均值。Willmott 與 Matsuura（2005）主張，這使 MAE 成為衡量平均模型表現較自然的指標。

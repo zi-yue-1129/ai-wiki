@@ -2903,6 +2903,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "mae-median-interval": {
+      "origins": [
+        {
+          "origin_blob": "5be68ca2a4c3bf3e5e54b8bd7f2839fa628f95eb",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/mae-median-interval-motion.svg"
+        },
+        {
+          "origin_blob": "3f3854bbc8b11e6e553034baa9bc03546bfa7fd3",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/mae-median-interval-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rmse-gradient-coupling": {
+      "origins": [
+        {
+          "origin_blob": "9eddf502d083eb1b285d49e6af0347eba2bb1108",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/rmse-gradient-coupling-motion.svg"
+        },
+        {
+          "origin_blob": "2e3f27c674dc3bb9d2170b2d1ba9eeb2d8cc72cf",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/rmse-gradient-coupling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "rmse-mean-error-decomposition": {
       "origins": [
         {

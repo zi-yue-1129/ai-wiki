@@ -61,6 +61,18 @@ For five **schematic** targets (1, 2, 3, 4, 15), the median is 3 and the mean is
 
 Take two **schematic** positive targets $(8,s)$ and predictions $(9,s+1)$, with $s$ decreasing from 8 to 2 and back. Both signed residuals are +1, so MAE stays at 1. Mean absolute percentage error (MAPE) is $50(1/8+1/s)\%$, increasing from 12.5% to 31.25%. In the stacked bar, each segment is its contribution to the average in percentage points: case 1 remains at 6.25, case 2 grows from 6.25 to 25. The printed numbers are endpoint comparisons, not live readings. Dividing by the absolute target is equivalent to weighting absolute errors by inverse target magnitude before averaging; small targets receive more influence. At a zero target the mathematical expression is undefined, so the animation stops short of zero. This is a comparison of constructed datasets, not measured model performance.
 
+## Animated explanation: a whole interval of MAE minimizers
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Teaching animation; focus and scroll horizontally if needed">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mae-median-interval-still.svg" data-motion-src="../../../../assets/concept-animations/mae-median-interval-motion.svg" data-still-src="../../../../assets/concept-animations/mae-median-interval-still.svg" alt="Four targets 1, 3, 5, 9; the forecast sweeps from 2 to 6 and the MAE curve is flat between 3 and 5.">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. GitHub shows the static end state; on MkDocs select Play/Pause. Focus the figure and scroll horizontally on narrow screens.* [Full animation](../../../../assets/concept-animations/mae-median-interval-motion.svg) · [Static preview](../../../../assets/concept-animations/mae-median-interval-still.svg).
+
+For four **schematic** targets (1, 3, 5, 9), sweep a common forecast from 2 to 6 and back. For any forecast c in [3, 5], two targets lie on either side (allowing equality at the endpoints), so the sum of absolute distances is 10 and MAE is 2.5. Outside that interval the loss is larger: at c = 2 or 6 it is 3. The shaded band marks the entire minimizer interval, not an uncertainty interval. In general, with an even number of equally weighted observations, every point between the two middle order statistics minimizes absolute loss; their arithmetic average is only one choice. The curve shows the swept domain, not the entire real line. These are constructed targets, not measured model performance.
+
 ## Interpretation
 
 Because MAE grows linearly with each error, a few very large errors have a proportionate effect rather than a dominant one. Its minimiser is the median of the errors, so a model trained to minimise MAE predicts something close to the conditional median rather than the mean. Willmott and Matsuura (2005) argue that this makes MAE the more natural measure of average model performance.

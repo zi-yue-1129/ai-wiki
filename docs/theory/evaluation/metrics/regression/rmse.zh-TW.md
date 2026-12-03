@@ -62,6 +62,18 @@ $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}$$
 
 對帶符號殘差 $e_i=\hat y_i-y_i$，令其實證平均為 $\bar e$，以 $n$ 為分母的中心化變異數為 $v_e$。展開平方可得 $\mathrm{MSE}=v_e+\bar e^2$（不是以 $n-1$ 為分母的樣本變異數）。在**人工示意**動畫中，殘差為 $(b-a,b+a)$，其中 $b=4t/(1+t^2)$、$a=2(1-t^2)/(1+t^2)$，$t$ 由 0 移至 1 再返回。橘色虛線標記平均殘差 $b$。由於 $a^2+b^2=4$，MSE 固定為 4、RMSE 固定為 2；藍色中心化變異數從 4 降至 0，橘色平均殘差平方從 0 升至 4。端點為 $(-2,2)$ 與 $(2,2)$：前者沒有平均殘差，後者只有系統性偏移。非線性動畫軌跡由解析取樣點插值。單看 RMSE 無法區分兩者，亦應報告帶符號平均殘差並檢查殘差分布。這是有限資料集的恆等式，不是重複訓練模型的偏差－變異數分解，也不是模型實測結果。
 
+## 動畫解讀：RMSE 的共同分母使殘差梯度彼此耦合
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-gradient-coupling-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-gradient-coupling-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-gradient-coupling-still.svg" alt="第一個正殘差固定為 1，第二個增至 4；第一個 RMSE 偏導數縮小而第二個增大。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-gradient-coupling-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-gradient-coupling-still.svg).
+
+令 R 為 n 個純量殘差 e_i（預測減目標）的 RMSE。當 R > 0 時，對各預測值的偏導數為 e_i/(nR)，而 MSE 的偏導數為 2e_i/n。在此**人工示意**的兩筆資料中，殘差為 (1,d)，d 由 1 增至 4 再返回。R = sqrt((1+d²)/2)；即使第一筆殘差固定，其 RMSE 偏導數仍從 0.5 降至 1/sqrt(34) ≈ 0.1715，第二筆則從 0.5 升至 4/sqrt(34) ≈ 0.6860。兩個梯度長條共用固定尺度。第一筆的 MSE 偏導數則始終為 1。因此，共同分母讓同一批次內各預測值的偏導數彼此耦合；改變批次組成可能改變其大小。所有殘差皆為零時，RMSE 範數不可微；實作可採明確約定或平滑處理。動畫使用解析取樣後線性插值，並非訓練軌跡或模型實測結果。
+
 ## 解讀
 
 平方使一個大小為 10 的誤差，其影響等同於一百個大小為 1 的誤差。因此 RMSE 對離群值與稀有的大誤差很敏感。它正是最小平方擬合所最小化的量，這也是它在迴歸訓練與預測中常見的原因。Willmott 與 Matsuura（2005）指出，RMSE 把平均誤差與誤差的變異混在一起，因此 RMSE 很大不一定表示平均誤差很大。

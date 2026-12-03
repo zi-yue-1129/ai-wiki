@@ -61,6 +61,18 @@ Consider two disjoint folds with 2 and 8 observations, using **schematic** absol
 
 For signed residuals $e_i=\hat y_i-y_i$, write their empirical mean as $\bar e$ and their centered variance with denominator $n$ as $v_e$. Expanding the square gives $\mathrm{MSE}=v_e+\bar e^2$ (not the sample variance with denominator $n-1$). In the **schematic** animation the residuals follow $(b-a,b+a)$ with $b=4t/(1+t^2)$ and $a=2(1-t^2)/(1+t^2)$ for $0\le t\le1$ and then return. The orange dashed markers show the mean residual $b$. Since $a^2+b^2=4$, MSE stays 4 and RMSE stays 2: the blue centered variance falls from 4 to 0, while orange squared mean error rises from 0 to 4. The endpoints are $(-2,2)$ and $(2,2)$: the former has no mean error, the latter has only a systematic offset. The non-linear tracks are interpolated between analytic samples. RMSE alone cannot distinguish the two; report signed mean error and inspect the residual distribution as well. This is a finite-dataset identity, not the bias–variance decomposition over repeated model training and not a model measurement.
 
+## Animated explanation: shared RMSE denominator couples residual gradients
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Teaching animation; focus and scroll horizontally if needed">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-gradient-coupling-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-gradient-coupling-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-gradient-coupling-still.svg" alt="The first positive residual stays at one while the second grows to four; the first RMSE derivative shrinks and the second grows.">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. GitHub shows the static end state; on MkDocs select Play/Pause. Focus the figure and scroll horizontally on narrow screens.* [Full animation](../../../../assets/concept-animations/rmse-gradient-coupling-motion.svg) · [Static preview](../../../../assets/concept-animations/rmse-gradient-coupling-still.svg).
+
+Let R denote the RMSE of n scalar residuals e_i (prediction minus target). For R > 0, the derivative with respect to a prediction is e_i/(nR), whereas the MSE derivative is 2e_i/n. In this **schematic** two-case example the residuals are (1,d), and d moves from 1 to 4 and back. R = sqrt((1+d²)/2); the first RMSE derivative falls from 0.5 to 1/sqrt(34) ≈ 0.1715 even though its own residual is fixed, while the second rises from 0.5 to 4/sqrt(34) ≈ 0.6860. Both gradient bars use the same fixed scale. The corresponding first MSE derivative is always 1. The common denominator therefore couples the per-prediction derivatives within the batch; changing batch composition can change their magnitudes. At an all-zero residual vector the RMSE norm is not differentiable; implementations may use an explicit convention or smoothing. The animation uses analytic samples with linear interpolation, not a training trajectory or measured model performance.
+
 ## Interpretation
 
 Squaring makes a single error of size 10 count as much as a hundred errors of size 1. RMSE is therefore sensitive to outliers and rare large errors. It is the quantity that a least-squares fit minimises, which is why it is common in regression training and in forecasting. Willmott and Matsuura (2005) note that RMSE mixes the average error with its variability, so a large RMSE does not by itself indicate large average error.

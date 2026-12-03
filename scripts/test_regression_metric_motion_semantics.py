@@ -267,5 +267,38 @@ class RegressionMetricMotionTests(unittest.TestCase):
                 page = DOCS / f"theory/evaluation/metrics/regression/{chapter}{suffix}.md"
                 self.assertEqual(verify_source_pair(page, page.read_text(encoding="utf-8"), stem), [])
 
+
+    def test_median_interval_and_rmse_coupled_gradient(self):
+        for stem, chapter in (("mae-median-interval", "mae"), ("rmse-gradient-coupling", "rmse")):
+            root, still = svg(stem), svg(stem, "still")
+            nodes = {n.get("id"): n for n in root.iter() if n.get("id")}
+            fallback = {n.get("id"): n for n in still.iter() if n.get("id")}
+            for i in range(41):
+                phase = i/40
+                t = 1-abs(2*phase-1)
+                if chapter == "mae":
+                    p = 2+4*t
+                    loss = sum(abs(p-y) for y in (1,3,5,9))/4
+                    expected = [("forecast","cx",60+52*p), ("loss","cx",60+52*p),
+                                ("loss","cy",310-70*(loss-2))]
+                else:
+                    d = 1+3*t
+                    r = math.sqrt((1+d*d)/2)
+                    expected = [("residual-2","width",95*d),
+                                ("gradient-1","width",380/(1.5*r)),
+                                ("gradient-2","width",380*d/(1.5*r))]
+                for key, attr, value in expected:
+                    track = animation(nodes[key], attr)
+                    self.assertEqual(numbers(track.get("keyTimes")), [j/40 for j in range(41)])
+                    self.assertEqual(track.get("dur"), "10s")
+                    self.assertEqual(track.get("repeatCount"), "indefinite")
+                    vals = numbers(track.get("values"))
+                    self.assertEqual(vals[0], vals[-1])
+                    self.assertAlmostEqual(float(fallback[key].get(attr)), vals[20])
+                    self.assertAlmostEqual(sample(nodes[key], attr, phase), value, delta=0.000006)
+            for suffix in ("", ".zh-TW"):
+                page = DOCS / f"theory/evaluation/metrics/regression/{chapter}{suffix}.md"
+                self.assertEqual(verify_source_pair(page, page.read_text(encoding="utf-8"), stem), [])
+
 if __name__ == "__main__":
     unittest.main()
