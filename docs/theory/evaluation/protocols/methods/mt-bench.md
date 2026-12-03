@@ -36,6 +36,16 @@ Use a strong model as the judge, with a fixed prompt and a fixed set of question
 4. Count a win only when both orders favour the same answer. Otherwise count a tie.
 5. Aggregate the verdicts across questions into a ranking, for example with the methods in [Elo rating and arenas](elo-rating.md).
 
+## Animated order-swap verdict mapping
+
+<div role="region" tabindex="0" aria-label="Scrollable teaching figure" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/mt-bench-order-swap-still.svg" data-motion-src="../../../../assets/concept-animations/mt-bench-order-swap-motion.svg" data-still-src="../../../../assets/concept-animations/mt-bench-order-swap-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two comparisons with swapped slots, with each raw slot verdict mapped back to the answer identity.">
+</div>
+
+The two constructed examples are independent. In the first, the judge picks slots 1 and 2, both corresponding to answer A. In the second, it picks slot 1 in both orders, corresponding to A and B respectively. Under the conservative pairwise protocol described by Zheng et al. (2023), the first comparison is an A win and the second a tie. The tie signals disagreement across the two orders, not necessarily equal answer quality; position swapping does not establish correctness or eliminate other biases. These are illustrative verdicts, not measured judge outputs.
+
+On the website, use the keyboard-accessible Play/Pause button; narrow screens can scroll horizontally. Reduced-motion preference retains the still. [Full animated SVG](../../../../assets/concept-animations/mt-bench-order-swap-motion.svg) · [GitHub-readable static fallback](../../../../assets/concept-animations/mt-bench-order-swap-still.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Results
 
 Agreement is reported against expert human raters (Zheng et al., 2023, Table 5(a), first turn):

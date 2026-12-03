@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -711,6 +711,54 @@ class KernelTeachingStates(unittest.TestCase):
                 for row, value in enumerate(expected):
                     self.assertEqual(cells[152+k*63,95+row*47], value)
             self.assertEqual(cells[14,321], f'Valid stores: {stored} / {N}')
+
+
+
+class JudgeBiasMotion(unittest.TestCase):
+    def test_order_swap_maps_slots_to_answer_identity(self):
+        stem = 'mt-bench-order-swap'
+        root = ET.parse(ASSETS / f'{stem}-motion.svg').getroot()
+        still = ET.parse(ASSETS / f'{stem}-still.svg').getroot()
+        ns = v.NS
+        orders = [('A', 'B'), ('B', 'A'), ('A', 'B'), ('B', 'A')]
+        choices = [1, 2, 1, 1]
+        for i, (order, choice) in enumerate(zip(orders, choices)):
+            g = root.find(f".//{ns}g[@id='verdict-{i}']")
+            final = still.find(f".//{ns}g[@id='verdict-{i}']")
+            expected = order[choice - 1]
+            self.assertEqual([e.text for e in g.findall(ns + 'text')], [str(choice), '→', expected])
+            self.assertEqual(g.find(ns + 'rect').get('x'), str(74 if choice == 1 else 186))
+            self.assertEqual(g.find(ns + 'animate').get('values').split(';'),
+                             [str(int(j >= i)) for j in range(4)] + [str(int(i == 0))])
+            self.assertEqual(final.get('opacity'), '1')
+        for i, expected in [(1, 'A wins'), (3, 'Tie')]:
+            g = root.find(f".//{ns}g[@id='outcome-{i}']")
+            self.assertEqual(g.find(ns + 'text').text, expected)
+            self.assertEqual(g.find(ns + 'animate').get('values').split(';'),
+                             [str(int(j >= i)) for j in range(4)] + ['0'])
+
+    def test_length_control_probability_track(self):
+        import math
+        stem = 'alpacaeval-length-counterfactual'
+        ns = v.NS
+        root = ET.parse(ASSETS / f'{stem}-motion.svg').getroot()
+        still = ET.parse(ASSETS / f'{stem}-still.svg').getroot()
+        terms = root.find(f".//{ns}rect[@id='length-term']")
+        marker = root.find(f".//{ns}circle[@id='probability']")
+        tracks = {a.get('attributeName'): a for a in [terms.find(ns + 'animate'), *marker.findall(ns + 'animate')]}
+        for attr, track in tracks.items():
+            self.assertEqual(len(track.get('values').split(';')), 41)
+            self.assertEqual(track.get('dur'), '12s')
+        for i in range(41):
+            u = abs(1 - i / 20)
+            p = 1 / (1 + math.exp(0.4 - u))
+            expected = {'width': 120*u, 'cx': 350+230*u, 'cy': 258-260*(p-0.3)}
+            for attr, value in expected.items():
+                self.assertAlmostEqual(float(tracks[attr].get('values').split(';')[i]), value, places=3)
+        self.assertEqual(float(still.find(f".//{ns}rect[@id='length-term']").get('width')), 0)
+        self.assertEqual(float(still.find(f".//{ns}circle[@id='probability']").get('cx')), 350)
+        self.assertAlmostEqual(float(still.find(f".//{ns}circle[@id='probability']").get('cy')),
+                               258-260*(1/(1+math.exp(0.4))-0.3), places=3)
 
 
 if __name__ == '__main__':
