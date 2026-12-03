@@ -290,5 +290,46 @@ class RegressionMetricMotionTests(unittest.TestCase):
                 self.assertIn(f"](../../../../assets/concept-animations/{stem}-still.svg)", body)
 
 
+    def test_r2_adjusted_complexity_and_constant_target(self):
+        progress = [0, 0] + [i/10 for i in range(1, 11)] + [1] + [i/10 for i in range(9, -1, -1)] + [0]
+        for stem in ("r2-adjusted-complexity", "r2-constant-target-boundary"):
+            root, still = svg(stem), svg(stem, "still")
+            nodes = {n.get("id"): n for n in root.iter() if n.get("id")}
+            fallback = {n.get("id"): n for n in still.iter() if n.get("id")}
+            times = numbers(next(iter(nodes.values())).find(NS + "animate").get("keyTimes"))
+            self.assertEqual(len(times), len(progress))
+            self.assertEqual((times[0], times[-1]), (0, 1))
+            self.assertTrue(all(a < b for a, b in zip(times, times[1:])))
+            self.assertFalse(list(still.iter(NS + "animate")))
+            def verify(key, attr, fn):
+                node = nodes[key]
+                a = animation(node, attr)
+                self.assertEqual(numbers(a.get("keyTimes")), times)
+                self.assertEqual(a.get("dur"), "10s")
+                self.assertEqual(a.get("repeatCount"), "indefinite")
+                vals = numbers(a.get("values"))
+                self.assertEqual(len(vals), len(progress))
+                self.assertEqual(vals[0], vals[-1])
+                self.assertEqual(float(node.get(attr)), vals[0])
+                self.assertEqual(float(fallback[key].get(attr)), vals[12])
+                for u, val in zip(progress, vals):
+                    self.assertAlmostEqual(val, fn(u), delta=0.000006)
+            if stem == "r2-adjusted-complexity":
+                verify("rss2", "width", lambda u: 100-20*u)
+                verify("adjusted2", "cx", lambda u: 350+2000*(0.5-(0.4-0.08*u)*11/9))
+                self.assertAlmostEqual(sample(nodes["adjusted2"], "cx", times[6]), 470, places=4)
+            else:
+                for sign in (-1, 1):
+                    verify(f"target-{sign}", "cx", lambda u: 320+sign*180*(1-u))
+                    verify(f"pred-{sign}", "x", lambda u: 404+sign*180*(1-u))
+                verify("tss", "width", lambda u: 252*(1-u)**2)
+                self.assertEqual(float(fallback["tss"].get("width")), 0)
+            for suffix in ("", ".zh-TW"):
+                page = DOCS / f"theory/evaluation/metrics/regression/r-squared{suffix}.md"
+                body = page.read_text(encoding="utf-8")
+                self.assertEqual(verify_source_pair(page, body, stem), [])
+                self.assertIn(f"](../../../../assets/concept-animations/{stem}-still.svg)", body)
+
+
 if __name__ == "__main__":
     unittest.main()

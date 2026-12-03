@@ -95,6 +95,42 @@ Pooled TSS decomposes into the sum of within-group TSS (4) and between-group TSS
 
 Both examples are schematic analytic calculations, not measured model performance. The nonlinear animation tracks interpolate sampled analytic values.
 
+## Adjusted R²: when does an added predictor help?
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Keyboard-scrollable coefficient of determination animation">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-adjusted-complexity-still.svg" data-still-src="../../../../assets/concept-animations/r2-adjusted-complexity-still.svg" data-motion-src="../../../../assets/concept-animations/r2-adjusted-complexity-motion.svg" alt="On twelve training observations the one-predictor RSS is 40; the two-predictor RSS falls from 40 to 32, crossing the equal adjusted R squared threshold at RSS 36." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. MkDocs provides Play/Pause and a reduced-motion still; on narrow screens focus the figure to scroll horizontally with the arrow keys.* [GitHub static preview](../../../../assets/concept-animations/r2-adjusted-complexity-still.svg) · [Full SVG animation](../../../../assets/concept-animations/r2-adjusted-complexity-motion.svg).
+
+For full-rank ordinary least squares with an intercept, nonconstant targets and n > p + 1, the adjusted score is
+
+R²_adj = 1 − (RSS/TSS) × (n − 1)/(n − p − 1),
+
+where p excludes the intercept. This is the ratio of residual to total mean squares subtracted from one.[^adjusted-r2-df] Adding a column to a nested design cannot increase the optimal training RSS, but it also reduces the residual degrees of freedom.
+
+The diagram compares a constructed sequence of candidate second predictors on the same n = 12 observations with TSS = 100. The one-predictor model has RSS = 40, R² = 0.60 and adjusted R² = 0.56. The two-predictor model has RSS moving from 40 to 32; its ordinary R² rises from 0.60 to 0.68, but its adjusted R² initially equals 0.5111, crosses 0.56 at RSS = 36 (ordinary R² = 0.64), and ends at 0.6089. The dotted line marks equality of adjusted scores. Each candidate design has two predictors; the number of predictors is not being interpolated. These are schematic fit summaries, not measured training trajectories. Adjusted R² is not a held-out generalization estimate.
+
+[^adjusted-r2-df]: statsmodels contributors. *OLSResults.rsquared_adj*. https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLSResults.rsquared_adj.html — Defines adjusted R² using residual degrees of freedom and distinguishes intercept and no-intercept cases.
+
+## Constant targets: denominator collapse
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Keyboard-scrollable coefficient of determination animation">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-constant-target-boundary-still.svg" data-still-src="../../../../assets/concept-animations/r2-constant-target-boundary-still.svg" data-motion-src="../../../../assets/concept-animations/r2-constant-target-boundary-motion.svg" alt="Two targets converge to the same mean while predictions remain 0.5 above their respective targets. TSS falls from two to zero, RSS remains 0.5, and the finite score becomes undefined at zero." width="640" height="360">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0. MkDocs provides Play/Pause and a reduced-motion still; on narrow screens focus the figure to scroll horizontally with the arrow keys.* [GitHub static preview](../../../../assets/concept-animations/r2-constant-target-boundary-still.svg) · [Full SVG animation](../../../../assets/concept-animations/r2-constant-target-boundary-motion.svg).
+
+For constructed targets (−s, s), forecasts (−s + 0.5, s + 0.5), and s decreasing from 1 to 0, the mean remains zero, TSS = 2s², RSS = 0.5 and RMSE = 0.5. For s > 0, R² = 1 − 0.25/s²; it tends to negative infinity as s approaches zero. At s = 0 the targets coincide (as do the two forecasts separately), and division by zero does not define a finite coefficient. The animation moves the target and prediction markers and shrinks the denominator bar; its nonlinear bar interpolates sampled analytic values.
+
+In scikit-learn's r2_score (see the existing API reference), constant targets give NaN for perfect predictions and negative infinity for imperfect predictions when force_finite=False. The default force_finite=True instead substitutes 1 and 0, respectively.[^r2-constant-policy] Those numbers are software conventions, not evidence that the baseline ratio was mathematically defined. Report the convention and check for constant target folds; use absolute error metrics when appropriate. All values are illustrative.
+
+[^r2-constant-policy]: scikit-learn contributors. *r2_score*. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html — Documents the constant-target cases and force_finite behavior.
+
 ## Interpretation
 
 $R^2$ answers a different question from MAE or RMSE. Those tell how large the errors are; $R^2$ tells whether the model does better than the mean. A low $R^2$ with a small RMSE can happen when the target has little variance, so both should be read together.
@@ -130,6 +166,8 @@ For true values $(3, -0.5, 2, 7)$ and predictions $(2.5, 0, 2, 8)$, the mean of 
 
 - scikit-learn contributors. *r2_score*. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html — API reference that gives the definition, the best value of 1.0, the meaning of negative values, and a worked example.
 - scikit-learn contributors. *Metrics and scoring: quantifying the quality of predictions*. https://scikit-learn.org/stable/modules/model_evaluation.html — Overview of regression scorers and how they are used.
+
+- statsmodels contributors. *OLSResults.rsquared_adj*. https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLSResults.rsquared_adj.html — Definition of adjusted R² in ordinary least squares, including residual degrees of freedom and intercept conventions.
 
 ### Additional sources
 

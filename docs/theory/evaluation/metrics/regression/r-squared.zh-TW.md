@@ -96,6 +96,42 @@ $$R^2 = 1 - \frac{\sum_{i}(y_i - \hat{y}_i)^2}{\sum_{i}(y_i - \bar{y})^2}$$
 
 兩個例子皆為人工解析算例，而非模型實測；非線性動畫軌跡採解析取樣值插值。
 
+## 調整後 R²：增加預測變數何時有幫助？
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="可使用鍵盤水平捲動的決定係數動畫">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-adjusted-complexity-still.svg" data-still-src="../../../../assets/concept-animations/r2-adjusted-complexity-still.svg" data-motion-src="../../../../assets/concept-animations/r2-adjusted-complexity-motion.svg" alt="十二筆訓練資料中，單一預測變數的 RSS 為 40；兩個預測變數的 RSS 從 40 降到 32，於 RSS 等於 36 時兩者調整後的決定係數相同。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 提供播放／暫停；減少動態效果時使用靜態回退。窄螢幕可聚焦圖面後使用方向鍵水平捲動。* [GitHub 靜態預覽](../../../../assets/concept-animations/r2-adjusted-complexity-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/r2-adjusted-complexity-motion.svg).
+
+對含截距、設計矩陣滿秩、目標值非常數且 n > p + 1 的普通最小平方法，調整後的決定係數為
+
+R²_adj = 1 − (RSS/TSS) × (n − 1)/(n − p − 1)，
+
+其中 p 不包含截距。這相當於以一減去殘差均方與總均方的比值。[^adjusted-r2-df] 巢狀設計增加一欄後，最佳訓練 RSS 不會增加，但殘差自由度也會減少。
+
+圖中比較同一組 n = 12、TSS = 100 的人工訓練資料上，一系列候選的第二個預測變數。單一預測變數的模型 RSS = 40、R² = 0.60，調整後 R² = 0.56。兩個預測變數的模型 RSS 從 40 降至 32，原始 R² 從 0.60 升至 0.68，但調整後 R² 起初為 0.5111，於 RSS = 36（原始 R² = 0.64）時與 0.56 相等，最後達到 0.6089。虛線標示調整後分數相等的位置。每個候選設計皆有兩個預測變數，並非對變數數量進行插值。數值為人工示意的擬合摘要，而非實測訓練軌跡；調整後 R² 也不是保留資料的泛化估計。
+
+[^adjusted-r2-df]: statsmodels contributors. *OLSResults.rsquared_adj*. https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLSResults.rsquared_adj.html — 定義依殘差自由度調整的 R²，區分含截距與不含截距的情況。
+
+## 常數目標值：分母趨近零
+
+<div class="concept-motion-scroll" style="width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="可使用鍵盤水平捲動的決定係數動畫">
+<div style="width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" src="../../../../assets/concept-animations/r2-constant-target-boundary-still.svg" data-still-src="../../../../assets/concept-animations/r2-constant-target-boundary-still.svg" data-motion-src="../../../../assets/concept-animations/r2-constant-target-boundary-motion.svg" alt="兩筆目標值逐漸收斂至相同平均數，每個預測值始終比對應目標高 0.5。TSS 從二降至零，RSS 維持 0.5；分母為零時有限的決定係數無定義。" width="640" height="360">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 提供播放／暫停；減少動態效果時使用靜態回退。窄螢幕可聚焦圖面後使用方向鍵水平捲動。* [GitHub 靜態預覽](../../../../assets/concept-animations/r2-constant-target-boundary-still.svg) · [完整 SVG 動畫](../../../../assets/concept-animations/r2-constant-target-boundary-motion.svg).
+
+取人工設定的目標值 (−s, s)、預測值 (−s + 0.5, s + 0.5)，令 s 從 1 降至 0。平均數維持零，TSS = 2s²、RSS = 0.5、RMSE = 0.5。當 s > 0 時，R² = 1 − 0.25/s²；s 趨近零時，R² 趨近負無限大。當 s = 0，兩個目標點重合，兩個預測點也各自重合；除以零無法定義有限的決定係數。動畫同步移動目標點與預測點，縮短分母長條；非線性長條使用解析取樣值插值。
+
+依既有 scikit-learn r2_score API 參考資料，當目標為常數且 force_finite=False，完美預測得到 NaN，不完美預測得到負無限大。預設 force_finite=True 則分別以 1、0 取代。[^r2-constant-policy] 這是軟體約定，而非基準比值在數學上已有定義的證據。報告時應註明採用的約定、檢查是否存在常數目標的驗證折，並視情況搭配絕對誤差指標。所有數值皆為人工示意。
+
+[^r2-constant-policy]: scikit-learn contributors. *r2_score*. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html — 說明常數目標值及 force_finite 的行為。
+
 ## 解讀
 
 $R^2$ 回答的問題與 MAE 或 RMSE 不同。後兩者說明誤差有多大；$R^2$ 說明模型是否比平均值做得更好。當目標值的變異很小時，即使 RMSE 也很小，$R^2$ 仍可能很低，因此兩者應一起解讀。
@@ -131,6 +167,8 @@ $R^2$ 回答的問題與 MAE 或 RMSE 不同。後兩者說明誤差有多大；
 
 - scikit-learn contributors. *r2_score*. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html — API 參考，給出定義、最佳值 1.0、負值的意義與範例。
 - scikit-learn contributors. *Metrics and scoring: quantifying the quality of predictions*. https://scikit-learn.org/stable/modules/model_evaluation.html — 迴歸評分器的概述與用法。
+
+- statsmodels contributors. *OLSResults.rsquared_adj*. https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLSResults.rsquared_adj.html — 說明普通最小平方法的調整後 R² 定義、殘差自由度與截距約定。
 
 ### 補充來源
 
