@@ -50,6 +50,16 @@ On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/map-missed-relevance-still.svg); [full SVG animation](../../../../assets/concept-animations/map-missed-relevance-motion.svg).
 
+## Visual walkthrough: query weighting can reverse aggregate preferences
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/map-query-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/map-query-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/map-query-weighting-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two fixed per-query AP scores per ranker; changing query weights reverses the aggregate preference.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Two queries have one and four relevant items, respectively. With the fixed-total AP convention, ranker A retrieves the sole relevant item at rank 1 for Q1 and only one relevant item at rank 1 for Q2. Ranker B retrieves the Q1 hit at rank 2 and only two Q2 hits at ranks 1 and 2. Their per-query AP values are A = (1, 0.25) and B = (0.5, 0.5). Standard MAP gives equal query weights: A = 0.625, B = 0.5. Moving the weights to (0.2, 0.8), proportional to the number of relevant items, yields A = 0.4 and B = 0.5. The top orange and slate segments show query weights, the fixed middle bars show per-query AP, and the bottom bars show the aggregate. The static preview is the relevance-count-weighted endpoint. This weighted mean is not standard MAP and is not pooled AP computed by merging prediction scores across queries. All values are illustrative, not model measurements.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/map-query-weighting-still.svg); [full SVG animation](../../../../assets/concept-animations/map-query-weighting-motion.svg).
+
 ## Worked example
 
 Take one query whose ranked list has binary labels $(1, 0, 1, 0, 0, 1)$, where 1 means relevant. Precision at the three relevant positions is $1/1$, $2/3$ and $3/6$. Average precision is $(1 + 2/3 + 1/2) / 3 \approx 0.72$. MAP over several queries is the mean of such values.

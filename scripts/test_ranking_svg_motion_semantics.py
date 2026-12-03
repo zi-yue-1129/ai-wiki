@@ -95,3 +95,36 @@ for stem in ['ndcg-cutoff-reversal', 'map-missed-relevance']:
             assert still.find(f'.//{ns}circle[@id="hit-{j}"]').get('fill') == fills[-1]
         assert motion.find(f'.//{ns}circle[@id="hit-3"]').get('stroke-dasharray') == '3 2'
 print('Ranking cutoff prefix and relevance inventory PASS')
+
+# The two endpoint conventions reverse model preference without moving any ranks.
+def test_ranking_gain_and_query_weight_tracks():
+    params = [i/20 for i in range(21)] + [i/20 for i in range(19,-1,-1)]
+    for stem in ('ndcg-gain-convention', 'map-query-weighting'):
+        root = parse(stem)
+        still = E.parse(B/(stem+'-still.svg')).getroot()
+        def check(id_, attr, expected):
+            elem = root.find(f'.//{ns}rect[@id="{id_}"]')
+            anim = next(a for a in elem.findall(ns+'animate') if a.get('attributeName') == attr)
+            values = list(map(float, anim.get('values').split(';')))
+            assert len(values) == 41 and anim.get('dur') == '10s'
+            assert anim.get('repeatCount') == 'indefinite'
+            assert values[0] == values[-1]
+            assert all(abs(a-b) < 0.00006 for a,b in zip(values, expected))
+            assert abs(float(still.find(f'.//{ns}rect[@id="{id_}"]').get(attr))-expected[20]) < 0.00006
+        if stem.startswith('ndcg'):
+            def dcg(row, u):
+                return sum(((1-u)*g+u*(2**g-1))/math.log2(i+2) for i,g in enumerate(row))
+            for g in range(4):
+                check(f'gain-{g}', 'width', [66*((1-u)*g+u*(2**g-1))/7 for u in params])
+            rows = [[0,3,2,1],[1,2,0,3]]
+            for j,row in enumerate(rows):
+                check(f'score-{j}', 'width', [464*dcg(row,u)/dcg([3,2,1,0],u) for u in params])
+            assert dcg(rows[0],0) < dcg(rows[1],0) and dcg(rows[0],1) > dcg(rows[1],1)
+        else:
+            check('weight-1','width',[464*(.5-.3*u) for u in params])
+            check('weight-2','width',[464*(.5+.3*u) for u in params])
+            check('weight-2','x',[112+464*(.5-.3*u) for u in params])
+            check('score-0','width',[464*(.625-.225*u) for u in params])
+            check('score-1','width',[232 for u in params])
+    print('Ranking gain and query weighting actual SVG tracks PASS')
+test_ranking_gain_and_query_weight_tracks()

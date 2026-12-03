@@ -46,6 +46,16 @@ NDCG 為 1.0 表示排序已是理想的。由於每個位置都有折損，把�
 
 網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。[靜態 SVG 預覽](../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg)。
 
+## 視覺解讀：增益函數可反轉 NDCG 排名
+
+<div role="region" tabindex="0" aria-label="可水平捲動的排序指標視覺示範" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-gain-convention-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-gain-convention-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-gain-convention-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="固定的分級相關性排序；線性與指數增益之間切換時，增益及 NDCG 長條同步改變。">
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* 兩個排序器排列相同的四個相關性等級：A = (0, 3, 2, 1)，B = (1, 2, 0, 3)。使用全部四個名次及相同的對數位置折損。橘色增益長條共用固定 0–7 尺度。線性增益下 A 的 NDCG 為 0.6979、B 為 0.7463；指數增益下 A 為 0.6758、B 為 0.6289。為了教學，動畫連續混合兩種增益函數，每個取樣狀態以相同增益重新計算理想 DCG；正規化分數長條共用 0–1 尺度。靜態預覽為指數增益端點。比較時應同時報告增益慣例與截斷名次。中間的混合函數只是示意，並非標準評測慣例或模型實測。
+
+網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。 [靜態 SVG 預覽](../../../../assets/concept-animations/ndcg-gain-convention-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/ndcg-gain-convention-motion.svg)。
+
 ## 範例
 
 取六個項目，依模型排序後的分級相關性為 $(3, 2, 3, 0, 1, 2)$。折扣累積增益為 $\mathrm{DCG} = \sum_{i=1}^{6} \mathrm{rel}_i / \log_2(i + 1) \approx 6.86$。理想排序 $(3, 3, 2, 2, 1, 0)$ 的值為 $\mathrm{IDCG} \approx 7.14$，因此 NDCG 為 $6.86 / 7.14 \approx 0.96$。

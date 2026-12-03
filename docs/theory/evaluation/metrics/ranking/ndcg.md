@@ -46,6 +46,16 @@ On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg).
 
+## Visual walkthrough: gain convention can reverse NDCG preferences
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-gain-convention-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-gain-convention-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-gain-convention-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Fixed graded rankings; grade gains and NDCG bars change together between linear and exponential gain.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Both rankers order the same four grades: A = (0, 3, 2, 1), B = (1, 2, 0, 3). Use all four ranks and the same logarithmic position discount. The orange gain bars share a fixed 0–7 scale. Linear gain gives NDCG 0.6979 for A and 0.7463 for B; exponential gain gives 0.6758 for A and 0.6289 for B. The animation blends the two gain functions continuously for teaching, recomputing the ideal DCG with the same gain at each sampled state; the normalized score bars share a 0–1 scale. The static preview is the exponential endpoint. Report the gain convention as well as the cutoff. The intermediate blend is illustrative, not a standard benchmark convention or model measurement.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-gain-convention-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-gain-convention-motion.svg).
+
 ## Worked example
 
 Take six items whose graded relevance, in the order the model ranks them, is $(3, 2, 3, 0, 1, 2)$. The discounted cumulative gain is $\mathrm{DCG} = \sum_{i=1}^{6} \mathrm{rel}_i / \log_2(i + 1) \approx 6.86$. The ideal order $(3, 3, 2, 2, 1, 0)$ gives $\mathrm{IDCG} \approx 7.14$, so NDCG is $6.86 / 7.14 \approx 0.96$.

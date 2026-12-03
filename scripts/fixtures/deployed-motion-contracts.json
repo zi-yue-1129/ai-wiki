@@ -2378,6 +2378,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "map-query-weighting": {
+      "origins": [
+        {
+          "origin_blob": "d021ac2c15a2c09fd8d6d2e388098a5ae0209614",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/map-query-weighting-motion.svg"
+        },
+        {
+          "origin_blob": "005bf1d8b1957ba0169112491ebc9da0c7a240b0",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/map-query-weighting-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "map-precision-at-hits": {
       "origins": [
         {
@@ -2764,6 +2779,21 @@
           "origin_blob": "b80969e743f54493bc2d76ab642cab159f4e03d1",
           "origin_commit": "46a9c7bfa93a54584ea37aa4f03c35b2852b9ac5",
           "path": "docs/assets/concept-animations/ndcg-cutoff-reversal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ndcg-gain-convention": {
+      "origins": [
+        {
+          "origin_blob": "ded3ba2af7c44c6cff8d89c66a1277a45a7945bb",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/ndcg-gain-convention-motion.svg"
+        },
+        {
+          "origin_blob": "477999a37962bffd4189fbed00a66b8cc8c1bfa5",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/ndcg-gain-convention-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"

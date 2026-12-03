@@ -50,6 +50,16 @@ $$\text{AP} = \frac{1}{R} \sum_{k=1}^{N} P(k)\, \text{rel}(k)$$
 
 網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。[靜態 SVG 預覽](../../../../assets/concept-animations/map-missed-relevance-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/map-missed-relevance-motion.svg)。
 
+## 視覺解讀：查詢權重可反轉整體排序器優劣
+
+<div role="region" tabindex="0" aria-label="可水平捲動的排序指標視覺示範" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/map-query-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/map-query-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/map-query-weighting-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩個排序器各有兩個固定的查詢 AP；改變查詢權重使整體排序器的優劣反轉。">
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* 兩個查詢分別有一個及四個相關項目。採固定相關項目總數為 AP 分母時，排序器 A 在 Q1 第 1 名找回唯一相關項目，在 Q2 只於第 1 名找回一個相關項目；B 在 Q1 第 2 名找回相關項目，在 Q2 只於第 1、2 名找回兩個相關項目。各查詢 AP 分別為 A = (1, 0.25) 與 B = (0.5, 0.5)。標準 MAP 給予相同查詢權重：A = 0.625、B = 0.5。將權重改為與相關項目數成比例的 (0.2, 0.8)，則 A = 0.4、B = 0.5。上方橘色與灰藍色區段表示查詢權重，中間長條為固定的各查詢 AP，下方為聚合分數。靜態預覽是依相關項目數加權的端點。此加權平均不是標準 MAP，也不同於將不同查詢的預測分數合併後計算 AP。所有數值均為人工算例，非模型實測。
+
+網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。 [靜態 SVG 預覽](../../../../assets/concept-animations/map-query-weighting-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/map-query-weighting-motion.svg)。
+
 ## 範例
 
 取一個查詢，排序後的二元相關性標籤為 $(1, 0, 1, 0, 0, 1)$，其中 1 表示相關。在三個相關位置上的精確率分別為 $1/1$、$2/3$ 與 $3/6$。平均精確率為 $(1 + 2/3 + 1/2) / 3 \approx 0.72$。多個查詢的 MAP 就是這些值的平均。
