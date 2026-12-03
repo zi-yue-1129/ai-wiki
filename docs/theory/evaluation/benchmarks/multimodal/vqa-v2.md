@@ -18,7 +18,17 @@ Given an image and a question such as "what colour is the bus?", the system retu
 
 ## Protocol and metric
 
-Each question has ten human answers. The accuracy for a predicted answer is the number of matching human answers divided by three, capped at one, which gives partial credit when annotators disagree (Antol et al., 2015). Answers are normalised before matching, so the normalisation rules must be stated.
+Each question has ten human answers. Official VQA evaluation averages ten leave-one-out scores, each the number of matches among the remaining nine answers divided by three and capped at one (Antol et al., 2015; [official evaluation](https://visualqa.org/evaluation.html)). Answers are normalised before matching, so the normalisation rules must be stated.
+
+### Visual walkthrough: ten leave-one-out subsets
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/vqa-consensus-leave-one-out-still.svg" data-motion-src="../../../../assets/concept-animations/vqa-consensus-leave-one-out-motion.svg" data-still-src="../../../../assets/concept-animations/vqa-consensus-leave-one-out-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Three of ten answers match A. Excluding each matching answer yields two thirds; excluding each other answer yields one. The average is 0.9.">
+</div>
+
+The animation holds out one human answer at a time. For a fixed prediction A with three matching and seven nonmatching answers, holding out a match leaves two matches and earns $2/3$; holding out a nonmatch leaves three and earns 1. The bar accumulates each subset's credit divided by ten. The exact final score is $(3\times 2/3+7\times1)/10=0.9$, not 1. In general, if $m$ of ten normalized answers match, the score is the average of $\min(1,(m-1)/3)$ over the $m$ matching held-outs and $\min(1,m/3)$ over the $10-m$ nonmatching held-outs (omit empty groups). Constructed answers, not model measurements. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/vqa-consensus-leave-one-out-still.svg) · [Full animated SVG](../../../../assets/concept-animations/vqa-consensus-leave-one-out-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
 
 ## What it shows
 

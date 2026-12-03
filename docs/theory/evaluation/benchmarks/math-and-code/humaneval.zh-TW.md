@@ -20,6 +20,16 @@ HumanEval 是一組 164 道人工撰寫的 Python 程式設計題，每題附有
 
 指標是 pass@k：k 個抽樣解答中，至少一個通過所有測試的機率。Chen et al.（2021）給出不偏估計式：每題抽取 n 個樣本（n 至少為 k），並計算正確的數量 c。分數取決於抽樣溫度、樣本數與執行沙箱，因此三者都必須報告。
 
+### 動態示意：pass@k 的精確子集合
+
+<div role="region" tabindex="0" aria-label="可用鍵盤聚焦並水平捲動的教學圖" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/humaneval-passk-subsets-still.svg" data-motion-src="../../../../assets/concept-animations/humaneval-passk-subsets-motion.svg" data-still-src="../../../../assets/concept-animations/humaneval-passk-subsets-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="四個候選解答中兩個通過測試，六種無序配對中有五種包含至少一個通過的解答。">
+</div>
+
+針對單一題目，若抽取 $n$ 個解答、其中 $c$ 個正確且 $1\le k\le n$，Chen et al.（2021）的估計式為 $1-\binom{n-c}{k}/\binom{n}{k}$；當 $n-c<k$ 時，分子視為零。動畫以 $n=4,c=2,k=2$ 列舉六種無序配對：只有 CD 不含通過測試的解答，因此 pass@2 為 $5/6$。長條顯示成功子集合數除以固定總數六，而非已走訪子集合的即時成功比例。從已觀察的樣本池不放回抽取子集合是估計式的計數推導；若模型解答為獨立同分布抽樣，此式不偏估計 $k$ 次抽樣至少一次成功的機率。這並非選答演算法，也不保證部署時能辨識正確解答。最後對各題估計值取平均。數值為人工示意，非模型實測。 網站可用播放／暫停按鈕（Enter／Space）；窄螢幕可水平捲動。
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/humaneval-passk-subsets-still.svg) · [完整動態 SVG](../../../../assets/concept-animations/humaneval-passk-subsets-motion.svg). *原創教學圖, CC BY-SA 4.0.*
+
 ## 它能說明什麼
 
 它顯示模型能否把精確的規格轉成行為正確的程式。由於測試檢查的是行為而非文字，解答是依其實際表現來判定，而非依外觀。

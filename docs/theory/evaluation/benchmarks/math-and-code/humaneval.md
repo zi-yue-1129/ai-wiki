@@ -20,6 +20,16 @@ Each problem gives a function signature and a docstring, and the model must comp
 
 The metric is pass@k: the probability that at least one of k sampled solutions passes all tests. Chen et al. (2021) give an unbiased estimator that draws n samples per problem, with n at least k, and counts the correct ones c. Scores depend on the sampling temperature, the number of samples and the execution sandbox, so all three must be reported.
 
+### Visual walkthrough: exact pass@k subsets
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/humaneval-passk-subsets-still.svg" data-motion-src="../../../../assets/concept-animations/humaneval-passk-subsets-motion.svg" data-still-src="../../../../assets/concept-animations/humaneval-passk-subsets-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Four candidates, two correct; five of six unordered pairs contain a passing solution.">
+</div>
+
+For one problem with $n$ sampled completions, $c$ correct, and $1\le k\le n$, the estimator in Chen et al. (2021) is $1-\binom{n-c}{k}/\binom{n}{k}$, taking the numerator as zero if $n-c<k$. The animation enumerates all six unordered pairs for $n=4,c=2,k=2$: only CD contains no passing solution, so pass@2 is $5/6$. The bar counts successful subsets divided by the fixed total of six, not the running fraction of visited subsets. Sampling subsets without replacement from the observed pool is a counting argument for the estimator; for independent identically distributed completions it estimates the probability of at least one success in $k$ draws without bias. It is not a selection algorithm and does not guarantee that a deployed system can identify the passing answer. Average the estimates over problems. Constructed values, not model measurements. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/humaneval-passk-subsets-still.svg) · [Full animated SVG](../../../../assets/concept-animations/humaneval-passk-subsets-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## What it shows
 
 It shows whether a model can turn a precise specification into a program that behaves correctly. Because the tests check behaviour rather than text, a solution is judged by what it does, not by how it looks.
