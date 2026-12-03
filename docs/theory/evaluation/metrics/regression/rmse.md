@@ -37,6 +37,18 @@ Move the fifth absolute residual $d$ between 1 and 6, or use **Previous / Next**
 
 The live **Σe²** strip reveals the RMSE numerator before dividing by five and taking the square root: blue represents the four fixed squared residuals (total 4), and orange represents the changing $d^2$. Its shared zero-to-40 scale grows from a total of 5 at $d=1$ to 40 at $d=6$; this is a sum of squares, **not** the RMSE value.
 
+## Animated explanation: pooling errors across folds
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Teaching animation; focus and scroll horizontally if needed">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-fold-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-fold-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-fold-pooling-still.svg" alt="Two folds contain two and eight observations. Fold A squared errors grow, fold B stays fixed, and pooled RMSE differs from the arithmetic mean of fold RMSEs.">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. GitHub shows the static end state; on MkDocs select Play/Pause. Focus the figure and scroll horizontally on narrow screens.* [Full animation](../../../../assets/concept-animations/rmse-fold-pooling-motion.svg) · [Static preview](../../../../assets/concept-animations/rmse-fold-pooling-still.svg).
+
+Consider two disjoint folds with 2 and 8 observations, using **schematic** absolute residuals of $d$ in the first fold and 1 in the second. The animation moves $d$ from 1 to 4 and back. The top bars show sums of squared errors (SSE), not RMSE. To obtain one RMSE over all ten held-out predictions, add the SSEs, divide by the total number of observations, and then take the square root: $\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{(2d^2+8)/10}$. The equal-fold mean is $(d+1)/2$ instead. At $d=4$ these are 2 and 2.5 respectively; the size-weighted arithmetic mean of fold RMSEs is 1.6, also different. In general $\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{\sum_j n_j\mathrm{RMSE}_j^2/\sum_j n_j}$ for disjoint nonempty folds with unweighted observations. A fold average is a valid separate estimand when each fold is the unit of interest; do not label it pooled per-observation RMSE. The numbers are constructed, not measured model results.
+
 ## Interpretation
 
 Squaring makes a single error of size 10 count as much as a hundred errors of size 1. RMSE is therefore sensitive to outliers and rare large errors. It is the quantity that a least-squares fit minimises, which is why it is common in regression training and in forecasting. Willmott and Matsuura (2005) note that RMSE mixes the average error with its variability, so a large RMSE does not by itself indicate large average error.

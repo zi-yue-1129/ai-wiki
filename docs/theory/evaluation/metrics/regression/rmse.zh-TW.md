@@ -38,6 +38,18 @@ $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}$$
 
 下方的 **Σe²** 堆疊長條顯示 RMSE 公式在除以五、開平方根之前的平方誤差總和：藍色是四筆固定殘差的平方和 4，橘色是隨 $d$ 改變的 $d^2$。長條共用 0 至 40 的固定尺度；$d=1$ 時總和為 5，$d=6$ 時為 40。**這不是最終 RMSE 數值。**
 
+## 動畫解讀：跨摺合併平方誤差
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-fold-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-fold-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-fold-pooling-still.svg" alt="兩個互斥的摺分別包含 2 與 8 筆觀測；第一摺平方誤差增加、第二摺不變，合併 RMSE 與各摺 RMSE 的算術平均不同。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-fold-pooling-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-fold-pooling-still.svg).
+
+考慮兩個互斥的摺，分別有 2 與 8 筆觀測，第一摺每筆絕對殘差為 $d$，第二摺為 1，均為**人工示意**。動畫讓 $d$ 從 1 增至 4 再返回。上方長條是平方誤差總和（SSE），而非 RMSE。若要計算全部十筆留出預測的 RMSE，須先合併平方誤差總和、除以總樣本數，再開平方根：$\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{(2d^2+8)/10}$。各摺 RMSE 的等權平均則為 $(d+1)/2$。當 $d=4$，兩者分別為 2 與 2.5；依樣本數加權的各摺 RMSE 算術平均為 1.6，也不同。一般而言，互斥、非空且觀測值無權重的各摺滿足 $\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{\sum_j n_j\mathrm{RMSE}_j^2/\sum_j n_j}$。若以摺為評估單位，各摺平均是另一種合理的估計目標，但不應稱為逐筆合併 RMSE。數值均為人工示意，不是模型實測結果。
+
 ## 解讀
 
 平方使一個大小為 10 的誤差，其影響等同於一百個大小為 1 的誤差。因此 RMSE 對離群值與稀有的大誤差很敏感。它正是最小平方擬合所最小化的量，這也是它在迴歸訓練與預測中常見的原因。Willmott 與 Matsuura（2005）指出，RMSE 把平均誤差與誤差的變異混在一起，因此 RMSE 很大不一定表示平均誤差很大。

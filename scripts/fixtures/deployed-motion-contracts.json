@@ -2873,6 +2873,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "mae-median-mean": {
+      "origins": [
+        {
+          "origin_blob": "0feb832cff0125d0cf0a8843528123b96aa4c89a",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/mae-median-mean-motion.svg"
+        },
+        {
+          "origin_blob": "4a6892fcf0456b5ff52da360674f3acbc7fdf0bf",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/mae-median-mean-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rmse-fold-pooling": {
+      "origins": [
+        {
+          "origin_blob": "957a0aa2e45276d48808ce1e0cccab800924947f",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/rmse-fold-pooling-motion.svg"
+        },
+        {
+          "origin_blob": "4b149d0b126b819298f281415047ae7e874deca3",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/rmse-fold-pooling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "outlier-mae-rmse": {
       "origins": [
         {

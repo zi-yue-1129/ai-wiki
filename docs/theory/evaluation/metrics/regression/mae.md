@@ -37,6 +37,18 @@ Move the fifth absolute residual $d$ between 1 and 6, or use **Previous / Next**
 
 The live **Σe²** strip reveals the RMSE numerator before dividing by five and taking the square root: blue represents the four fixed squared residuals (total 4), and orange represents the changing $d^2$. Its shared zero-to-40 scale grows from a total of 5 at $d=1$ to 40 at $d=6$; this is a sum of squares, **not** the RMSE value.
 
+## Animated explanation: median versus mean
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Teaching animation; focus and scroll horizontally if needed">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mae-median-mean-still.svg" data-motion-src="../../../../assets/concept-animations/mae-median-mean-motion.svg" data-still-src="../../../../assets/concept-animations/mae-median-mean-still.svg" alt="Five targets 1, 2, 3, 4, 15; a constant forecast moves from 3 to 5, increasing MAE and decreasing RMSE.">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. GitHub shows the static end state; on MkDocs select Play/Pause. Focus the figure and scroll horizontally on narrow screens.* [Full animation](../../../../assets/concept-animations/mae-median-mean-motion.svg) · [Static preview](../../../../assets/concept-animations/mae-median-mean-still.svg).
+
+For five **schematic** targets (1, 2, 3, 4, 15), the median is 3 and the mean is 5. Move one common prediction from 3 to 5 and back. The MAE rises from 16/5 = 3.2 to 20/5 = 4, while the squared-error sum falls from 150 to 130, so RMSE falls from sqrt(30) to sqrt(26). Both metric bars share a 0–6 scale; the printed numbers are endpoint comparisons, not live readouts. The median minimises absolute loss because moving the prediction changes its absolute distance to the observations on either side; the mean minimises squared loss by the zero-sum signed residual condition. These are constant predictors on constructed targets, not a training trajectory or measured model performance. For conditional point prediction, the corresponding population optima are a conditional median and conditional mean when the relevant expectations exist.
+
 ## Interpretation
 
 Because MAE grows linearly with each error, a few very large errors have a proportionate effect rather than a dominant one. Its minimiser is the median of the errors, so a model trained to minimise MAE predicts something close to the conditional median rather than the mean. Willmott and Matsuura (2005) argue that this makes MAE the more natural measure of average model performance.
