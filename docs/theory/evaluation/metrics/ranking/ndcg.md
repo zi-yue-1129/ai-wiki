@@ -36,6 +36,16 @@ Use NDCG to compare rankings in search and recommendation, especially when relev
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus this scrollable figure and use arrow keys to pan. GitHub directly displays the static preview. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-position-discount-still.svg); [continuous SVG animation](../../../../assets/concept-animations/ndcg-position-discount-motion.svg).
 
+## Visual walkthrough: cutoff-dependent ranking reversal
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two rankers order identical graded items differently; a cutoff cursor selects NDCG values and reveals a reversal.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Two rankers order the same six items: A = (3, 0, 0, 0, 2, 2) and B = (2, 3, 2, 0, 0, 0). The ideal grades are (3, 2, 2, 0, 0, 0). Using linear gains, A wins at cutoff 1 (1.000 versus 0.667), but B wins at cutoff 2 (0.913 versus 0.704) and remains ahead through cutoff 6 (0.930 versus 0.853). The amber column and score markers advance together over integer cutoffs. Connecting lines are visual guides, not scores at fractional ranks. The vertical scale is 0.5 to 1 to expose the difference. Both DCG and ideal DCG use the same cutoff; report it when comparing models. These are calculated illustrative values, not measured model scores.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg).
+
 ## Worked example
 
 Take six items whose graded relevance, in the order the model ranks them, is $(3, 2, 3, 0, 1, 2)$. The discounted cumulative gain is $\mathrm{DCG} = \sum_{i=1}^{6} \mathrm{rel}_i / \log_2(i + 1) \approx 6.86$. The ideal order $(3, 3, 2, 2, 1, 0)$ gives $\mathrm{IDCG} \approx 7.14$, so NDCG is $6.86 / 7.14 \approx 0.96$.

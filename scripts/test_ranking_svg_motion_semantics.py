@@ -36,3 +36,37 @@ for g in r.iter(ns+'g'):
 for suffix in ['motion','still']:
  r=E.parse(B/f'pr-ap-trapezoid-gap-{suffix}.svg').getroot();p=next(p for p in r.iter(ns+'path') if p.get('stroke')=='#b86d3b');assert p.get('d').endswith('V202'), 'final negative threshold vertex missing'
 print('Ranking SVG actual geometry and 10,001-time-point regression checks PASS')
+
+# Integer cutoff markers must agree with independently computed ranking scores.
+for stem, rows in [('ndcg-cutoff-reversal', [[3,0,0,0,2,2], [2,3,2,0,0,0]]),
+                   ('map-missed-relevance', [[1,0,1,0,1,0]])]:
+    ndcg = stem.startswith('ndcg')
+    motion = parse(stem)
+    still = E.parse(B/(stem+'-still.svg')).getroot()
+    def dcg(row, k):
+        return sum(x/math.log2(i+2) for i,x in enumerate(row[:k]))
+    def ap(k, den):
+        hits = 0
+        total = 0
+        for i, v in enumerate(rows[0][:k], 1):
+            if v:
+                hits += 1
+                total += hits/i
+        return total/(den or hits)
+    for j in range(2):
+        scores = [dcg(rows[j], k)/dcg(sorted(rows[j], reverse=True), k)
+                  if ndcg else ap(k, 4 if j == 0 else 0) for k in range(1,7)]
+        xs = [150+82*i for i in range(6)]
+        ys = [round(300-130*((v-.5)*2 if ndcg else v)) for v in scores]
+        circle = motion.find(f'.//{ns}circle[@id="score-{j}"]')
+        tracks = {a.get('attributeName'): a for a in circle.findall(ns+'animate')}
+        for attr, expected in [('cx', xs), ('cy', ys)]:
+            track = tracks[attr]
+            assert list(map(int, track.get('values').split(';'))) == expected+[expected[0]]
+            assert track.get('calcMode') == 'discrete'
+            assert track.get('repeatCount') == 'indefinite'
+            assert int(still.find(f'.//{ns}circle[@id="score-{j}"]').get(attr)) == expected[-1]
+        assert list(motion.iter(ns+'polyline'))[j].get('points') == ' '.join(f'{x},{y}' for x,y in zip(xs,ys))
+    cursor = motion.find(f'.//{ns}rect[@id="cutoff"]/{ns}animate')
+    assert list(map(int, cursor.get('values').split(';'))) == [123+82*i for i in range(6)]+[123]
+print('Ranking cutoff and missed relevance actual SVG tracks PASS')

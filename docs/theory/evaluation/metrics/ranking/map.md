@@ -40,6 +40,16 @@ Use MAP for information retrieval benchmarks where relevance is yes or no and ev
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus this scrollable figure and use arrow keys to pan. GitHub directly displays the static preview. [GitHub-readable static SVG](../../../../assets/concept-animations/map-precision-at-hits-still.svg); [continuous SVG animation](../../../../assets/concept-animations/map-precision-at-hits-motion.svg).
 
+## Visual walkthrough: unretrieved relevant items and the AP denominator
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/map-missed-relevance-still.svg" data-motion-src="../../../../assets/concept-animations/map-missed-relevance-motion.svg" data-still-src="../../../../assets/concept-animations/map-missed-relevance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Three of four relevant items appear in six retrieved ranks; fixed-denominator AP and the hit-only precision mean diverge as the cutoff advances.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* A query has four known relevant items in total, but the six retrieved items have labels (1, 0, 1, 0, 1, 0). One relevant item is never returned. With the fixed-total convention, truncated AP divides the precision sum by R = 4 at every cutoff. At cutoff 1 it is 0.25; at cutoff 6 it is (1 + 2/3 + 3/5)/4 = 0.567. Dividing instead by the number of retrieved relevant hits gives 1.000 and 0.756 respectively; this hit-only mean is not AP under the stated convention. The two markers advance over integer cutoffs; connecting lines are only visual guides. Other AP@k conventions exist and should be named explicitly. MAP averages per-query AP, not the hit-only means. All labels and scores are illustrative calculations, not model measurements.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/map-missed-relevance-still.svg); [full SVG animation](../../../../assets/concept-animations/map-missed-relevance-motion.svg).
+
 ## Worked example
 
 Take one query whose ranked list has binary labels $(1, 0, 1, 0, 0, 1)$, where 1 means relevant. Precision at the three relevant positions is $1/1$, $2/3$ and $3/6$. Average precision is $(1 + 2/3 + 1/2) / 3 \approx 0.72$. MAP over several queries is the mean of such values.
