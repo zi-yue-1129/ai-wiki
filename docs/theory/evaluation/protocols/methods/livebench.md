@@ -38,6 +38,16 @@ As White et al. (2024) describe the design, a LiveBench release is produced in t
 3. Score each answer automatically against an objective ground-truth value.
 4. Publish the questions, the code and the model answers, so that others can rerun the benchmark.
 
+## Animated model-relative cutoff timeline
+
+<div role="region" tabindex="0" aria-label="Scrollable teaching figure" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/livebench-release-cutoff-still.svg" data-motion-src="../../../../assets/concept-animations/livebench-release-cutoff-motion.svg" data-still-src="../../../../assets/concept-animations/livebench-release-cutoff-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Release 1 follows model A cutoff but precedes model B cutoff; release 2 follows model B cutoff.">
+</div>
+
+The constructed timeline assumes each release contains newly created items that first become available at that point. Release 1 follows model A's training cutoff but precedes model B's, so the same items may be accessible to model B's training process. Release 2 follows model B's cutoff. A refresh changes the items and the potential exposure window, not the earlier model's weights. Timing is only evidence about possible exposure: a public item is not necessarily ingested, unknown cutoffs prevent verification, and earlier equivalent content or later updates can still undermine the assumption. Compare models on the same release and report the release identifier and known cutoff. This schematic illustrates the design described by White et al. (2024); it is not a real release schedule or measured contamination rate.
+
+On the website, use the keyboard-accessible Play/Pause button; narrow screens can scroll horizontally. Reduced-motion preference retains the still. [Full animated SVG](../../../../assets/concept-animations/livebench-release-cutoff-motion.svg) · [GitHub-readable static fallback](../../../../assets/concept-animations/livebench-release-cutoff-still.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Results
 
 The abstract of White et al. (2024) states that questions are "added and updated on a monthly basis" and that all questions, code and model answers are released. It reports only that top models score below 70% accuracy and gives no per-model score, so this page gives none.

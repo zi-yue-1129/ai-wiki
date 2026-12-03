@@ -17,6 +17,16 @@ Contamination detection checks whether a benchmark's test items, or their answer
 
 Overlap methods compare the test items with the training corpus, usually with n-gram matching, and flag items that appear in it. Membership-inference methods ask whether the model finds the test text more likely than comparable new text, because memorised text tends to receive higher likelihood (Carlini et al., 2021). Oren et al. (2023) propose a statistical test that uses the ordering of the benchmark's examples to show that a model has seen the benchmark, using only black-box access.
 
+## Animated canonical-order permutation test
+
+<div role="region" tabindex="0" aria-label="Scrollable teaching figure" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/contamination-order-permutation-still.svg" data-motion-src="../../../../assets/concept-animations/contamination-order-permutation-motion.svg" data-still-src="../../../../assets/concept-animations/contamination-order-permutation-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Canonical ABC has log likelihood minus six; all five other permutations have lower scores, but the exact upper-tail p-value is one sixth.">
+</div>
+
+Oren et al. (2023, Section 3.1) compare the log likelihood of a benchmark's canonical ordering with shuffled orderings under an exchangeability assumption. In this small, exhaustive teaching example, A, B and C are distinct examples, not individual tokens. The canonical ABC has log likelihood −6; the five alternatives ACB, BAC, BCA, CAB and CBA have −9, −8, −11, −7 and −10 respectively. The bars share a log-likelihood axis from −12 to −6. Re-evaluate the entire concatenated sequence for each ordering with the same serialization; do not just rearrange precomputed token scores. Counting all six equally weighted permutations, including the canonical order and any ties at its score, gives an exact upper-tail p-value of 1/6, about 0.167. Even the highest score cannot reject at the illustrative 0.05 level with so few permutations. This is a conservative exhaustive rank example, not the paper's sharded likelihood comparison test or actual model measurements. A non-significant result is not evidence of absence; order-dependent benchmarks can violate exchangeability.
+
+On the website, use the keyboard-accessible Play/Pause button; narrow screens can scroll horizontally. Reduced-motion preference retains the still. [Full animated SVG](../../../../assets/concept-animations/contamination-order-permutation-motion.svg) · [GitHub-readable static fallback](../../../../assets/concept-animations/contamination-order-permutation-still.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Key methods
 
 Three methods have their own pages. They differ in what they need: the training corpus, the model's token probabilities, or a benchmark that never reaches the training data.

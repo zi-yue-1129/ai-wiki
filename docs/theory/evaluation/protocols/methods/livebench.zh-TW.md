@@ -38,6 +38,16 @@ aliases:
 3. 以客觀的標準答案自動為每個答案計分。
 4. 公開題目、程式碼與模型答案，使他人能重新執行該基準。
 
+## 模型相對訓練截止時間的動畫
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學圖" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/livebench-release-cutoff-still.svg" data-motion-src="../../../../assets/concept-animations/livebench-release-cutoff-motion.svg" data-still-src="../../../../assets/concept-animations/livebench-release-cutoff-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="第一版題目晚於模型 A 的訓練截止時間，但早於模型 B；第二版題目晚於模型 B 的截止時間。">
+</div>
+
+此示意時間軸假設每一版的新題目在該時間點首次出現。第一版晚於模型 A 的訓練截止時間，但早於模型 B，因此模型 B 的訓練流程可能接觸相同題目。第二版則晚於模型 B 的截止時間。更新基準改變的是題目及可能接觸資料的時間範圍，而非較早模型的權重。時間順序僅能提供可能接觸資料的線索：公開不代表確實納入訓練，未知的截止時間無法驗證，較早的等價內容或後續模型更新也可能破壞假設。比較模型時應使用相同版本，並報告版本識別碼與已知截止時間。此圖用於解釋 White et al.（2024）的設計，並非實際發布時程或污染率實測值。
+
+在網站使用可透過鍵盤操作的播放／暫停按鈕；窄螢幕可水平捲動。偏好減少動態效果時保留靜態圖。[完整動態 SVG](../../../../assets/concept-animations/livebench-release-cutoff-motion.svg) · [GitHub 可讀靜態回退](../../../../assets/concept-animations/livebench-release-cutoff-still.svg)。*原創教學圖，CC BY-SA 4.0。*
+
 ## 結果
 
 White et al. (2024) 的摘要指出，題目會「每月新增與更新」，且所有題目、程式碼與模型答案都會釋出。摘要只報告頂尖模型的準確率低於 70%，並未列出各模型的分數，因此本頁也不提供。

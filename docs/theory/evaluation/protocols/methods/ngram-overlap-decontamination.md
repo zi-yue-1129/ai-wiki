@@ -38,6 +38,16 @@ Break each test item and each training document into word sequences of a fixed l
 
 The window size is a trade-off. A short window flags common phrases that are not real copies, and a long one misses copies that have small edits.
 
+## Animated exact-overlap scan
+
+<div role="region" tabindex="0" aria-label="Scrollable teaching figure" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ngram-overlap-window-still.svg" data-motion-src="../../../../assets/concept-animations/ngram-overlap-window-motion.svg" data-still-src="../../../../assets/concept-animations/ngram-overlap-window-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="A three-token window scans ABC, BCD and CDE against a corpus index; BCD matches, and the item stays flagged even when the last window misses.">
+</div>
+
+In this toy example A–E stand for words, and the corpus index contains the three separate trigrams XYZ, BCD and QRS. With n = 3, the sliding window queries ABC, BCD and CDE in order. Only BCD matches; the item-level flag is the logical OR of window hits, so the last miss cannot clear the earlier flag. The scan continues after the first hit for illustration (a real any-match implementation may stop early). A shared phrase is only evidence of exact overlap, not proof of memorization; no overlap is not proof of a clean benchmark. The words and window size are constructed examples, not a measured contamination rate or the original GPT-3 setting.
+
+On the website, use the keyboard-accessible Play/Pause button; narrow screens can scroll horizontally. Reduced-motion preference retains the still. [Full animated SVG](../../../../assets/concept-animations/ngram-overlap-window-motion.svg) · [GitHub-readable static fallback](../../../../assets/concept-animations/ngram-overlap-window-still.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Results
 
 Brown et al. (2020, Section 4) describe the procedure and its effect on GPT-3. They expect contamination to be frequent, but that its effects "may not be as large as feared", and the introduction states that contamination has a minimal effect on most datasets. For LAMBADA the paper reports a negligible effect, and for Winograd a small one. The paper also records a bug that removed only part of the detected overlaps, which is a reminder that the cleaning itself needs testing.

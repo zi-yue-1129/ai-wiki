@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -712,6 +712,102 @@ class KernelTeachingStates(unittest.TestCase):
                     self.assertEqual(cells[152+k*63,95+row*47], value)
             self.assertEqual(cells[14,321], f'Valid stores: {stored} / {N}')
 
+
+
+class ContaminationMotion(unittest.TestCase):
+    NS = '{http://www.w3.org/2000/svg}'
+
+    def states(self, stem, count):
+        root = ET.parse(ASSETS / f'{stem}-motion.svg').getroot()
+        groups = [g for g in root.iter(self.NS + 'g') if (g.get('id') or '').startswith('step-')]
+        self.assertEqual(len(groups), count)
+        for i, group in enumerate(groups):
+            a = group.find(self.NS + 'animate')
+            self.assertEqual(a.get('attributeName'), 'opacity')
+            self.assertEqual(a.get('calcMode'), 'discrete')
+            self.assertEqual(a.get('repeatCount'), 'indefinite')
+            self.assertEqual(a.get('dur'), '12s')
+            self.assertEqual([int(x) for x in a.get('values').split(';')],
+                             [int(j == i or (j == count and i == 0)) for j in range(count+1)])
+            for j, t in enumerate(map(float, a.get('keyTimes').split(';'))):
+                self.assertAlmostEqual(t, j/count, places=5)
+        still = ET.parse(ASSETS / f'{stem}-still.svg').getroot()
+        last = next(g for g in still.iter(self.NS + 'g') if g.get('id') == f'step-{count-1}')
+        self.assertEqual([ET.tostring(e) for e in groups[-1] if e.tag != self.NS + 'animate'],
+                         [ET.tostring(e) for e in last])
+        return groups
+
+    def test_min_k_selected_tail_and_score(self):
+        original = [-1, -4, -2, -5, -3]
+        order = sorted(range(len(original)), key=original.__getitem__)
+        for i, g in enumerate(self.states('min-k-tail-selection', 4)):
+            cells = {(int(e.get('x')), int(e.get('y'))): e.text for e in g.iter(self.NS + 'text')}
+            boxes = {(int(e.get('x')), int(e.get('y'))): e.get('fill') for e in g.iter(self.NS + 'rect')}
+            selected = order[:max(0, i-1)]
+            for j, value in enumerate(original):
+                self.assertEqual(float(cells[89+114*j, 142].replace('−', '-')), value)
+                self.assertEqual(boxes[42+114*j, 96] == '#087e78', j in selected)
+                if i:
+                    self.assertEqual(float(cells[89+114*j, 246].replace('−', '-')), original[order[j]])
+                    self.assertEqual(boxes[42+114*j, 200] == '#087e78', order[j] in selected)
+            self.assertEqual(cells[42, 288], 'All-token mean: −3.0')
+            if selected:
+                self.assertEqual(float(cells[598, 317].replace('−', '-')),
+                                 sum(original[j] for j in selected)/len(selected))
+            else:
+                self.assertEqual(cells[598, 317], '—')
+
+    def test_ngram_exact_match_and_persistent_flag(self):
+        tokens = 'ABCDE'
+        corpus = {'XYZ', 'BCD', 'QRS'}
+        seen = False
+        history = []
+        for i, g in enumerate(self.states('ngram-overlap-window', 3)):
+            query = tokens[i:i+3]
+            hit = query in corpus
+            seen |= hit
+            history.append('✓' if hit else '×')
+            cells = {(float(e.get('x')), float(e.get('y'))): e.text for e in g.iter(self.NS + 'text')}
+            boxes = {(int(e.get('x')), int(e.get('y'))): e for e in g.iter(self.NS + 'rect')}
+            self.assertEqual(cells[598, 128], query)
+            self.assertEqual(cells[598, 274], 'MATCH' if hit else 'MISS')
+            self.assertEqual(cells[585, 312], 'FLAGGED' if seen else 'NOT YET FLAGGED')
+            self.assertEqual(int(boxes[37+90*i, 91].get('width')), 266)
+            for j in range(5):
+                self.assertEqual(boxes[42+90*j, 98].get('fill') == '#fae5c7', i <= j < i+3)
+            for j in range(3):
+                self.assertEqual(cells[429.5+64*j, 224], history[j] if j <= i else '·')
+
+
+    def test_refreshed_benchmark_timing(self):
+        cutoffs = [150, 390]
+        releases = [270, 510]
+        pairs = [(0, 0), (1, 0), (1, 1)]
+        for i, group in enumerate(self.states('livebench-release-cutoff', 3)):
+            cells = {(int(e.get('x')), int(e.get('y'))): e.text for e in group.iter(self.NS + 'text')}
+            for j, (m, r) in enumerate(pairs):
+                expected = 'Post-cutoff' if releases[r] > cutoffs[m] else 'Exposure possible'
+                self.assertEqual(cells[585, 244+34*j], expected if j <= i else '—')
+            marker = group.find(self.NS + 'line')
+            m, r = pairs[i]
+            self.assertEqual(sorted([int(marker.get('x1')), int(marker.get('x2'))]),
+                             sorted([cutoffs[m], releases[r]]))
+
+    def test_order_permutation_exact_upper_tail(self):
+        from itertools import permutations
+        orders = sorted(''.join(p) for p in permutations('ABC'))
+        scores = dict(zip(orders, [-6, -9, -8, -11, -7, -10]))
+        p = sum(v >= scores['ABC'] for v in scores.values()) / len(scores)
+        self.assertGreater(p, 0.05)
+        for i, group in enumerate(self.states('contamination-order-permutation', 6)):
+            cells = {(int(e.get('x')), int(e.get('y'))): e.text for e in group.iter(self.NS + 'text')}
+            bars = {(int(e.get('x')), int(e.get('y'))): int(e.get('width'))
+                    for e in group.iter(self.NS + 'rect')}
+            for j, order in enumerate(orders[1:]):
+                self.assertEqual(cells[42, 184+24*j], order)
+                self.assertEqual(cells[168, 183+24*j], '−'+str(abs(scores[order])) if j < i else '—')
+                self.assertEqual(bars[235, 171+24*j], (scores[order]+12)*60 if j < i else 0)
+            self.assertEqual(cells[54, 317], f'Exact p = 1/6 = {p:.3f}' if i == 5 else f'Scored: {i+1} / 6')
 
 if __name__ == '__main__':
     unittest.main()
