@@ -20,6 +20,16 @@ The dataset contains photos of 91 object types, with 2.5 million labelled instan
 
 Detection and segmentation are scored with **average precision (AP)** computed over several intersection-over-union thresholds, from 0.5 to 0.95 in steps of 0.05. The overlap measure is [IoU](../../metrics/segmentation/iou.md). PASCAL VOC used a single threshold of 0.5 (Everingham et al., 2010), so COCO's averaged score is stricter about localisation quality. COCO also reports separate scores for small, medium and large objects.
 
+### Visual walkthrough: IoU threshold sweep
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/coco-iou-threshold-ap-still.svg" data-motion-src="../../../../assets/concept-animations/coco-iou-threshold-ap-motion.svg" data-still-src="../../../../assets/concept-animations/coco-iou-threshold-ap-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="One ground-truth box and one predicted box with IoU 0.75; six thresholds yield AP 1 and four yield AP 0.">
+</div>
+
+Consider one category, one non-ignored ground-truth box and one prediction, with no other detections. The boxes have equal height and widths 140, with a horizontal offset of 20, so their IoU is $120/160=0.75$ (the common height cancels). Scan the ten thresholds 0.50 through 0.95: the prediction matches at the first six, including equality at 0.75. At each of those thresholds precision and recall reach one, hence interpolated AP is 1; otherwise AP is 0. The mean is $6/10=0.60$. This special case illustrates threshold averaging; in general COCO AP is computed from confidence-ranked matches and interpolated precision at 101 recall levels, then averaged over valid categories and IoU thresholds, not simply a fraction of detections that match.[^coco-eval] Constructed values, not model measurements. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/coco-iou-threshold-ap-still.svg) · [Full animated SVG](../../../../assets/concept-animations/coco-iou-threshold-ap-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## What it shows
 
 Because AP is averaged over thresholds, a model cannot score well by finding objects roughly. Detection results on COCO became a common reference for detector design, for example Faster R-CNN (Ren et al., 2015).
@@ -49,9 +59,13 @@ Panoptic and long-tailed extensions of COCO change either the label set or the t
 
 ### Articles and documentation
 
+- COCO. *Detection evaluation*. https://cocodataset.org/dataset/detection-eval.htm — Defines the official IoU and recall grids and evaluation settings.
+
 - Ren, S. et al. (2015). *Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks*. arXiv. https://arxiv.org/abs/1506.01497 — A detector whose results on COCO became a common reference point.
 - Lin, T.-Y. et al. (2014). *Microsoft COCO: Common Objects in Context*. arXiv. https://arxiv.org/abs/1405.0312 — Preprint with the full statistical analysis of the dataset.
 
 ### Additional sources
 
 - Russakovsky, O. et al. (2015). *ImageNet Large Scale Visual Recognition Challenge*. International Journal of Computer Vision. https://doi.org/10.1007/s11263-015-0816-y — Describes the earlier large-scale benchmark that COCO is often compared with.
+
+[^coco-eval]: COCO. *Detection evaluation*. https://cocodataset.org/dataset/detection-eval.htm

@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "coco-iou-threshold-ap": "theory/evaluation/benchmarks/vision/coco",
+    "swe-bench-test-gates": "theory/evaluation/benchmarks/math-and-code/swe-bench",
     "humaneval-passk-subsets": "theory/evaluation/benchmarks/math-and-code/humaneval",
     "vqa-consensus-leave-one-out": "theory/evaluation/benchmarks/multimodal/vqa-v2",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'humaneval-passk-subsets': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'coco-iou-threshold-ap': '0 0 640 360',
+ 'swe-bench-test-gates': '0 0 640 360',
+ 'humaneval-passk-subsets': '0 0 640 360',
  'vqa-consensus-leave-one-out': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1479,7 +1483,7 @@ def main() -> int:
             elif stem in {"layernorm-feature-shift", "seq2seq-context-handoff", "flashattention-online-rescale", "flashattention-exact-merge", "flashattention-causal-tiles", "flashattention-backward-remat", "flashattention2-query-parallel", "flashattention3-load-compute-pipeline"}:
 
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"humaneval-passk-subsets", "vqa-consensus-leave-one-out", "dnn-output-stationary-traffic", "dnn-sliding-window-reuse"}:
+            elif stem in {"coco-iou-threshold-ap", "swe-bench-test-gates", "humaneval-passk-subsets", "vqa-consensus-leave-one-out", "dnn-output-stationary-traffic", "dnn-sliding-window-reuse"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

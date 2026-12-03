@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "coco-iou-threshold-ap": {
+      "origins": [
+        {
+          "origin_blob": "21733b5df178021085f2d89f12c122255745361b",
+          "origin_commit": "5c6051ed8e9772913acee7e7866122234a8177c3",
+          "path": "docs/assets/concept-animations/coco-iou-threshold-ap-motion.svg"
+        },
+        {
+          "origin_blob": "e9a0720a4541a2bd1358a5062a1ee3d9479ae548",
+          "origin_commit": "5c6051ed8e9772913acee7e7866122234a8177c3",
+          "path": "docs/assets/concept-animations/coco-iou-threshold-ap-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "swe-bench-test-gates": {
+      "origins": [
+        {
+          "origin_blob": "66480ea2ba58bcd3b7ee49da616c257fe80e6dea",
+          "origin_commit": "5c6051ed8e9772913acee7e7866122234a8177c3",
+          "path": "docs/assets/concept-animations/swe-bench-test-gates-motion.svg"
+        },
+        {
+          "origin_blob": "9f546c763b8ebb680a397cb9aa8cc238cb0d9dbf",
+          "origin_commit": "5c6051ed8e9772913acee7e7866122234a8177c3",
+          "path": "docs/assets/concept-animations/swe-bench-test-gates-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "humaneval-passk-subsets": {
       "origins": [
         {
