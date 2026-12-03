@@ -183,3 +183,54 @@ def test_tied_ranking_tracks():
             assert stem+'-still.svg' in page.read_text(encoding='utf-8')
 test_tied_ranking_tracks()
 print('Tied ranking actual SVG tracks PASS')
+
+
+# The evaluation reference pool and cross-query score alignment are separate choices.
+def test_reference_pool_and_cross_query_score_tracks():
+    discount = 1 / math.log2(3)
+    numerator = 1 + discount
+    ideals = [numerator, 2 + discount, 3 + 2 * discount]
+    ranks = [[.8, .7, .5, .4], [.8, .7, .75, .65], [.8, .7, .95, .85]]
+    orders = [sorted(range(4), key=lambda i: -row[i]) for row in ranks]
+    pooled = [sum(sum(j % 2 == 0 for j in order[:i+1]) / (i+1)
+                  for i, j in enumerate(order) if j % 2 == 0) / 2 for order in orders]
+    for stem, expected, endpoint, page_name in (
+        ('ndcg-candidate-pool', {'dcg': [330*numerator/5]*3,
+            'idcg': [330*v/5 for v in ideals], 'ndcg': [330*numerator/v for v in ideals]}, 2, 'ndcg'),
+        ('map-pooled-score-shift', {'map': [330]*3,
+            'pooled': [330*v for v in pooled]}, 1, 'map'),
+    ):
+        root = parse(stem)
+        still = E.parse(B/(stem+'-still.svg')).getroot()
+        def by_id(r, id_):
+            return next(e for e in r.iter() if e.get('id') == id_)
+        def check(id_, attr, values, tag='animate'):
+            track = by_id(root, id_).find(ns+tag)
+            assert track.get('attributeName') == attr
+            assert track.get('calcMode') == 'discrete'
+            assert track.get('dur') == '12s' and track.get('repeatCount') == 'indefinite'
+            assert track.get('keyTimes') == '0;0.33333;0.66667;1'
+            raw = track.get('values').split(';')
+            assert raw[0] == raw[-1] and len(raw) == 4
+            actual = [float(v.split()[0]) for v in raw[:-1]]
+            assert all(abs(a-b) < .00001 for a,b in zip(actual, values))
+            fixed = by_id(still, id_).get(attr)
+            if attr == 'transform':
+                fixed = fixed.split('(')[1].split()[0]
+            assert abs(float(fixed)-values[endpoint]) < .00001
+        for id_, values in expected.items():
+            check(id_, 'width', values)
+        if page_name == 'ndcg':
+            for j in range(2):
+                check(f'pool-{j}', 'opacity', [int(i>j) for i in range(3)])
+        else:
+            for j in range(4):
+                check(f'score-{j}', 'cx', [180+350*row[j] for row in ranks])
+                check(f'rank-{j}', 'transform', [180+94*order.index(j) for order in orders], 'animateTransform')
+            assert all(row[0]>row[1] and row[2]>row[3] for row in ranks)
+        for suffix in ('', '.zh-TW'):
+            page = B.parents[1]/'theory/evaluation/metrics/ranking'/(page_name+suffix+'.md')
+            text = page.read_text(encoding='utf-8')
+            assert stem+'-motion.svg' in text and stem+'-still.svg' in text
+test_reference_pool_and_cross_query_score_tracks()
+print('Reference pool and cross-query pooled AP actual SVG tracks PASS')

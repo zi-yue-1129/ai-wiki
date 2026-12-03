@@ -2378,6 +2378,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "map-pooled-score-shift": {
+      "origins": [
+        {
+          "origin_blob": "9174fdba8587824b63f43d100914d257e0f88f0e",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/map-pooled-score-shift-motion.svg"
+        },
+        {
+          "origin_blob": "97e4322cc5570b8cc0441c75b4bde3e307f00673",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/map-pooled-score-shift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "map-tied-threshold": {
       "origins": [
         {
@@ -2794,6 +2809,21 @@
           "origin_blob": "b80969e743f54493bc2d76ab642cab159f4e03d1",
           "origin_commit": "46a9c7bfa93a54584ea37aa4f03c35b2852b9ac5",
           "path": "docs/assets/concept-animations/ndcg-cutoff-reversal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ndcg-candidate-pool": {
+      "origins": [
+        {
+          "origin_blob": "2605bb0957f84fffbb3c526d0a6e449218789be5",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/ndcg-candidate-pool-motion.svg"
+        },
+        {
+          "origin_blob": "ab5acdd773fd7b142d71f3b9ef2c52124ec4ed67",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/ndcg-candidate-pool-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"

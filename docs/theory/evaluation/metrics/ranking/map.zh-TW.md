@@ -70,6 +70,16 @@ $$\text{AP} = \frac{1}{R} \sum_{k=1}^{N} P(k)\, \text{rel}(k)$$
 
 網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。 [靜態 SVG 預覽](../../../../assets/concept-animations/map-tied-threshold-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/map-tied-threshold-motion.svg)。
 
+## 視覺解讀：查詢內分數平移改變合併 AP
+
+<div role="region" tabindex="0" aria-label="可水平捲動的排序評估指標圖示" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/map-pooled-score-shift-still.svg" data-motion-src="../../../../assets/concept-animations/map-pooled-score-shift-motion.svg" data-still-src="../../../../assets/concept-animations/map-pooled-score-shift-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩個查詢都維持相關項目排在不相關項目前；平移查詢 B 的分數會改變合併排序及合併 AP，但 MAP 維持 1。">
+</div>
+
+*原創教學視覺，CC BY-SA 4.0.* 兩個查詢各有一個相關 (+) 與一個不相關 (−) 項目。查詢 A 分數固定為 (0.80, 0.70)；查詢 B 分數初始為 (0.50, 0.40)，後兩個狀態分別加上 0.25 與 0.45。各查詢內的相關項目始終位於首位，因此兩個 AP 與等權 MAP 都維持 1。將四筆分數一起排序時，合併順序從 A+, A−, B+, B− 變成 A+, B+, A−, B−，最後為 B+, B−, A+, A−；合併 AP 依序為 5/6、1、5/6。四個分數點共用 0–1 尺度，色塊顯示合併排序，長條共用 0–1 尺度。三個展示狀態都沒有同分。合併 AP 假設不同查詢的分數可直接比較；MAP 不需要此可比較性。靜態圖顯示中間狀態。所有數值皆為人工算例，非實測值。
+
+網站上可用播放／暫停按鈕（鍵盤 Enter／Space）。啟用減少動態效果偏好時預設顯示靜態圖。窄螢幕可聚焦圖示並用方向鍵水平捲動。 [GitHub 可讀靜態 SVG](../../../../assets/concept-animations/map-pooled-score-shift-still.svg); [完整 SVG 動畫](../../../../assets/concept-animations/map-pooled-score-shift-motion.svg).
+
 ## 範例
 
 取一個查詢，排序後的二元相關性標籤為 $(1, 0, 1, 0, 0, 1)$，其中 1 表示相關。在三個相關位置上的精確率分別為 $1/1$、$2/3$ 與 $3/6$。平均精確率為 $(1 + 2/3 + 1/2) / 3 \approx 0.72$。多個查詢的 MAP 就是這些值的平均。

@@ -70,6 +70,16 @@ On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/map-tied-threshold-still.svg); [full SVG animation](../../../../assets/concept-animations/map-tied-threshold-motion.svg).
 
+## Visual walkthrough: Query-specific score shifts change pooled AP
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/map-pooled-score-shift-still.svg" data-motion-src="../../../../assets/concept-animations/map-pooled-score-shift-motion.svg" data-still-src="../../../../assets/concept-animations/map-pooled-score-shift-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Both queries retain a positive before a negative, but shifting query B scores changes the combined ranking and pooled AP while MAP stays one.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Each of two queries has one relevant (+) and one non-relevant (−) item. Query A scores stay (0.80, 0.70); query B scores start at (0.50, 0.40) and receive offsets 0.25 and 0.45 in the next two states. Within each query the relevant item always ranks first, so both AP values and equal-query MAP remain 1. The pooled order, obtained by sorting all four scores together, changes from A+, A−, B+, B− to A+, B+, A−, B− and then B+, B−, A+, A−. Pooled AP is respectively 5/6, 1 and 5/6. The four score dots share a 0–1 scale, the colored cards show the pooled order, and the bars share a 0–1 scale. There are no ties in the three illustrated states. Pooled AP assumes scores can be compared across queries; MAP does not require that comparability. The static preview shows the middle state. All values are constructed examples, not measurements.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/map-pooled-score-shift-still.svg); [full SVG animation](../../../../assets/concept-animations/map-pooled-score-shift-motion.svg).
+
 ## Worked example
 
 Take one query whose ranked list has binary labels $(1, 0, 1, 0, 0, 1)$, where 1 means relevant. Precision at the three relevant positions is $1/1$, $2/3$ and $3/6$. Average precision is $(1 + 2/3 + 1/2) / 3 \approx 0.72$. MAP over several queries is the mean of such values.
