@@ -29,6 +29,16 @@ Three judging methods have their own pages. Each answers the same question, how 
 
 Zheng et al. (2023) report position bias, where the judge favours the first answer in a pair, verbosity bias, where longer answers score higher, and self-preference, where a judge favours answers in its own style. Swapping the order of the two answers and averaging both verdicts reduces position bias, and checking against a human-rated sample reveals the rest.
 
+## Animated agreement under task-mix shifts
+
+<div role="region" tabindex="0" aria-label="Scrollable teaching figure" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/judge-agreement-task-mix-still.svg" data-motion-src="../../../../assets/concept-animations/judge-agreement-task-mix-motion.svg" data-still-src="../../../../assets/concept-animations/judge-agreement-task-mix-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two fixed judge-human agreement rates of 90 and 40 percent produce overall agreement of 85, 65 and 45 percent as the task mixture changes.">
+</div>
+
+Suppose a fixed judge agrees with a fixed human reference on 90% of task A and 40% of task B. Let $w$ be the share of A in the evaluation sample. Overall item-weighted agreement is $0.9w+0.4(1-w)$. With A shares of 90%, 50% and 10%, it becomes 85%, 65% and 45%, even though neither conditional agreement rate changes. These are three constructed sample mixtures, not measured judge performance. Report task-level agreement, sample counts and aggregation weights along with the overall number; compare judges on the same task mix. Agreement with a human reference is not necessarily correctness, and uncertainty in the subgroup estimates also matters. This illustrates the value of scenario-level reporting discussed in the broader HELM evaluation framework (Liang et al., 2022).
+
+On the website, use the keyboard-accessible Play/Pause button; narrow screens can scroll horizontally. Reduced-motion preference retains the still. [Full animated SVG](../../../../assets/concept-animations/judge-agreement-task-mix-motion.svg) · [GitHub-readable static fallback](../../../../assets/concept-animations/judge-agreement-task-mix-still.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Reporting
 
 Report the judge model and version, the exact rubric and prompt, the order-swap policy, the agreement with human raters on a stated sample, and the number of judgements per item. A change to the rubric or the judge changes the score, so the baseline must be rescored.

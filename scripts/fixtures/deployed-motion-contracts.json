@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "human-kappa-marginals": {
+      "origins": [
+        {
+          "origin_blob": "3846b468a377132891111506f99d43002352743a",
+          "origin_commit": "54b31d27443e251af11c9ead2f7ebfcb33360d5c",
+          "path": "docs/assets/concept-animations/human-kappa-marginals-motion.svg"
+        },
+        {
+          "origin_blob": "6a2a848a6310e094ee69d2468fad9b13c9486648",
+          "origin_commit": "54b31d27443e251af11c9ead2f7ebfcb33360d5c",
+          "path": "docs/assets/concept-animations/human-kappa-marginals-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "judge-agreement-task-mix": {
+      "origins": [
+        {
+          "origin_blob": "d0925ad380cb7aa13be88f8565b1f4c811737354",
+          "origin_commit": "54b31d27443e251af11c9ead2f7ebfcb33360d5c",
+          "path": "docs/assets/concept-animations/judge-agreement-task-mix-motion.svg"
+        },
+        {
+          "origin_blob": "f73ba1106c2d5b571a122f5d8d5339333a02745c",
+          "origin_commit": "54b31d27443e251af11c9ead2f7ebfcb33360d5c",
+          "path": "docs/assets/concept-animations/judge-agreement-task-mix-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "mt-bench-order-swap": {
       "origins": [
         {

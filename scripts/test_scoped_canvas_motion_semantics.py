@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -759,6 +759,48 @@ class JudgeBiasMotion(unittest.TestCase):
         self.assertEqual(float(still.find(f".//{ns}circle[@id='probability']").get('cx')), 350)
         self.assertAlmostEqual(float(still.find(f".//{ns}circle[@id='probability']").get('cy')),
                                258-260*(1/(1+math.exp(0.4))-0.3), places=3)
+
+
+class AgreementMixMotion(unittest.TestCase):
+    def states(self, stem):
+        ns = v.NS
+        root = ET.parse(ASSETS / f'{stem}-motion.svg').getroot()
+        still = ET.parse(ASSETS / f'{stem}-still.svg').getroot()
+        groups = [root.find(f".//{ns}g[@id='state-{i}']") for i in range(3)]
+        for i, group in enumerate(groups):
+            track = group.find(ns + 'animate')
+            self.assertEqual(track.get('values').split(';'), [str(int(j == i)) for j in (0, 1, 2, 2)])
+            self.assertEqual(track.get('keyTimes'), '0;0.333333333;0.666666667;1')
+            self.assertEqual(track.get('dur'), '12s')
+            self.assertEqual(track.get('repeatCount'), 'indefinite')
+            self.assertEqual(track.get('calcMode'), 'discrete')
+        fallback = still.find(f".//{ns}g[@id='state-2']")
+        self.assertEqual([ET.tostring(e) for e in list(groups[2])[1:]],
+                         [ET.tostring(e) for e in fallback])
+        return groups
+
+    def test_kappa_marginal_dependence(self):
+        ns = v.NS
+        for a, group in zip((4, 6, 8), self.states('human-kappa-marginals')):
+            counts = [a, 1, 1, 8-a]
+            observed = (counts[0]+counts[3])/sum(counts)
+            p = (counts[0]+counts[1])/sum(counts)
+            expected = p*p+(1-p)*(1-p)
+            kappa = (observed-expected)/(1-expected)
+            labels = [e.text for e in group.findall(ns+'text')]
+            self.assertEqual(labels[:4], [str(c) for c in counts])
+            self.assertEqual(labels[4:], [f'{expected:.2f}', f'{kappa:.2f}'.replace('-', '−')])
+            self.assertAlmostEqual(float(group.findall(ns+'rect')[-1].get('width')), 250*expected)
+
+    def test_judge_task_mix(self):
+        ns = v.NS
+        for w, group in zip((.9, .5, .1), self.states('judge-agreement-task-mix')):
+            overall = .9*w+.4*(1-w)
+            labels = [e.text for e in group.findall(ns+'text')]
+            self.assertEqual(labels, [f'{100*w:.0f}%', f'{100*(1-w):.0f}%', f'{100*overall:.0f}%'])
+            widths = [float(e.get('width')) for e in group.findall(ns+'rect')]
+            for actual, expected in zip(widths, (550*w, 550*(1-w), 550*overall)):
+                self.assertAlmostEqual(actual, expected)
 
 
 if __name__ == '__main__':

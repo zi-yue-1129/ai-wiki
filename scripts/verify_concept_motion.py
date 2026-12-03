@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "human-kappa-marginals": "theory/evaluation/protocols/methods/human-evaluation",
+    "judge-agreement-task-mix": "theory/evaluation/protocols/methods/llm-as-judge",
     "mt-bench-order-swap": "theory/evaluation/protocols/methods/mt-bench",
     "alpacaeval-length-counterfactual": "theory/evaluation/protocols/methods/length-controlled-alpacaeval",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'mt-bench-order-swap': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'human-kappa-marginals': '0 0 640 360',
+ 'judge-agreement-task-mix': '0 0 640 360',
+ 'mt-bench-order-swap': '0 0 640 360',
  'alpacaeval-length-counterfactual': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1385,7 +1389,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"mt-bench-order-swap", "alpacaeval-length-counterfactual"}:
+            elif stem in {"mt-bench-order-swap", "alpacaeval-length-counterfactual", "human-kappa-marginals", "judge-agreement-task-mix"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 static_links = re.findall(r"\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in static_links}:
