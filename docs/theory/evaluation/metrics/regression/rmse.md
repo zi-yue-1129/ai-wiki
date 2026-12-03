@@ -49,6 +49,18 @@ The live **Σe²** strip reveals the RMSE numerator before dividing by five and 
 
 Consider two disjoint folds with 2 and 8 observations, using **schematic** absolute residuals of $d$ in the first fold and 1 in the second. The animation moves $d$ from 1 to 4 and back. The top bars show sums of squared errors (SSE), not RMSE. To obtain one RMSE over all ten held-out predictions, add the SSEs, divide by the total number of observations, and then take the square root: $\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{(2d^2+8)/10}$. The equal-fold mean is $(d+1)/2$ instead. At $d=4$ these are 2 and 2.5 respectively; the size-weighted arithmetic mean of fold RMSEs is 1.6, also different. In general $\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{\sum_j n_j\mathrm{RMSE}_j^2/\sum_j n_j}$ for disjoint nonempty folds with unweighted observations. A fold average is a valid separate estimand when each fold is the unit of interest; do not label it pooled per-observation RMSE. The numbers are constructed, not measured model results.
 
+## Animated explanation: same RMSE, different residual structure
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Teaching animation; focus and scroll horizontally if needed">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-mean-error-decomposition-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg" alt="Two signed residuals change from minus two and plus two to both plus two. Centered variance decreases and squared mean error increases, keeping RMSE two.">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. GitHub shows the static end state; on MkDocs select Play/Pause. Focus the figure and scroll horizontally on narrow screens.* [Full animation](../../../../assets/concept-animations/rmse-mean-error-decomposition-motion.svg) · [Static preview](../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg).
+
+For signed residuals $e_i=\hat y_i-y_i$, write their empirical mean as $\bar e$ and their centered variance with denominator $n$ as $v_e$. Expanding the square gives $\mathrm{MSE}=v_e+\bar e^2$ (not the sample variance with denominator $n-1$). In the **schematic** animation the residuals follow $(b-a,b+a)$ with $b=4t/(1+t^2)$ and $a=2(1-t^2)/(1+t^2)$ for $0\le t\le1$ and then return. The orange dashed markers show the mean residual $b$. Since $a^2+b^2=4$, MSE stays 4 and RMSE stays 2: the blue centered variance falls from 4 to 0, while orange squared mean error rises from 0 to 4. The endpoints are $(-2,2)$ and $(2,2)$: the former has no mean error, the latter has only a systematic offset. The non-linear tracks are interpolated between analytic samples. RMSE alone cannot distinguish the two; report signed mean error and inspect the residual distribution as well. This is a finite-dataset identity, not the bias–variance decomposition over repeated model training and not a model measurement.
+
 ## Interpretation
 
 Squaring makes a single error of size 10 count as much as a hundred errors of size 1. RMSE is therefore sensitive to outliers and rare large errors. It is the quantity that a least-squares fit minimises, which is why it is common in regression training and in forecasting. Willmott and Matsuura (2005) note that RMSE mixes the average error with its variability, so a large RMSE does not by itself indicate large average error.

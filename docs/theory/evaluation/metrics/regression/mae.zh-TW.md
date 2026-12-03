@@ -50,6 +50,18 @@ $$\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |\hat{y}_i - y_i|$$
 
 對五個**人工示意**目標值 (1, 2, 3, 4, 15)，中位數為 3，平均數為 5。將共同的常數預測從 3 移到 5 再返回。MAE 由 16/5 = 3.2 增至 20/5 = 4，平方誤差總和則由 150 降至 130，因此 RMSE 從 sqrt(30) 降至 sqrt(26)。兩個指標長條共用 0–6 尺度；圖中文字是端點比較，並非即時讀值。移動預測會改變它與左右兩側觀測值的絕對距離，因此中位數可最小化絕對損失；平均數則因帶符號的殘差總和為零而最小化平方損失。這是人工目標值的常數預測比較，不是訓練軌跡或模型實測表現。對條件點預測而言，在相關期望存在時，對應的母體最佳解分別為條件中位數及條件平均數。
 
+## 動畫解讀：相同絕對誤差，不同相對誤差
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mae-mape-denominator-still.svg" data-motion-src="../../../../assets/concept-animations/mae-mape-denominator-motion.svg" data-still-src="../../../../assets/concept-animations/mae-mape-denominator-still.svg" alt="兩筆預測均比正目標值大 1；第二筆目標從 8 縮小至 2，MAE 固定但 MAPE 上升。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/mae-mape-denominator-motion.svg) · [靜態預覽](../../../../assets/concept-animations/mae-mape-denominator-still.svg).
+
+考慮兩筆**人工示意**的正目標值 $(8,s)$ 與預測值 $(9,s+1)$，讓 $s$ 從 8 降至 2 再返回。兩筆帶符號殘差皆為 +1，因此 MAE 固定為 1。平均絕對百分比誤差（MAPE）為 $50(1/8+1/s)\%$，從 12.5% 升至 31.25%。堆疊長條的每段表示該筆資料對平均值的貢獻（百分點）：第一筆固定為 6.25，第二筆從 6.25 增至 25。圖中數字為端點比較，並非即時讀值。以目標值絕對值為分母，等同以目標值大小的倒數加權絕對誤差再取平均，因此小目標值的影響較大。目標值為零時原始數學式無定義，故動畫不移至零。這是人工資料集的比較，不是模型實測表現。
+
 ## 解讀
 
 由於 MAE 隨每個誤差線性增長，少數非常大的誤差只會按比例影響結果，而不會佔主導地位。它的最小化者是誤差的中位數，因此以 MAE 訓練的模型會預測接近條件中位數的值，而不是平均值。Willmott 與 Matsuura（2005）主張，這使 MAE 成為衡量平均模型表現較自然的指標。

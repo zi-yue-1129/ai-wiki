@@ -50,6 +50,18 @@ $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}$$
 
 考慮兩個互斥的摺，分別有 2 與 8 筆觀測，第一摺每筆絕對殘差為 $d$，第二摺為 1，均為**人工示意**。動畫讓 $d$ 從 1 增至 4 再返回。上方長條是平方誤差總和（SSE），而非 RMSE。若要計算全部十筆留出預測的 RMSE，須先合併平方誤差總和、除以總樣本數，再開平方根：$\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{(2d^2+8)/10}$。各摺 RMSE 的等權平均則為 $(d+1)/2$。當 $d=4$，兩者分別為 2 與 2.5；依樣本數加權的各摺 RMSE 算術平均為 1.6，也不同。一般而言，互斥、非空且觀測值無權重的各摺滿足 $\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{\sum_j n_j\mathrm{RMSE}_j^2/\sum_j n_j}$。若以摺為評估單位，各摺平均是另一種合理的估計目標，但不應稱為逐筆合併 RMSE。數值均為人工示意，不是模型實測結果。
 
+## 動畫解讀：相同 RMSE，不同殘差結構
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-mean-error-decomposition-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg" alt="兩筆帶符號殘差從負 2 與正 2 變為皆為正 2；殘差變異數下降而平均殘差平方上升，RMSE 維持 2。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-mean-error-decomposition-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg).
+
+對帶符號殘差 $e_i=\hat y_i-y_i$，令其實證平均為 $\bar e$，以 $n$ 為分母的中心化變異數為 $v_e$。展開平方可得 $\mathrm{MSE}=v_e+\bar e^2$（不是以 $n-1$ 為分母的樣本變異數）。在**人工示意**動畫中，殘差為 $(b-a,b+a)$，其中 $b=4t/(1+t^2)$、$a=2(1-t^2)/(1+t^2)$，$t$ 由 0 移至 1 再返回。橘色虛線標記平均殘差 $b$。由於 $a^2+b^2=4$，MSE 固定為 4、RMSE 固定為 2；藍色中心化變異數從 4 降至 0，橘色平均殘差平方從 0 升至 4。端點為 $(-2,2)$ 與 $(2,2)$：前者沒有平均殘差，後者只有系統性偏移。非線性動畫軌跡由解析取樣點插值。單看 RMSE 無法區分兩者，亦應報告帶符號平均殘差並檢查殘差分布。這是有限資料集的恆等式，不是重複訓練模型的偏差－變異數分解，也不是模型實測結果。
+
 ## 解讀
 
 平方使一個大小為 10 的誤差，其影響等同於一百個大小為 1 的誤差。因此 RMSE 對離群值與稀有的大誤差很敏感。它正是最小平方擬合所最小化的量，這也是它在迴歸訓練與預測中常見的原因。Willmott 與 Matsuura（2005）指出，RMSE 把平均誤差與誤差的變異混在一起，因此 RMSE 很大不一定表示平均誤差很大。

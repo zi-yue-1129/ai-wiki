@@ -228,5 +228,44 @@ class RegressionMetricMotionTests(unittest.TestCase):
                 self.assertEqual(verify_source_pair(page, page.read_text(encoding="utf-8"), stem), [])
 
 
+
+    def test_mape_denominator_and_rmse_residual_decomposition(self):
+        for stem, chapter in (("mae-mape-denominator", "mae"), ("rmse-mean-error-decomposition", "rmse")):
+            root, still = svg(stem), svg(stem, "still")
+            nodes = {n.get("id"): n for n in root.iter() if n.get("id")}
+            fallback = {n.get("id"): n for n in still.iter() if n.get("id")}
+            for i in range(41):
+                phase = i / 40
+                t = 1 - abs(2 * phase - 1)
+                y = 8 - 6*t
+                b = 4*t/(1+t*t)
+                a = 2*(1-t*t)/(1+t*t)
+                if chapter == "mae":
+                    expected = [("target", "cx", 160+42*y),
+                                ("forecast", "cx", 160+42*(y+1)),
+                                ("error", "x1", 160+42*y),
+                                ("error", "x2", 160+42*(y+1)),
+                                ("relative", "width", 500/y)]
+                else:
+                    expected = [("residual-0", "cx", 340+74*(b-a)),
+                                ("residual-1", "cx", 340+74*(b+a)),
+                                ("variance", "width", 100*a*a),
+                                ("bias", "width", 100*b*b),
+                                ("bias", "x", 160+100*a*a)]
+                    expected += [(key, attr, 340+74*b)
+                                 for key in ("mean-0", "mean-1") for attr in ("x1", "x2")]
+                for key, attr, value in expected:
+                    track = animation(nodes[key], attr)
+                    self.assertEqual(numbers(track.get("keyTimes")), [j/40 for j in range(41)])
+                    self.assertEqual(track.get("dur"), "10s")
+                    self.assertEqual(track.get("repeatCount"), "indefinite")
+                    vals = numbers(track.get("values"))
+                    self.assertEqual(vals[0], vals[-1])
+                    self.assertAlmostEqual(float(fallback[key].get(attr)), vals[20])
+                    self.assertAlmostEqual(sample(nodes[key], attr, phase), value, delta=0.000051)
+            for suffix in ("", ".zh-TW"):
+                page = DOCS / f"theory/evaluation/metrics/regression/{chapter}{suffix}.md"
+                self.assertEqual(verify_source_pair(page, page.read_text(encoding="utf-8"), stem), [])
+
 if __name__ == "__main__":
     unittest.main()

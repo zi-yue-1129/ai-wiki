@@ -2873,6 +2873,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "mae-mape-denominator": {
+      "origins": [
+        {
+          "origin_blob": "76835f5b70c943e222531985e1d60c6b1719c6a1",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/mae-mape-denominator-motion.svg"
+        },
+        {
+          "origin_blob": "22729c1e977fb2cefdd75a50d527065302271a19",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/mae-mape-denominator-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "mae-median-mean": {
       "origins": [
         {
@@ -2884,6 +2899,21 @@
           "origin_blob": "4a6892fcf0456b5ff52da360674f3acbc7fdf0bf",
           "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
           "path": "docs/assets/concept-animations/mae-median-mean-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rmse-mean-error-decomposition": {
+      "origins": [
+        {
+          "origin_blob": "47bb10e6c1d254cbbf98f1b9266d0fd824d503b7",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/rmse-mean-error-decomposition-motion.svg"
+        },
+        {
+          "origin_blob": "c7e7a8f9bdcb604484f9a86c61f4f17e6dca451a",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/rmse-mean-error-decomposition-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"

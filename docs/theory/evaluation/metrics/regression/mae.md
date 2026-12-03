@@ -49,6 +49,18 @@ The live **Σe²** strip reveals the RMSE numerator before dividing by five and 
 
 For five **schematic** targets (1, 2, 3, 4, 15), the median is 3 and the mean is 5. Move one common prediction from 3 to 5 and back. The MAE rises from 16/5 = 3.2 to 20/5 = 4, while the squared-error sum falls from 150 to 130, so RMSE falls from sqrt(30) to sqrt(26). Both metric bars share a 0–6 scale; the printed numbers are endpoint comparisons, not live readouts. The median minimises absolute loss because moving the prediction changes its absolute distance to the observations on either side; the mean minimises squared loss by the zero-sum signed residual condition. These are constant predictors on constructed targets, not a training trajectory or measured model performance. For conditional point prediction, the corresponding population optima are a conditional median and conditional mean when the relevant expectations exist.
 
+## Animated explanation: same absolute error, different relative error
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Teaching animation; focus and scroll horizontally if needed">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/mae-mape-denominator-still.svg" data-motion-src="../../../../assets/concept-animations/mae-mape-denominator-motion.svg" data-still-src="../../../../assets/concept-animations/mae-mape-denominator-still.svg" alt="Two forecasts exceed their positive targets by one; the second target shrinks from eight to two, keeping MAE fixed while increasing MAPE.">
+</div>
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. GitHub shows the static end state; on MkDocs select Play/Pause. Focus the figure and scroll horizontally on narrow screens.* [Full animation](../../../../assets/concept-animations/mae-mape-denominator-motion.svg) · [Static preview](../../../../assets/concept-animations/mae-mape-denominator-still.svg).
+
+Take two **schematic** positive targets $(8,s)$ and predictions $(9,s+1)$, with $s$ decreasing from 8 to 2 and back. Both signed residuals are +1, so MAE stays at 1. Mean absolute percentage error (MAPE) is $50(1/8+1/s)\%$, increasing from 12.5% to 31.25%. In the stacked bar, each segment is its contribution to the average in percentage points: case 1 remains at 6.25, case 2 grows from 6.25 to 25. The printed numbers are endpoint comparisons, not live readings. Dividing by the absolute target is equivalent to weighting absolute errors by inverse target magnitude before averaging; small targets receive more influence. At a zero target the mathematical expression is undefined, so the animation stops short of zero. This is a comparison of constructed datasets, not measured model performance.
+
 ## Interpretation
 
 Because MAE grows linearly with each error, a few very large errors have a proportionate effect rather than a dominant one. Its minimiser is the median of the errors, so a model trained to minimise MAE predicts something close to the conditional median rather than the mean. Willmott and Matsuura (2005) argue that this makes MAE the more natural measure of average model performance.
