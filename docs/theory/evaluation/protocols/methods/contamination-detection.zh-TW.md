@@ -18,6 +18,16 @@ tags:
 
 重疊方法會把測試項目與訓練語料比對，通常使用 n-gram 比對，並標記出現在語料中的項目。成員推論方法則詢問：模型對測試文字的似然度是否高於可比的新文字，因為被記住的文字通常會得到較高的likelihood（Carlini et al., 2021）。Oren et al.（2023）提出一種統計檢定，只需黑箱存取模型，就能利用基準範例的排列順序，證明模型見過該基準。
 
+## 原始排列與置換檢定動畫
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學圖" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/contamination-order-permutation-still.svg" data-motion-src="../../../../assets/concept-animations/contamination-order-permutation-motion.svg" data-still-src="../../../../assets/concept-animations/contamination-order-permutation-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="原始排列 ABC 的對數似然為負六，其餘五種排列分數較低，但精確單尾 p 值仍為六分之一。">
+</div>
+
+Oren et al.（2023，第 3.1 節）在可交換性假設下，比較基準的原始排列與隨機置換排列的對數似然。此小型窮舉教學算例中的 A、B、C 是三筆不同範例，而非單一 token。原始排列 ABC 的對數似然為 −6；其餘五種排列 ACB、BAC、BCA、CAB、CBA 分別為 −9、−8、−11、−7、−10。長條共用 −12 至 −6 的對數似然座標。每種排列都必須使用相同序列化方式重新評估整段串接序列，不能只重新排列已計算的 token 分數。將六種等權排列全部計入，包含原始排列及與它同分的排列，得到精確上尾 p 值 1/6，約 0.167。排列數如此少，即使原始排列分數最高，也無法在示意的 0.05 顯著水準下拒絕虛無假設。此例為保守的窮舉排名檢定，並非論文的分片似然比較檢定或模型實測值。未達顯著不代表不存在污染；具有順序依賴的基準可能違反可交換性。
+
+在網站使用可透過鍵盤操作的播放／暫停按鈕；窄螢幕可水平捲動。偏好減少動態效果時保留靜態圖。[完整動態 SVG](../../../../assets/concept-animations/contamination-order-permutation-motion.svg) · [GitHub 可讀靜態回退](../../../../assets/concept-animations/contamination-order-permutation-still.svg)。*原創教學圖，CC BY-SA 4.0。*
+
 ## 主要方法
 
 三種方法各有獨立頁面。它們的差別在於所需條件：訓練語料、模型的 token 機率，或一個從未進入訓練資料的基準。

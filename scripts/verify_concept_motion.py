@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "livebench-release-cutoff": "theory/evaluation/protocols/methods/livebench",
+    "contamination-order-permutation": "theory/evaluation/protocols/methods/contamination-detection",
     "min-k-tail-selection": "theory/evaluation/protocols/methods/min-k-percent-prob",
     "ngram-overlap-window": "theory/evaluation/protocols/methods/ngram-overlap-decontamination",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'min-k-tail-selection': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'livebench-release-cutoff': '0 0 640 360',
+ 'contamination-order-permutation': '0 0 640 360',
+ 'min-k-tail-selection': '0 0 640 360',
  'ngram-overlap-window': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1396,7 +1400,7 @@ def main() -> int:
                     errors.append(f"{page}: missing GitHub-readable fallback link for {stem}")
             elif stem in {"memory-wall-weight-reuse", "sparse-index-intersection", "memory-tiled-input-reuse", "roofline-hierarchy-bottleneck"}:
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"min-k-tail-selection", "ngram-overlap-window"}:
+            elif stem in {"min-k-tail-selection", "ngram-overlap-window", "livebench-release-cutoff", "contamination-order-permutation"}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem in {"iou-overlap-sweep", "dice-overlap-response"}:
                 # GitHub gets the static image; MkDocs enhances it via data-motion-src.

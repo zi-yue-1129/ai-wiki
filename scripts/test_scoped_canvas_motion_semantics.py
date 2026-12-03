@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 473 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -777,6 +777,37 @@ class ContaminationMotion(unittest.TestCase):
                 self.assertEqual(boxes[42+90*j, 98].get('fill') == '#fae5c7', i <= j < i+3)
             for j in range(3):
                 self.assertEqual(cells[429.5+64*j, 224], history[j] if j <= i else '·')
+
+
+    def test_refreshed_benchmark_timing(self):
+        cutoffs = [150, 390]
+        releases = [270, 510]
+        pairs = [(0, 0), (1, 0), (1, 1)]
+        for i, group in enumerate(self.states('livebench-release-cutoff', 3)):
+            cells = {(int(e.get('x')), int(e.get('y'))): e.text for e in group.iter(self.NS + 'text')}
+            for j, (m, r) in enumerate(pairs):
+                expected = 'Post-cutoff' if releases[r] > cutoffs[m] else 'Exposure possible'
+                self.assertEqual(cells[585, 244+34*j], expected if j <= i else '—')
+            marker = group.find(self.NS + 'line')
+            m, r = pairs[i]
+            self.assertEqual(sorted([int(marker.get('x1')), int(marker.get('x2'))]),
+                             sorted([cutoffs[m], releases[r]]))
+
+    def test_order_permutation_exact_upper_tail(self):
+        from itertools import permutations
+        orders = sorted(''.join(p) for p in permutations('ABC'))
+        scores = dict(zip(orders, [-6, -9, -8, -11, -7, -10]))
+        p = sum(v >= scores['ABC'] for v in scores.values()) / len(scores)
+        self.assertGreater(p, 0.05)
+        for i, group in enumerate(self.states('contamination-order-permutation', 6)):
+            cells = {(int(e.get('x')), int(e.get('y'))): e.text for e in group.iter(self.NS + 'text')}
+            bars = {(int(e.get('x')), int(e.get('y'))): int(e.get('width'))
+                    for e in group.iter(self.NS + 'rect')}
+            for j, order in enumerate(orders[1:]):
+                self.assertEqual(cells[42, 184+24*j], order)
+                self.assertEqual(cells[168, 183+24*j], '−'+str(abs(scores[order])) if j < i else '—')
+                self.assertEqual(bars[235, 171+24*j], (scores[order]+12)*60 if j < i else 0)
+            self.assertEqual(cells[54, 317], f'Exact p = 1/6 = {p:.3f}' if i == 5 else f'Scored: {i+1} / 6')
 
 if __name__ == '__main__':
     unittest.main()
