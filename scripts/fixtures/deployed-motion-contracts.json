@@ -2873,6 +2873,126 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "mae-mape-denominator": {
+      "origins": [
+        {
+          "origin_blob": "76835f5b70c943e222531985e1d60c6b1719c6a1",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/mae-mape-denominator-motion.svg"
+        },
+        {
+          "origin_blob": "22729c1e977fb2cefdd75a50d527065302271a19",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/mae-mape-denominator-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mae-median-mean": {
+      "origins": [
+        {
+          "origin_blob": "0feb832cff0125d0cf0a8843528123b96aa4c89a",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/mae-median-mean-motion.svg"
+        },
+        {
+          "origin_blob": "4a6892fcf0456b5ff52da360674f3acbc7fdf0bf",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/mae-median-mean-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mae-weighted-median": {
+      "origins": [
+        {
+          "origin_blob": "768f6a4363a4718747387d34f23a3ac27abe9ecc",
+          "origin_commit": "628acd505a35a30236107918e0d38c670139abe7",
+          "path": "docs/assets/concept-animations/mae-weighted-median-motion.svg"
+        },
+        {
+          "origin_blob": "d15bd26702960cd01c25b28e30327c9e85c3ae2f",
+          "origin_commit": "628acd505a35a30236107918e0d38c670139abe7",
+          "path": "docs/assets/concept-animations/mae-weighted-median-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rmse-smoothed-cusp": {
+      "origins": [
+        {
+          "origin_blob": "061ec6de4b2ce32ef1183f69350beb41f91b68f8",
+          "origin_commit": "628acd505a35a30236107918e0d38c670139abe7",
+          "path": "docs/assets/concept-animations/rmse-smoothed-cusp-motion.svg"
+        },
+        {
+          "origin_blob": "f2086fd4145e02467efd62de50b8385c59ff1435",
+          "origin_commit": "628acd505a35a30236107918e0d38c670139abe7",
+          "path": "docs/assets/concept-animations/rmse-smoothed-cusp-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mae-median-interval": {
+      "origins": [
+        {
+          "origin_blob": "5be68ca2a4c3bf3e5e54b8bd7f2839fa628f95eb",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/mae-median-interval-motion.svg"
+        },
+        {
+          "origin_blob": "3f3854bbc8b11e6e553034baa9bc03546bfa7fd3",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/mae-median-interval-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rmse-gradient-coupling": {
+      "origins": [
+        {
+          "origin_blob": "9eddf502d083eb1b285d49e6af0347eba2bb1108",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/rmse-gradient-coupling-motion.svg"
+        },
+        {
+          "origin_blob": "2e3f27c674dc3bb9d2170b2d1ba9eeb2d8cc72cf",
+          "origin_commit": "b1a4034f58f8ef876cb5e4d00b33d7d7ae6df3e5",
+          "path": "docs/assets/concept-animations/rmse-gradient-coupling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rmse-mean-error-decomposition": {
+      "origins": [
+        {
+          "origin_blob": "47bb10e6c1d254cbbf98f1b9266d0fd824d503b7",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/rmse-mean-error-decomposition-motion.svg"
+        },
+        {
+          "origin_blob": "c7e7a8f9bdcb604484f9a86c61f4f17e6dca451a",
+          "origin_commit": "4072de34aeef77f44ec1c2a6c346a9183eb79f8c",
+          "path": "docs/assets/concept-animations/rmse-mean-error-decomposition-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rmse-fold-pooling": {
+      "origins": [
+        {
+          "origin_blob": "957a0aa2e45276d48808ce1e0cccab800924947f",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/rmse-fold-pooling-motion.svg"
+        },
+        {
+          "origin_blob": "4b149d0b126b819298f281415047ae7e874deca3",
+          "origin_commit": "0466824911bedf499f73937d7160cf9b825b1509",
+          "path": "docs/assets/concept-animations/rmse-fold-pooling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "outlier-mae-rmse": {
       "origins": [
         {

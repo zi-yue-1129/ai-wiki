@@ -38,6 +38,54 @@ $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}$$
 
 下方的 **Σe²** 堆疊長條顯示 RMSE 公式在除以五、開平方根之前的平方誤差總和：藍色是四筆固定殘差的平方和 4，橘色是隨 $d$ 改變的 $d^2$。長條共用 0 至 40 的固定尺度；$d=1$ 時總和為 5，$d=6$ 時為 40。**這不是最終 RMSE 數值。**
 
+## 動畫解讀：跨摺合併平方誤差
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-fold-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-fold-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-fold-pooling-still.svg" alt="兩個互斥的摺分別包含 2 與 8 筆觀測；第一摺平方誤差增加、第二摺不變，合併 RMSE 與各摺 RMSE 的算術平均不同。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-fold-pooling-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-fold-pooling-still.svg).
+
+考慮兩個互斥的摺，分別有 2 與 8 筆觀測，第一摺每筆絕對殘差為 $d$，第二摺為 1，均為**人工示意**。動畫讓 $d$ 從 1 增至 4 再返回。上方長條是平方誤差總和（SSE），而非 RMSE。若要計算全部十筆留出預測的 RMSE，須先合併平方誤差總和、除以總樣本數，再開平方根：$\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{(2d^2+8)/10}$。各摺 RMSE 的等權平均則為 $(d+1)/2$。當 $d=4$，兩者分別為 2 與 2.5；依樣本數加權的各摺 RMSE 算術平均為 1.6，也不同。一般而言，互斥、非空且觀測值無權重的各摺滿足 $\mathrm{RMSE}_{\mathrm{pool}}=\sqrt{\sum_j n_j\mathrm{RMSE}_j^2/\sum_j n_j}$。若以摺為評估單位，各摺平均是另一種合理的估計目標，但不應稱為逐筆合併 RMSE。數值均為人工示意，不是模型實測結果。
+
+## 動畫解讀：相同 RMSE，不同殘差結構
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-mean-error-decomposition-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg" alt="兩筆帶符號殘差從負 2 與正 2 變為皆為正 2；殘差變異數下降而平均殘差平方上升，RMSE 維持 2。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-mean-error-decomposition-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-mean-error-decomposition-still.svg).
+
+對帶符號殘差 $e_i=\hat y_i-y_i$，令其實證平均為 $\bar e$，以 $n$ 為分母的中心化變異數為 $v_e$。展開平方可得 $\mathrm{MSE}=v_e+\bar e^2$（不是以 $n-1$ 為分母的樣本變異數）。在**人工示意**動畫中，殘差為 $(b-a,b+a)$，其中 $b=4t/(1+t^2)$、$a=2(1-t^2)/(1+t^2)$，$t$ 由 0 移至 1 再返回。橘色虛線標記平均殘差 $b$。由於 $a^2+b^2=4$，MSE 固定為 4、RMSE 固定為 2；藍色中心化變異數從 4 降至 0，橘色平均殘差平方從 0 升至 4。端點為 $(-2,2)$ 與 $(2,2)$：前者沒有平均殘差，後者只有系統性偏移。非線性動畫軌跡由解析取樣點插值。單看 RMSE 無法區分兩者，亦應報告帶符號平均殘差並檢查殘差分布。這是有限資料集的恆等式，不是重複訓練模型的偏差－變異數分解，也不是模型實測結果。
+
+## 動畫解讀：RMSE 的共同分母使殘差梯度彼此耦合
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；可聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-gradient-coupling-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-gradient-coupling-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-gradient-coupling-still.svg" alt="第一個正殘差固定為 1，第二個增至 4；第一個 RMSE 偏導數縮小而第二個增大。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示靜態最終狀態；MkDocs 可播放／暫停，窄螢幕可聚焦並水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-gradient-coupling-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-gradient-coupling-still.svg).
+
+令 R 為 n 個純量殘差 e_i（預測減目標）的 RMSE。當 R > 0 時，對各預測值的偏導數為 e_i/(nR)，而 MSE 的偏導數為 2e_i/n。在此**人工示意**的兩筆資料中，殘差為 (1,d)，d 由 1 增至 4 再返回。R = sqrt((1+d²)/2)；即使第一筆殘差固定，其 RMSE 偏導數仍從 0.5 降至 1/sqrt(34) ≈ 0.1715，第二筆則從 0.5 升至 4/sqrt(34) ≈ 0.6860。兩個梯度長條共用固定尺度。第一筆的 MSE 偏導數則始終為 1。因此，共同分母讓同一批次內各預測值的偏導數彼此耦合；改變批次組成可能改變其大小。所有殘差皆為零時，RMSE 範數不可微；實作可採明確約定或平滑處理。動畫使用解析取樣後線性插值，並非訓練軌跡或模型實測結果。
+
+## 動畫解讀：平滑 RMSE 在零殘差附近的梯度
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；必要時聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-smoothed-cusp-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-smoothed-cusp-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-smoothed-cusp-still.svg" alt="單筆殘差、ε 為 0.5 時，原始符號導數在零點以空心端點表示，平滑後的梯度標記則連續穿越零點。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示具代表性的靜態畫面；MkDocs 可使用播放／暫停。窄螢幕可將焦點移至圖片後水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-smoothed-cusp-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-smoothed-cusp-still.svg)。
+
+對單筆**示意**帶符號殘差 $e=\hat y-y$，RMSE 等於 $|e|$，在 $e\ne0$ 時導數為 $\operatorname{sign}(e)$，在零點不可微。藍色虛線及空心端點表示左右極限，而非零點具有兩個導數。最佳化時可採用平滑替代損失 $R_\epsilon(e)=\sqrt{e^2+\epsilon^2}-\epsilon$，其中 $\epsilon>0$；減去 $\epsilon$ 使零殘差時損失為零，且不改變導數 $e/\sqrt{e^2+\epsilon^2}$。固定 $\epsilon=0.5$，橘色標記沿綠色梯度曲線由 $e=-2$ 移至 $e=2$ 再返回，連續穿越零點。對批次，對應的替代損失為 $\sqrt{\mathrm{MSE}+\epsilon^2}-\epsilon$，對每筆預測的偏導數為 $e_i/(n\sqrt{\mathrm{MSE}+\epsilon^2})$。原始 RMSE 僅在整個殘差向量為零時不可微，而不是任一殘差為零就不可微。平滑會改變目標函數並抑制小殘差梯度，不能當作標準 RMSE 評估值。圖中呈現梯度而非損失值，影格間由解析取樣點插值；未訓練任何模型。
+
 ## 解讀
 
 平方使一個大小為 10 的誤差，其影響等同於一百個大小為 1 的誤差。因此 RMSE 對離群值與稀有的大誤差很敏感。它正是最小平方擬合所最小化的量，這也是它在迴歸訓練與預測中常見的原因。Willmott 與 Matsuura（2005）指出，RMSE 把平均誤差與誤差的變異混在一起，因此 RMSE 很大不一定表示平均誤差很大。
