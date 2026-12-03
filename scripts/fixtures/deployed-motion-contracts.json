@@ -1433,6 +1433,51 @@
       ],
       "viewBox": "0 0 800 420"
     },
+    "elo-bt-separation": {
+      "origins": [
+        {
+          "origin_blob": "78d46041d02085c1e33ecda08bbfee9d0206e7e8",
+          "origin_commit": "9a46f29bc8d58af2e18c0e0999946cb29485209b",
+          "path": "docs/assets/concept-animations/elo-bt-separation-motion.svg"
+        },
+        {
+          "origin_blob": "639fc8711380539acfdb5bf391c2bcd8c2bba101",
+          "origin_commit": "9a46f29bc8d58af2e18c0e0999946cb29485209b",
+          "path": "docs/assets/concept-animations/elo-bt-separation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "elo-tie-denominator": {
+      "origins": [
+        {
+          "origin_blob": "78eb5fc7851a224b122aa7f3bafcdb9b839c14c7",
+          "origin_commit": "9a46f29bc8d58af2e18c0e0999946cb29485209b",
+          "path": "docs/assets/concept-animations/elo-tie-denominator-motion.svg"
+        },
+        {
+          "origin_blob": "835511e33dc59e502ee0de1f2a07b27eaa2651e2",
+          "origin_commit": "9a46f29bc8d58af2e18c0e0999946cb29485209b",
+          "path": "docs/assets/concept-animations/elo-tie-denominator-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "elo-comparison-connectivity": {
+      "origins": [
+        {
+          "origin_blob": "4a8d75e79a598a80cc541eeac3ee2cda56a33c64",
+          "origin_commit": "9b988910af938284daf697058dabe708c7678e4c",
+          "path": "docs/assets/concept-animations/elo-comparison-connectivity-motion.svg"
+        },
+        {
+          "origin_blob": "40e98c194a1e84f024882b85e16b56ef7bec7b5f",
+          "origin_commit": "9b988910af938284daf697058dabe708c7678e4c",
+          "path": "docs/assets/concept-animations/elo-comparison-connectivity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "elo-online-update": {
       "origins": [
         {
@@ -1444,6 +1489,21 @@
           "origin_blob": "bdac63c98d17215724ba623605978f693212bde0",
           "origin_commit": "f7aefbad4b5af2090a85c4100e96326b34f25056",
           "path": "docs/assets/concept-animations/elo-online-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "elo-order-sensitivity": {
+      "origins": [
+        {
+          "origin_blob": "b7fac1ad717555e1c4296f21697538a17a9f741f",
+          "origin_commit": "9b988910af938284daf697058dabe708c7678e4c",
+          "path": "docs/assets/concept-animations/elo-order-sensitivity-motion.svg"
+        },
+        {
+          "origin_blob": "9b98cf5008e315dcaa3471cedbff2cf1cf15e40c",
+          "origin_commit": "9b988910af938284daf697058dabe708c7678e4c",
+          "path": "docs/assets/concept-animations/elo-order-sensitivity-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"
