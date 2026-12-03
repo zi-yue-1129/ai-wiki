@@ -83,7 +83,11 @@ For four **schematic** targets (1, 3, 5, 9), sweep a common forecast from 2 to 6
 
 *Original teaching animation, CC BY-SA 4.0. GitHub shows a representative static state; on MkDocs select Play/Pause. Focus the figure and scroll horizontally on narrow screens.* [Full animation](../../../../assets/concept-animations/mae-weighted-median-motion.svg) · [Static preview](../../../../assets/concept-animations/mae-weighted-median-still.svg).
 
-Take the **schematic** targets $(1,4,7)$ with positive weights $(1,1,w)$, and minimize the weighted absolute loss $L(c)=(|1-c|+|4-c|+w|7-c|)/(2+w)$. The green staircase is the normalized cumulative weight (not the loss curve); the orange dashed line marks 50%. As $w$ moves from 1 to 4 and back, the cumulative levels immediately after 1 and 4 are $1/(2+w)$ and $2/(2+w)$. A minimizer has no more than half the total weight strictly below it or strictly above it: moving the forecast slightly left or right cannot decrease the weighted loss. For $1\le w<2$ the unique optimum is 4; at $w=2$ every value in $[4,7]$ is optimal; for $w>2$ the unique optimum is 7. The first location reaching 50% selects the lower weighted median, not necessarily the only minimizer. The footer gives endpoint comparisons; intermediate heights are interpolated between analytic samples. These constructed weights illustrate the objective rather than measured model performance.
+Take the **schematic** targets $(1,4,7)$ with positive weights $(1,1,w)$, and minimize the weighted absolute loss:
+
+$$L(c)=\frac{\sum_{i=1}^3 w_i|y_i-c|}{2+w}$$
+
+The green staircase is the normalized cumulative weight (not the loss curve); the orange dashed line marks 50%. As $w$ moves from 1 to 4 and back, the cumulative levels immediately after 1 and 4 are $1/(2+w)$ and $2/(2+w)$. A minimizer has no more than half the total weight strictly below it or strictly above it: moving the forecast slightly left or right cannot decrease the weighted loss. For $1\le w<2$ the unique optimum is 4; at $w=2$ every value in $[4,7]$ is optimal; for $w>2$ the unique optimum is 7. The first location reaching 50% selects the lower weighted median, not necessarily the only minimizer. The footer gives endpoint comparisons; intermediate heights are interpolated between analytic samples. These constructed weights illustrate the objective rather than measured model performance.
 
 ## Interpretation
 

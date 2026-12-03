@@ -344,5 +344,16 @@ class RegressionMetricMotionTests(unittest.TestCase):
                 page = DOCS / f"theory/evaluation/metrics/regression/{chapter}{suffix}.md"
                 self.assertEqual(verify_source_pair(page, page.read_text(encoding="utf-8"), stem), [])
 
+    def test_weighted_median_formula_uses_compact_display_math(self):
+        # The expanded inline equation enlarged the 390 px mobile viewport.
+        # Preserve the equivalent compact display in both languages.
+        for suffix in ("", ".zh-TW"):
+            page = DOCS / f"theory/evaluation/metrics/regression/mae{suffix}.md"
+            content = page.read_text(encoding="utf-8")
+            with self.subTest(page=page.name):
+                self.assertIn(r"$$L(c)=\frac{\sum_{i=1}^3 w_i|y_i-c|}{2+w}$$", content)
+                self.assertNotIn("$L(c)=(|1-c|+|4-c|+w|7-c|)/(2+w)$", content)
+
+
 if __name__ == "__main__":
     unittest.main()
