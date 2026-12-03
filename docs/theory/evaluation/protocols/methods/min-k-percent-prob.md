@@ -37,6 +37,16 @@ An unseen example usually contains some words that the model considers very unli
 
 The method needs no reference model and no training of an attack classifier.
 
+## Animated low-tail selection
+
+<div role="region" tabindex="0" aria-label="Scrollable teaching figure" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/min-k-tail-selection-still.svg" data-motion-src="../../../../assets/concept-animations/min-k-tail-selection-motion.svg" data-still-src="../../../../assets/concept-animations/min-k-tail-selection-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Five token log probabilities are sorted, and the two smallest are selected in both original and sorted order; the Min-K score is minus 4.5.">
+</div>
+
+The five illustrative conditional log-probabilities are −1, −4, −2, −5 and −3. Sorting is applied to these already computed values, not to the input text before model inference. With K = 40%, select the two smallest values (D and B); their mean is −4.5, whereas the mean of all five is −3.0. The intermediate −5.0 is a running mean, not the final score. Because the logarithm is increasing, sorting probabilities or log-probabilities gives the same order. A higher (less negative) final score is a membership signal, not proof. The choice of 40% and all values are illustrative, not model measurements or a recommendation for K.
+
+On the website, use the keyboard-accessible Play/Pause button; narrow screens can scroll horizontally. Reduced-motion preference retains the still. [Full animated SVG](../../../../assets/concept-animations/min-k-tail-selection-motion.svg) · [GitHub-readable static fallback](../../../../assets/concept-animations/min-k-tail-selection-still.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Results
 
 The abstract of Shi et al. (2024) reports that Min-K% Prob achieves a 7.4% improvement on WikiMIA over previous methods. The paper reports its WikiMIA results as AUC, with an average of 0.72 for Min-K% Prob in Table 1.

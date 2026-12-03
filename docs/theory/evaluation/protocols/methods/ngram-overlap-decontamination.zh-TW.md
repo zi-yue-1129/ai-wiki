@@ -38,6 +38,16 @@ N-gram 重疊去污染會在訓練語料中搜尋與基準測試項目共享的�
 
 視窗大小需要權衡。視窗太短會標記出只是常見片語、並非真正複本的項目；視窗太長則會漏掉經過小幅修改的複本。
 
+## 動畫：精確重疊掃描
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學圖" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ngram-overlap-window-still.svg" data-motion-src="../../../../assets/concept-animations/ngram-overlap-window-motion.svg" data-still-src="../../../../assets/concept-animations/ngram-overlap-window-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="三詞視窗依序掃描 ABC、BCD、CDE 並查詢語料索引；BCD 命中後，即使最後一個視窗未命中，項目仍維持標記。">
+</div>
+
+此玩具範例以 A–E 代表詞，語料索引含三個獨立的三詞片段 XYZ、BCD、QRS。當 n = 3 時，滑動視窗依序查詢 ABC、BCD、CDE。只有 BCD 命中；項目層級的標記是各視窗命中的邏輯 OR，因此最後一次未命中不會清除先前的標記。動畫為教學而在首次命中後繼續掃描（實際只需判斷是否任一命中的實作可以提早停止）。共享片語只是精確重疊的證據，並非模型記憶的證明；沒有重疊也不能證明基準完全乾淨。這些詞與視窗大小都是構造的示意，並非實測污染率或 GPT-3 原始設定。
+
+網站提供可用鍵盤操作的播放／暫停按鈕，窄螢幕可水平捲動；減少動態效果偏好會保留靜態圖。 [完整動態 SVG](../../../../assets/concept-animations/ngram-overlap-window-motion.svg) · [GitHub 可讀靜態圖](../../../../assets/concept-animations/ngram-overlap-window-still.svg). *原創教學圖, CC BY-SA 4.0.*
+
 ## 結果
 
 Brown et al. (2020) 第 4 節描述了這個程序及其對 GPT-3 的影響。作者預期污染可能相當常見，但其影響「可能不如擔心的那樣大」；引言則指出，污染對多數資料集的影響很小。對 LAMBADA，論文報告影響可忽略；對 Winograd，影響則很小。論文也記錄了一個錯誤：它只移除了部分被偵測到的重疊，這提醒我們清理本身也需要測試。

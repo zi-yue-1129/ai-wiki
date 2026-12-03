@@ -37,6 +37,16 @@ Min-K% Prob 是一種偵測方法，只利用模型的 token 機率，判斷某�
 
 此方法不需要參考模型，也不需要訓練攻擊分類器。
 
+## 動畫：低機率尾端選取
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學圖" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/min-k-tail-selection-still.svg" data-motion-src="../../../../assets/concept-animations/min-k-tail-selection-motion.svg" data-still-src="../../../../assets/concept-animations/min-k-tail-selection-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="五個 token 的對數機率排序後，在原始與排序後的序列中標記最低的兩個，Min-K 分數為負 4.5。">
+</div>
+
+五個示意的條件對數機率依序為 −1、−4、−2、−5、−3。排序的是模型已算出的數值，而不是在模型推論前重新排列輸入文字。當 K = 40% 時，選出最低的兩個值（D 與 B），其平均為 −4.5；全部五個值的平均則為 −3.0。中間的 −5.0 是累計平均，並非最終分數。對數函數單調遞增，因此依機率或對數機率排序會得到相同順序。較高（較不負）的最終分數是成員身分的統計訊號，不能視為證明。40% 與所有數值皆為教學示意，並非模型實測值或 K 的建議設定。
+
+網站提供可用鍵盤操作的播放／暫停按鈕，窄螢幕可水平捲動；減少動態效果偏好會保留靜態圖。 [完整動態 SVG](../../../../assets/concept-animations/min-k-tail-selection-motion.svg) · [GitHub 可讀靜態圖](../../../../assets/concept-animations/min-k-tail-selection-still.svg). *原創教學圖, CC BY-SA 4.0.*
+
 ## 結果
 
 Shi et al. (2024) 的摘要報告，Min-K% Prob 在 WikiMIA 上比先前方法提升 7.4%。論文以 AUC 報告 WikiMIA 結果，表 1 中 Min-K% Prob 的平均值為 0.72。

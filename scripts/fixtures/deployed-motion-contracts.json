@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "min-k-tail-selection": {
+      "origins": [
+        {
+          "origin_blob": "161e5519e50ee7e463ba2dbcfbfe3fd40eb44811",
+          "origin_commit": "792c8101912f000352482940bab107f7e216b383",
+          "path": "docs/assets/concept-animations/min-k-tail-selection-motion.svg"
+        },
+        {
+          "origin_blob": "935d40a2e1911e99122c96c05a2d8901babc3359",
+          "origin_commit": "792c8101912f000352482940bab107f7e216b383",
+          "path": "docs/assets/concept-animations/min-k-tail-selection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ngram-overlap-window": {
+      "origins": [
+        {
+          "origin_blob": "0085934aa3b41383f66c780406f47c0c34aeb9d8",
+          "origin_commit": "792c8101912f000352482940bab107f7e216b383",
+          "path": "docs/assets/concept-animations/ngram-overlap-window-motion.svg"
+        },
+        {
+          "origin_blob": "32b97150d258743866b7328cac5a3fa385512491",
+          "origin_commit": "792c8101912f000352482940bab107f7e216b383",
+          "path": "docs/assets/concept-animations/ngram-overlap-window-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
