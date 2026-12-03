@@ -30,6 +30,16 @@ LLM 作為評審是一種評估協定，由語言模型依書寫的評分準則�
 
 Zheng et al.（2023）報告了位置偏誤（評審偏好成對中的第一個答案）、冗長偏誤（較長的答案得分較高），以及自我偏好（評審偏好與自身風格相近的答案）。交換兩個答案的順序後取兩次判定的平均，可以減少位置偏誤；其餘偏誤則需與人類評分的樣本比對才能發現。
 
+## 動畫：任務組成改變時的評審一致率
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學圖" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/judge-agreement-task-mix-still.svg" data-motion-src="../../../../assets/concept-animations/judge-agreement-task-mix-motion.svg" data-still-src="../../../../assets/concept-animations/judge-agreement-task-mix-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩類任務的模型與人工評審一致率固定為 90% 與 40%，任務組成改變時整體一致率依序為 85%、65%、45%。">
+</div>
+
+假設固定模型評審與固定人工參考判定在任務 A 的一致率為 90%，在任務 B 為 40%。令 $w$ 為評估樣本中 A 的比例，依項目加權的整體一致率即為 $0.9w+0.4(1-w)$。A 的比例依序為 90%、50%、10% 時，整體一致率變為 85%、65%、45%，但兩種任務的條件一致率皆未改變。這是三種人工設定的樣本組成，非評審實測表現。應同時報告各任務的一致率、樣本數、彙總權重及整體數字，並在相同的任務組成下比較評審。與人工參考一致不一定代表正確，子群估計的不確定性亦須考量。本例說明 HELM 評估架構（Liang et al., 2022）所強調的情境層級報告之價值。
+
+在網站使用可透過鍵盤操作的播放／暫停按鈕；窄螢幕可水平捲動。偏好減少動態效果時保留靜態圖。[完整動態 SVG](../../../../assets/concept-animations/judge-agreement-task-mix-motion.svg) · [GitHub 可閱讀的靜態圖](../../../../assets/concept-animations/judge-agreement-task-mix-still.svg)。*原創教學圖，CC BY-SA 4.0。*
+
 ## 報告
 
 報告評審模型與版本、確切的評分準則與提示、順序交換的政策、在標明樣本上與人類評分者的一致程度，以及每個項目的判定次數。評分準則或評審一旦改變，分數也會改變，因此基線必須重新評分。

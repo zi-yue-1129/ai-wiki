@@ -37,6 +37,16 @@ $$\text{winrate}^{\text{LC}}(m, b) = 100 \cdot \mathbb{E}_x\left[\sigma\left(\th
 
 其中 $m$ 是被評分的模型，$b$ 是基線，$\sigma$ 是邏輯斯函數，$\gamma_x$ 是先在聯合迴歸中估計的指令項。訓練使用交叉熵損失、五摺交叉驗證與 L2 正則化。長度係數只做輕度正則化，以防止模型藉由截斷來操弄迴歸。
 
+## 等長度反事實預測動畫
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學圖" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/alpacaeval-length-counterfactual-still.svg" data-motion-src="../../../../assets/concept-animations/alpacaeval-length-counterfactual-motion.svg" data-still-src="../../../../assets/concept-animations/alpacaeval-length-counterfactual-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="長度的 logit 貢獻縮減為零，其他項維持固定，預測勝率由 0.646 降為 0.401。">
+</div>
+
+對單一指令，將模型與指令的 logit 項合併為示意固定值 −0.4。令長度貢獻為 $u$，初值為 1。預測機率為 $\sigma(-0.4+u)$；當 $u=1$ 時約為 0.646，當 $u=0$ 時約為 0.401。橘色長條與標記分別在共同的 logit 尺度及 sigmoid 曲線上連續呈現此反事實變化。依 Dubois et al. (2024) 的方法，等長度預測是將長度項設為零，不是重新生成或截斷答案；長度控制勝率則對各指令的預測取平均。係數及機率均為人工設定，並非實際擬合係數或基準實測勝率。修正仰賴迴歸模型的設定，不能證明長度與品質無關。
+
+網站可用鍵盤操作播放／暫停按鈕，窄螢幕可水平捲動；偏好減少動態效果時保留靜態圖。[完整動畫 SVG](../../../../assets/concept-animations/alpacaeval-length-counterfactual-motion.svg) · [GitHub 可讀靜態回退](../../../../assets/concept-animations/alpacaeval-length-counterfactual-still.svg)。*原創教學圖，CC BY-SA 4.0。*
+
 ## 結果
 
 - **與 Chatbot Arena 的一致性。** 排行榜與 Chatbot Arena 之間的 Spearman 相關係數，從 AlpacaEval 的 0.94 提高到長度控制版本的 0.98，計算所用為 38 個模型（圖 1 與第 4.2 節）。作者報告，與原始版本相比的 bootstrap p 值為 0.07，因此這項改進仍屬暗示性，而非確定的結論。

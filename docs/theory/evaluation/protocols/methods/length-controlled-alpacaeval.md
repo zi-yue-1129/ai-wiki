@@ -37,6 +37,16 @@ $$\text{winrate}^{\text{LC}}(m, b) = 100 \cdot \mathbb{E}_x\left[\sigma\left(\th
 
 Here $m$ is the model being scored, $b$ is the baseline, $\sigma$ is the logistic function, and $\gamma_x$ is an instruction term estimated first in a joint regression. Training uses cross-entropy loss, five-fold cross-validation and L2 regularisation. The length coefficient is lightly regularised so that a model cannot exploit truncation to game the regression.
 
+## Animated equal-length counterfactual
+
+<div role="region" tabindex="0" aria-label="Scrollable teaching figure" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/alpacaeval-length-counterfactual-still.svg" data-motion-src="../../../../assets/concept-animations/alpacaeval-length-counterfactual-motion.svg" data-still-src="../../../../assets/concept-animations/alpacaeval-length-counterfactual-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="The length logit contribution shrinks to zero while the other terms stay fixed, moving the predicted win probability from 0.646 to 0.401.">
+</div>
+
+For one instruction, combine the model and instruction logit terms into an illustrative fixed value of −0.4. Let the length contribution be $u$, initially 1. The fitted probability is $\sigma(-0.4+u)$; at $u=1$ it is approximately 0.646, and at $u=0$ it is 0.401. The orange bar and marker follow this counterfactual change continuously on a shared logit scale and the sigmoid curve. As in Dubois et al. (2024), the equal-length prediction sets the length term to zero without regenerating or truncating answers; the length-controlled win rate averages such predictions over instructions. The coefficients and probabilities are constructed, not actual fitted coefficients or observed benchmark win rates. The adjustment relies on the regression specification and does not prove that length is irrelevant to quality.
+
+On the website, use the keyboard-accessible Play/Pause button; narrow screens can scroll horizontally. Reduced-motion preference retains the still. [Full animated SVG](../../../../assets/concept-animations/alpacaeval-length-counterfactual-motion.svg) · [GitHub-readable static fallback](../../../../assets/concept-animations/alpacaeval-length-counterfactual-still.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Results
 
 - **Agreement with Chatbot Arena.** The Spearman correlation between the leaderboard and Chatbot Arena rose from 0.94 for AlpacaEval to 0.98 for the length-controlled version, on 38 models (Figure 1 and Section 4.2). The authors report a bootstrap p-value of 0.07 against the original, so the improvement is suggestive rather than conclusive.

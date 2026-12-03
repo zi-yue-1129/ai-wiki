@@ -36,6 +36,16 @@ MT-Bench 是一組由 80 個多輪問題組成的基準。提出它的研究顯�
 4. 只有在兩種順序都支持同一答案時，才計為勝出；否則計為平手。
 5. 把各題的判定彙總成排名，例如使用 [Elo 評分與競技場](elo-rating.zh-TW.md) 中的方法。
 
+## 答案順序交換與判定對應動畫
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學圖" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/mt-bench-order-swap-still.svg" data-motion-src="../../../../assets/concept-animations/mt-bench-order-swap-motion.svg" data-still-src="../../../../assets/concept-animations/mt-bench-order-swap-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="交換兩則答案的位置，將評審選中的位置映射回原始答案身分。">
+</div>
+
+兩組人工設定的例子彼此獨立。第一組中，評審依序選擇位置 1 與 2，兩者皆對應答案 A；第二組則兩次都選擇位置 1，分別對應 A 與 B。依 Zheng et al. (2023) 所描述的保守成對評審協定，第一組判定 A 勝出，第二組記為平手。這裡的平手反映交換順序後的判定不一致，不代表兩則答案品質相等；交換順序也不能保證判定正確或消除其他偏誤。圖中為教學設定的判定，並非評審模型實測結果。
+
+網站可用鍵盤操作播放／暫停按鈕，窄螢幕可水平捲動；偏好減少動態效果時保留靜態圖。[完整動畫 SVG](../../../../assets/concept-animations/mt-bench-order-swap-motion.svg) · [GitHub 可讀靜態回退](../../../../assets/concept-animations/mt-bench-order-swap-still.svg)。*原創教學圖，CC BY-SA 4.0。*
+
 ## 結果
 
 與人類專家評分者的一致程度如下（Zheng et al., 2023，表 5(a)，第一回合）：
