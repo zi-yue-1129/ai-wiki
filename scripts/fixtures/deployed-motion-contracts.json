@@ -458,6 +458,66 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "librispeech-wer-alignment": {
+      "origins": [
+        {
+          "origin_blob": "4f0da5b0978295c75a79e214eb65fedee952cfca",
+          "origin_commit": "66ba70843c197c168b6b22886a8514c687a9f706",
+          "path": "docs/assets/concept-animations/librispeech-wer-alignment-motion.svg"
+        },
+        {
+          "origin_blob": "798e4d7694e3f4f1843452fefd42a49a0e6190c6",
+          "origin_commit": "66ba70843c197c168b6b22886a8514c687a9f706",
+          "path": "docs/assets/concept-animations/librispeech-wer-alignment-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "webarena-state-checks": {
+      "origins": [
+        {
+          "origin_blob": "e3760aedaefa4ce17460e14b3eeb8d9716017d06",
+          "origin_commit": "66ba70843c197c168b6b22886a8514c687a9f706",
+          "path": "docs/assets/concept-animations/webarena-state-checks-motion.svg"
+        },
+        {
+          "origin_blob": "3b29046868105aeb7098d73284a928a089ab559e",
+          "origin_commit": "66ba70843c197c168b6b22886a8514c687a9f706",
+          "path": "docs/assets/concept-animations/webarena-state-checks-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mmlu-aggregation-reversal": {
+      "origins": [
+        {
+          "origin_blob": "87a2ede54ef5444117c0c628327938c63862881e",
+          "origin_commit": "b5653096724f9b74a1b1a06ae542539f6b0d28b1",
+          "path": "docs/assets/concept-animations/mmlu-aggregation-reversal-motion.svg"
+        },
+        {
+          "origin_blob": "9070b6d0138fdc4197b93056bfc6cab8a5025407",
+          "origin_commit": "b5653096724f9b74a1b1a06ae542539f6b0d28b1",
+          "path": "docs/assets/concept-animations/mmlu-aggregation-reversal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "arc-grid-exact-match": {
+      "origins": [
+        {
+          "origin_blob": "5d22a661121b7e7a68d71a6737bc93339dc3acb7",
+          "origin_commit": "b5653096724f9b74a1b1a06ae542539f6b0d28b1",
+          "path": "docs/assets/concept-animations/arc-grid-exact-match-motion.svg"
+        },
+        {
+          "origin_blob": "928a4428d84728ff901147298ab2571d63043ec1",
+          "origin_commit": "b5653096724f9b74a1b1a06ae542539f6b0d28b1",
+          "path": "docs/assets/concept-animations/arc-grid-exact-match-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

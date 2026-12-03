@@ -15,6 +15,10 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'librispeech-wer-alignment': 'theory/evaluation/benchmarks/speech/librispeech',
+    'webarena-state-checks': 'theory/evaluation/benchmarks/reasoning-agents/webarena',
+    'mmlu-aggregation-reversal': 'theory/evaluation/benchmarks/language/mmlu',
+    'arc-grid-exact-match': 'theory/evaluation/benchmarks/reasoning-agents/arc-agi',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',
@@ -495,7 +499,11 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'librispeech-wer-alignment': '0 0 640 360',
+ 'webarena-state-checks': '0 0 640 360',
+ 'mmlu-aggregation-reversal': '0 0 640 360',
+ 'arc-grid-exact-match': '0 0 640 360',
+ 'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
  'kfc-patch-second-moment': '0 0 640 360',
  'brier-murphy-decomposition': '0 0 640 360',
@@ -1475,7 +1483,7 @@ def main() -> int:
             elif stem in {"layernorm-feature-shift", "seq2seq-context-handoff", "flashattention-online-rescale", "flashattention-exact-merge", "flashattention-causal-tiles", "flashattention-backward-remat", "flashattention2-query-parallel", "flashattention3-load-compute-pipeline"}:
 
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"dnn-output-stationary-traffic", "dnn-sliding-window-reuse"}:
+            elif stem in {"librispeech-wer-alignment", "webarena-state-checks", "mmlu-aggregation-reversal", "arc-grid-exact-match", "dnn-output-stationary-traffic", "dnn-sliding-window-reuse"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
