@@ -10,7 +10,7 @@ tags:
 
 # Paired Bootstrap
 
-The paired bootstrap estimates how uncertain a difference between two methods is, by resampling the examples on which both methods were tested together. Because the two methods share each example, the resampling keeps that pairing and gives a tighter interval for the difference than comparing two independent averages (Efron, 1992).
+The paired bootstrap estimates how uncertain a difference between two methods is, by resampling the examples on which both methods were tested together. Because the two methods share each example, the resampling keeps that pairing and accounts for covariance between the scores; the interval can be narrower or wider than one based on independent resampling (Efron, 1992).
 
 ## Procedure
 
@@ -37,6 +37,16 @@ The unit of resampling must match how the data depends on itself. Several turns 
 Two equally sized independent clusters each have two paired differences: A contains (+1, +1), B contains (−1, −1). Four row draws can break clusters; two whole-cluster draws preserve both differences per draw (e.g., A twice). The bars show exact resampling distributions, not a histogram of a single draw: x is the mean difference and P is its probability. Row draws give five probabilities (1, 4, 6, 4, 1)/16; cluster draws give probabilities (1, 2, 1)/4 at −1, 0, 1. Their standard deviations are 0.500 and approximately 0.707. **Constructed values, not measured model results or a reliable confidence interval.** Two clusters are far too few for reliable inference; unequal cluster sizes require explicit estimand and weighting choices. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
 
 [GitHub-readable still](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg) · [Full animated SVG](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
+### Pairing and covariance: identical marginals, different uncertainty
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/paired-bootstrap-pairing-variance-still.svg" data-motion-src="../../../../assets/concept-animations/paired-bootstrap-pairing-variance-motion.svg" data-still-src="../../../../assets/concept-animations/paired-bootstrap-pairing-variance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Aligned and opposite pairings have the same marginal scores; their exact bootstrap distributions differ.">
+</div>
+
+Both constructed datasets contain scores (0, 1) for each model and the same mean difference of zero. In the aligned dataset, the paired differences are (0, 0); in the opposite dataset they are (−1, +1). The four equally likely ordered bootstrap draws of two matched observations are 11, 12, 21 and 22. The right-hand histogram accumulates their counts, giving (1, 2, 1) at mean differences −1, 0, +1, or probabilities (1/4, 1/2, 1/4). The left histogram has all four draws at zero. The exact bootstrap standard deviations are 0 and √(1/2) ≈ 0.707. In general, Var(A−B) = Var(A) + Var(B) − 2 Cov(A,B); positive covariance can reduce uncertainty relative to independent resampling, while negative covariance can increase it. These are two hypothetical datasets, not permission to shuffle real paired outcomes, and two observations are insufficient for reliable inference. The numbers are schematic, not measured benchmark results. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/paired-bootstrap-pairing-variance-still.svg) · [Full animated SVG](../../../../assets/concept-animations/paired-bootstrap-pairing-variance-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
 
 ## Reporting
 

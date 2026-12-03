@@ -43,6 +43,16 @@ F1–F5 是互不重疊的資料分割，**每列代表重新訓練的一個模�
 
 [GitHub 靜態預覽](../../../../assets/concept-animations/cv-nested-selection-still.svg) · [完整動態 SVG](../../../../assets/concept-animations/cv-nested-selection-motion.svg). *原創教學視覺, CC BY-SA 4.0.*
 
+### 分群切分：避免身分重疊造成的資料洩漏
+
+<div role="region" tabindex="0" aria-label="可用鍵盤聚焦並水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/cv-group-leakage-still.svg" data-motion-src="../../../../assets/concept-animations/cv-group-leakage-motion.svg" data-still-src="../../../../assets/concept-animations/cv-group-leakage-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="逐筆切分使兩位病人身分重疊，分群重新指派後消除重疊。">
+</div>
+
+病人 A、B 各有兩筆觀測。左側逐筆切分讓兩位病人都同時出現在訓練集和測試集；橘色外框標記重疊身分。右側先將 A 的資料全部分配至訓練集，再將 B 的資料全部分配至測試集，重疊身分數依序由 2 降至 1、0。中間狀態僅示意切分建構過程，不是有效的評估切分。應依需求重複分群切分；病人身分互斥也不代表其他資料洩漏風險已全部消除。數值純屬示意，並非模型實測。 網站支援鍵盤播放／暫停（Enter／Space）；窄螢幕可水平捲動。
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/cv-group-leakage-still.svg) · [完整動態 SVG](../../../../assets/concept-animations/cv-group-leakage-motion.svg). *原創教學視覺, CC BY-SA 4.0.*
+
 ## 報告
 
 說明摺數、摺是分層或分群、是否打亂，並同時報告摺分數的離散程度與平均值。每一摺都有自己的變異，單看平均值無法顯示結果是否穩定。

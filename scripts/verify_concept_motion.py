@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'cv-group-leakage': 'theory/evaluation/protocols/methods/cross-validation',
+    'paired-bootstrap-pairing-variance': 'theory/evaluation/protocols/methods/paired-bootstrap',
     'paired-bootstrap-cluster-spread': 'theory/evaluation/protocols/methods/paired-bootstrap',
     'cv-nested-selection': 'theory/evaluation/protocols/methods/cross-validation',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'paired-bootstrap-cluster-spread': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'cv-group-leakage': '0 0 640 360',
+ 'paired-bootstrap-pairing-variance': '0 0 640 360',
+ 'paired-bootstrap-cluster-spread': '0 0 640 360',
  'cv-nested-selection': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
@@ -1385,7 +1389,7 @@ def main() -> int:
             linked_images = {(page.parent / link).resolve() for link in links}
             if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
-            elif stem in {"cv-nested-selection", "paired-bootstrap-cluster-spread"}:
+            elif stem in {"cv-nested-selection", "paired-bootstrap-cluster-spread", "cv-group-leakage", "paired-bootstrap-pairing-variance"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)}:
                     errors.append(f"{page}: missing GitHub-readable fallback link for {stem}")

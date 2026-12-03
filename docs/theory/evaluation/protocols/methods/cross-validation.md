@@ -42,6 +42,16 @@ This figure shows one outer split only. Fold C stays held out during selection. 
 
 [GitHub-readable still](../../../../assets/concept-animations/cv-nested-selection-still.svg) · [Full animated SVG](../../../../assets/concept-animations/cv-nested-selection-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
 
+### Group-aware splitting: preventing shared-identity leakage
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/cv-group-leakage-still.svg" data-motion-src="../../../../assets/concept-animations/cv-group-leakage-motion.svg" data-still-src="../../../../assets/concept-animations/cv-group-leakage-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Row split shares two patient identities; group reassignment eliminates them.">
+</div>
+
+Two observations per patient, A and B. On the left, row-level splitting puts both patients into training and testing; orange outlines mark the shared identities. On the right, reassign the samples of A to training, then the samples of B to testing: the number of shared identities falls from two to one to zero. The intermediate assignment illustrates construction, not a valid evaluation split. Repeat group-wise splits as appropriate; disjoint patient IDs do not guarantee that every other source of leakage is eliminated. This is a constructed example, not measured model performance. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/cv-group-leakage-still.svg) · [Full animated SVG](../../../../assets/concept-animations/cv-group-leakage-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Reporting
 
 State the number of folds, whether the folds are stratified or grouped, whether the folds are shuffled, and the spread of the fold scores as well as their mean. Each fold has its own variance, so the mean alone does not show how stable the result is.
