@@ -42,7 +42,7 @@ NDCG 為 1.0 表示排序已是理想的。由於每個位置都有折損，把�
   <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩個排序器排列相同的分級相關項目；截斷名次指示器選取 NDCG 分數，顯示優劣反轉。">
 </div>
 
-*原創教學視覺，CC BY-SA 4.0。* 兩個排序器排列相同六個項目：A 為 (3, 0, 0, 0, 2, 2)，B 為 (2, 3, 2, 0, 0, 0)。理想相關性順序為 (3, 2, 2, 0, 0, 0)。採線性增益時，截斷名次 1 的 A 較佳（1.000 對 0.667）；截斷名次 2 時 B 反超（0.913 對 0.704），至名次 6 仍領先（0.930 對 0.853）。橘色欄位與分數標記同步切換整數截斷名次。折線僅輔助閱讀，不代表非整數名次的分數；縱軸為 0.5 至 1，以呈現差異。DCG 與理想 DCG 必須使用相同截斷名次；比較模型時應一併報告。數值皆為人工解析算例，非模型實測值。
+*原創教學視覺，CC BY-SA 4.0。* 兩個排序器排列相同六個項目：A 為 (3, 0, 0, 0, 2, 2)，B 為 (2, 3, 2, 0, 0, 0)。理想相關性順序為 (3, 2, 2, 0, 0, 0)。採線性增益時，截斷名次 1 的 A 較佳（1.000 對 0.667）；截斷名次 2 時 B 反超（0.913 對 0.704），至名次 6 仍領先（0.930 對 0.853）。橘色底帶涵蓋第 1 名至截斷名次，圖表中的橘色欄位與分數標記則同步切換整數截斷名次。折線僅輔助閱讀，不代表非整數名次的分數；縱軸為 0.5 至 1，以呈現差異。DCG 與理想 DCG 必須使用相同截斷名次；比較模型時應一併報告。數值皆為人工解析算例，非模型實測值。
 
 網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。[靜態 SVG 預覽](../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg)。
 

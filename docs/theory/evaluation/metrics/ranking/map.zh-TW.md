@@ -46,7 +46,7 @@ $$\text{AP} = \frac{1}{R} \sum_{k=1}^{N} P(k)\, \text{rel}(k)$$
   <img data-source-asset-urls src="../../../../assets/concept-animations/map-missed-relevance-still.svg" data-motion-src="../../../../assets/concept-animations/map-missed-relevance-motion.svg" data-still-src="../../../../assets/concept-animations/map-missed-relevance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="六個檢索名次中只找回四個相關項目中的三個；固定分母 AP 與僅對命中取平均的數值隨截斷名次而分歧。">
 </div>
 
-*原創教學視覺，CC BY-SA 4.0。* 此查詢共有四個已知相關項目，但六個檢索結果的標籤為 (1, 0, 1, 0, 1, 0)，其中一個相關項目始終未被找回。採固定總數分母的定義時，各截斷名次的 AP 均以 R = 4 除相關命中處的精確率總和。截斷名次 1 時為 0.25；名次 6 時為 (1 + 2/3 + 3/5)/4 = 0.567。若改除以已找回的相關項目數，兩者分別為 1.000 與 0.756；這種僅對命中取平均的數值並非此定義下的 AP。兩個標記依整數截斷名次同步移動，折線僅輔助閱讀。其他 AP@k 分母慣例也存在，必須清楚說明。MAP 平均的是各查詢 AP，而非僅對命中取平均的數值。所有標籤與分數皆為人工算例，非模型實測。
+*原創教學視覺，CC BY-SA 4.0。* 此查詢共有四個已知相關項目，但六個檢索結果的標籤為 (1, 0, 1, 0, 1, 0)，其中一個相關項目始終未被找回。採固定總數分母的定義時，各截斷名次的 AP 均以 R = 4 除相關命中處的精確率總和。截斷名次 1 時為 0.25；名次 6 時為 (1 + 2/3 + 3/5)/4 = 0.567。若改除以已找回的相關項目數，兩者分別為 1.000 與 0.756；這種僅對命中取平均的數值並非此定義下的 AP。橘色底帶涵蓋第 1 名至截斷名次；實心圓表示已納入的相關命中，空心圓表示尚未納入，虛線圓代表始終未被檢索到的相關項目。兩個標記依整數截斷名次同步移動，折線僅輔助閱讀。其他 AP@k 分母慣例也存在，必須清楚說明。MAP 平均的是各查詢 AP，而非僅對命中取平均的數值。所有標籤與分數皆為人工算例，非模型實測。
 
 網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。[靜態 SVG 預覽](../../../../assets/concept-animations/map-missed-relevance-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/map-missed-relevance-motion.svg)。
 

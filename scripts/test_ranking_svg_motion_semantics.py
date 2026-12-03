@@ -70,3 +70,28 @@ for stem, rows in [('ndcg-cutoff-reversal', [[3,0,0,0,2,2], [2,3,2,0,0,0]]),
     cursor = motion.find(f'.//{ns}rect[@id="cutoff"]/{ns}animate')
     assert list(map(int, cursor.get('values').split(';'))) == [123+82*i for i in range(6)]+[123]
 print('Ranking cutoff and missed relevance actual SVG tracks PASS')
+
+# Prefix selection and fixed relevance inventory must agree with the cutoff.
+for stem in ['ndcg-cutoff-reversal', 'map-missed-relevance']:
+    motion = parse(stem)
+    still = E.parse(B/(stem+'-still.svg')).getroot()
+    prefix = motion.find(f'.//{ns}rect[@id="prefix"]')
+    track = prefix.find(ns+'animate')
+    widths = [54+82*i for i in range(6)]
+    assert int(prefix.get('x')) == 123
+    assert list(map(int, track.get('values').split(';'))) == widths+[widths[0]]
+    assert track.get('calcMode') == 'discrete'
+    assert track.get('keyTimes') == motion.find(f'.//{ns}rect[@id="cutoff"]/{ns}animate').get('keyTimes')
+    assert int(still.find(f'.//{ns}rect[@id="prefix"]').get('width')) == widths[-1]
+    if stem.startswith('map'):
+        for j, rank in enumerate([1,3,5,7]):
+            hit = motion.find(f'.//{ns}circle[@id="hit-{j}"]')
+            fills = ['#087e78' if k >= rank else '#fff' for k in range(1,7)]
+            a = hit.find(ns+'animate')
+            assert a.get('attributeName') == 'fill'
+            assert a.get('calcMode') == 'discrete'
+            assert a.get('keyTimes') == track.get('keyTimes')
+            assert a.get('values').split(';') == fills+[fills[0]]
+            assert still.find(f'.//{ns}circle[@id="hit-{j}"]').get('fill') == fills[-1]
+        assert motion.find(f'.//{ns}circle[@id="hit-3"]').get('stroke-dasharray') == '3 2'
+print('Ranking cutoff prefix and relevance inventory PASS')
