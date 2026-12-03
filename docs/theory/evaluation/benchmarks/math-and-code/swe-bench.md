@@ -64,4 +64,4 @@ The benchmark moved the evaluation of code models from function-level generation
 
 - Srivastava, A. et al. (2022). *Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models*. arXiv. https://arxiv.org/abs/2206.04615 — Describes why benchmark design must account for how models are prompted and scaffolded.
 
-[^swe-grading]: SWE-bench. *Evaluation harness: grading*. https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py
+[^swe-grading]: SWE-bench. *Evaluation harness: grading*. https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py — Implements the required repair and regression test groups and full resolution status.

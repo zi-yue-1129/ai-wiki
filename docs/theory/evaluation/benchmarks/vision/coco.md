@@ -68,4 +68,4 @@ Panoptic and long-tailed extensions of COCO change either the label set or the t
 
 - Russakovsky, O. et al. (2015). *ImageNet Large Scale Visual Recognition Challenge*. International Journal of Computer Vision. https://doi.org/10.1007/s11263-015-0816-y — Describes the earlier large-scale benchmark that COCO is often compared with.
 
-[^coco-eval]: COCO. *Detection evaluation*. https://cocodataset.org/dataset/detection-eval.htm
+[^coco-eval]: COCO. *Detection evaluation*. https://cocodataset.org/dataset/detection-eval.htm — Defines the official intersection-over-union thresholds and interpolated precision recall evaluation settings.

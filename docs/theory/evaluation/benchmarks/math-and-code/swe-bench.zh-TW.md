@@ -18,7 +18,7 @@ SWE-bench 以軟體工程來評估語言模型。它包含 2,294 題，取自 12
 
 ## 協定與指標
 
-候選修補會套用到儲存庫上，並由儲存庫的測試評判。完整解決要求所有指定的 fail-to-pass 測試通過，且所有指定的 pass-to-pass 測試維持通過。[^swe-grading]分數是被解決的任務比例。因為結果取決於代理的框架，例如模型能如何讀取檔案與執行指令，所以分數必須連同框架一起報告。Yang et al.（2024）顯示，專門設計的代理與電腦介面會大幅改變結果。
+候選修補會套用到儲存庫上，並由儲存庫的測試評判。完整解決要求所有指定的 fail-to-pass 測試通過，且所有指定的 pass-to-pass 測試維持通過。[^swe-grading] 分數是被解決的任務比例。因為結果取決於代理的框架，例如模型能如何讀取檔案與執行指令，所以分數必須連同框架一起報告。Yang et al.（2024）顯示，專門設計的代理與電腦介面會大幅改變結果。
 
 ### 視覺解讀：修復與回歸測試門檻
 
@@ -64,4 +64,4 @@ Fail-to-pass（F2P）測試針對待修復的問題，pass-to-pass（P2P）測�
 
 - Srivastava, A. et al. (2022). *Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models*. arXiv. https://arxiv.org/abs/2206.04615 — 說明為何基準設計必須考慮模型如何被提示與搭配框架。
 
-[^swe-grading]: SWE-bench. *Evaluation harness: grading*. https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py
+[^swe-grading]: SWE-bench. *Evaluation harness: grading*. https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py — 實作修復測試、回歸測試及完整解決的判定條件。

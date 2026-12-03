@@ -68,4 +68,4 @@ COCO 的全景分割與長尾延伸版本會改變標籤集合或任務。只有
 
 - Russakovsky, O. et al. (2015). *ImageNet Large Scale Visual Recognition Challenge*. International Journal of Computer Vision. https://doi.org/10.1007/s11263-015-0816-y — 說明 COCO 常被拿來比較的早期大規模基準。
 
-[^coco-eval]: COCO. *Detection evaluation*. https://cocodataset.org/dataset/detection-eval.htm
+[^coco-eval]: COCO. *Detection evaluation*. https://cocodataset.org/dataset/detection-eval.htm — 定義官方交集聯集比門檻、插值精確率及召回率評估設定。
