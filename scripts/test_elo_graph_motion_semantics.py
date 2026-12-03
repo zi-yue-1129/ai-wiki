@@ -42,5 +42,37 @@ class EloGraphMotion(unittest.TestCase):
         self.assertFalse(list(still.iter(NS + "animateTransform")))
 
 
+    def test_separation_likelihood_tracks(self):
+        root = ET.parse(ASSETS / "elo-bt-separation-motion.svg").getroot()
+        moving = [e for e in root.iter(NS + "circle") if list(e)]
+        self.assertEqual(len(moving), 2)
+        for circle, likelihood in zip(moving, [lambda p: p**3, lambda p: p*p*(1-p)]):
+            cx, cy = list(circle)
+            xs = list(map(float, cx.get("values").split(";")))
+            ys = list(map(float, cy.get("values").split(";")))
+            self.assertEqual(cx.get("keyTimes"), cy.get("keyTimes"))
+            self.assertEqual(len(xs), len(ys))
+            for x, y in zip(xs, ys):
+                p = (x-80)/480
+                self.assertAlmostEqual(y, 280-195*likelihood(p), delta=.002)
+            self.assertEqual((xs[0], ys[0]), (xs[-1], ys[-1]))
+            self.assertAlmostEqual(float(circle.get("cy")), ys[-2], places=3)
+        self.assertAlmostEqual((2/3)**2*(1-2/3), 4/27)
+        self.assertGreater(.99**3, .5**3)
+
+    def test_tie_denominator_tracks(self):
+        root = ET.parse(ASSETS / "elo-tie-denominator-motion.svg").getroot()
+        groups = [g for g in root.iter(NS + "g") if g.get("opacity") is not None]
+        self.assertEqual(len(groups), 3)
+        for g, ties in zip(groups, [0, 3, 9]):
+            rects = list(g.iter(NS + "rect"))
+            score = (2 + ties/2)/(3 + ties)
+            self.assertAlmostEqual(float(rects[-1].get("width")), 532*score, delta=.001)
+            self.assertAlmostEqual(sum(float(r.get("width")) for r in rects[1:4]), 532, delta=.002)
+            self.assertIn(f"{score*100:.1f}%", [e.text for e in g.iter(NS + "text")])
+        for i in range(5):
+            self.assertEqual(sum(int(g.find(NS + "animate").get("values").split(";")[i]) for g in groups), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

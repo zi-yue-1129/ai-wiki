@@ -44,6 +44,26 @@ Write $P(i\text{ beats }j)=\sigma(\theta_i-\theta_j)$ for decisive comparisons, 
 
 [GitHub-readable still](../../../../assets/concept-animations/elo-comparison-connectivity-still.svg) · [Full animated SVG](../../../../assets/concept-animations/elo-comparison-connectivity-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
 
+### Bradley–Terry: complete separation
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/elo-bt-separation-still.svg" data-motion-src="../../../../assets/concept-animations/elo-bt-separation-motion.svg" data-still-src="../../../../assets/concept-animations/elo-bt-separation-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="A moving probability marker traces the likelihood for three wins and for two wins plus one loss. Only the mixed-outcome curve has an interior maximum, at two thirds.">
+</div>
+
+For two systems let $p=\sigma(\theta_A-\theta_B)$. The likelihood of a fixed ordered sequence of three decisive comparisons is $L(p)=p^3$ for three wins, or $L(p)=p^2(1-p)$ for two wins and one loss. The blue curve increases towards its supremum at $p=1$ (the log-strength difference tends to positive infinity); the teal curve has a finite maximum at $p=2/3$, corresponding to $\theta_A-\theta_B=\log 2$. The sweep stops at 0.99 and resets; it is a parameter sweep, not an optimization trajectory. Thus even a connected two-node comparison graph may have no finite unregularised maximum-likelihood estimate. Regularisation or a proper prior changes the estimation problem. Constructed example, not arena measurements. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/elo-bt-separation-still.svg) · [Full animated SVG](../../../../assets/concept-animations/elo-bt-separation-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
+### Reporting ties: two different denominators
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/elo-tie-denominator-still.svg" data-motion-src="../../../../assets/concept-animations/elo-tie-denominator-motion.svg" data-still-src="../../../../assets/concept-animations/elo-tie-denominator-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two wins and one loss are fixed while zero, three and nine ties are added. The decisive win rate stays 66.7 percent; the half-credit score decreases to 54.2 percent.">
+</div>
+
+For $W=2$, $L=1$, and $T=0,3,9$, the decisive-only win rate $W/(W+L)$ remains $2/3$. The half-credit score $(W+T/2)/(W+L+T)$ instead changes from 66.7% to 58.3% and 54.2%, approaching 50% as ties accumulate. The top stacked bar shows the outcome proportions; the lower bars share a 0–100% scale. These are two descriptive summaries, not fitted Bradley–Terry probabilities or an explicit probabilistic tie model. If all comparisons tie, the decisive-only fraction is undefined. Report the denominator and how ties are treated. Constructed example, not arena measurements. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/elo-tie-denominator-still.svg) · [Full animated SVG](../../../../assets/concept-animations/elo-tie-denominator-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Reporting
 
 Report the number of comparisons, the sampling of pairs, the rating model, the confidence intervals and how ties were handled. Ranks that differ by a small margin are often statistically indistinguishable, so the interval matters more than the order.
