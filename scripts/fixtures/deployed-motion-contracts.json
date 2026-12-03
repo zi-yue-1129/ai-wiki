@@ -2378,6 +2378,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "map-tied-threshold": {
+      "origins": [
+        {
+          "origin_blob": "4e4becba47227bfd7170b502745ea1c97c9332f7",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/map-tied-threshold-motion.svg"
+        },
+        {
+          "origin_blob": "24cd045b6d74a4363a66829915577d48283ff056",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/map-tied-threshold-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "map-query-weighting": {
       "origins": [
         {
@@ -2779,6 +2794,21 @@
           "origin_blob": "b80969e743f54493bc2d76ab642cab159f4e03d1",
           "origin_commit": "46a9c7bfa93a54584ea37aa4f03c35b2852b9ac5",
           "path": "docs/assets/concept-animations/ndcg-cutoff-reversal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ndcg-tied-cutoff": {
+      "origins": [
+        {
+          "origin_blob": "95e232df27f1f0aa3fef8c87b3728be04fd749bb",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/ndcg-tied-cutoff-motion.svg"
+        },
+        {
+          "origin_blob": "899887bf093d6eb3f9e7aec5bdbc283371feb397",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/ndcg-tied-cutoff-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"

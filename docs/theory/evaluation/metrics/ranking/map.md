@@ -60,6 +60,16 @@ On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/map-query-weighting-still.svg); [full SVG animation](../../../../assets/concept-animations/map-query-weighting-motion.svg).
 
+## Visual walkthrough: Tie-averaged rank AP versus threshold AP
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/map-tied-threshold-still.svg" data-motion-src="../../../../assets/concept-animations/map-tied-threshold-motion.svg" data-still-src="../../../../assets/concept-animations/map-tied-threshold-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="A relevant item moves through three tied positions; rank AP values are compared with their mean and threshold-grouped AP.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Four judged items have labels (1, 0, 0, 1) and scores (0.8, 0.8, 0.8, 0.2). Both relevant items are retrieved. A uniform random tie break places the first relevant item at ranks 1, 2 or 3 with equal probability; the other stays at rank 4. The orange outline selects the current order. Rank AP is respectively 0.750, 0.500 or 0.417, so its uniform mean is 5/9 (green dashed line). The score-threshold convention used by `average_precision_score` includes all three tied items together: precision is 1/3 at recall 1/2 and 1/2 at recall 1. Weighting by recall increments gives 5/12 (orange dotted line), not 5/9. The three digits below the bars encode the tied block's binary relevance order. Neither convention changes the underlying prediction scores; report the tie policy (see References). These are illustrative calculations, not model measurements.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/map-tied-threshold-still.svg); [full SVG animation](../../../../assets/concept-animations/map-tied-threshold-motion.svg).
+
 ## Worked example
 
 Take one query whose ranked list has binary labels $(1, 0, 1, 0, 0, 1)$, where 1 means relevant. Precision at the three relevant positions is $1/1$, $2/3$ and $3/6$. Average precision is $(1 + 2/3 + 1/2) / 3 \approx 0.72$. MAP over several queries is the mean of such values.

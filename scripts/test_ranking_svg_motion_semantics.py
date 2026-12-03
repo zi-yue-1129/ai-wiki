@@ -128,3 +128,58 @@ def test_ranking_gain_and_query_weight_tracks():
             check('score-1','width',[232 for u in params])
     print('Ranking gain and query weighting actual SVG tracks PASS')
 test_ranking_gain_and_query_weight_tracks()
+
+# Tied-score examples: discrete permutations and threshold-grouped AP.
+def test_tied_ranking_tracks():
+    from itertools import permutations
+    for stem in ('ndcg-tied-cutoff', 'map-tied-threshold'):
+        nd = stem.startswith('ndcg')
+        root = parse(stem)
+        still = E.parse(B/(stem+'-still.svg')).getroot()
+        rows = ([tuple(p)+(2,) for p in permutations((3,1,0))] if nd
+                else [(1,0,0,1),(0,1,0,1),(0,0,1,1)])
+        n = len(rows)
+        def by_id(r, id_):
+            return next(e for e in r.iter() if e.get('id') == id_)
+        def rank_score(row):
+            if nd:
+                return sum(g/math.log2(i+2) for i,g in enumerate(row[:2]))/(3+2/math.log2(3))
+            return sum(sum(row[:i])/i for i in range(1,5) if row[i-1])/2
+        scores = [rank_score(row) for row in rows]
+        width = min(62,396/n-12)
+        cursor = by_id(root,'cursor').find(ns+'animate')
+        assert cursor.get('calcMode') == 'discrete' and cursor.get('dur') == '12s'
+        assert cursor.get('repeatCount') == 'indefinite'
+        times = list(map(float,cursor.get('keyTimes').split(';')))
+        assert len(times) == n+1 and all(abs(t-i/n)<.00006 for i,t in enumerate(times))
+        xs = [152+396/n*(i+.5)-width/2-4 for i in range(n)]
+        assert list(map(float,cursor.get('values').split(';'))) == xs+[xs[0]]
+        assert float(by_id(still,'cursor').get('x')) == xs[-1]
+        for i,(row,v) in enumerate(zip(rows,scores)):
+            bar = by_id(root,f'order-{i}')
+            assert abs(float(bar.get('height'))/88-v)<.000001
+            assert abs((285-float(bar.get('y')))/88-v)<.000001
+            for j,grade in enumerate(row):
+                group = by_id(root,f'rank-{j}-grade-{grade}')
+                track = group.find(ns+'animate')
+                assert track.get('keyTimes') == cursor.get('keyTimes')
+                assert track.get('calcMode') == 'discrete'
+                assert track.get('dur') == '12s' and track.get('repeatCount') == 'indefinite'
+                values = list(map(int,track.get('values').split(';')))
+                expected = [int(r[j]==grade) for r in rows]
+                assert values == expected+[expected[0]]
+                assert int(by_id(still,group.get('id')).get('opacity')) == expected[-1]
+        avg = sum(scores)/n
+        mean_line = next(e for e in root.iter(ns+'line') if e.get('stroke-dasharray') == '5 3')
+        assert abs((285-float(mean_line.get('y1')))/88-avg)<.000001
+        if not nd:
+            threshold_ap = .5*(1/3)+.5*(2/4)
+            line = next(e for e in root.iter(ns+'line') if e.get('stroke-dasharray') == '2 3')
+            assert abs((285-float(line.get('y1')))/88-threshold_ap)<.000001
+            assert abs(avg-5/9)<1e-12
+        for suffix in ('','.zh-TW'):
+            page = B.parents[1]/'theory/evaluation/metrics/ranking'/(('ndcg' if nd else 'map')+suffix+'.md')
+            assert stem+'-motion.svg' in page.read_text(encoding='utf-8')
+            assert stem+'-still.svg' in page.read_text(encoding='utf-8')
+test_tied_ranking_tracks()
+print('Tied ranking actual SVG tracks PASS')

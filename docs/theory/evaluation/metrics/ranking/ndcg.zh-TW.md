@@ -56,6 +56,16 @@ NDCG 為 1.0 表示排序已是理想的。由於每個位置都有折損，把�
 
 網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。 [靜態 SVG 預覽](../../../../assets/concept-animations/ndcg-gain-convention-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/ndcg-gain-convention-motion.svg)。
 
+## 視覺解讀：相同預測分數跨越截斷名次
+
+<div role="region" tabindex="0" aria-label="可水平捲動的排序指標視覺示範" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-tied-cutoff-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="三個同分項目改變排序，前兩名截斷範圍與第四項固定；比較六種 NDCG 分數及平均值。">
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* 三個項目的預測分數同為 0.8，相關性等級為 3、1、0；第四個項目的分數為 0.2、等級為 2。採線性增益及截斷名次 2 時，理想排序前兩個等級為 3 與 2。橘色底帶涵蓋前兩名；橘框選取六種等機率排列之一（長條下方三位數代表同分項目的等級順序）。藍色長條為 NDCG，縱軸固定 0–1，綠色虛線為平均值約 0.510。等價地，前兩名的期望等級均為 4/3，理想 DCG 固定。Scikit-learn 的 `ndcg_score` 預設對同分取平均，`ignore_ties=True` 假設沒有同分（見參考文獻）。使用確定性的次要排序鍵是另一種慣例。動畫只在離散時間切換同分順序，不改變預測分數。數值皆為人工解析算例，非模型實測值。
+
+網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。 [靜態 SVG 預覽](../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/ndcg-tied-cutoff-motion.svg)。
+
 ## 範例
 
 取六個項目，依模型排序後的分級相關性為 $(3, 2, 3, 0, 1, 2)$。折扣累積增益為 $\mathrm{DCG} = \sum_{i=1}^{6} \mathrm{rel}_i / \log_2(i + 1) \approx 6.86$。理想排序 $(3, 3, 2, 2, 1, 0)$ 的值為 $\mathrm{IDCG} \approx 7.14$，因此 NDCG 為 $6.86 / 7.14 \approx 0.96$。

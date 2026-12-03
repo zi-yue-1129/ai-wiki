@@ -56,6 +56,16 @@ On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-gain-convention-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-gain-convention-motion.svg).
 
+## Visual walkthrough: Tied predictions straddling the cutoff
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-tied-cutoff-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Three tied items change order while the top-two cutoff and fourth item stay fixed; six NDCG values and their mean are compared.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Three items have identical prediction scores 0.8 and grades 3, 1, 0; a fourth item has score 0.2 and grade 2. At cutoff 2 with linear gain, the ideal grades are 3 and 2. The amber band counts the first two positions; the outlined bar selects one of the six equally probable permutations (the three digits below each bar denote the tied grades). The blue bars show NDCG on a fixed 0–1 axis. The dashed green line is their mean, about 0.510. Equivalently, each of the first two positions has expected grade 4/3 and ideal DCG stays fixed. Scikit-learn's `ndcg_score` averages ties by default; `ignore_ties=True` assumes no ties (see References). A deterministic secondary sort defines a different convention. Only tie order changes at discrete times, not prediction scores. All values are illustrative calculations, not model measurements.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-tied-cutoff-motion.svg).
+
 ## Worked example
 
 Take six items whose graded relevance, in the order the model ranks them, is $(3, 2, 3, 0, 1, 2)$. The discounted cumulative gain is $\mathrm{DCG} = \sum_{i=1}^{6} \mathrm{rel}_i / \log_2(i + 1) \approx 6.86$. The ideal order $(3, 3, 2, 2, 1, 0)$ gives $\mathrm{IDCG} \approx 7.14$, so NDCG is $6.86 / 7.14 \approx 0.96$.

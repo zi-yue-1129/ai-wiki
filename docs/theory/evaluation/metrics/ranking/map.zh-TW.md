@@ -60,6 +60,16 @@ $$\text{AP} = \frac{1}{R} \sum_{k=1}^{N} P(k)\, \text{rel}(k)$$
 
 網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。 [靜態 SVG 預覽](../../../../assets/concept-animations/map-query-weighting-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/map-query-weighting-motion.svg)。
 
+## 視覺解讀：同分排序平均 AP 與門檻式 AP
+
+<div role="region" tabindex="0" aria-label="可水平捲動的排序指標視覺示範" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/map-tied-threshold-still.svg" data-motion-src="../../../../assets/concept-animations/map-tied-threshold-motion.svg" data-still-src="../../../../assets/concept-animations/map-tied-threshold-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="相關項目在三個同分位置間移動；比較排序 AP、其平均值及門檻式 AP。">
+</div>
+
+*原創教學視覺，CC BY-SA 4.0。* 四個已標註項目的相關性標籤為 (1, 0, 0, 1)，預測分數為 (0.8, 0.8, 0.8, 0.2)。兩個相關項目皆已檢索到。若均勻隨機打破同分，第一個相關項目等機率位於第 1、2 或 3 名，另一個固定在第 4 名。橘框同步選取目前排序，排序式 AP 分別為 0.750、0.500、0.417，均勻平均為 5/9（綠色虛線）。`average_precision_score` 採用的分數門檻式 AP 則一次納入三個同分項目：Recall 為 1/2 時 Precision 為 1/3，Recall 為 1 時 Precision 為 1/2。依 Recall 增量加權得 5/12（橘色點線），不是 5/9。長條下方三位數表示同分區塊的二元相關性順序。兩種慣例皆不改變原始預測分數；比較時應說明同分處理方式（見參考文獻）。數值皆為人工解析算例，非模型實測值。
+
+網站可使用播放／暫停按鈕（鍵盤 Enter／Space），啟用降低動態效果偏好時預設顯示靜態預覽；手機可聚焦圖像區後以方向鍵橫向捲動。 [靜態 SVG 預覽](../../../../assets/concept-animations/map-tied-threshold-still.svg)；[完整 SVG 動畫](../../../../assets/concept-animations/map-tied-threshold-motion.svg)。
+
 ## 範例
 
 取一個查詢，排序後的二元相關性標籤為 $(1, 0, 1, 0, 0, 1)$，其中 1 表示相關。在三個相關位置上的精確率分別為 $1/1$、$2/3$ 與 $3/6$。平均精確率為 $(1 + 2/3 + 1/2) / 3 \approx 0.72$。多個查詢的 MAP 就是這些值的平均。
