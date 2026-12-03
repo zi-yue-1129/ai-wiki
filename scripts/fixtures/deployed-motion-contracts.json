@@ -458,6 +458,66 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "cv-group-leakage": {
+      "origins": [
+        {
+          "origin_blob": "81bebefd540c7f34ee4abab43342d063955f85ec",
+          "origin_commit": "380327b9a4c5df4c0177fca8c630df4e81553b4d",
+          "path": "docs/assets/concept-animations/cv-group-leakage-motion.svg"
+        },
+        {
+          "origin_blob": "0534c62ef753587515c90facd57b31f75b227ea4",
+          "origin_commit": "380327b9a4c5df4c0177fca8c630df4e81553b4d",
+          "path": "docs/assets/concept-animations/cv-group-leakage-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "paired-bootstrap-pairing-variance": {
+      "origins": [
+        {
+          "origin_blob": "0bbdd0ccf140fae592efec94176bbdba15592a0c",
+          "origin_commit": "380327b9a4c5df4c0177fca8c630df4e81553b4d",
+          "path": "docs/assets/concept-animations/paired-bootstrap-pairing-variance-motion.svg"
+        },
+        {
+          "origin_blob": "97470aee1f7bda292cafeabad0c586acc2ecac92",
+          "origin_commit": "380327b9a4c5df4c0177fca8c630df4e81553b4d",
+          "path": "docs/assets/concept-animations/paired-bootstrap-pairing-variance-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "cv-nested-selection": {
+      "origins": [
+        {
+          "origin_blob": "abc6ed9dd7969ea2610dd1471c27702c030113a9",
+          "origin_commit": "313a4db5ab1bc24b45f745fcf516a74b2980b55a",
+          "path": "docs/assets/concept-animations/cv-nested-selection-motion.svg"
+        },
+        {
+          "origin_blob": "8cd13e4fe9f909748327777aa00aa73a96bf8800",
+          "origin_commit": "313a4db5ab1bc24b45f745fcf516a74b2980b55a",
+          "path": "docs/assets/concept-animations/cv-nested-selection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "paired-bootstrap-cluster-spread": {
+      "origins": [
+        {
+          "origin_blob": "fad310b4a9732f3588e98b304af6804c91595da5",
+          "origin_commit": "313a4db5ab1bc24b45f745fcf516a74b2980b55a",
+          "path": "docs/assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg"
+        },
+        {
+          "origin_blob": "0d4a9e1c55ee90a3a0b6a23838af380e144eace0",
+          "origin_commit": "313a4db5ab1bc24b45f745fcf516a74b2980b55a",
+          "path": "docs/assets/concept-animations/paired-bootstrap-cluster-spread-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

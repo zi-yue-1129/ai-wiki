@@ -11,7 +11,7 @@ tags:
 
 # 配對自助法
 
-配對自助法估計兩個方法之間差異的不確定性，方式是對兩個方法共同測試過的範例進行重抽樣。由於兩個方法共享每個範例，重抽樣能保留這種配對，因此得到的差異區間比比較兩個獨立平均值更窄（Efron, 1992）。
+配對自助法估計兩個方法之間差異的不確定性，方式是對兩個方法共同測試過的範例進行重抽樣。由於兩個方法共享每個範例，重抽樣能保留這種配對並考慮分數間的共變異數；相較於獨立重抽樣，差異區間可能較窄，也可能較寬（Efron, 1992）。
 
 ## 程序
 
@@ -28,6 +28,26 @@ tags:
 ## 適用時機
 
 重抽樣的單位必須與資料的相依方式一致。同一對話中的多輪，或同一份文件的多個問題，並非獨立範例，應一起重抽樣。SciPy 的自助法實作提供了一般的重抽樣機制（SciPy contributors）。
+
+### 群集重抽樣：保留相依結構
+
+<div role="region" tabindex="0" aria-label="可用鍵盤聚焦並水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg" data-motion-src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg" data-still-src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩群各兩筆配對差值，逐筆抽樣和整群抽樣的平均差值分布及標準差不同。">
+</div>
+
+兩個等大的獨立群集各有兩筆配對差值：A 為 (+1, +1)，B 為 (−1, −1)。逐筆重抽四次時可拆散群集；整群重抽兩次時每次保留兩筆差值，例如 A 被選兩次。圖中長條是完整重抽樣分布（橫軸為平均差值，縱軸 P 為機率），不是單次抽樣的直方圖。逐筆抽樣的五個機率為 (1, 4, 6, 4, 1)/16，整群抽樣在 −1、0、1 的機率為 (1, 2, 1)/4；標準差分別為 0.500 與約 0.707。**數值純屬示意，不是模型實測或可信的信賴區間。** 兩群的極小樣本不足以可靠推論；不等群大小時須先釐清估計目標與權重。 網站支援鍵盤播放／暫停（Enter／Space）；窄螢幕可水平捲動。
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg) · [完整動態 SVG](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg). *原創教學視覺, CC BY-SA 4.0.*
+
+### 配對與共變異數：相同邊際分布、不同不確定性
+
+<div role="region" tabindex="0" aria-label="可用鍵盤聚焦並水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/paired-bootstrap-pairing-variance-still.svg" data-motion-src="../../../../assets/concept-animations/paired-bootstrap-pairing-variance-motion.svg" data-still-src="../../../../assets/concept-animations/paired-bootstrap-pairing-variance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="相同邊際分數的同向與反向配對，產生不同的精確自助法分布。">
+</div>
+
+兩組人工資料中，各模型的分數皆為（0、1），平均差值皆為 0。同向配對的差值為（0、0），反向配對的差值為（−1、+1）。以放回方式抽取兩筆配對觀測，共有四種等機率有序抽樣：11、12、21、22。右側直方圖逐步累積抽樣計數，在平均差值 −1、0、+1 處分別得到（1、2、1），機率為（1/4、1/2、1/4）；左側四次抽樣的平均差值皆為 0。精確自助法標準差分別為 0 及 √(1/2) ≈ 0.707。一般而言，Var(A−B) = Var(A) + Var(B) − 2 Cov(A,B)，正共變異數可能使配對重抽樣的不確定性小於獨立抽樣，負共變異數則可能使其增加。這是兩組假想資料，不代表可以重新排列真實配對觀測；兩筆資料也不足以可靠推論。數值純屬示意，並非基準測試實測。 網站支援鍵盤播放／暫停（Enter／Space）；窄螢幕可水平捲動。
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/paired-bootstrap-pairing-variance-still.svg) · [完整動態 SVG](../../../../assets/concept-animations/paired-bootstrap-pairing-variance-motion.svg). *原創教學視覺, CC BY-SA 4.0.*
 
 ## 報告
 

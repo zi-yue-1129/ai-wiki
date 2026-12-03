@@ -30,7 +30,7 @@ CONTRACTS = json.loads(
 EXPECTED_CANVASES = {stem: entry['viewBox'] for stem, entry in CONTRACTS['canonical'].items()}
 EXPECTED_EXTRAS = {name: entry['viewBox'] for name, entry in CONTRACTS['extra'].items()}
 EXPECTED_PREFIXES = {name: entry['viewBox'] for name, entry in CONTRACTS['prefix'].items()}
-assert len(EXPECTED_CANVASES) == 469 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
+assert len(EXPECTED_CANVASES) == 475 and len(EXPECTED_EXTRAS) == 13 and len(EXPECTED_PREFIXES) == 28
 
 EXPECTED_EXCLUSIONS = {name: tuple(entry['excluded_prefixes']) for name, entry in CONTRACTS['prefix'].items() if entry.get('excluded_prefixes')}
 
@@ -711,6 +711,97 @@ class KernelTeachingStates(unittest.TestCase):
                 for row, value in enumerate(expected):
                     self.assertEqual(cells[152+k*63,95+row*47], value)
             self.assertEqual(cells[14,321], f'Valid stores: {stored} / {N}')
+
+
+class NestedCVClusterBootstrapMotion(unittest.TestCase):
+    def states(self, stem, n):
+        root = ET.parse(ASSETS / (stem + '-motion.svg')).getroot()
+        groups = root.findall(v.NS + 'g')
+        self.assertEqual(len(groups), n)
+        for i, g in enumerate(groups):
+            animation = g.find(v.NS + 'animate')
+            self.assertEqual(animation.get('calcMode'), 'discrete')
+            self.assertEqual(animation.get('values').split(';'),
+                             [str(int(j % n == i)) for j in range(n + 1)])
+            self.assertEqual(animation.get('dur'), f'{2*n}s')
+            self.assertEqual(animation.get('repeatCount'), 'indefinite')
+        still = ET.parse(ASSETS / (stem + '-still.svg')).getroot()
+        self.assertEqual([ET.tostring(e) for e in list(still)[4:]],
+                         [ET.tostring(e) for e in list(groups[-1])[1:]])
+        return groups
+
+    def test_nested_cv_selection_and_outer_holdout(self):
+        groups = self.states('cv-nested-selection', 5)
+        for i, g in enumerate(groups):
+            cells = {(e.get('x'), e.get('y')): e.text for e in g.iter(v.NS + 'text')}
+            for row in range(min(i, 1) + 1):
+                self.assertEqual(cells['394', str(105 + 46*row)], 'Held')
+                self.assertEqual(cells['210', str(105 + 46*row)], ['Train', 'Valid'][row])
+                self.assertEqual(cells['302', str(105 + 46*row)], ['Valid', 'Train'][row])
+            if i >= 2:
+                self.assertAlmostEqual(float(cells['485', '198']), (.60 + .80)/2)
+                self.assertAlmostEqual(float(cells['570', '198']), (.90 + .70)/2)
+            if i >= 3:
+                self.assertEqual([cells[x, '243'] for x in ['210', '302', '394']],
+                                 ['Train', 'Train', 'Held'])
+            self.assertEqual(cells.get(('530', '290')), '.65' if i == 4 else None)
+
+    def test_cluster_bootstrap_exact_distribution(self):
+        from itertools import product
+        from collections import Counter
+        from math import sqrt
+        groups = self.states('paired-bootstrap-cluster-spread', 4)
+        for lane, n in enumerate([4, 2]):
+            draws = list(product([-1, 1], repeat=n))
+            probabilities = Counter(sum(d)/n for d in draws)
+            bars = {int(e.get('x')): float(e.get('height')) for e in groups[-1].iter(v.NS + 'rect')
+                    if e.get('width') == '24'}
+            for k, x in enumerate([-1, -.5, 0, .5, 1]):
+                self.assertAlmostEqual(bars.get(71 + lane*300 + 43*k, 0),
+                                       160*probabilities[x]/len(draws))
+            self.assertAlmostEqual(sqrt(sum(x*x*c for x,c in probabilities.items())/len(draws)), 1/sqrt(n))
+
+
+class GroupSplitPairingMotion(unittest.TestCase):
+    def states(self, stem, n, duration):
+        root = ET.parse(ASSETS / (stem + '-motion.svg')).getroot()
+        groups = root.findall(v.NS + 'g')
+        self.assertEqual(len(groups), n)
+        for i, group in enumerate(groups):
+            a = group.find(v.NS + 'animate')
+            self.assertEqual(a.get('values').split(';'), [str(int(j % n == i)) for j in range(n+1)])
+            self.assertEqual(a.get('dur'), duration)
+            self.assertEqual(a.get('repeatCount'), 'indefinite')
+            self.assertEqual(a.get('calcMode'), 'discrete')
+            for j, t in enumerate(a.get('keyTimes').split(';')):
+                self.assertAlmostEqual(float(t), j/n, places=7)
+        still = ET.parse(ASSETS / (stem + '-still.svg')).getroot()
+        self.assertEqual([ET.tostring(e) for e in list(still)],
+                         [ET.tostring(e) for e in list(root) if e.tag != v.NS + 'g'] +
+                         [ET.tostring(e) for e in list(groups[-1])[1:]])
+        return groups
+
+    def test_group_overlap_counts(self):
+        for i, g in enumerate(self.states('cv-group-leakage', 3, '9s')):
+            cells = {(int(e.get('x')), int(e.get('y'))): e.text for e in g.iter(v.NS + 'text')}
+            shared = 0
+            for row, expected in enumerate([('Train', 'Test' if i == 0 else 'Train'),
+                                            ('Train' if i < 2 else 'Test', 'Test')]):
+                labels = tuple(cells[x, 147 + row*96] for x in (434, 546))
+                self.assertEqual(labels, expected)
+                shared += labels[0] != labels[1]
+            self.assertEqual(cells[476, 311], f'{shared} shared ID' + ('' if shared == 1 else 's'))
+
+    def test_pairing_exact_draw_counts(self):
+        from itertools import product
+        from collections import Counter
+        draws = [sum(d)/2 for d in product([-1, 1], repeat=2)]
+        for i, g in enumerate(self.states('paired-bootstrap-pairing-variance', 5, '10s')):
+            counts = Counter(draws[:i])
+            bars = {int(e.get('x')): int(e.get('height')) for e in g.iter(v.NS + 'rect') if e.get('width') == '40'}
+            for k, value in enumerate([-1, 0, 1]):
+                self.assertEqual(bars[374 + 82*k], 13*counts[value])
+        self.assertAlmostEqual(sum(d*d for d in draws)/len(draws), .5)
 
 
 if __name__ == '__main__':
