@@ -2363,6 +2363,66 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "map-missed-relevance": {
+      "origins": [
+        {
+          "origin_blob": "e18d61db0aaa7305d255f6648f9ab207aadad35d",
+          "origin_commit": "46a9c7bfa93a54584ea37aa4f03c35b2852b9ac5",
+          "path": "docs/assets/concept-animations/map-missed-relevance-motion.svg"
+        },
+        {
+          "origin_blob": "2c3aacefdcf59ab16c4fd40046cd5e0734a2c103",
+          "origin_commit": "46a9c7bfa93a54584ea37aa4f03c35b2852b9ac5",
+          "path": "docs/assets/concept-animations/map-missed-relevance-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "map-pooled-score-shift": {
+      "origins": [
+        {
+          "origin_blob": "9174fdba8587824b63f43d100914d257e0f88f0e",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/map-pooled-score-shift-motion.svg"
+        },
+        {
+          "origin_blob": "97e4322cc5570b8cc0441c75b4bde3e307f00673",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/map-pooled-score-shift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "map-tied-threshold": {
+      "origins": [
+        {
+          "origin_blob": "4e4becba47227bfd7170b502745ea1c97c9332f7",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/map-tied-threshold-motion.svg"
+        },
+        {
+          "origin_blob": "24cd045b6d74a4363a66829915577d48283ff056",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/map-tied-threshold-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "map-query-weighting": {
+      "origins": [
+        {
+          "origin_blob": "d021ac2c15a2c09fd8d6d2e388098a5ae0209614",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/map-query-weighting-motion.svg"
+        },
+        {
+          "origin_blob": "005bf1d8b1957ba0169112491ebc9da0c7a240b0",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/map-query-weighting-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "map-precision-at-hits": {
       "origins": [
         {
@@ -2734,6 +2794,66 @@
           "origin_blob": "d9e8d89f9d91cb51af077c6a1e07aadec94293ef",
           "origin_commit": "c1057975ae7734354fa2e335b1ea0dea67fbb356",
           "path": "docs/assets/concept-animations/muzero-latent-planning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ndcg-cutoff-reversal": {
+      "origins": [
+        {
+          "origin_blob": "674d9b14947996030752506c826996e37913d7e6",
+          "origin_commit": "46a9c7bfa93a54584ea37aa4f03c35b2852b9ac5",
+          "path": "docs/assets/concept-animations/ndcg-cutoff-reversal-motion.svg"
+        },
+        {
+          "origin_blob": "b80969e743f54493bc2d76ab642cab159f4e03d1",
+          "origin_commit": "46a9c7bfa93a54584ea37aa4f03c35b2852b9ac5",
+          "path": "docs/assets/concept-animations/ndcg-cutoff-reversal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ndcg-candidate-pool": {
+      "origins": [
+        {
+          "origin_blob": "2605bb0957f84fffbb3c526d0a6e449218789be5",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/ndcg-candidate-pool-motion.svg"
+        },
+        {
+          "origin_blob": "ab5acdd773fd7b142d71f3b9ef2c52124ec4ed67",
+          "origin_commit": "37367b09de5c89a15225156676315306419d366b",
+          "path": "docs/assets/concept-animations/ndcg-candidate-pool-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ndcg-tied-cutoff": {
+      "origins": [
+        {
+          "origin_blob": "95e232df27f1f0aa3fef8c87b3728be04fd749bb",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/ndcg-tied-cutoff-motion.svg"
+        },
+        {
+          "origin_blob": "899887bf093d6eb3f9e7aec5bdbc283371feb397",
+          "origin_commit": "eb77b1d12ab03add89adbf0672890a132de5aa20",
+          "path": "docs/assets/concept-animations/ndcg-tied-cutoff-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ndcg-gain-convention": {
+      "origins": [
+        {
+          "origin_blob": "ded3ba2af7c44c6cff8d89c66a1277a45a7945bb",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/ndcg-gain-convention-motion.svg"
+        },
+        {
+          "origin_blob": "477999a37962bffd4189fbed00a66b8cc8c1bfa5",
+          "origin_commit": "281d02f6f2a92cb651c862ce957d42e87d26aee2",
+          "path": "docs/assets/concept-animations/ndcg-gain-convention-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"

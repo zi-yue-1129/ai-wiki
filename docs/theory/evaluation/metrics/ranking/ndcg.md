@@ -36,6 +36,46 @@ Use NDCG to compare rankings in search and recommendation, especially when relev
 
 On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus this scrollable figure and use arrow keys to pan. GitHub directly displays the static preview. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-position-discount-still.svg); [continuous SVG animation](../../../../assets/concept-animations/ndcg-position-discount-motion.svg).
 
+## Visual walkthrough: cutoff-dependent ranking reversal
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two rankers order identical graded items differently; a cutoff cursor selects NDCG values and reveals a reversal.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Two rankers order the same six items: A = (3, 0, 0, 0, 2, 2) and B = (2, 3, 2, 0, 0, 0). The ideal grades are (3, 2, 2, 0, 0, 0). Using linear gains, A wins at cutoff 1 (1.000 versus 0.667), but B wins at cutoff 2 (0.913 versus 0.704) and remains ahead through cutoff 6 (0.930 versus 0.853). The amber band grows across ranks 1 through the selected cutoff; the separate plot column and score markers advance together over integer cutoffs. Connecting lines are visual guides, not scores at fractional ranks. The vertical scale is 0.5 to 1 to expose the difference. Both DCG and ideal DCG use the same cutoff; report it when comparing models. These are calculated illustrative values, not measured model scores.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-cutoff-reversal-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-cutoff-reversal-motion.svg).
+
+## Visual walkthrough: gain convention can reverse NDCG preferences
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-gain-convention-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-gain-convention-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-gain-convention-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Fixed graded rankings; grade gains and NDCG bars change together between linear and exponential gain.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Both rankers order the same four grades: A = (0, 3, 2, 1), B = (1, 2, 0, 3). Use all four ranks and the same logarithmic position discount. The orange gain bars share a fixed 0–7 scale. Linear gain gives NDCG 0.6979 for A and 0.7463 for B; exponential gain gives 0.6758 for A and 0.6289 for B. The animation blends the two gain functions continuously for teaching, recomputing the ideal DCG with the same gain at each sampled state; the normalized score bars share a 0–1 scale. The static preview is the exponential endpoint. Report the gain convention as well as the cutoff. The intermediate blend is illustrative, not a standard benchmark convention or model measurement.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-gain-convention-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-gain-convention-motion.svg).
+
+## Visual walkthrough: Tied predictions straddling the cutoff
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-tied-cutoff-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Three tied items change order while the top-two cutoff and fourth item stay fixed; six NDCG values and their mean are compared.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* Three items have identical prediction scores 0.8 and grades 3, 1, 0; a fourth item has score 0.2 and grade 2. At cutoff 2 with linear gain, the ideal grades are 3 and 2. The amber band counts the first two positions; the outlined bar selects one of the six equally probable permutations (the three digits below each bar denote the tied grades). The blue bars show NDCG on a fixed 0–1 axis. The dashed green line is their mean, about 0.510. Equivalently, each of the first two positions has expected grade 4/3 and ideal DCG stays fixed. Scikit-learn's `ndcg_score` averages ties by default; `ignore_ties=True` assumes no ties (see References). A deterministic secondary sort defines a different convention. Only tie order changes at discrete times, not prediction scores. All values are illustrative calculations, not model measurements.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-tied-cutoff-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-tied-cutoff-motion.svg).
+
+## Visual walkthrough: Ideal-pool normalization versus candidate-only NDCG
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable ranking metric illustration" style="width:100%;overflow-x:auto">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ndcg-candidate-pool-still.svg" data-motion-src="../../../../assets/concept-animations/ndcg-candidate-pool-motion.svg" data-still-src="../../../../assets/concept-animations/ndcg-candidate-pool-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="The returned top two grades stay fixed while two missing judged items enter the ideal pool, increasing IDCG and reducing NDCG.">
+</div>
+
+*Original educational visual, CC BY-SA 4.0.* The returned top two grades stay (1, 1). With linear gain and cutoff 2, expanding the reference pool from (1, 1) to (1, 1, 2) and then (1, 1, 2, 3) changes the ideal top two from (1, 1) to (2, 1) and (3, 2). The numerator DCG remains 1.631; IDCG rises from 1.631 to 2.631 and 4.262, so NDCG falls from 1.000 to 0.620 and 0.383. DCG and IDCG bars use a common 0–5 scale; NDCG uses 0–1. This varies the evaluation reference pool, not the model's returned ranking. Candidate-only normalization can assess reranking quality while hiding missed relevant items; end-to-end retrieval evaluation should use a common judged reference pool and state its scope. The static frame shows the full-pool case. All values are illustrative calculations, not model measurements.
+
+On the website, use the Play/Pause button (keyboard Enter/Space). Reduced-motion preference defaults to the static fallback. On narrow screens, focus the figure and use arrow keys to pan. [GitHub-readable static SVG](../../../../assets/concept-animations/ndcg-candidate-pool-still.svg); [full SVG animation](../../../../assets/concept-animations/ndcg-candidate-pool-motion.svg).
+
 ## Worked example
 
 Take six items whose graded relevance, in the order the model ranks them, is $(3, 2, 3, 0, 1, 2)$. The discounted cumulative gain is $\mathrm{DCG} = \sum_{i=1}^{6} \mathrm{rel}_i / \log_2(i + 1) \approx 6.86$. The ideal order $(3, 3, 2, 2, 1, 0)$ gives $\mathrm{IDCG} \approx 7.14$, so NDCG is $6.86 / 7.14 \approx 0.96$.
