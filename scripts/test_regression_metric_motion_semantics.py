@@ -300,5 +300,49 @@ class RegressionMetricMotionTests(unittest.TestCase):
                 page = DOCS / f"theory/evaluation/metrics/regression/{chapter}{suffix}.md"
                 self.assertEqual(verify_source_pair(page, page.read_text(encoding="utf-8"), stem), [])
 
+
+    def test_weighted_median_and_smoothed_rmse_cusp(self):
+        for stem, chapter, n, fallback_index in (
+            ("mae-weighted-median", "mae", 24, 12),
+            ("rmse-smoothed-cusp", "rmse", 40, 10),
+        ):
+            root, still = svg(stem), svg(stem, "still")
+            nodes = {v.get("id"): v for v in root.iter() if v.get("id")}
+            fallback = {v.get("id"): v for v in still.iter() if v.get("id")}
+            for i in range(n + 1):
+                phase = i / n
+                t = 1 - abs(2 * phase - 1)
+                w = 1 + 3*t
+                e = -2 + 4*t
+                y1, y2 = 280-180/(2+w), 280-360/(2+w)
+                x, y = 330+120*e, 195-90*e/math.sqrt(e*e+.25)
+                if chapter == "mae":
+                    expected = [("rise1","y2",y1), ("step1","y1",y1),
+                                ("step1","y2",y1), ("rise2","y1",y1),
+                                ("rise2","y2",y2), ("step2","y1",y2),
+                                ("step2","y2",y2), ("rise3","y1",y2)]
+                else:
+                    expected = [("guide","x1",x), ("guide","x2",x),
+                                ("guide","y2",y), ("gradient","cx",x),
+                                ("gradient","cy",y)]
+                for key, attr, value in expected:
+                    track = animation(nodes[key], attr)
+                    times, vals = numbers(track.get("keyTimes")), numbers(track.get("values"))
+                    self.assertEqual(len(times), n+1)
+                    self.assertEqual(len(vals), n+1)
+                    self.assertAlmostEqual(times[i], phase, delta=.000006)
+                    self.assertEqual(track.get("dur"), "10s")
+                    self.assertEqual(track.get("repeatCount"), "indefinite")
+                    self.assertEqual(vals[0], vals[-1])
+                    self.assertAlmostEqual(vals[i], value, delta=.000006)
+                    self.assertAlmostEqual(float(fallback[key].get(attr)), vals[fallback_index])
+            if chapter == "mae":
+                self.assertEqual(numbers(animation(nodes["step2"], "y1").get("values"))[4], 190)
+            else:
+                self.assertEqual(numbers(animation(nodes["gradient"], "cy").get("values"))[10], 195)
+            for suffix in ("", ".zh-TW"):
+                page = DOCS / f"theory/evaluation/metrics/regression/{chapter}{suffix}.md"
+                self.assertEqual(verify_source_pair(page, page.read_text(encoding="utf-8"), stem), [])
+
 if __name__ == "__main__":
     unittest.main()

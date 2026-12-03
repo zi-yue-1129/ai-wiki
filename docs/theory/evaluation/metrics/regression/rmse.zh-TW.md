@@ -74,6 +74,18 @@ $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}$$
 
 令 R 為 n 個純量殘差 e_i（預測減目標）的 RMSE。當 R > 0 時，對各預測值的偏導數為 e_i/(nR)，而 MSE 的偏導數為 2e_i/n。在此**人工示意**的兩筆資料中，殘差為 (1,d)，d 由 1 增至 4 再返回。R = sqrt((1+d²)/2)；即使第一筆殘差固定，其 RMSE 偏導數仍從 0.5 降至 1/sqrt(34) ≈ 0.1715，第二筆則從 0.5 升至 4/sqrt(34) ≈ 0.6860。兩個梯度長條共用固定尺度。第一筆的 MSE 偏導數則始終為 1。因此，共同分母讓同一批次內各預測值的偏導數彼此耦合；改變批次組成可能改變其大小。所有殘差皆為零時，RMSE 範數不可微；實作可採明確約定或平滑處理。動畫使用解析取樣後線性插值，並非訓練軌跡或模型實測結果。
 
+## 動畫解讀：平滑 RMSE 在零殘差附近的梯度
+
+<div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="教學動畫；必要時聚焦並水平捲動">
+<div style="width:640px">
+<img data-source-asset-urls src="../../../../assets/concept-animations/rmse-smoothed-cusp-still.svg" data-motion-src="../../../../assets/concept-animations/rmse-smoothed-cusp-motion.svg" data-still-src="../../../../assets/concept-animations/rmse-smoothed-cusp-still.svg" alt="單筆殘差、ε 為 0.5 時，原始符號導數在零點以空心端點表示，平滑後的梯度標記則連續穿越零點。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。GitHub 顯示具代表性的靜態畫面；MkDocs 可使用播放／暫停。窄螢幕可將焦點移至圖片後水平捲動。* [完整動畫](../../../../assets/concept-animations/rmse-smoothed-cusp-motion.svg) · [靜態預覽](../../../../assets/concept-animations/rmse-smoothed-cusp-still.svg)。
+
+對單筆**示意**帶符號殘差 $e=\hat y-y$，RMSE 等於 $|e|$，在 $e\ne0$ 時導數為 $\operatorname{sign}(e)$，在零點不可微。藍色虛線及空心端點表示左右極限，而非零點具有兩個導數。最佳化時可採用平滑替代損失 $R_\epsilon(e)=\sqrt{e^2+\epsilon^2}-\epsilon$，其中 $\epsilon>0$；減去 $\epsilon$ 使零殘差時損失為零，且不改變導數 $e/\sqrt{e^2+\epsilon^2}$。固定 $\epsilon=0.5$，橘色標記沿綠色梯度曲線由 $e=-2$ 移至 $e=2$ 再返回，連續穿越零點。對批次，對應的替代損失為 $\sqrt{\mathrm{MSE}+\epsilon^2}-\epsilon$，對每筆預測的偏導數為 $e_i/(n\sqrt{\mathrm{MSE}+\epsilon^2})$。原始 RMSE 僅在整個殘差向量為零時不可微，而不是任一殘差為零就不可微。平滑會改變目標函數並抑制小殘差梯度，不能當作標準 RMSE 評估值。圖中呈現梯度而非損失值，影格間由解析取樣點插值；未訓練任何模型。
+
 ## 解讀
 
 平方使一個大小為 10 的誤差，其影響等同於一百個大小為 1 的誤差。因此 RMSE 對離群值與稀有的大誤差很敏感。它正是最小平方擬合所最小化的量，這也是它在迴歸訓練與預測中常見的原因。Willmott 與 Matsuura（2005）指出，RMSE 把平均誤差與誤差的變異混在一起，因此 RMSE 很大不一定表示平均誤差很大。
