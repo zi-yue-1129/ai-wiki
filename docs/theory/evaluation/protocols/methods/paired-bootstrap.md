@@ -28,6 +28,16 @@ For a test set of n examples, record the score of each method on every example. 
 
 The unit of resampling must match how the data depends on itself. Several turns in one conversation, or several questions about one document, are not independent, so they should be resampled together. SciPy's bootstrap implementation provides the general resampling machinery (SciPy contributors).
 
+### Cluster resampling: preserving dependence
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg" data-motion-src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg" data-still-src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two clusters of paired differences, with row and cluster bootstrap distributions and their standard deviations.">
+</div>
+
+Two equally sized independent clusters each have two paired differences: A contains (+1, +1), B contains (−1, −1). Four row draws can break clusters; two whole-cluster draws preserve both differences per draw (e.g., A twice). The bars show exact resampling distributions, not a histogram of a single draw: x is the mean difference and P is its probability. Row draws give five probabilities (1, 4, 6, 4, 1)/16; cluster draws give probabilities (1, 2, 1)/4 at −1, 0, 1. Their standard deviations are 0.500 and approximately 0.707. **Constructed values, not measured model results or a reliable confidence interval.** Two clusters are far too few for reliable inference; unequal cluster sizes require explicit estimand and weighting choices. On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg) · [Full animated SVG](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Reporting
 
 State the number of resamples, the resampling unit, the confidence level and the method for the interval, such as percentile or bias-corrected. Report the difference alongside the interval, not only the two scores.

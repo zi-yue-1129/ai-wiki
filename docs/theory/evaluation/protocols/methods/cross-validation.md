@@ -32,6 +32,16 @@ Columns F1–F5 represent disjoint data partitions and **each row is a freshly f
 
 Cross-validation is also used to choose settings. When that is done, the outer loop must be separate from the inner loop that selects settings, or the reported score will be optimistic. A nested design uses an inner loop for selection and an outer loop for the final estimate.
 
+### Nested cross-validation: selection versus evaluation
+
+<div role="region" tabindex="0" aria-label="Keyboard-focusable horizontally scrollable instructional figure" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/cv-nested-selection-still.svg" data-motion-src="../../../../assets/concept-animations/cv-nested-selection-motion.svg" data-still-src="../../../../assets/concept-animations/cv-nested-selection-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Fold C is held out during two inner fits per candidate; h2 is selected, refitted, then tested on C.">
+</div>
+
+This figure shows one outer split only. Fold C stays held out during selection. Each candidate h1 and h2 is freshly fitted on each of the two inner splits of A and B. Their validation scores (0.60, 0.80) and (0.90, 0.70) average to 0.70 and 0.80, respectively. Select h2, refit it on A+B, then evaluate on C to obtain 0.65. The best inner score is not the outer test score. Full nested CV rotates the outer held-out fold, repeats selection and refitting independently, and aggregates the outer scores. Fit preprocessing within each respective training split too. **These are constructed scores, not model measurements.** On the site use Play/Pause (Enter/Space); narrow screens can scroll horizontally.
+
+[GitHub-readable still](../../../../assets/concept-animations/cv-nested-selection-still.svg) · [Full animated SVG](../../../../assets/concept-animations/cv-nested-selection-motion.svg). *Original instructional figure, CC BY-SA 4.0.*
+
 ## Reporting
 
 State the number of folds, whether the folds are stratified or grouped, whether the folds are shuffled, and the spread of the fold scores as well as their mean. Each fold has its own variance, so the mean alone does not show how stable the result is.

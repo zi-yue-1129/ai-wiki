@@ -29,6 +29,16 @@ tags:
 
 重抽樣的單位必須與資料的相依方式一致。同一對話中的多輪，或同一份文件的多個問題，並非獨立範例，應一起重抽樣。SciPy 的自助法實作提供了一般的重抽樣機制（SciPy contributors）。
 
+### 群集重抽樣：保留相依結構
+
+<div role="region" tabindex="0" aria-label="可用鍵盤聚焦並水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg" data-motion-src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg" data-still-src="../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩群各兩筆配對差值，逐筆抽樣和整群抽樣的平均差值分布及標準差不同。">
+</div>
+
+兩個等大的獨立群集各有兩筆配對差值：A 為 (+1, +1)，B 為 (−1, −1)。逐筆重抽四次時可拆散群集；整群重抽兩次時每次保留兩筆差值，例如 A 被選兩次。圖中長條是完整重抽樣分布（橫軸為平均差值，縱軸 P 為機率），不是單次抽樣的直方圖。逐筆抽樣的五個機率為 (1, 4, 6, 4, 1)/16，整群抽樣在 −1、0、1 的機率為 (1, 2, 1)/4；標準差分別為 0.500 與約 0.707。**數值純屬示意，不是模型實測或可信的信賴區間。** 兩群的極小樣本不足以可靠推論；不等群大小時須先釐清估計目標與權重。 網站支援鍵盤播放／暫停（Enter／Space）；窄螢幕可水平捲動。
+
+[GitHub 靜態預覽](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-still.svg) · [完整動態 SVG](../../../../assets/concept-animations/paired-bootstrap-cluster-spread-motion.svg). *原創教學視覺, CC BY-SA 4.0.*
+
 ## 報告
 
 說明重抽樣次數、重抽樣單位、信賴水準與區間的計算方法，例如百分位法或偏誤校正法。差異應與區間一併報告，而不只是兩個分數。
