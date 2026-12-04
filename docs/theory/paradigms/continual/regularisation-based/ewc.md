@@ -100,6 +100,46 @@ Adjust the learning rate and two stiffness values, then use **Previous / Next**,
 
 The interactive controls identify coordinates 1 and 2 rather than assuming a fixed stiffness ranking: their allowed ranges can overlap. The default coordinate 1 is stiffer. All slider settings satisfy 0 < η(1+s) < 2, so the toy iterates converge; values above 1 produce alternating errors rather than monotone movement. The original SVG remains an interpolation, holds its endpoint, and resets at the next loop.
 
+
+### Animated walkthrough: several stored anchors
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-multiple-anchors-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-multiple-anchors-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-multiple-anchors-still.svg" alt="Two old anchors of unequal stiffness combine into one weighted center; the new-task optimum pulls the combined stationary point toward minus one" />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-multiple-anchors-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space).
+
+For a single coordinate, let two stored old-task penalties have anchors $-2$ and $2$ and stiffnesses $1$ and $3$ (stiffness includes $\lambda$). Introduce a constructed new-task loss $\tfrac{s}{2}(\theta+1)^2$. Then
+
+$
+L_s(\theta)=\tfrac12(\theta+2)^2+\tfrac32(\theta-2)^2+\tfrac{s}{2}(\theta+1)^2,
+\qquad \theta^*(s)=\frac{4-s}{4+s}.
+$
+
+The old penalties alone have total stiffness 4 and weighted center 1: their sum equals $2(\theta-1)^2+6$. As the new-task stiffness $s$ increases through 0, 1, 2 and 4, the blue marker displays the exact stationary points 1, 0.6, 1/3 and 0. The sum of fixed quadratic penalties can be represented by a weighted center and summed stiffness up to an additive constant; this algebra is not a prescription for estimating the Fisher or a claim that every sequential EWC variant uses that center. The sweep shows distinct objectives, not training iterates.
+
+*Original instructional animation and static fallback, CC BY-SA 4.0.*
+
+### Animated walkthrough: what a diagonal approximation loses
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-correlated-curvature-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-correlated-curvature-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-correlated-curvature-still.svg" alt="Two equal-length displacements along opposite diagonal directions receive different full-curvature penalties but equal diagonal penalties" />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-correlated-curvature-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space).
+
+For a **constructed** two-coordinate positive-definite curvature matrix, take $\lambda=1$ and
+
+$
+F=\begin{bmatrix}2&1.5\\1.5&2\end{bmatrix},
+\quad F_{\mathrm{diag}}=\begin{bmatrix}2&0\\0&2\end{bmatrix},
+\quad P(\delta)=\tfrac12\delta^\top F\delta.
+$
+
+For the displacements $(a,a)$ and $(a,-a)$, the full penalties are $3.5a^2$ and $0.5a^2$, while the diagonal approximation assigns both $2a^2$. The animation grows both displacements together at scales 0, 0.5 and 1; the solid ellipse and dashed circle are the full and diagonal contours at penalty 2. At scale 1 the vectors have identical Euclidean length but the full penalties differ by a factor of seven. The diagonal approximation loses that directional information even when its individual diagonal entries are exact. This is illustrative curvature, not a measured Fisher matrix or an assertion about the empirical Fisher being an exact Hessian.
+
+*Original instructional animation and static fallback, CC BY-SA 4.0.*
+
 ## Key methods
 
 ### Overcoming catastrophic forgetting in neural networks (Kirkpatrick et al., 2017)

@@ -91,6 +91,46 @@ L_B(\theta)=\tfrac12(\theta-1)^2
 
 互動控制以座標 1、2 區分，不假設剛度排序固定，因為兩個可調範圍會重疊；預設座標 1 較硬。所有滑桿設定都滿足 0 < η(1+s) < 2，因此人工迭代收斂；當 η(1+s) > 1 時誤差會交替正負，不是單調移動。原 SVG 仍是插值，停留在終點，下一輪才重設。
 
+
+### 動畫解讀：多個舊任務錨點
+
+<div role="region" tabindex="0" aria-label="可左右捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-multiple-anchors-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-multiple-anchors-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-multiple-anchors-still.svg" alt="兩個不同剛度的舊任務錨點合成加權中心，新任務最佳值把共同駐點拉向負一" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/ewc-multiple-anchors-still.svg). 在 MkDocs 可按播放／暫停；使用 Tab 聚焦，再按 Enter 或空白鍵操作。
+
+對單一參數，設兩項舊任務懲罰的錨點為 $-2$ 與 $2$、剛度為 $1$ 與 $3$（剛度已包含 $\lambda$）。引入人工建構的新任務損失 $\tfrac{s}{2}(\theta+1)^2$，則
+
+$
+L_s(\theta)=\tfrac12(\theta+2)^2+\tfrac32(\theta-2)^2+\tfrac{s}{2}(\theta+1)^2,
+\qquad \theta^*(s)=\frac{4-s}{4+s}.
+$
+
+兩項舊任務懲罰的總剛度為 4、加權中心為 1，總和等於 $2(\theta-1)^2+6$。新任務剛度 $s$ 依序增加至 0、1、2、4 時，藍色標記顯示精確駐點 1、0.6、1/3、0。固定二次懲罰的加總可用加權中心與總剛度表示（相差一個常數），但這項代數等價不是 Fisher 的估計方法，也不代表所有循序 EWC 變體都採用此中心。動畫掃描的是不同的目標函數，不是訓練迭代。
+
+*原創教學動畫與靜態回退，CC BY-SA 4.0。*
+
+### 動畫解讀：對角近似遺失的資訊
+
+<div role="region" tabindex="0" aria-label="可左右捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-correlated-curvature-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-correlated-curvature-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-correlated-curvature-still.svg" alt="兩個等長但方向不同的參數位移，在完整曲率矩陣下產生不同懲罰，對角近似卻給出相同值" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/ewc-correlated-curvature-still.svg). 在 MkDocs 可按播放／暫停；使用 Tab 聚焦，再按 Enter 或空白鍵操作。
+
+設 $\lambda=1$，並人工建構二維正定曲率矩陣：
+
+$
+F=\begin{bmatrix}2&1.5\\1.5&2\end{bmatrix},
+\quad F_{\mathrm{diag}}=\begin{bmatrix}2&0\\0&2\end{bmatrix},
+\quad P(\delta)=\tfrac12\delta^\top F\delta.
+$
+
+位移 $(a,a)$ 與 $(a,-a)$ 的完整懲罰分別為 $3.5a^2$ 與 $0.5a^2$，對角近似則皆為 $2a^2$。動畫同步增加兩個位移的尺度至 0、0.5、1；實線橢圓與虛線圓形分別為完整及對角懲罰值等於 2 的等高線。尺度為 1 時，兩個向量的歐氏長度相同，完整懲罰卻相差七倍。即使對角元素完全正確，對角近似仍會遺失方向資訊。這是人工曲率示例，並非 Fisher 實測矩陣，也不代表經驗 Fisher 必然等於精確 Hessian。
+
+*原創教學動畫與靜態回退，CC BY-SA 4.0。*
+
 ## 關鍵方法
 
 ### Overcoming catastrophic forgetting in neural networks（Kirkpatrick 等人，2017）

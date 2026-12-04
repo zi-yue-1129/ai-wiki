@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'ewc-multiple-anchors': 'theory/paradigms/continual/regularisation-based/ewc',
+    'ewc-correlated-curvature': 'theory/paradigms/continual/regularisation-based/ewc',
     'continual-gem-projection': 'theory/paradigms/continual/index',
     'continual-replay-mixture': 'theory/paradigms/continual/index',
     'continual-accuracy-matrix': 'theory/paradigms/continual/index',
@@ -499,7 +501,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'continual-gem-projection': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ewc-multiple-anchors': '0 0 640 360',
+ 'ewc-correlated-curvature': '0 0 640 360',
+ 'continual-gem-projection': '0 0 640 360',
  'continual-replay-mixture': '0 0 640 360',
  'continual-accuracy-matrix': '0 0 640 360',
  'continual-task-mask': '0 0 640 360',
