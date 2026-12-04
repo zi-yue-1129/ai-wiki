@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'matching-network-class-vote': 'theory/paradigms/meta-learning/metric-based/matching-networks',
+    'mini-imagenet-class-split': 'theory/evaluation/benchmarks/few-shot/mini-imagenet',
     "omniglot-episode-query": "theory/evaluation/benchmarks/few-shot/omniglot",
     "mini-imagenet-shot-prototype": "theory/evaluation/benchmarks/few-shot/mini-imagenet",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'omniglot-episode-query': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'matching-network-class-vote': '0 0 640 360',
+ 'mini-imagenet-class-split': '0 0 640 360',
+ 'omniglot-episode-query': '0 0 640 360',
  'mini-imagenet-shot-prototype': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',

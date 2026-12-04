@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "matching-network-class-vote": {
+      "origins": [
+        {
+          "origin_blob": "29e8459da541f09ca10063e463b98509e2059bf2",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/matching-network-class-vote-motion.svg"
+        },
+        {
+          "origin_blob": "bb9db66b1257c85e67174811e0a2ea9fa3b83a17",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/matching-network-class-vote-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mini-imagenet-class-split": {
+      "origins": [
+        {
+          "origin_blob": "ee36522b5126c9ef38a7223c2181f558038471b4",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/mini-imagenet-class-split-motion.svg"
+        },
+        {
+          "origin_blob": "27256be86ff1d7b5db136e176604a68690d74fec",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/mini-imagenet-class-split-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
