@@ -60,6 +60,46 @@ $$
 
 Damping limits amplification when net displacement is small; it does not make noisy attribution exact.
 
+## Finite-step credit is not exact loss reduction
+
+Equation 1 of the original paper is a local approximation.[^si] For a scalar quadratic $L(\theta)=\theta^2/2$ with $\theta=1$, a gradient step of size $\eta$ gives $\delta\theta=-\eta$. The pre-update-gradient credit and the exact loss decrease differ:
+
+$
+\omega_{\rm step}=\eta,\qquad L(1)-L(1-\eta)=\eta-\frac{\eta^2}{2}.
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/si-finite-step-bias-still.svg" data-motion-src="../../../../assets/concept-animations/si-finite-step-bias-motion.svg" data-still-src="../../../../assets/concept-animations/si-finite-step-bias-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two curves versus step size eta: local credit grows linearly to 3; actual loss decrease is zero at eta 2 and falls to minus 1.5 at eta 3.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/si-finite-step-bias-still.svg).*
+
+The cursor compares independent one-step experiments, each starting from 1; it is not a training trajectory. At $\eta=1$ credit is 1 while the decrease is 0.5. At $\eta=2$ the loss is unchanged, and at $\eta=3$ the loss increases from 0.5 to 2 despite positive credit. The difference is exactly $\eta^2/2$. The moving markers interpolate densely sampled positions on the analytic curves. This illustrates finite-step quadrature error, not a recommendation to take unstable learning rates.
+
+## Momentum and signed step credit
+
+The actual update, not the negative raw gradient, determines credit. For a constructed heavy-ball momentum example on the same scalar loss, let $v_0=0$, $\theta_0=4$, $\beta=0.75$ and $\eta=0.5$:
+
+$
+v_t=\beta v_{t-1}+\theta_{t-1},\quad
+\delta\theta_t=-\eta v_t,\quad
+\theta_t=\theta_{t-1}+\delta\theta_t.
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/si-momentum-credit-still.svg" data-motion-src="../../../../assets/concept-animations/si-momentum-credit-motion.svg" data-still-src="../../../../assets/concept-animations/si-momentum-credit-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three momentum steps move theta from 4 to 2 to minus 0.5 to minus 2.125; signed credits are 8, 5 and minus 0.8125. The last bar extends left of zero.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/si-momentum-credit-still.svg).*
+
+| Step | Pre-update gradient | Velocity | Update | Step credit |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 4 | 4 | -2 | 8 |
+| 2 | 2 | 5 | -2.5 | 5 |
+| 3 | -0.5 | 3.25 | -1.625 | -0.8125 |
+
+At step 3 the gradient is negative but momentum still moves the parameter left, so the signed contribution is negative. The animation draws the actual update segment and then reveals its credit. The sum of these discrete contributions is 12.1875, not the exact net loss reduction. This is a local signed contribution, not a claim that final consolidated importance must be negative, and no clipping rule is assumed.
+
 ## Connections and limitations
 
 Unlike [EWC](ewc.md), which estimates importance from Fisher information, SI accumulates loss-reduction credit online. MAS uses output sensitivity instead. SI stores per-parameter statistics and an anchor instead of old examples. The diagonal surrogate does not preserve all parameter interactions; regularisation trades off retention against adaptation. A high credit does not guarantee retained test accuracy. The original experiments concern sequential classification, not a universal guarantee for task-free or class-incremental streams.

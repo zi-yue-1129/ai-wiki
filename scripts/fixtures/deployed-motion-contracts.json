@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "si-finite-step-bias": {
+      "origins": [
+        {
+          "origin_blob": "021c9d7b539942d17e69919cfcc2760ce19b418b",
+          "origin_commit": "50f5256d516a6d2e9a83e886d3c36c06c1c6b3d0",
+          "path": "docs/assets/concept-animations/si-finite-step-bias-motion.svg"
+        },
+        {
+          "origin_blob": "8765b373ede9e58e204d7f30eb6f35444de551a8",
+          "origin_commit": "50f5256d516a6d2e9a83e886d3c36c06c1c6b3d0",
+          "path": "docs/assets/concept-animations/si-finite-step-bias-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "si-momentum-credit": {
+      "origins": [
+        {
+          "origin_blob": "ae56e3f93d03b7d7ab3e4b56f1a6928c622c7b53",
+          "origin_commit": "50f5256d516a6d2e9a83e886d3c36c06c1c6b3d0",
+          "path": "docs/assets/concept-animations/si-momentum-credit-motion.svg"
+        },
+        {
+          "origin_blob": "6b26a60d7dce096f022e59b6ae88be2dafb5c5a6",
+          "origin_commit": "50f5256d516a6d2e9a83e886d3c36c06c1c6b3d0",
+          "path": "docs/assets/concept-animations/si-momentum-credit-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "si-path-credit": {
       "origins": [
         {

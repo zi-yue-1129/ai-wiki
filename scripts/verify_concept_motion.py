@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'si-finite-step-bias': 'theory/paradigms/continual/regularisation-based/synaptic-intelligence',
+    'si-momentum-credit': 'theory/paradigms/continual/regularisation-based/synaptic-intelligence',
     'si-path-credit': 'theory/paradigms/continual/regularisation-based/synaptic-intelligence',
     'si-task-importance': 'theory/paradigms/continual/regularisation-based/synaptic-intelligence',
     'icarl-herding-prefix': 'theory/paradigms/continual/index',
@@ -509,7 +511,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'si-path-credit': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'si-finite-step-bias': '0 0 640 360',
+ 'si-momentum-credit': '0 0 640 360',
+ 'si-path-credit': '0 0 640 360',
  'si-task-importance': '0 0 640 360',
  'icarl-herding-prefix': '0 0 640 360',
  'icarl-refresh-prototypes': '0 0 640 360',
@@ -1407,7 +1411,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"si-path-credit", "si-task-importance"}:
+            if stem in {"si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

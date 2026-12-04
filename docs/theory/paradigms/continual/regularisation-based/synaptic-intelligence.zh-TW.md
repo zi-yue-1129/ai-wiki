@@ -58,6 +58,46 @@ $$
 
 阻尼限制淨位移很小時的放大程度，但不會讓含雜訊的貢獻估計變成精確值。
 
+## 有限步長的貢獻不等於精確損失下降
+
+原論文公式 1 是局部近似。[^si] 對純量二次損失 $L(\theta)=\theta^2/2$，令 $\theta=1$，步長 $\eta$ 的梯度更新為 $\delta\theta=-\eta$。使用更新前梯度的貢獻與精確損失下降量不同：
+
+$
+\omega_{\rm step}=\eta,\qquad L(1)-L(1-\eta)=\eta-\frac{\eta^2}{2}.
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/si-finite-step-bias-still.svg" data-motion-src="../../../../assets/concept-animations/si-finite-step-bias-motion.svg" data-still-src="../../../../assets/concept-animations/si-finite-step-bias-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩條曲線比較步長 eta：局部貢獻線性增加至 3；實際損失下降量於 eta 2 為零，eta 3 時為負 1.5。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/si-finite-step-bias-still.svg).*
+
+游標比較各自從 1 出發的獨立單步實驗，不是訓練軌跡。$\eta=1$ 時貢獻為 1，損失下降量為 0.5；$\eta=2$ 時損失不變；$\eta=3$ 時儘管貢獻為正，損失卻由 0.5 增至 2。兩者差值恰為 $\eta^2/2$。移動標記在解析曲線的密集取樣位置之間插值。這是有限步長數值積分誤差的示例，不建議採用不穩定的學習率。
+
+## 動量與帶符號的單步貢獻
+
+貢獻取決於實際更新，而非原始梯度取負。對相同純量損失，設定人工 heavy-ball 動量算例：$v_0=0$、$\theta_0=4$、$\beta=0.75$、$\eta=0.5$：
+
+$
+v_t=\beta v_{t-1}+\theta_{t-1},\quad
+\delta\theta_t=-\eta v_t,\quad
+\theta_t=\theta_{t-1}+\delta\theta_t.
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/si-momentum-credit-still.svg" data-motion-src="../../../../assets/concept-animations/si-momentum-credit-motion.svg" data-still-src="../../../../assets/concept-animations/si-momentum-credit-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三步動量更新將參數由 4 移至 2、負 0.5、負 2.125；貢獻分別為 8、5、負 0.8125，最後長條往零點左側延伸。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/si-momentum-credit-still.svg).*
+
+| 步驟 | 更新前梯度 | 動量速度 | 更新量 | 單步貢獻 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 4 | 4 | -2 | 8 |
+| 2 | 2 | 5 | -2.5 | 5 |
+| 3 | -0.5 | 3.25 | -1.625 | -0.8125 |
+
+第三步梯度為負，但動量仍使參數向左移動，因此帶符號的貢獻為負。動畫先畫出實際更新線段，再揭露對應貢獻。三次離散貢獻總和為 12.1875，並非精確淨損失下降量。此處僅為局部帶符號貢獻，不代表最終鞏固的重要性必然為負，也未假設任何截斷規則。
+
 ## 關聯與限制
 
 [EWC](ewc.md) 以 Fisher 資訊估計重要性，SI 則線上累積損失下降貢獻；MAS 使用輸出敏感度。SI 儲存逐參數統計量與錨點，而非舊範例。對角二次近似未保留所有參數交互作用，正則化需在保留與適應間取捨。高貢獻不保證測試準確率保持。原論文實驗評估序列分類，不代表對無任務邊界或類別增量資料流的普遍保證。
