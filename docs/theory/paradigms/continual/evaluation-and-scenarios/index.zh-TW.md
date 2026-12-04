@@ -108,6 +108,37 @@ $
 
 簡化的查表學習器對未見識別碼預測 0，計分後記憶各標籤。四個不同識別碼的真實標籤依序為 1、0、1、0，更新前皆預測 0。動畫先呈現預測，再揭露標籤及正誤，最後顯示更新後預測。有效的前序準確率為 2/4；將標籤儲存後以相同樣本評估得到 4/4，這是訓練樣本內的分數，而非對未見資料的預測品質證據。這是人工反例，不是基準測試結果。若標籤延遲到達，應保留原始預測直到取得回饋。累積分數描述整個資料流，滑動視窗或衰減權重估計則反映不同時間範圍的近期表現。
 
+### 延遲標籤：保留樣本到達時的預測
+
+驗證回饋存在延遲時，某筆樣本的真實標籤可能在其他模型更新之後才抵達。若評估的是樣本到達當下的一次性預測，應保留樣本識別碼與原始預測，待標籤抵達後才計分。若允許持續修正預測並重新評估，則屬於不同的協定，應說明允許的預測時點與延遲。[^delayed-feedback]
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-delayed-feedback-still.svg" data-motion-src="../../../../assets/concept-animations/continual-delayed-feedback-motion.svg" data-still-src="../../../../assets/concept-animations/continual-delayed-feedback-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="時間 1 預測 A 為 0，標籤尚未到達。時間 2 的 B 標籤為 1，更新固定輸出模型為 1。時間 3 的 A 標籤為 1，原始預測 0 錯誤，即使目前模型會預測 1。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-delayed-feedback-still.svg).*
+
+人工查表式算例使用一個固定輸出預測器，輸出最近一次觀測的標籤，初始為 0。時間 1 的 A 到達，預測為 0；時間 2 的 B 到達，先預測 0，取得標籤 1 並計分後更新模型為 1；時間 3 才取得 A 的標籤 1。保存的 A 預測仍是 0，因此判定錯誤；重新執行目前模型則會得到 1。移動的藍色標記表示保存的預測紀錄，不是隨模型更新的輸出。先對 A 計分再用 A 更新模型，不應用後續預測覆蓋原紀錄。實務資料流應明定缺少或無法配對標籤的處理方式，並報告實際評估的子集。
+
+### 累積準確率與近期滑動視窗準確率
+
+令 $z_t\in\{0,1\}$ 表示第 $t$ 步原始更新前預測的正誤，此處假設立即取得回饋。累積與滑動視窗估計分別為
+
+$
+A_t=\frac{\sum_{i=1}^{t}z_i}{t},\qquad
+W_t=\frac{\sum_{i=\max(1,t-w+1)}^t z_i}{\min(w,t)}.
+$
+
+滑動視窗著重近期觀測；衰減因子則對較早的分數給予逐漸降低的權重。[^prequential-order]
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-window-accuracy-still.svg" data-motion-src="../../../../assets/concept-animations/continual-window-accuracy-motion.svg" data-still-src="../../../../assets/concept-animations/continual-window-accuracy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="八次更新前預測正誤為 1、1、1、1、0、0、0、0。長度三的視窗沿已觀測分數移動，累積準確率則使用所有已觀測分數。第八步的分數分別為 50% 與 0%。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-window-accuracy-still.svg).*
+
+八次人工預測正誤為 $(1,1,1,1,0,0,0,0)$。虛線框保留最新三筆觀測（第三步前使用所有可用觀測）。第 5、6、7、8 步的累積分數依序為 $4/5,4/6,4/7,4/8$，近期分數則為 $2/3,1/3,0/3,0/3$。圖形僅在分數抵達時改變；水平線保留前一次估計，而非插值量測。短視窗反應較快，但可能有較大波動；累積分數保有較長歷史。效能下降本身不足以證明概念漂移。應報告視窗長度、初期不足一窗的處理方式；若標籤延遲，亦應說明以預測時間或回饋時間排序。
+
 ## 實務議題
 
 基準測試常使用排列或切分後的標準資料集，評估協定的微小差異可能改變方法排名。應報告情境、記憶容量與任務數，並與簡單的基準方法（如含重播緩衝區的微調）比較。
@@ -135,6 +166,8 @@ $
 - Van de Ven、Tuytelaars 與 Tolias（2022）。Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — 形式化增量學習的預測映射及情境身分假設。
 - Gama、Sebastião 與 Rodrigues（2013）。On evaluating stream learning algorithms. https://link.springer.com/article/10.1007/s10994-012-5320-9 — 研究串流模型的前序評估及時間敏感的誤差估計。
 
+- Grzenda、Gomes 與 Bifet（2020）。Delayed labelling evaluation for data streams. https://link.springer.com/article/10.1007/s10618-019-00654-y — 探討標籤回饋延遲與持續重新評估協定。
+
 ## 延伸閱讀
 
 - Hsu et al. (2018). Re-evaluating continual learning scenarios: a categorization and case for strong baselines. https://arxiv.org/abs/1810.12488 — 分類持續學習情境並探討具競爭力的基準方法。
@@ -145,3 +178,5 @@ $
 
 [^domain-shift]: Van de Ven、Tuytelaars 與 Tolias（2022），[Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3)，表 1。 — 區分預測映射及評估時的情境身分資訊。
 [^prequential-order]: Gama、Sebastião 與 Rodrigues（2013），[On evaluating stream learning algorithms](https://link.springer.com/article/10.1007/s10994-012-5320-9)。 — 探討串流的前序評估及誤差估計的遺忘機制。
+
+[^delayed-feedback]: Grzenda、Gomes 與 Bifet（2020），[Delayed labelling evaluation for data streams](https://link.springer.com/article/10.1007/s10618-019-00654-y)。 — 定義延遲驗證的資料流評估協定。

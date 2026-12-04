@@ -117,6 +117,37 @@ $
 
 A deliberately simple lookup learner predicts 0 for unseen identifiers and memorizes each label after scoring. For four distinct identifiers with labels 1, 0, 1, 0, the pre-update prediction is always 0. The animation reveals the prediction first, then the label and correctness, then the post-update prediction. The valid prequential score is 2/4; evaluating the same examples after their labels have been stored gives 4/4, an in-sample score rather than evidence of prospective prediction quality. This is a constructed counterexample, not a benchmark result. Delayed labels require preserving the original prediction until feedback arrives. A cumulative score describes the whole stream; sliding-window or fading estimates answer different questions about recent performance.
 
+### Delayed feedback: preserve the prediction made at arrival
+
+With verification latency, a sample's label may arrive after other updates. For one-shot prediction evaluation, store the sample ID and the prediction made at arrival, then score that prediction when its label arrives. Continuous re-evaluation of revised predictions is a distinct protocol, which should report the permitted prediction times and latency.[^delayed-feedback]
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-delayed-feedback-still.svg" data-motion-src="../../../../assets/concept-animations/continual-delayed-feedback-motion.svg" data-still-src="../../../../assets/concept-animations/continual-delayed-feedback-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="At t1 A is predicted 0 and its label is pending. At t2 B has label 1 and updates the constant predictor to 1. At t3 A has label 1; its stored prediction 0 is wrong, even though the current model predicts 1.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-delayed-feedback-still.svg).*
+
+A toy predictor emits the most recently observed label, initially 0. At time 1, A arrives and the predictor emits 0. At time 2, B arrives, predicts 0, receives label 1, is scored and updates the model to 1. At time 3, A's label 1 arrives. The stored prediction is still 0 and is incorrect; re-running the current model would give 1. The moving blue token represents a saved prediction record, not an updating model output. Score A before updating on A; do not replace the record with the later prediction. In a real stream, unmatched or missing labels require an explicit policy and reporting of the evaluated subset.
+
+### Cumulative versus recent-window accuracy
+
+Let $z_t\in\{0,1\}$ be the correctness of the original pre-update prediction at step $t$, with immediate feedback here. The cumulative and sliding-window estimates are
+
+$
+A_t=\frac{\sum_{i=1}^{t}z_i}{t},\qquad
+W_t=\frac{\sum_{i=\max(1,t-w+1)}^t z_i}{\min(w,t)}.
+$
+
+A window emphasizes recent observations; fading factors instead use decreasing weights for older scores.[^prequential-order]
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-window-accuracy-still.svg" data-motion-src="../../../../assets/concept-animations/continual-window-accuracy-motion.svg" data-still-src="../../../../assets/concept-animations/continual-window-accuracy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Eight pre-update correctness values are 1,1,1,1,0,0,0,0. A window of three moves along the observed scores while cumulative accuracy uses all observed scores. At step 8 the scores are 50% and 0%.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-window-accuracy-still.svg).*
+
+The eight constructed correctness values are $(1,1,1,1,0,0,0,0)$. The dashed box keeps the latest three observations (or all available observations before step 3). At steps 5, 6, 7 and 8 the cumulative scores are $4/5,4/6,4/7,4/8$, whereas the recent scores are $2/3,1/3,0/3,0/3$. The plot changes only at score arrivals; horizontal segments hold the previous estimate, not interpolated measurements. A short window reacts quickly but may be noisy; a cumulative score has longer memory. A performance drop alone does not identify concept drift. Report the window length, early-window convention, and (for delayed labels) whether the window is indexed by prediction time or feedback time.
+
 ## Practical issues
 
 Benchmarks often use permuted or split versions of standard datasets, and small differences in the protocol can change the ranking of methods. Good practice reports the scenario, the memory budget and the number of tasks, and it compares against simple baselines such as fine-tuning with a replay buffer.
@@ -145,6 +176,8 @@ Standard benchmarks may not reflect the streams of data found in practice, where
 - Van de Ven, Tuytelaars & Tolias (2022). Three types of incremental learning. *Nature Machine Intelligence*. https://www.nature.com/articles/s42256-022-00568-3 — Formalizes the prediction mappings and context identity assumptions for incremental learning.
 - Gama, Sebastião & Rodrigues (2013). On evaluating stream learning algorithms. *Machine Learning*. https://link.springer.com/article/10.1007/s10994-012-5320-9 — Develops prequential evaluation and time-sensitive error estimation for evolving predictive models.
 
+- Grzenda, Gomes & Bifet (2020). Delayed labelling evaluation for data streams. *Data Mining and Knowledge Discovery*. https://link.springer.com/article/10.1007/s10618-019-00654-y — Examines verification latency and distinguishes continuous re-evaluation from initial predictions.
+
 ### Surveys and textbooks
 
 - De Lange et al. (2021), "A continual learning survey: defying forgetting in classification tasks", IEEE TPAMI, [arXiv:1909.08383](https://arxiv.org/abs/1909.08383) — Survey that proposes a common evaluation protocol for continual classification.
@@ -167,3 +200,5 @@ No further entries for this page.
 
 [^domain-shift]: Van de Ven, Tuytelaars & Tolias (2022), [Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3), Table 1. — Distinguishes prediction mappings and context identity at evaluation time.
 [^prequential-order]: Gama, Sebastião & Rodrigues (2013), [On evaluating stream learning algorithms](https://link.springer.com/article/10.1007/s10994-012-5320-9). — Discusses predictive sequential evaluation and forgetting mechanisms for stream error estimation.
+
+[^delayed-feedback]: Grzenda, Gomes & Bifet (2020), [Delayed labelling evaluation for data streams](https://link.springer.com/article/10.1007/s10618-019-00654-y). — Defines evaluation protocols for streams with delayed verification.
