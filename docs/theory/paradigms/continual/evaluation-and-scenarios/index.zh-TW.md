@@ -173,6 +173,34 @@ $$
 
 圖中的方塊在配對標籤到達後才顯示預測正誤，而非類別標籤本身。六筆預測中有四筆已取得標籤，三筆正確；此時已觀測子集準確率為 75%，但覆蓋率僅 66.7%。其餘兩筆待回饋的結果使整批準確率介於 50% 與 83.3%。本人工算例特別設定兩筆待回饋預測均為錯誤，因此隱藏的整批準確率為 50%；在截止當下無法觀測此真值，僅用來示範選擇性回饋的風險。此區間是確定性的識別界限，不是信賴區間，也不保證未來預測效能。報告覆蓋率與共同截止時間有助於比較；若回饋抵達與預測難度有關，已觀測子集未必具代表性。延遲驗證協定也須明確定義計分的是哪次預測。[^delayed-feedback]
 
+### 依預測時間與依回饋時間的視窗可能不同
+
+在延遲驗證下，預測產生的順序不一定等於計分順序，因此滑動視窗估計與延遲標籤協定必須明確指定排序規則。[^prequential-order][^delayed-feedback] 考慮四筆固定預測 A、B、C、D，最終正誤為 $(1,1,0,0)$，回饋依序為 B、D、A、C。
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-feedback-window-order-still.svg" data-motion-src="../../../../assets/concept-animations/continual-feedback-window-order-motion.svg" data-still-src="../../../../assets/concept-animations/continual-feedback-window-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="預測順序為 A、B、C、D，回饋依 B、D、A、C 抵達。最後兩筆預測 C、D 均錯誤；最後兩次回饋 A、C 則有一筆正確。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-feedback-window-order-still.svg).*
+
+在四筆標籤皆已抵達的截止點，依預測時間排序的最後兩筆為 C、D，準確率為 $0/2=0\%$；依回饋抵達順序的最後兩筆為 A、C，準確率為 $1/2=50\%$。兩種計算皆使用相同的原始預測，只有排序不同。移動標記代表回饋抵達及配對，外框選取各排序最後兩個位置。這是事件順序示意，不是實際經過時間的量測。在所有標籤抵達前，依預測時間的視窗可能含未計分項目，須指定覆蓋率、分母與遲到標籤是否回溯修正早期估計。依回饋時間的視窗則描述近期取得的證據，可能對應較早的預測。
+
+### 模型比較應配對共同已計分樣本
+
+當模型有缺失的預測、未配對的紀錄或不同的評估可用性時，各自報告的準確率可能描述不同子集。在固定截止點，令 $S_A$、$S_B$ 為相同評估協定下各模型有有效分數的樣本識別碼集合，$z_{M,i}$ 為正誤。共同子集 $S=S_A\cap S_B$ 上的配對準確率差為
+
+$
+\Delta_{B-A}=\frac{1}{|S|}\sum_{i\in S}(z_{B,i}-z_{A,i}),\qquad |S|>0.
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" data-motion-src="../../../../assets/concept-animations/continual-paired-cohort-motion.svg" data-still-src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A 在 x1 至 x4 的正誤為 1、1、1、0；B 在 x3 至 x5 為 1、1、0。各自準確率為 75% 與 66.7%；共同樣本 x3、x4 上則為 50% 與 100%。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-paired-cohort-still.svg).*
+
+虛線欄位表示至少一個模型缺少分數；格內破折號代表不可用，不代表錯誤。A 的自身分數為 $3/4=75\%$，B 為 $2/3\approx66.7\%$。在兩筆共同樣本上，A 為 $1/2$，B 為 $2/2$，配對差為 +50 個百分點。不改變任何預測即可使排名反轉。這是人工比較算例，不是顯著性檢定，也不是完整五筆樣本群的估計。須報告各自的原始覆蓋率與共同子集大小；若可用性具有選擇性，取交集的比較仍可能偏誤。若 $S$ 為空，配對分數未定義。若拒答本身是任務的一部分，應依事先宣告的協定計分，而非默默排除。
+
 ## 實務議題
 
 基準測試常使用排列或切分後的標準資料集，評估協定的微小差異可能改變方法排名。應報告情境、記憶容量與任務數，並與簡單的基準方法（如含重播緩衝區的微調）比較。

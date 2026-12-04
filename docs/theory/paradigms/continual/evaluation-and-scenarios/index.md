@@ -182,6 +182,34 @@ $$
 
 The boxes show correctness only after each matched label arrives, not the class labels themselves. When four of six predictions have labels and three are correct, the conditional observed score is 75%, but coverage is only 66.7%; the two pending labels allow an overall accuracy between 50% and 83.3%. In this constructed example both pending predictions are wrong, so the hidden full-cohort score is 50%. It is not observable at the cutoff and is shown only to illustrate the risk of selective feedback. The interval is a deterministic identification bound, not a confidence interval or a guarantee about future predictions. Reporting coverage and a common cutoff makes comparisons clearer; if feedback arrival depends on prediction difficulty, the observed subset need not be representative. Delayed verification protocols must specify which prediction is being evaluated.[^delayed-feedback]
 
+### Prediction-time and feedback-time windows can disagree
+
+With delayed verification, the order in which predictions are made need not match the order in which they are scored. Sliding-window estimators and delayed-label protocols therefore require an explicit ordering rule.[^prequential-order][^delayed-feedback] Consider four fixed predictions A, B, C and D with eventual correctness $(1,1,0,0)$. Feedback arrives in order B, D, A, C.
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-feedback-window-order-still.svg" data-motion-src="../../../../assets/concept-animations/continual-feedback-window-order-motion.svg" data-still-src="../../../../assets/concept-animations/continual-feedback-window-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A, B, C, D are predicted in that order. Feedback arrives B, D, A, C. The last two predictions C and D are both wrong; the last two feedback arrivals A and C yield one correct prediction out of two.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-feedback-window-order-still.svg).*
+
+At a cutoff where all four labels have arrived, the last two predictions by prediction time are C and D, giving $0/2=0\%$. The last two scored feedback arrivals are A and C, giving $1/2=50\%$. Both calculations use the same original predictions; only the ordering differs. Moving markers depict the arrival and matching of feedback, and the outlined windows select the last two positions in each ordering. This is an event-order example, not elapsed-time measurement. Before all labels arrive, a prediction-time window may contain unscored entries: specify coverage, the denominator, and whether late labels revise earlier estimates. A feedback-time window instead answers a question about recently received evidence, which may describe older predictions.
+
+### Pair model comparisons on common scored examples
+
+When models have missing predictions, unmatched records, or different evaluation availability, their separately reported accuracies may describe different subsets. For a fixed cutoff, let $S_A$ and $S_B$ denote the IDs with valid scores for each model under the same evaluation protocol, and let $z_{M,i}$ denote correctness. On the shared subset $S=S_A\cap S_B$, the paired accuracy difference is
+
+$
+\Delta_{B-A}=\frac{1}{|S|}\sum_{i\in S}(z_{B,i}-z_{A,i}),\qquad |S|>0.
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" data-motion-src="../../../../assets/concept-animations/continual-paired-cohort-motion.svg" data-still-src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Model A scores 1,1,1,0 on x1 to x4; B scores 1,1,0 on x3 to x5. Separate scores are 75% and 66.7%. Common IDs x3 and x4 give A 50% and B 100%.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-paired-cohort-still.svg).*
+
+The dashed columns lack a score for at least one model; a dash inside a cell means unavailable, not incorrect. A's own score is $3/4=75\%$ and B's is $2/3\approx66.7\%$. On the two common IDs, A scores $1/2$ and B scores $2/2$, so the paired difference is +50 percentage points. The ranking reverses without changing any prediction. This is a constructed comparison, not a significance test or an estimate for the full five-example cohort. Report both original coverage rates and the common subset size; intersection-based comparison may itself be biased when availability is selective. If $S$ is empty the paired score is undefined. If abstentions are part of the task, score them according to the declared protocol rather than silently dropping them.
+
 ## Practical issues
 
 Benchmarks often use permuted or split versions of standard datasets, and small differences in the protocol can change the ranking of methods. Good practice reports the scenario, the memory budget and the number of tasks, and it compares against simple baselines such as fine-tuning with a replay buffer.
