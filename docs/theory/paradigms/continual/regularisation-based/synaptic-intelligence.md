@@ -67,9 +67,9 @@ Unlike [EWC](ewc.md), which estimates importance from Fisher information, SI acc
 ## References
 
 - Zenke, F., Poole, B. & Ganguli, S. (2017). Continual Learning Through Synaptic Intelligence. ICML. https://proceedings.mlr.press/v70/zenke17a.html — Introduces path credit, damping and accumulated importance.
-- Kirkpatrick, J. et al. (2017). Overcoming catastrophic forgetting in neural networks. PNAS. https://arxiv.org/abs/1612.00796 — Introduces Fisher-weighted consolidation.
+- Kirkpatrick, J. et al. (2017). Overcoming catastrophic forgetting in neural networks. PNAS. https://arxiv.org/abs/1612.00796 — Introduces a Fisher-weighted quadratic penalty to protect previously important parameters.
 - Aljundi, R. et al. (2018). Memory Aware Synapses: Learning what (not) to forget. ECCV. https://arxiv.org/abs/1711.09601 — Uses output sensitivity as an alternative importance signal.
-- De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — Compares methods and stability–plasticity trade-offs.
+- De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — Compares continual classification methods and their stability–plasticity trade-offs across task sequences.
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. Neural Networks. https://arxiv.org/abs/1802.07569 — Surveys continual learning and its biological motivation.
 
-[^si]: Zenke, Poole & Ganguli (2017), [Continual Learning Through Synaptic Intelligence](https://proceedings.mlr.press/v70/zenke17a.html), equations 1–5.
+[^si]: Zenke, Poole & Ganguli (2017), [Continual Learning Through Synaptic Intelligence](https://proceedings.mlr.press/v70/zenke17a.html), equations 1–5. — Defines the path integral, damping and cumulative parameter importance used here.

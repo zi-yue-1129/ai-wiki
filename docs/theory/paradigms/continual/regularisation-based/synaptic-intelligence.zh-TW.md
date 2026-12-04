@@ -70,4 +70,4 @@ $$
 - De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — 比較方法及穩定性與可塑性取捨。
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. Neural Networks. https://arxiv.org/abs/1802.07569 — 綜述持續學習與生物學啟發。
 
-[^si]: Zenke、Poole 與 Ganguli（2017），[Continual Learning Through Synaptic Intelligence](https://proceedings.mlr.press/v70/zenke17a.html)，公式 1–5。
+[^si]: Zenke、Poole 與 Ganguli（2017），[Continual Learning Through Synaptic Intelligence](https://proceedings.mlr.press/v70/zenke17a.html)，公式 1–5。 — 定義本文使用的路徑積分、阻尼與累積參數重要性。
