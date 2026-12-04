@@ -230,6 +230,43 @@ $$
 
 藍色與橘色貢獻共用線性尺度。對輸入 $(1,3)$ 採用機率 $(0.75,0.25)$ 時，總和為 $0.1875+0.5625=0.75$；採用機率 $(0.25,0.75)$ 時，則為 $0.0625+1.6875=1.75$。模型與錨點始終不變。兩者是不同正規化輸入期望，而非同一目標的兩種估計量。因此，即使固定模型參數與標籤抽樣策略，輸入選取、回放資料組成及顯式加權也可能改變 EWC 懲罰。報告估計值時應說明輸入分布及正規化方式。
 
+### 動畫解讀：局部 Fisher 二次近似並非精確 KL
+
+固定輸入，考慮舊 Bernoulli 模型的 logit 為零，新 logit 的位移為 $\delta$。使用自然對數時，舊分布到新分布的精確 KL 散度，以及 $\lambda=1$ 的固定錨點 Fisher 懲罰分別為
+
+$
+D_{\mathrm{KL}}(p_0\|p_\delta)=\log\cosh(\delta/2),\qquad
+P(\delta)=\tfrac12 F_0\delta^2=\delta^2/8.
+$
+
+Fisher 度量描述 KL 的局部二階展開，而非全域精確距離。[^fisher-local]
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-local-kl-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-local-kl-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-local-kl-still.svg" width="640" height="360" alt="精確 KL 與固定 Fisher 二次曲線在原點附近相近；logit 位移達四時，兩者分別約為 1.325 與 2。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/ewc-local-kl-still.svg)。在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工算例，非模型實測。
+
+兩個標記沿取樣曲線同步掃描零到四的位移（17 個取樣點，線性插值）。當 $\delta=4$，精確 KL 約為 1.325 nat，二次懲罰則為 2。即使只有單一座標且錨點的模型 Fisher 完全精確，仍有此差距，與對角化及抽樣誤差無關。在此對稱 Bernoulli 算例中二次式高估 KL，但不代表一般情況都會高估。掃描不是最佳化軌跡，也不表示任意模型的 EWC 目標等於預測 KL。
+
+### 動畫解讀：個別序列錨點與遞迴 Laplace 近似
+
+前述固定二次懲罰的合併代數完全成立，但中心的選擇很重要。Huszár（2018）指出，在遞迴 Laplace 的詮釋下，分別以每次序列最佳點為中心可能重複計入較早的證據。[^ewc-recursive] Kirkpatrick 等人（2018）承認多任務下兩種目標不同，同時維護原懲罰的實證效用。[^ewc-reply]
+
+考慮人工損失 $L_A(\theta)=\theta^2$、$L_B(\theta)=(\theta-6)^2$，EWC 強度為 1，各任務精確曲率為 2。A 的最佳點為 0；最小化 B 加上 A 的懲罰得到聯合最佳點 3。在學習 C 前比較
+
+$
+P_{\mathrm{separate}}(\theta)=\theta^2+(\theta-3)^2,\qquad
+P_{\mathrm{recursive}}(\theta)=2(\theta-3)^2.
+$
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-recursive-anchor-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" width="640" height="360" alt="任務 A 最佳點為零，單獨 B 最佳點為六，聯合最佳點為三。個別序列錨點的合併中心為 1.5，在三處梯度為 +6；遞迴錨點仍為三，梯度為零。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/ewc-recursive-anchor-still.svg)。在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工算例，非模型實測。
+
+個別懲罰的中心為 1.5，在 $\theta=3$ 處梯度為 $+6$，即使尚未加入新任務梯度，也會往 A 的方向拉回。遞迴懲罰的中心為 3，在此梯度為零，且與 $L_A+L_B$ 只差常數。兩者曲率均為 4。移動標記是計算所得中心間的插值，不是最佳化迭代；橘色箭頭表示聯合最佳點處的負梯度方向。此例假設精確二次損失、沒有 Fisher 衰減及額外先驗；實務的 Fisher 估計及線上變體可能不同，亦不代表遞迴 EWC 的實測結果必定較佳。
+
 ## 關鍵方法
 
 ### Overcoming catastrophic forgetting in neural networks（Kirkpatrick 等人，2017）
@@ -263,9 +300,19 @@ $$
 
 - Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — 區分模型 Fisher 與觀測標籤的梯度外積，分析經驗 Fisher 近似的限制。
 
+- Ollivier, Y., Arnold, L., Auger, A. & Hansen, N. (2017). Information-geometric optimization algorithms: A unifying picture via invariance principles. JMLR 18(18). https://jmlr.org/papers/v18/14-467.html — 第 2.1.2 節推導局部 KL 與 Fisher 的關係。
+- Huszár, F. (2018). Note on the quadratic penalties in elastic weight consolidation. PNAS 115(11), E2496–E2497. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856534/ — 推導序列任務的遞迴懲罰。
+- Kirkpatrick, J. et al. (2018). Reply to Huszár: The elastic weight consolidation penalty is empirically valid. PNAS 115(11), E2498. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856563/ — 討論兩種懲罰的差異與實證效用。
+
 ### 綜述與教科書
 
 - De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://doi.org/10.1109/TPAMI.2021.3057446 (arXiv:1909.08383, https://arxiv.org/abs/1909.08383) — 在常見基準上比較正則化、重播與架構方法。
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. arXiv:1802.07569. https://arxiv.org/abs/1802.07569 — 回顧減少災難性遺忘的持續學習方法，以及它們與生物學習的關聯。
 
 [^fisher-estimator]: Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — 以不同標籤分布定義模型 Fisher 與經驗 Fisher。
+
+[^fisher-local]: Ollivier, Y., Arnold, L., Auger, A. & Hansen, N. (2017). Information-geometric optimization algorithms: A unifying picture via invariance principles. JMLR 18(18). https://jmlr.org/papers/v18/14-467.html — 第 2.1.2 節推導局部 KL 與 Fisher 的關係。
+
+[^ewc-recursive]: Huszár, F. (2018). Note on the quadratic penalties in elastic weight consolidation. PNAS 115(11), E2496–E2497. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856534/ — 推導序列任務的遞迴懲罰。
+
+[^ewc-reply]: Kirkpatrick, J. et al. (2018). Reply to Huszár: The elastic weight consolidation penalty is empirically valid. PNAS 115(11), E2498. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856563/ — 討論兩種懲罰的差異與實證效用。

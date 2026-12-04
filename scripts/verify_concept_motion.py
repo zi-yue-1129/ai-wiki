@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'ewc-local-kl': 'theory/paradigms/continual/regularisation-based/ewc',
+    'ewc-recursive-anchor': 'theory/paradigms/continual/regularisation-based/ewc',
     'ewc-fisher-coordinate-scale': 'theory/paradigms/continual/regularisation-based/ewc',
     'ewc-fisher-input-mixture': 'theory/paradigms/continual/regularisation-based/ewc',
     'ewc-fisher-monte-carlo': 'theory/paradigms/continual/regularisation-based/ewc',
@@ -529,7 +531,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'ewc-fisher-coordinate-scale': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'ewc-local-kl': '0 0 640 360',
+ 'ewc-recursive-anchor': '0 0 640 360',
+ 'ewc-fisher-coordinate-scale': '0 0 640 360',
  'ewc-fisher-input-mixture': '0 0 640 360',
  'ewc-fisher-monte-carlo': '0 0 640 360',
  'ewc-fisher-batch-weighting': '0 0 640 360',
@@ -1447,7 +1451,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
+            if stem in {"ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

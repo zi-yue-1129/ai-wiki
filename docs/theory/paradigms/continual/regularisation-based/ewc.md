@@ -239,6 +239,43 @@ $$
 
 The blue and orange contributions share one linear scale. With input probabilities $(0.75,0.25)$ on $(1,3)$, the sum is $0.1875+0.5625=0.75$; with probabilities $(0.25,0.75)$, it is $0.0625+1.6875=1.75$. The model and anchor never change. These are two different normalized input expectations, not two estimators of an identical target. Input selection, replay composition and explicit weighting can therefore change the EWC penalty even if model parameters and label sampling policy are fixed. State the input distribution and normalization when reporting the estimate.
 
+### Animated walkthrough: a local Fisher quadratic is not exact KL
+
+For a fixed input, consider the old Bernoulli model with logit zero and the new logit displacement $\delta$. In natural logarithm units the exact old-to-new divergence and the fixed-anchor Fisher penalty with $\lambda=1$ are
+
+$
+D_{\mathrm{KL}}(p_0\|p_\delta)=\log\cosh(\delta/2),\qquad
+P(\delta)=\tfrac12 F_0\delta^2=\delta^2/8.
+$
+
+The Fisher metric describes the second-order local expansion of KL, not a globally exact distance.[^fisher-local]
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-local-kl-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-local-kl-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-local-kl-still.svg" width="640" height="360" alt="The exact KL curve and the fixed Fisher quadratic initially coincide; at logit displacement four their values are approximately 1.325 and 2 respectively." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-local-kl-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not model measurements.
+
+The markers sweep the same displacement from zero to four along sampled curves (17 points with linear interpolation). At $\delta=4$, exact KL is about 1.325 nats while the quadratic is 2. This gap arises even in a single coordinate with an exact model Fisher at the anchor, independently of diagonalization or sampling error. The quadratic overestimates KL in this specific symmetric Bernoulli example; no general overestimation guarantee is implied. The sweep is not an optimization trajectory or an assertion that the EWC objective equals predictive KL for arbitrary models.
+
+### Animated walkthrough: separate sequential anchors versus recursive Laplace
+
+The algebra of combining fixed quadratics above is exact, but their centers matter. Huszár (2018) argued that using a separate penalty centered at each sequential optimum can count older evidence more than once under a recursive Laplace interpretation.[^ewc-recursive] Kirkpatrick et al. (2018) acknowledged the different multi-task objectives while defending the empirical usefulness of the original penalty.[^ewc-reply]
+
+Take the constructed losses $L_A(\theta)=\theta^2$ and $L_B(\theta)=(\theta-6)^2$ with unit EWC strength and exact per-task curvature 2. After A, the optimum is 0; minimizing B with A's penalty gives the joint optimum 3. Before C, compare
+
+$
+P_{\mathrm{separate}}(\theta)=\theta^2+(\theta-3)^2,\qquad
+P_{\mathrm{recursive}}(\theta)=2(\theta-3)^2.
+$
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-recursive-anchor-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" width="640" height="360" alt="Task A optimum zero and B-only optimum six give joint optimum three. The separate sequential anchors create center 1.5 with gradient +6 at three; the recursive anchor stays at three with gradient zero." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-recursive-anchor-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not model measurements.
+
+The separate penalty has center 1.5 and gradient $+6$ at $\theta=3$, pulling back toward A even before a new-task gradient is applied. The recursive penalty has center 3 and gradient zero there; it matches $L_A+L_B$ up to a constant. Both have curvature 4. The moving markers interpolate between calculated centers, not optimizer steps; the orange arrow denotes the negative-gradient direction at the joint optimum. This example assumes exact quadratic losses, no Fisher decay and no additional prior; practical Fisher estimates and online variants may differ. It does not imply recursive EWC always performs better empirically.
+
 ## Key methods
 
 ### Overcoming catastrophic forgetting in neural networks (Kirkpatrick et al., 2017)
@@ -272,9 +309,19 @@ The blue and orange contributions share one linear scale. With input probabiliti
 
 - Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — Distinguishes the model Fisher from observed-label gradient outer products and analyses their limitations.
 
+- Ollivier, Y., Arnold, L., Auger, A. & Hansen, N. (2017). Information-geometric optimization algorithms: A unifying picture via invariance principles. JMLR 18(18). https://jmlr.org/papers/v18/14-467.html — Section 2.1.2 derives the local KL/Fisher relation.
+- Huszár, F. (2018). Note on the quadratic penalties in elastic weight consolidation. PNAS 115(11), E2496–E2497. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856534/ — Derives the recursive penalty for sequential tasks.
+- Kirkpatrick, J. et al. (2018). Reply to Huszár: The elastic weight consolidation penalty is empirically valid. PNAS 115(11), E2498. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856563/ — Discusses differences between the penalties and empirical validity.
+
 ### Surveys and textbooks
 
 - De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://doi.org/10.1109/TPAMI.2021.3057446 (arXiv:1909.08383, https://arxiv.org/abs/1909.08383) — Compares regularisation, replay and architecture methods on common benchmarks.
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. arXiv:1802.07569. https://arxiv.org/abs/1802.07569 — Reviews continual learning methods for reducing catastrophic forgetting and their links to biological learning.
 
 [^fisher-estimator]: Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — Defines model and empirical Fisher using different label distributions.
+
+[^fisher-local]: Ollivier, Y., Arnold, L., Auger, A. & Hansen, N. (2017). Information-geometric optimization algorithms: A unifying picture via invariance principles. JMLR 18(18). https://jmlr.org/papers/v18/14-467.html — Section 2.1.2 derives the local KL/Fisher relation.
+
+[^ewc-recursive]: Huszár, F. (2018). Note on the quadratic penalties in elastic weight consolidation. PNAS 115(11), E2496–E2497. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856534/ — Derives the recursive penalty for sequential tasks.
+
+[^ewc-reply]: Kirkpatrick, J. et al. (2018). Reply to Huszár: The elastic weight consolidation penalty is empirically valid. PNAS 115(11), E2498. https://pmc.ncbi.nlm.nih.gov/articles/PMC5856563/ — Discusses differences between the penalties and empirical validity.
