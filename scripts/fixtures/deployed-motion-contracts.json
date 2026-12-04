@@ -488,6 +488,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "ewc-fisher-coordinate-scale": {
+      "origins": [
+        {
+          "origin_blob": "cfef91dd3cf9b7490eac333cd44626dd64782199",
+          "origin_commit": "ace53dc22811cec6551842b978e24d75a02a39fb",
+          "path": "docs/assets/concept-animations/ewc-fisher-coordinate-scale-motion.svg"
+        },
+        {
+          "origin_blob": "93fc7ea449b82cdc32e7d6afa7c3656ceaf995ce",
+          "origin_commit": "ace53dc22811cec6551842b978e24d75a02a39fb",
+          "path": "docs/assets/concept-animations/ewc-fisher-coordinate-scale-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ewc-fisher-input-mixture": {
+      "origins": [
+        {
+          "origin_blob": "deda456a0616aade4a838db1a3898eeb1c75fb83",
+          "origin_commit": "ace53dc22811cec6551842b978e24d75a02a39fb",
+          "path": "docs/assets/concept-animations/ewc-fisher-input-mixture-motion.svg"
+        },
+        {
+          "origin_blob": "70b5d261cb659d57a6c82a8e4d2e26efb35a94ed",
+          "origin_commit": "ace53dc22811cec6551842b978e24d75a02a39fb",
+          "path": "docs/assets/concept-animations/ewc-fisher-input-mixture-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ewc-fisher-label-source": {
       "origins": [
         {

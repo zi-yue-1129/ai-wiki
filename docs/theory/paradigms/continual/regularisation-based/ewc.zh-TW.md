@@ -168,9 +168,9 @@ $$
 
 除了列舉全部標籤，也可以從固定模型分布獨立抽樣，以估計模型標籤期望。固定 Bernoulli logit 的 $p=0.75$，令 $Y_j\sim\operatorname{Bernoulli}(p)$ 且彼此獨立，估計量為
 
-$
+$$
 \widehat F_n=\frac{1}{n}\sum_{j=1}^n(Y_j-p)^2
-$
+$$
 
 其期望為 $p(1-p)=0.1875$，變異數為 $\operatorname{Var}[(Y-p)^2]/n=0.046875/n$。在固定模型參數與輸入下，它是無偏估計量，但有限次抽樣會產生波動，不保證單調收斂或在某次抽樣後恰好等於精確值。這與直接使用訓練資料的觀測標籤不同。[^fisher-estimator]
 
@@ -186,9 +186,9 @@ $
 
 即使已正確計算逐樣本平方分數，忽略各 mini-batch 的樣本數，直接平均各批次的平均值仍可能改變估計結果。若第 $b$ 個批次含有 $n_b$ 個樣本，某參數的平均平方分數為 $M_b$，則每個**樣本**等權的估計量為
 
-$
+$$
 \widehat F=\frac{\sum_b n_b M_b}{\sum_b n_b}.
-$
+$$
 
 <div role="region" tabindex="0" aria-label="可左右捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
   <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" width="640" height="360" alt="第一批三個平方分數都是 0.04，第二批一個平方分數為 0.64；樣本等權平均為 0.19，批次等權平均為 0.34。" />
@@ -197,6 +197,38 @@ $
 [GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg). 在 MkDocs 網站可按播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測。
 
 人工算例的 $n_1=3$、$M_1=0.04$、$n_2=1$、$M_2=0.64$。上方長條依樣本數累加 $0.03+0.16=0.19$；下方長條依批次等權累加 $0.02+0.32=0.34$。兩者採用相同線性比例尺。後者給予較小批次的每筆樣本更高權重。實作時可累計平方分數總和與有效樣本數，最後僅除一次，涵蓋最後不完整批次或大小不一的分散式資料分片。若研究目標並非樣本等權平均，也可能有意採用其他權重。此算例假設沒有額外樣本權重，且各批次間模型不變。
+
+### 動畫解讀：座標縮放下的 Fisher
+
+令 Bernoulli 模型的 logit 為 $a=w=2u$，兩種參數化描述完全相同的分布。在舊任務錨點 $w^*=u^*=0$，相對於 $w$ 的模型 Fisher 為 $F_w=1/4$。由分數梯度的鏈鎖律 $\partial_u\log p=2\partial_w\log p$，可得 $F_u=4F_w=1$。對應位移滿足 $\Delta w=2\Delta u$；固定二次 EWC 懲罰在 $\lambda=1$ 時有
+
+$$
+P_w=\tfrac12F_w(\Delta w)^2=\tfrac12F_u(\Delta u)^2=P_u.
+$$
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-coordinate-scale-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-coordinate-scale-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-coordinate-scale-still.svg" width="640" height="360" alt="等價線性座標 w 與 u 的 Fisher 值為 0.25 與 1；位移 1 與 0.5 得到相同懲罰 0.125。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/ewc-fisher-coordinate-scale-still.svg)。在 MkDocs 網站使用播放／暫停控制（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，並非模型實測統計。
+
+兩個長條使用 0 到 2 的共同位移尺度，以 2:1 的比例增長；最終懲罰均為 0.125。圖中位移標籤指終點，而非動畫中途的即時數值。這是固定二次函數的對應位移，而非最佳化迭代。因此，較大的對角 Fisher 數值本身未必代表更強的功能保護，還需考慮參數單位。此精確等式限於具有對應錨點的純量線性縮放，並不證明對角 EWC 在一般座標混合或非線性重新參數化下具有不變性。
+
+### 動畫解讀：輸入權重如何影響 Fisher
+
+模型 Fisher 對模型分布下的標籤及所選輸入分布取平均（參見 Kunstner 等人，2019，第 3.2 節）。[^fisher-estimator] 對 logit 為 $a=wx$ 的純量邏輯斯模型，相對於 $w$ 的分數梯度為 $x(y-p)$，因此條件模型 Fisher 為 $F(w\mid x)=x^2p(1-p)$。當 $w=0$ 時，所有輸入的 $p=0.5$，但條件 Fisher 不一定相同。
+
+$$
+F_q(w)=\mathbb E_{x\sim q}[x^2p(1-p)].
+$$
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-input-mixture-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-input-mixture-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-input-mixture-still.svg" width="640" height="360" alt="輸入 x=1 與 x=3 的條件 Fisher 為 0.25 與 2.25；兩種輸入混合的加權總和為 0.75 與 1.75。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/ewc-fisher-input-mixture-still.svg)。在 MkDocs 網站使用播放／暫停控制（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，並非模型實測統計。
+
+藍色與橘色貢獻共用線性尺度。對輸入 $(1,3)$ 採用機率 $(0.75,0.25)$ 時，總和為 $0.1875+0.5625=0.75$；採用機率 $(0.25,0.75)$ 時，則為 $0.0625+1.6875=1.75$。模型與錨點始終不變。兩者是不同正規化輸入期望，而非同一目標的兩種估計量。因此，即使固定模型參數與標籤抽樣策略，輸入選取、回放資料組成及顯式加權也可能改變 EWC 懲罰。報告估計值時應說明輸入分布及正規化方式。
 
 ## 關鍵方法
 

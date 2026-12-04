@@ -177,9 +177,9 @@ Take two labels 1 and 0 at the same logit $a=0$ ($p=0.5$). The left branch squar
 
 The model-label expectation above can also be estimated by drawing independent labels from the fixed model distribution, rather than enumerating every label. For a fixed Bernoulli logit with $p=0.75$, let $Y_j\sim\operatorname{Bernoulli}(p)$ independently. The estimator
 
-$
+$$
 \widehat F_n=\frac{1}{n}\sum_{j=1}^n(Y_j-p)^2
-$
+$$
 
 has expectation $p(1-p)=0.1875$ and variance $\operatorname{Var}[(Y-p)^2]/n=0.046875/n$. It is unbiased at fixed model parameters and input, but individual finite draws fluctuate; neither monotonic convergence nor exact equality at a given sample count is guaranteed. This is distinct from using observed training labels.[^fisher-estimator]
 
@@ -195,9 +195,9 @@ The bars reveal each successive sample mean (rounded to four decimals), not grad
 
 Even after computing per-example squared scores correctly, averaging mini-batch means without their sample counts can change the estimate. If batch $b$ contains $n_b$ samples and $M_b$ is its mean squared score for one parameter, the equally weighted **sample** estimate is
 
-$
+$$
 \widehat F=\frac{\sum_b n_b M_b}{\sum_b n_b}.
-$
+$$
 
 <div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
   <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" width="640" height="360" alt="Three squared scores 0.04 in batch one and one score 0.64 in batch two give sample-weighted mean 0.19 versus equal-batch mean 0.34." />
@@ -206,6 +206,38 @@ $
 [Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
 
 In the constructed example, $n_1=3$, $M_1=0.04$, $n_2=1$, and $M_2=0.64$. The upper bar accumulates $0.03+0.16=0.19$ using sample counts; the lower bar accumulates $0.02+0.32=0.34$ with equal batch weights. Both bars use a common linear scale. The latter gives the small batch more weight per sample. In code, accumulate squared-score sums and the number of valid examples, then divide once, including a short final batch or uneven distributed shards. Different weights may be intentional when the target is not an equal-sample average. This example assumes no additional sample weights and no changes to the model between batches.
+
+### Animated walkthrough: Fisher under coordinate scaling
+
+For a Bernoulli model with logit $a=w=2u$, the two parameterizations describe exactly the same distributions. At the old-task anchor $w^*=u^*=0$, the model Fisher with respect to $w$ is $F_w=1/4$. By the score chain rule, $\partial_u\log p=2\partial_w\log p$, so $F_u=4F_w=1$. For corresponding displacements $\Delta w=2\Delta u$, the fixed quadratic EWC penalty with $\lambda=1$ satisfies
+
+$$
+P_w=\tfrac12F_w(\Delta w)^2=\tfrac12F_u(\Delta u)^2=P_u.
+$$
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-coordinate-scale-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-coordinate-scale-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-coordinate-scale-still.svg" width="640" height="360" alt="Equivalent linear coordinates w and u have Fisher values 0.25 and 1; displacements 1 and 0.5 give equal penalties 0.125." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-fisher-coordinate-scale-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+Both bars use a common displacement scale from 0 to 2 and grow in the ratio 2:1; the two final penalties equal 0.125. The displayed displacement labels specify the endpoints, not the instantaneous intermediate values. These are corresponding displacements of a fixed quadratic, not optimizer iterates. A larger diagonal Fisher value alone therefore need not imply greater functional protection: the parameter units matter. This exact equality applies to a scalar linear rescaling with corresponding anchors, and does not establish invariance of diagonal EWC under general coordinate mixing or nonlinear reparameterization.
+
+### Animated walkthrough: Fisher depends on input weighting
+
+The model Fisher averages over model-generated labels and a chosen input distribution (see Kunstner et al., 2019, Section 3.2).[^fisher-estimator] For a scalar logistic model with logit $a=wx$, the score with respect to $w$ is $x(y-p)$, so the conditional model Fisher is $F(w\mid x)=x^2p(1-p)$. At $w=0$, all inputs have $p=0.5$ but their conditional Fisher values need not agree.
+
+$$
+F_q(w)=\mathbb E_{x\sim q}[x^2p(1-p)].
+$$
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-input-mixture-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-input-mixture-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-input-mixture-still.svg" width="640" height="360" alt="Conditional Fisher at x=1 and x=3 is 0.25 and 2.25. Two input mixtures yield weighted sums 0.75 and 1.75." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-fisher-input-mixture-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+The blue and orange contributions share one linear scale. With input probabilities $(0.75,0.25)$ on $(1,3)$, the sum is $0.1875+0.5625=0.75$; with probabilities $(0.25,0.75)$, it is $0.0625+1.6875=1.75$. The model and anchor never change. These are two different normalized input expectations, not two estimators of an identical target. Input selection, replay composition and explicit weighting can therefore change the EWC penalty even if model parameters and label sampling policy are fixed. State the input distribution and normalization when reporting the estimate.
 
 ## Key methods
 
