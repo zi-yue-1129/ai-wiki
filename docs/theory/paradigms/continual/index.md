@@ -69,6 +69,43 @@ L(\theta) = L_B(\theta) + \sum_i \frac{\lambda}{2} F_i\,(\theta_i - \theta^*_{A,
 
 — explicitly inspired by synaptic consolidation in the brain.
 
+### Gradient constraints versus gradient mixing
+
+In [replay and memory](replay-and-memory/index.md), earlier examples can supply either a constraint on the update or a term in the training objective.
+
+#### GEM: project a conflicting gradient
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-gem-projection-still.svg" data-motion-src="../../../assets/concept-animations/continual-gem-projection-motion.svg" data-still-src="../../../assets/concept-animations/continual-gem-projection-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="The old memory gradient is (1, 0). The current gradient (-2, 1) moves horizontally to (0, 1), the nearest point in the feasible right half-plane. Its inner product with the old gradient changes from -2 to 0.">
+</div>
+
+Let $g$ be the gradient of the current loss and $m$ the gradient of a previous task's memory loss at the same parameters. Under a proposed descent update $\theta'=\theta-\eta v$, the first-order change in memory loss is $-\eta m^\top v$. The idealised single-constraint GEM projection is the closest vector to $g$ subject to $m^\top v\geq 0$.[^continual-gem]
+
+$
+\tilde g=g-\frac{\min(0,m^\top g)}{\|m\|^2}m,\quad m\ne 0.
+$
+
+Here $g=(-2,1)$ and $m=(1,0)$, so the dot product is −2 and the nearest feasible vector is $(0,1)$. The moving endpoint visualises the geometric projection, not a sequence of optimiser updates; the final dot product is zero. With more old tasks, GEM constrains each memory gradient simultaneously rather than projecting once onto their mean. The condition is a first-order statement about stored examples, not a guarantee that finite steps or held-out task accuracy cannot worsen.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-gem-projection-still.svg).*
+
+#### Experience replay: changing the gradient mixture
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-replay-mixture-still.svg" data-motion-src="../../../assets/concept-animations/continual-replay-mixture-motion.svg" data-still-src="../../../assets/concept-animations/continual-replay-mixture-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A bar changes the weight on memory from zero to one while a point moves along the combined gradient from minus two to plus one; the zero crossing is at two thirds.">
+</div>
+
+Experience replay can train jointly on current examples and stored examples.[^continual-tiny-replay] To isolate the effect of loss weighting, hold the model parameters fixed and let $r$ denote the coefficient of the mean memory loss:
+
+$
+L_r=(1-r)L_{\mathrm{new}}+rL_{\mathrm{mem}},\qquad
+g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.
+$
+
+In the constructed scalar example $g_{\mathrm{new}}=-2$ and $g_{\mathrm{mem}}=1$, so $g_r=-2+3r$. The marker sweeps $r$ from 0 to 1; the upper bar shows the two coefficients, not a literal count of examples. The mixture crosses zero at $r=2/3$. Under a descent step, the sign of the first-order change of the old loss is the opposite of the sign of $g_r$ in this example. At the crossing, the two gradients cancel. This is not a training trajectory or an optimal replay ratio; an actual minibatch has sampling noise, and the effective weights depend on the reduction and loss scaling. Unlike GEM, a fixed mixture does not impose a separate nonnegative inner-product constraint for every old task.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-replay-mixture-still.svg).*
+
 ## Continual learning for LLMs
 
 - Continued pre-training on new domains or fresher data, mixed with replay of general data to avoid forgetting
@@ -113,6 +150,8 @@ See [Memory & Learning in the Brain](../../../brain-mind/memory-learning/index.m
 - Lopez-Paz, D. & Ranzato, M. (2017). Gradient Episodic Memory for Continual Learning. NeurIPS. https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html — Defines the accuracy matrix and forward and backward transfer metrics.
 - van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — Formalises evaluation scenarios with different context and class information.
 
+- Chaudhry, A. et al. (2019). On Tiny Episodic Memories in Continual Learning. https://arxiv.org/abs/1902.10486 — Studies simple joint training on current examples and stored examples under small memory budgets.
+
 ### Surveys and textbooks
 
 - De Lange et al. (2021), "A continual learning survey: defying forgetting in classification tasks", IEEE TPAMI, [arXiv:1909.08383](https://arxiv.org/abs/1909.08383) — Survey and comparison of the main families of methods under one protocol.
@@ -120,3 +159,4 @@ See [Memory & Learning in the Brain](../../../brain-mind/memory-learning/index.m
 
 [^continual-gem]: Lopez-Paz and Ranzato (2017), [Gradient Episodic Memory for Continual Learning](https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html) — Defines average accuracy and backward transfer over task checkpoints.
 [^continual-scenarios]: van de Ven et al. (2022), [Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3) — Distinguishes task identity access and class prediction requirements.
+[^continual-tiny-replay]: Chaudhry et al. (2019), [On Tiny Episodic Memories in Continual Learning](https://arxiv.org/abs/1902.10486) — Studies joint training on current and stored examples.

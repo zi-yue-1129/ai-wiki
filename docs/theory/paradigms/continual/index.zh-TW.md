@@ -63,6 +63,43 @@ L(\theta) = L_B(\theta) + \sum_i \frac{\lambda}{2} F_i\,(\theta_i - \theta^*_{A,
 
 ——明確受到大腦突觸鞏固的啟發。
 
+### 梯度約束與梯度混合
+
+在[重播與記憶](replay-and-memory/index.md)中，舊樣本可以用來限制更新方向，也可以直接納入訓練目標。
+
+#### GEM：投影衝突梯度
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-gem-projection-still.svg" data-motion-src="../../../assets/concept-animations/continual-gem-projection-motion.svg" data-still-src="../../../assets/concept-animations/continual-gem-projection-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="舊任務記憶梯度為 (1, 0)，目前梯度 (-2, 1) 水平投影至可行右半平面的最近點 (0, 1)，與舊梯度的內積從負 2 變成 0。">
+</div>
+
+令 $g$ 為當前損失梯度，$m$ 為相同參數位置的舊任務記憶損失梯度。若以 $\theta'=\theta-\eta v$ 更新參數，記憶損失的一階變化為 $-\eta m^\top v$。理想化的單一約束 GEM 投影會找出距離 $g$ 最近且滿足 $m^\top v\geq 0$ 的向量。[^continual-gem]
+
+$
+\tilde g=g-\frac{\min(0,m^\top g)}{\|m\|^2}m,\quad m\ne 0.
+$
+
+本算例中 $g=(-2,1)$、$m=(1,0)$，因此原內積為負 2，最近的可行向量為 $(0,1)$。移動端點表示幾何投影，並非最佳化器的連續更新；最終內積為零。若有多個舊任務，GEM 同時限制每個記憶梯度，而非僅對其平均值投影一次。此條件只描述記憶樣本的一階變化，不能保證有限步長或保留測試集的準確率不會變差。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-gem-projection-still.svg)。*
+
+#### 經驗重播：改變梯度混合權重
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-replay-mixture-still.svg" data-motion-src="../../../assets/concept-animations/continual-replay-mixture-motion.svg" data-still-src="../../../assets/concept-animations/continual-replay-mixture-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="記憶損失權重從零增加至一，上方長條顯示混合權重，曲線上的標記由梯度負 2 移至正 1，並在三分之二處穿越零。">
+</div>
+
+經驗重播可以共同使用目前樣本與記憶樣本訓練。[^continual-tiny-replay] 為單獨觀察損失加權的影響，固定模型參數，令 $r$ 為記憶平均損失的係數：
+
+$
+L_r=(1-r)L_{\mathrm{new}}+rL_{\mathrm{mem}},\qquad
+g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.
+$
+
+人工純量算例設定 $g_{\mathrm{new}}=-2$、$g_{\mathrm{mem}}=1$，因此 $g_r=-2+3r$。標記掃描從 0 到 1 的 $r$；上方長條顯示兩個損失係數，而非實際樣本數。混合梯度在 $r=2/3$ 時穿越零。此算例中，執行下降更新時，舊損失的一階變化符號與 $g_r$ 相反；在零點兩個梯度互相抵銷。這不是訓練軌跡，也不代表最佳重播比例。實際小批次具有抽樣雜訊，有效權重也取決於損失聚合與縮放。不同於 GEM，固定混合權重並未對每個舊任務分別施加內積非負的約束。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-replay-mixture-still.svg)。*
+
 ## LLM 的持續學習
 
 - 在新領域或較新資料上持續預訓練，並混入一般資料重播以避免遺忘
@@ -91,5 +128,8 @@ L(\theta) = L_B(\theta) + \sum_i \frac{\lambda}{2} F_i\,(\theta_i - \theta^*_{A,
 - Lopez-Paz, D. & Ranzato, M. (2017). Gradient Episodic Memory for Continual Learning. NeurIPS. https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html — 定義準確率矩陣以及前向與反向遷移指標。
 - van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — 定義任務、領域與類別增量評估情境。
 
+- Chaudhry, A. et al. (2019). On Tiny Episodic Memories in Continual Learning. https://arxiv.org/abs/1902.10486 — 研究小型記憶緩衝區下共同訓練目前樣本與舊樣本的經驗重播方法。
+
 [^continual-gem]: Lopez-Paz 與 Ranzato（2017），[Gradient Episodic Memory for Continual Learning](https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html) — 定義各任務訓練檢查點的平均準確率與反向遷移。
 [^continual-scenarios]: van de Ven 等人（2022），[Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3) — 區分任務身分資訊與類別預測條件。
+[^continual-tiny-replay]: Chaudhry 等人（2019），[On Tiny Episodic Memories in Continual Learning](https://arxiv.org/abs/1902.10486) — 研究目前樣本與記憶樣本的共同訓練。
