@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "continual-forward-transfer": {
+      "origins": [
+        {
+          "origin_blob": "eb8d4b1c77106f46d333b0d20b5b0f994acac877",
+          "origin_commit": "a8afada5fd098a91e6660f13a8d2c7026421de2f",
+          "path": "docs/assets/concept-animations/continual-forward-transfer-motion.svg"
+        },
+        {
+          "origin_blob": "acd3781f35d3ad521315e0a990e715c2d88a5eed",
+          "origin_commit": "a8afada5fd098a91e6660f13a8d2c7026421de2f",
+          "path": "docs/assets/concept-animations/continual-forward-transfer-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "continual-peak-forgetting": {
+      "origins": [
+        {
+          "origin_blob": "6d95a6f46406632808cde487cd7a3654a0ac3dd7",
+          "origin_commit": "a8afada5fd098a91e6660f13a8d2c7026421de2f",
+          "path": "docs/assets/concept-animations/continual-peak-forgetting-motion.svg"
+        },
+        {
+          "origin_blob": "96192822f211370fed60af0880bb9da84b30f1b2",
+          "origin_commit": "a8afada5fd098a91e6660f13a8d2c7026421de2f",
+          "path": "docs/assets/concept-animations/continual-peak-forgetting-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "si-finite-step-bias": {
       "origins": [
         {

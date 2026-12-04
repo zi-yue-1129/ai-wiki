@@ -45,6 +45,8 @@ $
 
 *原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-accuracy-matrix-still.svg)。*
 
+另見[評估與情境](evaluation-and-scenarios/index.md)，了解使用不同參考檢查點的前向遷移與歷史峰值遺忘。
+
 ## 方法家族
 
 | 家族 | 想法 | 例子 |

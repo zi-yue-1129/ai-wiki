@@ -51,6 +51,8 @@ The animation reveals successive evaluation checkpoints. After A, its accuracy i
 
 *Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-accuracy-matrix-still.svg).*
 
+See [evaluation and scenarios](evaluation-and-scenarios/index.md) for forward transfer and historical-peak forgetting, which use different reference checkpoints.
+
 ## Method families
 
 | Family | Idea | Examples |
