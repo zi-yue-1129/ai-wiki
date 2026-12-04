@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "lwf-shared-gradient-conflict": {
+      "origins": [
+        {
+          "origin_blob": "46803f96ebb19190ef3e0a4c1798634b3895350e",
+          "origin_commit": "e02689a5a06f4f145b7ce128ad903f8a6857be02",
+          "path": "docs/assets/concept-animations/lwf-shared-gradient-conflict-motion.svg"
+        },
+        {
+          "origin_blob": "bd71a26e924bd17c48fa8741c86fad3dbc6720a2",
+          "origin_commit": "e02689a5a06f4f145b7ce128ad903f8a6857be02",
+          "path": "docs/assets/concept-animations/lwf-shared-gradient-conflict-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "lwf-old-class-mass": {
+      "origins": [
+        {
+          "origin_blob": "1af9d419006d6c677cd8ea871ec32241a397b224",
+          "origin_commit": "e02689a5a06f4f145b7ce128ad903f8a6857be02",
+          "path": "docs/assets/concept-animations/lwf-old-class-mass-motion.svg"
+        },
+        {
+          "origin_blob": "74c129b1531f0578496579394e4011de2f7214d2",
+          "origin_commit": "e02689a5a06f4f145b7ce128ad903f8a6857be02",
+          "path": "docs/assets/concept-animations/lwf-old-class-mass-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "lwf-dual-supervision": {
       "origins": [
         {

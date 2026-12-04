@@ -51,6 +51,38 @@ $$
 
 The curves and markers sweep fixed functions across 11 sampled inputs, with linear interpolation between points. The old probe is an evaluation counterexample, not an available training example or a simulated SGD trajectory. Zero excess distillation cross-entropy on observed inputs does not imply old-domain agreement; cross-entropy itself is not zero at a perfect match. The original authors discuss the risk when new-task images poorly cover old-task inputs.[^lwf]
 
+## Conflict in the shared gradient
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-shared-gradient-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-shared-gradient-conflict-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-shared-gradient-conflict-still.svg" width="640" height="360" alt="For one shared coordinate, the new gradient is minus 0.9 and the old gradient is plus 0.6; increasing the old loss weight from zero to two moves the sum through zero at 1.5." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-shared-gradient-conflict-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+At a fixed model and input, let the new-task and old-task loss gradients with respect to one shared parameter be $g_{\rm new}=-0.9$ and $g_{\rm old}=0.6$ after applying their respective head Jacobians. The total gradient is
+
+$
+g(\lambda)=g_{\rm new}+\lambda g_{\rm old}=-0.9+0.6\lambda.
+$
+
+The blue segment grows as $\lambda$ increases; the green sum changes from $-0.9$ through zero at $\lambda=1.5$ to $+0.3$ at $\lambda=2$. Plain gradient descent moves in the opposite direction. This is a fixed-gradient weight sweep, not a training trajectory or a recommended weight. Cancellation on one coordinate need not cancel the whole gradient, and a zero gradient does not imply both losses are minimized. This illustrates a possible stability-plasticity conflict under the LwF objective, not an extra step of the original algorithm.[^lwf]
+
+## Old-class normalization versus global competition
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-old-class-mass-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-old-class-mass-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-old-class-mass-still.svg" width="640" height="360" alt="Conditional old-class probabilities stay at 75 and 25 percent while global probabilities shift from 60, 20, 20 to 15, 5, 80 percent; the winning class changes from A to C." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-old-class-mass-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+In a hypothetical class-incremental adaptation with a joint softmax over old classes A and B and new class C, an old-only normalized distillation target constrains the ratio of A to B but not their total probability mass. Write $m=p_A+p_B>0$ and $q=(0.75,0.25)$. Every distribution
+
+$
+p=(0.75m,0.25m,1-m)
+$
+
+has the same old-class conditional distribution $p(A,B\mid\{A,B\})=q$ and hence zero old-only KL. As the animation moves $m$ from $0.8$ to $0.2$, global probabilities change from $(0.6,0.2,0.2)$ to $(0.15,0.05,0.8)$. A is the initial winner, C the final winner; their scores tie at $m=4/7$. This is a counterexample about normalization, not an empirical result, and the initial joint distribution already includes C. It does not describe the original multi-head LwF as a joint-softmax algorithm, nor apply unchanged to independent sigmoid targets or distillation of full joint probabilities. Class-incremental inference without task identity needs cross-class competition; task-incremental inference can instead use the known task head.[^scenarios]
+
 ## Connections and limitations
 
 - [EWC](ewc.md) constrains parameters with a Fisher-weighted quadratic; LwF constrains outputs on accessible inputs. Both can restrict plasticity.
@@ -65,4 +97,8 @@ The curves and markers sweep fixed functions across 11 sampled inputs, with line
 - De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — Compares continual-learning methods and the stability-plasticity trade-off in task-incremental classification.
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. Neural Networks. https://arxiv.org/abs/1802.07569 — Review of forgetting, replay and continual-learning mechanisms.
 
+- van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — Defines task, domain and class incremental scenarios and their distinct inference requirements.
+
 [^lwf]: Li, Z. & Hoiem, D. (2016). Learning without Forgetting. https://arxiv.org/abs/1606.09282 — Expanded preprint, Sections 3–4 describe training, softened probabilities and domain differences.
+
+[^scenarios]: van de Ven et al. (2022). Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — Distinguishes the prediction spaces and available context identity.

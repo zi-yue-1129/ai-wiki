@@ -52,6 +52,38 @@ $$
 
 曲線與標記呈現固定函數在 11 個取樣輸入上的掃描，取樣點間採線性插值。舊領域測試點是評估反例，不是可取得的訓練樣本，也不是模擬 SGD 軌跡。觀測輸入上的額外蒸餾交叉熵為零，並不能保證舊領域預測一致；即使完全匹配，交叉熵本身也不一定為零。原始作者亦討論新任務影像無法充分涵蓋舊任務輸入的風險。[^lwf]
 
+## 共享參數的梯度衝突
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-shared-gradient-conflict-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-shared-gradient-conflict-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-shared-gradient-conflict-still.svg" width="640" height="360" alt="對單一共享參數座標，新任務梯度為負 0.9、舊任務梯度為正 0.6；舊損失權重由零增至二，梯度總和在 1.5 時通過零。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-shared-gradient-conflict-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測值。
+
+固定模型與輸入，令單一共享參數的新舊任務損失梯度（已經過各輸出頭的 Jacobian）分別為 $g_{\rm new}=-0.9$ 與 $g_{\rm old}=0.6$。總梯度為
+
+$
+g(\lambda)=g_{\rm new}+\lambda g_{\rm old}=-0.9+0.6\lambda.
+$
+
+藍色線段隨 $\lambda$ 增長；綠色總和由 $-0.9$ 經過 $\lambda=1.5$ 的零點，至 $\lambda=2$ 時成為 $+0.3$。一般梯度下降的更新方向與梯度相反。這是在固定梯度下掃描權重，不是訓練軌跡，也不是建議權重。單一座標的抵銷不代表整體梯度抵銷，零梯度也不代表兩項損失均已最小化。此例說明 LwF 目標可能出現的穩定性與可塑性衝突，並非原始演算法的額外步驟。[^lwf]
+
+## 舊類別正規化與全類別競爭
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-old-class-mass-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-old-class-mass-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-old-class-mass-still.svg" width="640" height="360" alt="舊類別的條件機率始終為 75% 與 25%，全類別機率由 60%、20%、20% 變成 15%、5%、80%，最高機率類別由 A 變為 C。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-old-class-mass-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測值。
+
+假設某個類別增量變體使用涵蓋舊類別 A、B 與新類別 C 的聯合 softmax。只在舊類別內正規化的蒸餾目標可限制 A、B 的相對比例，但不能限制其總機率質量。令 $m=p_A+p_B>0$，$q=(0.75,0.25)$，任意分布
+
+$
+p=(0.75m,0.25m,1-m)
+$
+
+均具有相同的舊類別條件分布 $p(A,B\mid\{A,B\})=q$，故舊類別條件 KL 為零。動畫將 $m$ 由 $0.8$ 降至 $0.2$，全類別機率由 $(0.6,0.2,0.2)$ 變為 $(0.15,0.05,0.8)$；最高機率類別由 A 變為 C，兩者在 $m=4/7$ 時平手。這是正規化的人工反例，不是實驗結果，起始的聯合分布已包含 C。此例不將原始多頭 LwF 描述為聯合 softmax 演算法，亦不可直接套用於獨立 sigmoid 目標或全類別聯合機率蒸餾。未知任務身分的類別增量推論需要跨類別競爭，任務增量推論則可使用已知的任務輸出頭。[^scenarios]
+
 ## 關聯與限制
 
 - [EWC](ewc.md) 使用 Fisher 加權二次懲罰限制參數移動；LwF 限制可取得輸入上的輸出行為。兩者都可能限制可塑性。
@@ -66,4 +98,8 @@ $$
 - De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — 任務增量學習比較研究。
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. Neural Networks. https://arxiv.org/abs/1802.07569 — 遺忘、重播與持續學習機制綜述。
 
+- van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — 定義任務、領域與類別增量情境，說明測試時任務身分的差異。
+
 [^lwf]: Li, Z. & Hoiem, D. (2016). Learning without Forgetting. https://arxiv.org/abs/1606.09282 — 擴充預印本第 3–4 節說明訓練演算法、軟化機率及領域差異。
+
+[^scenarios]: van de Ven et al. (2022). Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — 定義三種增量學習情境。

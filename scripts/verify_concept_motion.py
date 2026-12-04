@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'lwf-shared-gradient-conflict': 'theory/paradigms/continual/regularisation-based/lwf',
+    'lwf-old-class-mass': 'theory/paradigms/continual/regularisation-based/lwf',
     'lwf-dual-supervision': 'theory/paradigms/continual/regularisation-based/lwf',
     'lwf-input-support': 'theory/paradigms/continual/regularisation-based/lwf',
     'ewc-local-kl': 'theory/paradigms/continual/regularisation-based/ewc',
@@ -533,7 +535,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'lwf-dual-supervision': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'lwf-shared-gradient-conflict': '0 0 640 360',
+ 'lwf-old-class-mass': '0 0 640 360',
+ 'lwf-dual-supervision': '0 0 640 360',
  'lwf-input-support': '0 0 640 360',
  'ewc-local-kl': '0 0 640 360',
  'ewc-recursive-anchor': '0 0 640 360',
@@ -1455,7 +1459,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
+            if stem in {"lwf-shared-gradient-conflict", "lwf-old-class-mass", "lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
