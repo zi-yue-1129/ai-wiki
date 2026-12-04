@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "maml-chain-rule-sign": {
+      "origins": [
+        {
+          "origin_blob": "8dd22b3e09042740ecddce42b38e17f7dd21fd7f",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-chain-rule-sign-motion.svg"
+        },
+        {
+          "origin_blob": "e496556985c51810e12858e9f993e572c0a59e19",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-chain-rule-sign-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "maml-post-adaptation-objective": {
+      "origins": [
+        {
+          "origin_blob": "c841cc12e719292ed46daa24fcad68640a271cd8",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-post-adaptation-objective-motion.svg"
+        },
+        {
+          "origin_blob": "1fda22813a9c9aa9cc8a231449978be605eaa799",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-post-adaptation-objective-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
