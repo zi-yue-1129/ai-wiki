@@ -15,6 +15,18 @@ Continual learning results depend heavily on the setting. A method can look stro
 
 Three scenarios are common. In task-incremental learning, the task identity is known at test time. In domain-incremental learning, the task changes the input distribution but not the label set. In class-incremental learning, new classes arrive and the model must choose among all classes seen so far, which is the hardest setting.
 
+### Domain-incremental learning: fixed labels do not imply a fixed decision rule
+
+In domain-incremental learning the prediction space stays fixed and context identity is not supplied at test time.[^domain-shift] Consider a one-dimensional example with labels 0 and 1, and a classifier $\hat y=\mathbf{1}[x\ge h]$. Domain A contains features $(1,2,4,5)$ with labels $(0,0,1,1)$; domain B contains $(4,5,7,8)$ with the same respective labels.
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-domain-shift-still.svg" data-motion-src="../../../../assets/concept-animations/continual-domain-shift-motion.svg" data-still-src="../../../../assets/concept-animations/continual-domain-shift-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Domain B features translate three units while labels stay fixed. At threshold 3, A and B scores are 4/4 and 2/4; at threshold 6, they are 2/4 and 4/4.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-domain-shift-still.svg).*
+
+The points in B move to illustrate the constructed distribution change; the motion is not a measured trajectory. Threshold 3 correctly classifies all four A examples but only two B examples. Threshold 6 reverses the scores. At features 4 and 5, the two domains actually have opposite labels, so no deterministic classifier of this scalar alone can be perfect on both; this is not a pure covariate-shift assumption with invariant conditional labels. A learner might exploit additional context cues, but an oracle domain identifier would change the evaluation protocol. Report both old- and new-domain accuracy under the same prediction rule.
+
 ## Metrics
 
 - **Forgetting**: the drop in accuracy on an earlier task after later training.
@@ -89,6 +101,22 @@ $$
 
 With 20 and 80 examples, model A achieves 90% and 50%, while model B achieves 50% and 80%. The equal-task mean ranks A above B (70% versus 65%), but pooling correct predictions ranks B above A (74% versus 58%). Each coloured segment represents a task's contribution to the weighted sum, not the number of examples by itself. The pale remainder represents weighted errors. The animation accumulates those contributions first with weights 0.5 and 0.5, then with weights 0.2 and 0.8. The predictions are unchanged: only the aggregation changes. These two scores coincide for equal task sizes; neither weighting is universally preferable. Report the intended unit of evaluation and use disjoint test partitions (or explicitly define how repeated samples are counted).
 
+### Online prequential evaluation: predict before updating
+
+For a supervised stream with immediately available feedback after prediction, prequential (predictive sequential) evaluation scores each incoming sample with the model state before that sample's update.[^prequential-order] With $\theta_{t-1}$ the state before sample $t$, the cumulative accuracy is
+
+$
+A_n=\frac1n\sum_{t=1}^n\mathbf{1}[f_{\theta_{t-1}}(x_t)=y_t].
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-prequential-order-still.svg" data-motion-src="../../../../assets/concept-animations/continual-prequential-order-motion.svg" data-still-src="../../../../assets/concept-animations/continual-prequential-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Four unseen identifiers predict 0 before updating. True labels 1, 0, 1, 0 are revealed one by one and then memorized. Prequential accuracy is 2/4; post-update accuracy on the same examples is 4/4.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-prequential-order-still.svg).*
+
+A deliberately simple lookup learner predicts 0 for unseen identifiers and memorizes each label after scoring. For four distinct identifiers with labels 1, 0, 1, 0, the pre-update prediction is always 0. The animation reveals the prediction first, then the label and correctness, then the post-update prediction. The valid prequential score is 2/4; evaluating the same examples after their labels have been stored gives 4/4, an in-sample score rather than evidence of prospective prediction quality. This is a constructed counterexample, not a benchmark result. Delayed labels require preserving the original prediction until feedback arrives. A cumulative score describes the whole stream; sliding-window or fading estimates answer different questions about recent performance.
+
 ## Practical issues
 
 Benchmarks often use permuted or split versions of standard datasets, and small differences in the protocol can change the ranking of methods. Good practice reports the scenario, the memory budget and the number of tasks, and it compares against simple baselines such as fine-tuning with a replay buffer.
@@ -114,6 +142,9 @@ Standard benchmarks may not reflect the streams of data found in practice, where
 - Chaudhry, Dokania, Ajanthan & Torr (2018), "Riemannian walk for incremental learning: understanding forgetting and intransigence", ECCV, [arXiv:1801.10112](https://arxiv.org/abs/1801.10112) — Defines forgetting and intransigence as separate measures and studies their trade-off.
 - Lopez-Paz & Ranzato (2017), "Gradient episodic memory for continual learning", NeurIPS, [arXiv:1706.08840](https://arxiv.org/abs/1706.08840) — Introduces backward and forward transfer metrics for sequences of tasks.
 
+- Van de Ven, Tuytelaars & Tolias (2022). Three types of incremental learning. *Nature Machine Intelligence*. https://www.nature.com/articles/s42256-022-00568-3 — Formalizes the prediction mappings and context identity assumptions for incremental learning.
+- Gama, Sebastião & Rodrigues (2013). On evaluating stream learning algorithms. *Machine Learning*. https://link.springer.com/article/10.1007/s10994-012-5320-9 — Develops prequential evaluation and time-sensitive error estimation for evolving predictive models.
+
 ### Surveys and textbooks
 
 - De Lange et al. (2021), "A continual learning survey: defying forgetting in classification tasks", IEEE TPAMI, [arXiv:1909.08383](https://arxiv.org/abs/1909.08383) — Survey that proposes a common evaluation protocol for continual classification.
@@ -133,3 +164,6 @@ No further entries for this page.
 [^fwt]: Lopez-Paz & Ranzato (2017), [Gradient Episodic Memory for Continual Learning](https://arxiv.org/abs/1706.08840), equations 2–4. — Defines transfer using the accuracy matrix and random initialization baseline.
 [^peak]: Chaudhry et al. (2018), [Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112), equation 3. — Defines historical peak forgetting separately from diagonal based backward transfer.
 [^intransigence]: Chaudhry et al. (2018), [Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112), equation 4. — Defines the new-task shortfall relative to a joint-training reference.
+
+[^domain-shift]: Van de Ven, Tuytelaars & Tolias (2022), [Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3), Table 1. — Distinguishes prediction mappings and context identity at evaluation time.
+[^prequential-order]: Gama, Sebastião & Rodrigues (2013), [On evaluating stream learning algorithms](https://link.springer.com/article/10.1007/s10994-012-5320-9). — Discusses predictive sequential evaluation and forgetting mechanisms for stream error estimation.

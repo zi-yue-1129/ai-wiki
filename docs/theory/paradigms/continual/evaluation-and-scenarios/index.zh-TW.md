@@ -6,6 +6,18 @@
 
 常見三種情境：任務增量學習在測試時已知任務身分；領域增量學習改變輸入分布而不改變標籤集合；類別增量學習逐步引入新類別，模型必須在所有已見類別中進行辨識。
 
+### 領域增量學習：固定標籤不代表決策規則不變
+
+領域增量學習維持相同的預測空間，測試時不提供情境身分。[^domain-shift] 考慮一維的二元分類算例，分類器為 $\hat y=\mathbf{1}[x\ge h]$。領域 A 的特徵為 $(1,2,4,5)$，標籤為 $(0,0,1,1)$；領域 B 的特徵為 $(4,5,7,8)$，對應標籤相同。
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-domain-shift-still.svg" data-motion-src="../../../../assets/concept-animations/continual-domain-shift-motion.svg" data-still-src="../../../../assets/concept-animations/continual-domain-shift-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="領域 B 的特徵平移三個單位，標籤不變。門檻 3 時 A、B 分別正確 4/4、2/4；門檻 6 時分別為 2/4、4/4。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-domain-shift-still.svg).*
+
+B 的資料點移動僅示意人工建構的分布變化，不是實測軌跡。門檻為 3 時，A 的四個樣本全數正確，B 只有兩個正確；門檻改為 6 時結果反轉。特徵值 4 與 5 在兩個領域中對應相反標籤，因此只使用此純量的確定性分類器不可能在兩者皆完全正確；這不是條件標籤分布不變的純共變量偏移假設。模型可能利用其他情境線索，但直接提供真實領域身分會改變評估協定。應使用相同預測規則報告新舊領域準確率。
+
 ## 指標
 
 - **遺忘（Forgetting）**：後續訓練導致先前任務的準確率下降。
@@ -80,6 +92,22 @@ $$
 
 兩任務分別含 20 與 80 個樣本，模型 A 準確率為 90% 與 50%，模型 B 為 50% 與 80%。任務等權平均下 A 勝過 B（70% 相對於 65%），合併正確預測數後則 B 勝過 A（74% 相對於 58%）。彩色長條各段代表任務對加權總和的貢獻，而非直接表示樣本數；淺色剩餘部分為加權錯誤比例。動畫先以 0.5、0.5 為權重累加，再以 0.2、0.8 累加。模型預測完全不變，僅改變聚合方式。各任務樣本數相等時兩指標一致，沒有普遍適用的最佳加權方式。應明確報告評估單位，並使用互不重疊的測試分割（若有重複樣本則明定計數方式）。
 
+### 線上前序評估：先預測再更新
+
+對預測後立即取得監督回饋的資料流，前序評估（Prequential Evaluation）使用尚未以當前樣本更新的模型狀態，計算每筆新樣本的預測表現。[^prequential-order] 令 $\theta_{t-1}$ 為處理樣本 $t$ 之前的模型狀態，累積準確率為
+
+$
+A_n=\frac1n\sum_{t=1}^n\mathbf{1}[f_{\theta_{t-1}}(x_t)=y_t].
+$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-prequential-order-still.svg" data-motion-src="../../../../assets/concept-animations/continual-prequential-order-motion.svg" data-still-src="../../../../assets/concept-animations/continual-prequential-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="四個未見識別碼在更新前皆預測 0，依序揭露真實標籤 1、0、1、0 並記憶。前序準確率為 2/4，更新後在相同樣本評估則為 4/4。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-prequential-order-still.svg).*
+
+簡化的查表學習器對未見識別碼預測 0，計分後記憶各標籤。四個不同識別碼的真實標籤依序為 1、0、1、0，更新前皆預測 0。動畫先呈現預測，再揭露標籤及正誤，最後顯示更新後預測。有效的前序準確率為 2/4；將標籤儲存後以相同樣本評估得到 4/4，這是訓練樣本內的分數，而非對未見資料的預測品質證據。這是人工反例，不是基準測試結果。若標籤延遲到達，應保留原始預測直到取得回饋。累積分數描述整個資料流，滑動視窗或衰減權重估計則反映不同時間範圍的近期表現。
+
 ## 實務議題
 
 基準測試常使用排列或切分後的標準資料集，評估協定的微小差異可能改變方法排名。應報告情境、記憶容量與任務數，並與簡單的基準方法（如含重播緩衝區的微調）比較。
@@ -104,6 +132,9 @@ $$
 - Lopez-Paz & Ranzato (2017). Gradient episodic memory for continual learning. NeurIPS. https://arxiv.org/abs/1706.08840 — 定義任務序列的前向與反向遷移指標。
 - De Lange et al. (2021). A continual learning survey: defying forgetting in classification tasks. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — 綜述持續分類方法與共同評估協定。
 
+- Van de Ven、Tuytelaars 與 Tolias（2022）。Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — 形式化增量學習的預測映射及情境身分假設。
+- Gama、Sebastião 與 Rodrigues（2013）。On evaluating stream learning algorithms. https://link.springer.com/article/10.1007/s10994-012-5320-9 — 研究串流模型的前序評估及時間敏感的誤差估計。
+
 ## 延伸閱讀
 
 - Hsu et al. (2018). Re-evaluating continual learning scenarios: a categorization and case for strong baselines. https://arxiv.org/abs/1810.12488 — 分類持續學習情境並探討具競爭力的基準方法。
@@ -111,3 +142,6 @@ $$
 [^fwt]: Lopez-Paz 與 Ranzato（2017），[Gradient Episodic Memory for Continual Learning](https://arxiv.org/abs/1706.08840)，公式 2–4。 — 定義準確率矩陣與隨機初始化基準下的遷移指標。
 [^peak]: Chaudhry 等人（2018），[Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112)，公式 3。 — 定義歷史峰值遺忘並區分以對角線為基準的反向遷移。
 [^intransigence]: Chaudhry 等人（2018），[Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112)，公式 4。 — 定義相對於聯合訓練基準的新任務學習落差。
+
+[^domain-shift]: Van de Ven、Tuytelaars 與 Tolias（2022），[Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3)，表 1。 — 區分預測映射及評估時的情境身分資訊。
+[^prequential-order]: Gama、Sebastião 與 Rodrigues（2013），[On evaluating stream learning algorithms](https://link.springer.com/article/10.1007/s10994-012-5320-9)。 — 探討串流的前序評估及誤差估計的遺忘機制。
