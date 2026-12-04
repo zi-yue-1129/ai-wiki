@@ -173,6 +173,40 @@ $$
 
 Take two labels 1 and 0 at the same logit $a=0$ ($p=0.5$). The left branch squares each score, then adds two contributions of $0.125$ to the mean; the right branch moves the two signed scores toward their midpoint, then squares that zero mean. The moving markers illustrate averaging, not parameter updates. Squaring the batch-mean loss gradient gives the same zero because changing the sign of all scores does not affect a square. The incorrect aggregation could eliminate protection for this coordinate despite nonzero individual score magnitudes. This is a statement about a particular aggregation, not a claim that all batched Fisher estimators are invalid: vectorized per-example gradients or other correctly normalized estimators can be used. Specify label source, reduction and normalization when reporting an EWC implementation.
 
+### Animated walkthrough: Monte Carlo model Fisher
+
+The model-label expectation above can also be estimated by drawing independent labels from the fixed model distribution, rather than enumerating every label. For a fixed Bernoulli logit with $p=0.75$, let $Y_j\sim\operatorname{Bernoulli}(p)$ independently. The estimator
+
+$
+\widehat F_n=\frac{1}{n}\sum_{j=1}^n(Y_j-p)^2
+$
+
+has expectation $p(1-p)=0.1875$ and variance $\operatorname{Var}[(Y-p)^2]/n=0.046875/n$. It is unbiased at fixed model parameters and input, but individual finite draws fluctuate; neither monotonic convergence nor exact equality at a given sample count is guaranteed. This is distinct from using observed training labels.[^fisher-estimator]
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-monte-carlo-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-monte-carlo-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-monte-carlo-still.svg" width="640" height="360" alt="Four model-label draws 1, 1, 0, 1 reveal running squared-score means 0.0625, 0.0625, 0.2292, 0.1875 against the exact Fisher reference 0.1875." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-fisher-monte-carlo-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+The bars reveal each successive sample mean (rounded to four decimals), not gradient updates. The illustrative draw sequence $1,1,0,1$ gives squared scores $1/16,1/16,9/16,1/16$. The running mean crosses above the exact expectation after the third draw and equals it after the fourth only because this chosen sequence happens to have the model's label proportions. In a general classifier the score includes the parameter Jacobian, and an expectation over inputs also needs an explicit input sampling or weighting rule.
+
+### Animated walkthrough: unequal mini-batch weighting
+
+Even after computing per-example squared scores correctly, averaging mini-batch means without their sample counts can change the estimate. If batch $b$ contains $n_b$ samples and $M_b$ is its mean squared score for one parameter, the equally weighted **sample** estimate is
+
+$
+\widehat F=\frac{\sum_b n_b M_b}{\sum_b n_b}.
+$
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" width="640" height="360" alt="Three squared scores 0.04 in batch one and one score 0.64 in batch two give sample-weighted mean 0.19 versus equal-batch mean 0.34." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+In the constructed example, $n_1=3$, $M_1=0.04$, $n_2=1$, and $M_2=0.64$. The upper bar accumulates $0.03+0.16=0.19$ using sample counts; the lower bar accumulates $0.02+0.32=0.34$ with equal batch weights. Both bars use a common linear scale. The latter gives the small batch more weight per sample. In code, accumulate squared-score sums and the number of valid examples, then divide once, including a short final batch or uneven distributed shards. Different weights may be intentional when the target is not an equal-sample average. This example assumes no additional sample weights and no changes to the model between batches.
+
 ## Key methods
 
 ### Overcoming catastrophic forgetting in neural networks (Kirkpatrick et al., 2017)

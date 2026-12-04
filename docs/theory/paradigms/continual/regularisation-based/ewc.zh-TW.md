@@ -164,6 +164,40 @@ $$
 
 設兩個樣本的標籤為 1 與 0，且 logit 皆為 $a=0$（$p=0.5$）。左側先平方，再累加兩項各為 $0.125$ 的平均值貢獻；右側將帶符號分數梯度移向中點，再將零均值平方。移動標記是平均運算示意，而非參數更新。若使用批次平均損失梯度再平方，結果仍為零，因為全部分數梯度反號不影響平方。錯誤聚合可能讓個別梯度非零的座標失去保護。此結論針對特定聚合方式，並非所有批次 Fisher 估計器都不正確；可以使用向量化逐樣本梯度或其他正確正規化的估計器。報告 EWC 實作時，應說明標籤來源、聚合方式及正規化。
 
+### 動畫解讀：Monte Carlo 模型 Fisher
+
+除了列舉全部標籤，也可以從固定模型分布獨立抽樣，以估計模型標籤期望。固定 Bernoulli logit 的 $p=0.75$，令 $Y_j\sim\operatorname{Bernoulli}(p)$ 且彼此獨立，估計量為
+
+$
+\widehat F_n=\frac{1}{n}\sum_{j=1}^n(Y_j-p)^2
+$
+
+其期望為 $p(1-p)=0.1875$，變異數為 $\operatorname{Var}[(Y-p)^2]/n=0.046875/n$。在固定模型參數與輸入下，它是無偏估計量，但有限次抽樣會產生波動，不保證單調收斂或在某次抽樣後恰好等於精確值。這與直接使用訓練資料的觀測標籤不同。[^fisher-estimator]
+
+<div role="region" tabindex="0" aria-label="可左右捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-monte-carlo-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-monte-carlo-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-monte-carlo-still.svg" width="640" height="360" alt="模型標籤依序抽得 1、1、0、1；逐次平方分數平均為 0.0625、0.0625、0.2292、0.1875，與精確 Fisher 0.1875 比較。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/ewc-fisher-monte-carlo-still.svg). 在 MkDocs 網站可按播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測。
+
+長條依序呈現各次累積樣本平均值（四捨五入至小數第四位），不是梯度更新。人工抽樣序列 $1,1,0,1$ 的平方分數依序為 $1/16,1/16,9/16,1/16$。第三次的平均值高於精確期望，第四次剛好相等，只是因為此特定序列的標籤比例恰好符合模型分布。一般分類器的分數梯度還包含參數 Jacobian；若也對輸入取期望，則必須明確定義輸入抽樣或加權方式。
+
+### 動畫解讀：不同大小的 mini-batch 加權
+
+即使已正確計算逐樣本平方分數，忽略各 mini-batch 的樣本數，直接平均各批次的平均值仍可能改變估計結果。若第 $b$ 個批次含有 $n_b$ 個樣本，某參數的平均平方分數為 $M_b$，則每個**樣本**等權的估計量為
+
+$
+\widehat F=\frac{\sum_b n_b M_b}{\sum_b n_b}.
+$
+
+<div role="region" tabindex="0" aria-label="可左右捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg" width="640" height="360" alt="第一批三個平方分數都是 0.04，第二批一個平方分數為 0.64；樣本等權平均為 0.19，批次等權平均為 0.34。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/ewc-fisher-batch-weighting-still.svg). 在 MkDocs 網站可按播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測。
+
+人工算例的 $n_1=3$、$M_1=0.04$、$n_2=1$、$M_2=0.64$。上方長條依樣本數累加 $0.03+0.16=0.19$；下方長條依批次等權累加 $0.02+0.32=0.34$。兩者採用相同線性比例尺。後者給予較小批次的每筆樣本更高權重。實作時可累計平方分數總和與有效樣本數，最後僅除一次，涵蓋最後不完整批次或大小不一的分散式資料分片。若研究目標並非樣本等權平均，也可能有意採用其他權重。此算例假設沒有額外樣本權重，且各批次間模型不變。
+
 ## 關鍵方法
 
 ### Overcoming catastrophic forgetting in neural networks（Kirkpatrick 等人，2017）

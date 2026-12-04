@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ewc-fisher-monte-carlo": {
+      "origins": [
+        {
+          "origin_blob": "4059c7137d38f42c5af9a0fa39eba7a1074651ec",
+          "origin_commit": "8cf970ba7286a9c9bfaab95087ee8cc850583bfb",
+          "path": "docs/assets/concept-animations/ewc-fisher-monte-carlo-motion.svg"
+        },
+        {
+          "origin_blob": "47e3f3272e7dcd00ba1c320b880b22113b3954f8",
+          "origin_commit": "8cf970ba7286a9c9bfaab95087ee8cc850583bfb",
+          "path": "docs/assets/concept-animations/ewc-fisher-monte-carlo-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ewc-fisher-batch-weighting": {
+      "origins": [
+        {
+          "origin_blob": "adaac16223f85d41b1b005f9d5c878840a1ce447",
+          "origin_commit": "8cf970ba7286a9c9bfaab95087ee8cc850583bfb",
+          "path": "docs/assets/concept-animations/ewc-fisher-batch-weighting-motion.svg"
+        },
+        {
+          "origin_blob": "0dea6a07bcc196b8f5c629813402453d8de40f45",
+          "origin_commit": "8cf970ba7286a9c9bfaab95087ee8cc850583bfb",
+          "path": "docs/assets/concept-animations/ewc-fisher-batch-weighting-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ewc-fisher-label-source": {
       "origins": [
         {
