@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'maml-jacobian-order': 'theory/paradigms/meta-learning/optimisation-based/maml',
+    'maml-inner-step-overfit': 'theory/paradigms/meta-learning/optimisation-based/maml',
     'maml-chain-rule-sign': 'theory/paradigms/meta-learning/optimisation-based/maml',
     'maml-post-adaptation-objective': 'theory/paradigms/meta-learning/optimisation-based/maml',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
@@ -497,7 +499,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'maml-chain-rule-sign': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'maml-jacobian-order': '0 0 640 360',
+ 'maml-inner-step-overfit': '0 0 640 360',
+ 'maml-chain-rule-sign': '0 0 640 360',
  'maml-post-adaptation-objective': '0 0 640 360',
  'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',

@@ -95,6 +95,43 @@ Its minimum is at $\theta=-1$. The post-adaptation summed losses at initialisati
 
 *Original teaching animation, CC BY-SA 4.0. On the website use Play/Pause (Enter or Space on the button). These are artificial quadratic losses, not benchmark results. [GitHub-readable still](../../../../assets/concept-animations/maml-post-adaptation-objective-still.svg).*
 
+### Multiple inner steps: reverse-mode Jacobian order
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching diagram">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/maml-jacobian-order-still.svg" data-motion-src="../../../../assets/concept-animations/maml-jacobian-order-motion.svg" data-still-src="../../../../assets/concept-animations/maml-jacobian-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="The query gradient (2, 0) passes through the second inner-step Jacobian transpose to become (1, 1), then through the first to become (0.5, 1). Reversing their order gives (0.5, 0.5).">
+</div>
+
+
+Let $\theta_0$ be the initial parameters, $\theta_{k+1}=\theta_k-\alpha\nabla L_{S_k}(\theta_k)$, and $J_k=I-\alpha H_{S_k}(\theta_k)$. With two steps and query gradient $g_2=\nabla_{\theta_2}L_Q$, reverse-mode differentiation computes
+
+$
+g_0=J_0^\top J_1^\top g_2.
+$
+
+For a constructed two-dimensional example, take $J_0=\begin{pmatrix}0.5&0\\0&1\end{pmatrix}$, $J_1=\begin{pmatrix}0.5&0.5\\0.5&0.5\end{pmatrix}$, and $g_2=(2,0)^\top$. The successive support losses may be different minibatch quadratics: for $\alpha=1$, their Hessians are $I-J_0$ and $I-J_1$, both positive semidefinite. Follow the arrows from right to left: $J_1^\top g_2=(1,1)^\top$, then $J_0^\top(1,1)^\top=(0.5,1)^\top$. Reversing the multiplication order gives $(0.5,0.5)^\top$ instead. Matrix factors generally do not commute, even when each is symmetric. This extends the chain rule through the inner steps of MAML (Finn et al., 2017); the plotted vectors share a common scale and are gradients, not parameter trajectories.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Enter or Space when focused). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/maml-jacobian-order-still.svg).*
+
+### Additional inner steps need not improve query loss
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching diagram">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/maml-inner-step-overfit-still.svg" data-motion-src="../../../../assets/concept-animations/maml-inner-step-overfit-motion.svg" data-still-src="../../../../assets/concept-animations/maml-inner-step-overfit-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two loss plots against inner step. Support loss decreases from 2 to 0.03125; query loss decreases from 0.5 to zero at step one and rises to 0.28125 by step three. The vertical scales differ.">
+</div>
+
+
+In a scalar example, start at $\theta_0=0$ and use support loss $L_S(\theta)=(\theta-2)^2/2$, query loss $L_Q(\theta)=(\theta-1)^2/2$, and $\alpha=0.5$. The support-gradient update gives $\theta_{k+1}=(\theta_k+2)/2$. The two plots reveal successive **discrete** inner steps, with different vertical scales:
+
+| Inner step | Parameter | Support loss | Query loss |
+|---:|---:|---:|---:|
+| 0 | 0 | 2 | 0.5 |
+| 1 | 1 | 0.5 | 0 |
+| 2 | 1.5 | 0.125 | 0.125 |
+| 3 | 1.75 | 0.03125 | 0.28125 |
+
+The support loss decreases monotonically while the query loss increases after step one. This counterexample illustrates a mismatch between support and query objectives, not a universal claim about additional adaptation steps. MAML optimises the query loss after a specified adaptation procedure; changing the number of steps changes that objective. Select adaptation hyperparameters on meta-validation tasks, not by consulting held-out test query labels.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Enter or Space when focused). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/maml-inner-step-overfit-still.svg).*
+
 ## Key methods
 
 ### Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn, Abbeel & Levine, 2017)
