@@ -158,6 +158,34 @@ The old targets are revealed first, then the new indicator, then each signed log
 
 *Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/icarl-distillation-targets-still.svg).*
 
+#### Herding: select a representative prefix
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-herding-prefix-still.svg" data-motion-src="../../../assets/concept-animations/icarl-herding-prefix-motion.svg" data-still-src="../../../assets/concept-animations/icarl-herding-prefix-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Five unit feature vectors A through E. The normalized full mean has direction 11.845 degrees. Compare the candidate mean errors at each step, select C, B, then D, and update the normalized prefix direction.">
+</div>
+
+Algorithm 4 of iCaRL greedily chooses the next distinct exemplar by minimizing the distance between the full class mean and the mean of the enlarged prefix. The paper uses unit feature vectors and renormalizes averages.[^continual-icarl] Write $N(v)=v/\|v\|_2$ for nonzero $v$, let $\mu=N(\sum_{x\in X}\varphi(x))$, and let $S_{k-1}=\sum_{j<k}\varphi(p_j)$. Then the normalized candidate comparison in this example is
+
+$
+p_k=\arg\min_{x\in X\setminus P_{k-1}}\|\mu-N(S_{k-1}+\varphi(x))\|_2.
+$
+
+The five constructed unit vectors A–E have angles −60°, −20°, 10°, 50°, 75°. The full mean direction is approximately 11.845°. The animation displays the candidate errors, then highlights the minimum and commits the new exemplar and prefix mean. At the first step C wins (error 0.032); at the second step B wins (0.293, rather than D's 0.316); at the third step D wins (0.022). The resulting ordered prefix is C, B, D. The prefix error need not decrease monotonically: here it increases at step two. This greedy rule neither guarantees a globally optimal subset of a given size nor keeps the mean fixed after an encoder update. All displayed averages are normalized; no zero sum occurs in the example.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/icarl-herding-prefix-still.svg).*
+
+#### Refresh exemplar prototypes after the representation changes
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-refresh-prototypes-still.svg" data-motion-src="../../../assets/concept-animations/icarl-refresh-prototypes-motion.svg" data-still-src="../../../assets/concept-animations/icarl-refresh-prototypes-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Both panels rotate the query from 20 to 100 degrees. The left keeps the original prototypes at 0 and 90 degrees and predicts B; the right rotates the prototypes to 80 and 170 degrees and predicts A. The final cosine scores are shown.">
+</div>
+
+iCaRL stores exemplar images, not just their former embeddings, so the current feature extractor can recompute their class prototypes for nearest-mean-of-exemplars inference (Algorithm 1 and section 2.2).[^continual-icarl] With unit-normalized means $\mu_y$ and query $q$, minimizing $\|q-\mu_y\|_2$ is equivalent to maximizing $q^\top\mu_y$.
+
+Construct a two-dimensional example in which the old A and B means point at 0° and 90°, respectively, and an A query points at 20°. Let an encoder change rotate every feature by 80°. The query now points at 100°. If one incorrectly uses cached old means, the cosine scores for A and B are approximately −0.174 and 0.985, predicting B. Recompute the means in the current feature space (80° and 170°) and the scores become 0.940 and 0.342, predicting A. The right panel rotates both class means with the query; the left rotates the query alone. The rotation is a schematic representation change, not a training trajectory or a general guarantee of accuracy preservation. Actual representation changes may distort within- and between-class geometry rather than act as an isometry.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/icarl-refresh-prototypes-still.svg).*
+
 ## Continual learning for LLMs
 
 - Continued pre-training on new domains or fresher data, mixed with replay of general data to avoid forgetting

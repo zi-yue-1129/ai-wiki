@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'icarl-herding-prefix': 'theory/paradigms/continual/index',
+    'icarl-refresh-prototypes': 'theory/paradigms/continual/index',
     'icarl-exemplar-budget': 'theory/paradigms/continual/index',
     'icarl-distillation-targets': 'theory/paradigms/continual/index',
     'continual-agem-constraints': 'theory/paradigms/continual/index',
@@ -505,7 +507,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'icarl-exemplar-budget': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'icarl-herding-prefix': '0 0 640 360',
+ 'icarl-refresh-prototypes': '0 0 640 360',
+ 'icarl-exemplar-budget': '0 0 640 360',
  'icarl-distillation-targets': '0 0 640 360',
  'continual-agem-constraints': '0 0 640 360',
  'continual-reservoir-sampling': '0 0 640 360',

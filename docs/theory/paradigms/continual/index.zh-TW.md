@@ -152,6 +152,34 @@ $
 
 *原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工示例，非模型實測。[GitHub 可讀靜態圖](../../../assets/concept-animations/icarl-distillation-targets-still.svg)。*
 
+#### Herding：選出有代表性的排序前綴
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-herding-prefix-still.svg" data-motion-src="../../../assets/concept-animations/icarl-herding-prefix-motion.svg" data-still-src="../../../assets/concept-animations/icarl-herding-prefix-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="五個單位特徵向量 A 至 E 的完整類別正規化平均方向為 11.845 度。每步比較候選平均誤差，依序選擇 C、B、D 並更新正規化前綴方向。">
+</div>
+
+iCaRL 演算法 4 以貪婪方式選擇下一個尚未納入的範例，最小化擴充後的前綴平均與完整類別平均的距離。原論文使用單位特徵向量，平均後也再正規化。[^continual-icarl] 對非零向量定義 $N(v)=v/\|v\|_2$，令 $\mu=N(\sum_{x\in X}\varphi(x))$、$S_{k-1}=\sum_{j<k}\varphi(p_j)$。本算例的正規化候選比較為
+
+$
+p_k=\arg\min_{x\in X\setminus P_{k-1}}\|\mu-N(S_{k-1}+\varphi(x))\|_2.
+$
+
+人工單位向量 A 至 E 的方向分別為 −60°、−20°、10°、50°、75°，完整類別平均方向約為 11.845°。動畫先顯示各候選誤差，再標出最小值，納入新範例並更新前綴平均方向。第一步選 C（誤差 0.032）；第二步選 B（0.293，小於 D 的 0.316）；第三步選 D（0.022）。最終排序前綴為 C、B、D。前綴誤差不一定單調下降，此例第二步反而增加。貪婪選擇不保證找到指定大小的全域最佳子集，也不保證編碼器更新後平均不變。圖中所有平均均經正規化，此例沒有零向量總和。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。[GitHub 靜態預覽](../../../assets/concept-animations/icarl-herding-prefix-still.svg)。*
+
+#### 表徵更新後重新計算範例原型
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-refresh-prototypes-still.svg" data-motion-src="../../../assets/concept-animations/icarl-refresh-prototypes-motion.svg" data-still-src="../../../assets/concept-animations/icarl-refresh-prototypes-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩個面板都將查詢由 20 度轉至 100 度。左圖沿用 0 與 90 度的舊原型而預測 B；右圖更新原型至 80 與 170 度而預測 A。底部顯示最終餘弦分數。">
+</div>
+
+iCaRL 儲存範例影像，而非僅儲存舊嵌入，因此可使用目前的特徵擷取器重新計算類別原型，進行最近範例平均分類（演算法 1 與第 2.2 節）。[^continual-icarl] 對單位正規化原型 $\mu_y$ 與查詢 $q$，最小化 $\|q-\mu_y\|_2$ 等價於最大化 $q^\top\mu_y$。
+
+建立二維人工算例：舊 A、B 類平均分別指向 0°、90°，A 類查詢指向 20°。假設編碼器變更使全部特徵旋轉 80°，查詢因而指向 100°。若錯誤沿用快取的舊平均，A、B 的餘弦分數約為 −0.174、0.985，故預測 B。若在目前特徵空間重新計算平均（80°、170°），分數變成 0.940、0.342，故預測 A。右圖同步旋轉原型與查詢；左圖僅旋轉查詢。旋轉只是表徵變更的示意，不是訓練軌跡或準確率必然維持的保證。實際表徵變更可能改變類別內與類別間的幾何關係，而非等距變換。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。[GitHub 靜態預覽](../../../assets/concept-animations/icarl-refresh-prototypes-still.svg)。*
+
 ## LLM 的持續學習
 
 - 在新領域或較新資料上持續預訓練，並混入一般資料重播以避免遺忘
