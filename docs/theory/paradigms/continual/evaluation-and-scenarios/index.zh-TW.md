@@ -96,9 +96,9 @@ $$
 
 對預測後立即取得監督回饋的資料流，前序評估（Prequential Evaluation）使用尚未以當前樣本更新的模型狀態，計算每筆新樣本的預測表現。[^prequential-order] 令 $\theta_{t-1}$ 為處理樣本 $t$ 之前的模型狀態，累積準確率為
 
-$
+$$
 A_n=\frac1n\sum_{t=1}^n\mathbf{1}[f_{\theta_{t-1}}(x_t)=y_t].
-$
+$$
 
 <div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
   <img data-source-asset-urls src="../../../../assets/concept-animations/continual-prequential-order-still.svg" data-motion-src="../../../../assets/concept-animations/continual-prequential-order-motion.svg" data-still-src="../../../../assets/concept-animations/continual-prequential-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="四個未見識別碼在更新前皆預測 0，依序揭露真實標籤 1、0、1、0 並記憶。前序準確率為 2/4，更新後在相同樣本評估則為 4/4。">
@@ -124,10 +124,10 @@ $
 
 令 $z_t\in\{0,1\}$ 表示第 $t$ 步原始更新前預測的正誤，此處假設立即取得回饋。累積與滑動視窗估計分別為
 
-$
+$$
 A_t=\frac{\sum_{i=1}^{t}z_i}{t},\qquad
 W_t=\frac{\sum_{i=\max(1,t-w+1)}^t z_i}{\min(w,t)}.
-$
+$$
 
 滑動視窗著重近期觀測；衰減因子則對較早的分數給予逐漸降低的權重。[^prequential-order]
 
@@ -138,6 +138,40 @@ $
 *原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-window-accuracy-still.svg).*
 
 八次人工預測正誤為 $(1,1,1,1,0,0,0,0)$。虛線框保留最新三筆觀測（第三步前使用所有可用觀測）。第 5、6、7、8 步的累積分數依序為 $4/5,4/6,4/7,4/8$，近期分數則為 $2/3,1/3,0/3,0/3$。圖形僅在分數抵達時改變；水平線保留前一次估計，而非插值量測。短視窗反應較快，但可能有較大波動；累積分數保有較長歷史。效能下降本身不足以證明概念漂移。應報告視窗長度、初期不足一窗的處理方式；若標籤延遲，亦應說明以預測時間或回饋時間排序。
+
+### 衰減因子保留逐漸降低權重的歷史資訊
+
+正規化的衰減因子估計器賦予較早的正誤觀測幾何遞減的權重，這是前序誤差衰減估計器對應的準確率形式。[^prequential-order] 當 $0<\lambda\le 1$ 時，初始化 $S_0=Z_0=0$，再更新
+
+$$
+S_t=\lambda S_{t-1}+z_t,\quad Z_t=\lambda Z_{t-1}+1,\quad
+A_t^{(\lambda)}=\frac{S_t}{Z_t}
+=\frac{\sum_{i=1}^t \lambda^{t-i}z_i}{\sum_{i=1}^t \lambda^{t-i}}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-fading-accuracy-still.svg" data-motion-src="../../../../assets/concept-animations/continual-fading-accuracy-motion.svg" data-still-src="../../../../assets/concept-animations/continual-fading-accuracy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="五次預測正誤為 1、1、1、0、0。每筆新觀測讓先前權重減半，並加入權重為 1 的新觀測。最終累積準確率為 60%，正規化衰減準確率為 7/31（22.6%）。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-fading-accuracy-still.svg).*
+
+各觀測上方長條代表未正規化權重而非準確率；藍色與橘色分別表示正確（1）與錯誤（0）。在第 5 步且 $\lambda=0.5$ 時，權重為 $1/16,1/8,1/4,1/2,1$，故 $S_5=7/16$、$Z_5=31/16$。衰減估計為 $7/31$（約 22.6%），累積準確率則為 $3/5$（60%）。不同於滑動視窗，只要 $\lambda>0$，先前觀測的數學權重便不會恰為零。兩個純量累積值即可更新估計，且 $\lambda=1$ 時退化為累積平均。啟動初期必須以 $Z_t$ 正規化；若改用穩態分母，初期估計會有偏差。較小的衰減因子更重視近期回饋，但無法單獨判斷效能變化成因。此例時間索引為已計分觀測，而非實際經過時間。
+
+### 標籤覆蓋率不足會改變評估分母
+
+固定一批 $N>0$ 筆一次性預測，假設截至評估截止時間有 $m$ 筆不同預測已配對標籤，其中 $c$ 筆正確。當 $m>0$ 時，已觀測準確率為 $c/m$，標籤覆蓋率為 $m/N$。不對缺少的標籤作任何假設，整批預測的實際準確率必定落在
+
+$$
+\frac{c}{N}\le A_{\mathrm{all}}\le\frac{c+N-m}{N}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-label-coverage-still.svg" data-motion-src="../../../../assets/concept-animations/continual-label-coverage-motion.svg" data-still-src="../../../../assets/concept-animations/continual-label-coverage-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="固定六筆預測；依序取得 x1、x2、x5、x3 的標籤，正誤為 1、1、1、0。覆蓋率為 4/6，已觀測準確率為 3/4；整批準確率介於 3/6 至 5/6，人工算例真值為 3/6。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-label-coverage-still.svg).*
+
+圖中的方塊在配對標籤到達後才顯示預測正誤，而非類別標籤本身。六筆預測中有四筆已取得標籤，三筆正確；此時已觀測子集準確率為 75%，但覆蓋率僅 66.7%。其餘兩筆待回饋的結果使整批準確率介於 50% 與 83.3%。本人工算例特別設定兩筆待回饋預測均為錯誤，因此隱藏的整批準確率為 50%；在截止當下無法觀測此真值，僅用來示範選擇性回饋的風險。此區間是確定性的識別界限，不是信賴區間，也不保證未來預測效能。報告覆蓋率與共同截止時間有助於比較；若回饋抵達與預測難度有關，已觀測子集未必具代表性。延遲驗證協定也須明確定義計分的是哪次預測。[^delayed-feedback]
 
 ## 實務議題
 

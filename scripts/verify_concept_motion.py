@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'continual-fading-accuracy': 'theory/paradigms/continual/evaluation-and-scenarios/index',
+    'continual-label-coverage': 'theory/paradigms/continual/evaluation-and-scenarios/index',
     'continual-delayed-feedback': 'theory/paradigms/continual/evaluation-and-scenarios/index',
     'continual-window-accuracy': 'theory/paradigms/continual/evaluation-and-scenarios/index',
     'continual-domain-shift': 'theory/paradigms/continual/evaluation-and-scenarios/index',
@@ -519,7 +521,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'continual-delayed-feedback': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'continual-fading-accuracy': '0 0 640 360',
+ 'continual-label-coverage': '0 0 640 360',
+ 'continual-delayed-feedback': '0 0 640 360',
  'continual-window-accuracy': '0 0 640 360',
  'continual-domain-shift': '0 0 640 360',
  'continual-prequential-order': '0 0 640 360',
@@ -1427,7 +1431,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
+            if stem in {"continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

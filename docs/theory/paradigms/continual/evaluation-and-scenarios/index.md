@@ -105,9 +105,9 @@ With 20 and 80 examples, model A achieves 90% and 50%, while model B achieves 50
 
 For a supervised stream with immediately available feedback after prediction, prequential (predictive sequential) evaluation scores each incoming sample with the model state before that sample's update.[^prequential-order] With $\theta_{t-1}$ the state before sample $t$, the cumulative accuracy is
 
-$
+$$
 A_n=\frac1n\sum_{t=1}^n\mathbf{1}[f_{\theta_{t-1}}(x_t)=y_t].
-$
+$$
 
 <div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
   <img data-source-asset-urls src="../../../../assets/concept-animations/continual-prequential-order-still.svg" data-motion-src="../../../../assets/concept-animations/continual-prequential-order-motion.svg" data-still-src="../../../../assets/concept-animations/continual-prequential-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Four unseen identifiers predict 0 before updating. True labels 1, 0, 1, 0 are revealed one by one and then memorized. Prequential accuracy is 2/4; post-update accuracy on the same examples is 4/4.">
@@ -133,10 +133,10 @@ A toy predictor emits the most recently observed label, initially 0. At time 1, 
 
 Let $z_t\in\{0,1\}$ be the correctness of the original pre-update prediction at step $t$, with immediate feedback here. The cumulative and sliding-window estimates are
 
-$
+$$
 A_t=\frac{\sum_{i=1}^{t}z_i}{t},\qquad
 W_t=\frac{\sum_{i=\max(1,t-w+1)}^t z_i}{\min(w,t)}.
-$
+$$
 
 A window emphasizes recent observations; fading factors instead use decreasing weights for older scores.[^prequential-order]
 
@@ -147,6 +147,40 @@ A window emphasizes recent observations; fading factors instead use decreasing w
 *Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-window-accuracy-still.svg).*
 
 The eight constructed correctness values are $(1,1,1,1,0,0,0,0)$. The dashed box keeps the latest three observations (or all available observations before step 3). At steps 5, 6, 7 and 8 the cumulative scores are $4/5,4/6,4/7,4/8$, whereas the recent scores are $2/3,1/3,0/3,0/3$. The plot changes only at score arrivals; horizontal segments hold the previous estimate, not interpolated measurements. A short window reacts quickly but may be noisy; a cumulative score has longer memory. A performance drop alone does not identify concept drift. Report the window length, early-window convention, and (for delayed labels) whether the window is indexed by prediction time or feedback time.
+
+### Fading factors retain decaying evidence
+
+A normalized fading-factor estimate gives earlier correctness observations geometrically decreasing weight. This is the accuracy counterpart of a fading prequential error estimator.[^prequential-order] For $0<\lambda\le 1$, initialize $S_0=Z_0=0$, and update
+
+$$
+S_t=\lambda S_{t-1}+z_t,\quad Z_t=\lambda Z_{t-1}+1,\quad
+A_t^{(\lambda)}=\frac{S_t}{Z_t}
+=\frac{\sum_{i=1}^t \lambda^{t-i}z_i}{\sum_{i=1}^t \lambda^{t-i}}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-fading-accuracy-still.svg" data-motion-src="../../../../assets/concept-animations/continual-fading-accuracy-motion.svg" data-still-src="../../../../assets/concept-animations/continual-fading-accuracy-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Five correctness observations 1, 1, 1, 0, 0. Each new observation halves all preceding weights and adds unit weight. Final cumulative accuracy is 60%, normalized fading accuracy is 7/31 (22.6%).">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-fading-accuracy-still.svg).*
+
+The bar above each observation represents its unnormalized weight, not its accuracy; blue and orange encode correct (1) and incorrect (0). At step 5 with $\lambda=0.5$, the weights are $1/16,1/8,1/4,1/2,1$, so $S_5=7/16$ and $Z_5=31/16$. The fading estimate is $7/31$ (about 22.6%), versus cumulative accuracy $3/5$ (60%). Unlike the sliding window, no previous observation receives exactly zero mathematical weight for $\lambda>0$. Two scalar accumulators suffice, and $\lambda=1$ recovers the cumulative mean. Normalization by $Z_t$ matters during startup; dividing by a steady-state denominator instead would bias early estimates. A smaller factor emphasizes recent feedback but does not establish why performance changed. Here time is indexed by scored observations, not wall-clock time.
+
+### Incomplete label coverage changes the evaluation denominator
+
+For a fixed cohort of $N>0$ one-shot predictions, suppose $m$ distinct predictions have matched labels by the evaluation cutoff and $c$ of these are correct. The observed accuracy is $c/m$ when $m>0$, and label coverage is $m/N$. Without assumptions about the missing labels, the actual finite-cohort accuracy lies within
+
+$$
+\frac{c}{N}\le A_{\mathrm{all}}\le\frac{c+N-m}{N}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-label-coverage-still.svg" data-motion-src="../../../../assets/concept-animations/continual-label-coverage-motion.svg" data-still-src="../../../../assets/concept-animations/continual-label-coverage-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Six predictions are fixed; labels arrive for x1, x2, x5, x3, yielding correctness 1, 1, 1, 0. Coverage is 4/6 and observed accuracy 3/4. The full accuracy is bounded by 3/6 and 5/6; in the constructed example it is 3/6.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-label-coverage-still.svg).*
+
+The boxes show correctness only after each matched label arrives, not the class labels themselves. When four of six predictions have labels and three are correct, the conditional observed score is 75%, but coverage is only 66.7%; the two pending labels allow an overall accuracy between 50% and 83.3%. In this constructed example both pending predictions are wrong, so the hidden full-cohort score is 50%. It is not observable at the cutoff and is shown only to illustrate the risk of selective feedback. The interval is a deterministic identification bound, not a confidence interval or a guarantee about future predictions. Reporting coverage and a common cutoff makes comparisons clearer; if feedback arrival depends on prediction difficulty, the observed subset need not be representative. Delayed verification protocols must specify which prediction is being evaluated.[^delayed-feedback]
 
 ## Practical issues
 
