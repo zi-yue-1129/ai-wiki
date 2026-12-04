@@ -20,6 +20,14 @@ The dataset contains 1,623 characters from 50 writing systems, and each characte
 
 The common protocol is N-way K-shot classification, for example 20-way one-shot, where the learner sees one labelled example per class (Vinyals et al., 2016). The metric is accuracy averaged over many random episodes, usually reported with a confidence interval. The choice of training alphabets and test alphabets must be stated, because it decides how far the test classes are from the training classes.
 
+### One-shot episode walkthrough
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching diagram">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/omniglot-episode-query-still.svg" data-motion-src="../../../../assets/concept-animations/omniglot-episode-query-motion.svg" data-still-src="../../../../assets/concept-animations/omniglot-episode-query-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three labelled support glyphs and three separately drawn query glyphs; predictions C, C, A are compared with hidden labels B, C, A, yielding 2/3 correct.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. On the website use Play/Pause (Enter or Space on the button). A 3-way 1-shot episode conditions predictions on three labelled support drawings, one per class. The queries are separate drawings in a different order. Their labels are withheld from the learner and used only by the evaluator after prediction (Vinyals et al., 2016). In this constructed example, predictions C, C, A are compared with B, C, A, giving query accuracy 2/3. The support drawings are not scored. The glyphs and predictions are invented, not real Omniglot images or measured model outputs; the scan is an evaluation walkthrough, not a specification of the Matching Networks classifier. [GitHub-readable still](../../../../assets/concept-animations/omniglot-episode-query-still.svg).*
+
 ## What it shows
 
 It shows how well a method generalises to new characters from very few examples, on images that are simple and nearly binary. Methods that score well here do not automatically work on natural images, where the miniImageNet benchmark gives a harder test (Snell et al., 2017).

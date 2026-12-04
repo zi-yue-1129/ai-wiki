@@ -39,6 +39,14 @@ translation_reviewed: 2026-11-01
 
 論文也引入了**完整上下文嵌入**。在基本模型中，每個支持樣本是單獨嵌入的；完整上下文版本則讓嵌入依賴整個支持集。雙向 LSTM 在支持集上計算 \(g(x_i, S)\)，而對 \(g(S)\) 做讀取注意力的 LSTM 則在固定的處理步數中計算 \(f(\hat x, S)\)。
 
+### 從支持樣本注意力到類別機率
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/matching-network-class-vote-still.svg" data-motion-src="../../../../assets/concept-animations/matching-network-class-vote-motion.svg" data-still-src="../../../../assets/concept-animations/matching-network-class-vote-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="四個支持樣本 A1、A2、B1、B2 的餘弦分數為 0.5、0.5、1、-1；依類別加總 softmax 權重後 A 為 0.517、B 為 0.483。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停按鈕（鍵盤 Enter 或空白鍵）。在人工設計的 2-way 2-shot 情節中固定查詢及支持樣本嵌入，A1、A2、B1、B2 的餘弦分數為 0.5、0.5、1、-1。對全部四個支持樣本做 softmax，權重約為 0.258、0.258、0.426、0.058。依類別加總尚未四捨五入的權重，A 得到 0.517、B 得到 0.483。即使 B1 的個別權重最高，類別投票仍由 A 勝出。數值僅為示意，並非基準實測；本例隔離 Vinyals 等人（2016）的基本注意力規則，不模擬完整上下文嵌入。 [GitHub 靜態預覽](../../../../assets/concept-animations/matching-network-class-vote-still.svg).*
+
 ## 結果
 
 論文在 Omniglot 與 mini-ImageNet 上評估。以下的表格使用論文中餘弦匹配的列。完整上下文變體在 1-shot 的 mini-ImageNet 上提升 3.0 個百分點，在 5-shot 上提升 0.8 個百分點；論文指出在 Omniglot 上沒有差異。

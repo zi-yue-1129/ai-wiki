@@ -39,6 +39,14 @@ With cosine similarity \(c\), embeddings \(f\) for the query and \(g\) for the s
 
 The paper also introduces **full-context embeddings**. In the basic model each support example is embedded alone. The full-context version makes the embeddings depend on the whole support set. A bidirectional LSTM computes \(g(x_i, S)\) over the support set, and an LSTM with read-attention over \(g(S)\) computes \(f(\hat x, S)\) for a fixed number of processing steps.
 
+### From support attention to class probabilities
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching diagram">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/matching-network-class-vote-still.svg" data-motion-src="../../../../assets/concept-animations/matching-network-class-vote-motion.svg" data-still-src="../../../../assets/concept-animations/matching-network-class-vote-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Four supports A1, A2, B1, B2 have cosine scores 0.5, 0.5, 1, -1; summing softmax weights by class gives A 0.517 and B 0.483.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. On the website use Play/Pause (Enter or Space on the button). With fixed query and support embeddings in a constructed 2-way 2-shot episode, cosine scores for A1, A2, B1, B2 are 0.5, 0.5, 1, -1. Softmax over all four support examples gives approximately 0.258, 0.258, 0.426, 0.058. Sum the unrounded weights by class: A receives 0.517 and B 0.483. Although B1 has the largest individual weight, A wins the class vote. These are schematic values, not measured benchmark results; the example isolates the basic attention rule (Vinyals et al., 2016) and does not simulate full-context embeddings. [GitHub-readable still](../../../../assets/concept-animations/matching-network-class-vote-still.svg).*
+
 ## Results
 
 The paper evaluates on Omniglot and mini-ImageNet. The tables below use the paper's cosine-matching rows. The full-context variant adds 3.0 points on 1-shot mini-ImageNet and 0.8 points on 5-shot, and the paper reports no difference on Omniglot.

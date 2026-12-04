@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "matching-network-class-vote": {
+      "origins": [
+        {
+          "origin_blob": "29e8459da541f09ca10063e463b98509e2059bf2",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/matching-network-class-vote-motion.svg"
+        },
+        {
+          "origin_blob": "bb9db66b1257c85e67174811e0a2ea9fa3b83a17",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/matching-network-class-vote-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mini-imagenet-class-split": {
+      "origins": [
+        {
+          "origin_blob": "ee36522b5126c9ef38a7223c2181f558038471b4",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/mini-imagenet-class-split-motion.svg"
+        },
+        {
+          "origin_blob": "27256be86ff1d7b5db136e176604a68690d74fec",
+          "origin_commit": "5848ea9357bdcec554126e30ca5076bfdde61237",
+          "path": "docs/assets/concept-animations/mini-imagenet-class-split-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
@@ -9678,6 +9708,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "omniglot-episode-query": {
+      "origins": [
+        {
+          "origin_blob": "6715492d11970ccb190cfbb4231651529ae029a8",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/omniglot-episode-query-motion.svg"
+        },
+        {
+          "origin_blob": "92b2a7a76eaed50463bf4921b2f65de61ed633c2",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/omniglot-episode-query-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mini-imagenet-shot-prototype": {
+      "origins": [
+        {
+          "origin_blob": "472acbb6b70815360cf77159cc23fba1ef3afb6d",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/mini-imagenet-shot-prototype-motion.svg"
+        },
+        {
+          "origin_blob": "5443adee11c2ebca99e89b9ce6dcd4c833c367f8",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/mini-imagenet-shot-prototype-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
