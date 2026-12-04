@@ -100,6 +100,28 @@ $
 
 *原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-replay-mixture-still.svg)。*
 
+#### A-GEM：單一合併約束與逐任務約束
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-agem-constraints-still.svg" data-motion-src="../../../assets/concept-animations/continual-agem-constraints-motion.svg" data-still-src="../../../assets/concept-animations/continual-agem-constraints-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩個梯度空間使用相同目前向量 (1, -2)。GEM 投影至 (1, 0)，滿足兩項約束；A-GEM 投影至 (1.5, -1.5)，滿足合併約束但違反第二項約束。">
+</div>
+
+A-GEM 將 GEM 的逐任務梯度約束替換為單一參考梯度，該梯度由合併記憶中隨機抽取的小批次計算。[^continual-agem] 固定參數位置，設定兩個舊任務的記憶梯度 $m_1=(1,0)$、$m_2=(0,1)$，當前梯度 $g=(1,-2)$。左圖陰影為 $v_1\geq 0,\ v_2\geq 0$，距離 $g$ 最近的點是 $(1,0)$。右圖刻意設定參考批次中兩任務的貢獻相同，因此 $m=(m_1+m_2)/2=(0.5,0.5)$，合併可行區域為 $v_1+v_2\geq 0$。套用上面的單一約束投影得到 $(1.5,-1.5)$，其合併內積為零，但 $m_2^\top v=-1.5$。執行下降更新時，第二個記憶損失的一階變化為 $+1.5\eta$，即使合併損失的一階變化為零。移動端點表示幾何投影，而非參數更新軌跡。實際 A-GEM 批次不一定對各任務等權；兩種約束都不保證有限步長後的損失或保留測試集準確率。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-agem-constraints-still.svg)。*
+
+#### 蓄水池抽樣：資料流中的固定容量記憶
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-reservoir-sampling-still.svg" data-motion-src="../../../assets/concept-animations/continual-reservoir-sampling-motion.svg" data-still-src="../../../assets/concept-animations/continual-reservoir-sampling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="容量為三的緩衝區先存入樣本 1、2、3。樣本 4、5、6 的抽籤結果分別為 2、5、1，因此替換第二槽、略過、替換第一槽。完成第 t 次到達後，每個已處理樣本的納入機率為 3/t。">
+</div>
+
+蓄水池抽樣（reservoir sampling）不必預知資料流最終長度，即可維持均勻抽取的子集。[^continual-reservoir] 容量為 $K$ 時，先儲存前 $K$ 個到達樣本。第 $t>K$ 個樣本到達時，從 $1,\ldots,t$ 均勻抽取整數 $j$；若 $j\leq K$，便將第 $j$ 槽替換成樣本 $t$，否則略過該到達樣本。人工算例中 $K=3$：樣本 4 抽到 2，替換樣本 2；樣本 5 抽到 5，故略過；樣本 6 抽到 1，替換樣本 1。動畫先揭露抽籤與舊槽內容，再執行替換。左側較小的數字是槽索引，較大的數字是到達樣本編號。
+
+完成每個 $t\geq K$ 的步驟後，各已處理樣本的邊際納入機率均為 $K/t$。新樣本以 $K/t$ 的機率納入；已於 $t-1$ 時刻納入的舊樣本在下次抽籤後保留的條件機率為 $1-1/t$，故 $(K/(t-1))(1-1/t)=K/t$。這是跨隨機抽籤結果的機率分布，不是固定動畫路徑的實測頻率；樣本等機率也不保證類別或任務均衡。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-reservoir-sampling-still.svg)。*
+
 ## LLM 的持續學習
 
 - 在新領域或較新資料上持續預訓練，並混入一般資料重播以避免遺忘
@@ -130,6 +152,11 @@ $
 
 - Chaudhry, A. et al. (2019). On Tiny Episodic Memories in Continual Learning. https://arxiv.org/abs/1902.10486 — 研究小型記憶緩衝區下共同訓練目前樣本與舊樣本的經驗重播方法。
 
+- Chaudhry, A. et al. (2019). Efficient Lifelong Learning with A-GEM. ICLR. https://arxiv.org/abs/1812.00420 — 以抽樣合併記憶的梯度約束取代逐任務約束。
+- Vitter, J. S. (1985). Random Sampling with a Reservoir. ACM Transactions on Mathematical Software 11(1), 37–57. https://ittc.ku.edu/~jsv/Papers/Vit85.Reservoir.pdf — 討論未知長度資料流的均勻抽樣與 Algorithm R。
+
 [^continual-gem]: Lopez-Paz 與 Ranzato（2017），[Gradient Episodic Memory for Continual Learning](https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html) — 定義各任務訓練檢查點的平均準確率與反向遷移。
 [^continual-scenarios]: van de Ven 等人（2022），[Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3) — 區分任務身分資訊與類別預測條件。
 [^continual-tiny-replay]: Chaudhry 等人（2019），[On Tiny Episodic Memories in Continual Learning](https://arxiv.org/abs/1902.10486) — 研究目前樣本與記憶樣本的共同訓練。
+[^continual-agem]: Chaudhry 等人（2019），[Efficient Lifelong Learning with A-GEM](https://arxiv.org/abs/1812.00420) — 以抽樣參考梯度替代逐任務約束。
+[^continual-reservoir]: Vitter（1985），[Random Sampling with a Reservoir](https://ittc.ku.edu/~jsv/Papers/Vit85.Reservoir.pdf) — 說明固定容量記憶中的均勻資料流抽樣。

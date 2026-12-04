@@ -106,6 +106,28 @@ In the constructed scalar example $g_{\mathrm{new}}=-2$ and $g_{\mathrm{mem}}=1$
 
 *Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-replay-mixture-still.svg).*
 
+#### A-GEM: one pooled constraint versus per-task constraints
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-agem-constraints-still.svg" data-motion-src="../../../assets/concept-animations/continual-agem-constraints-motion.svg" data-still-src="../../../assets/concept-animations/continual-agem-constraints-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two gradient-space panels show the same current vector (1, -2). GEM projects to (1, 0), satisfying both constraints. A-GEM projects to (1.5, -1.5), satisfying the pooled constraint but violating constraint 2.">
+</div>
+
+A-GEM replaces GEM's per-task gradient constraints with one reference gradient computed on a randomly sampled batch of pooled memory examples.[^continual-agem] At a fixed parameter position, take two old memory gradients $m_1=(1,0)$ and $m_2=(0,1)$ and current gradient $g=(1,-2)$. The left panel's shaded region is $v_1\geq 0,\ v_2\geq 0$, whose nearest point to $g$ is $(1,0)$. For the right panel, construct a reference batch with equal contributions from both tasks, so $m=(m_1+m_2)/2=(0.5,0.5)$ and the pooled feasible region is $v_1+v_2\geq 0$. The single-constraint projection above gives $(1.5,-1.5)$. Its pooled inner product is zero but $m_2^\top v=-1.5$. Thus the first-order change of the second memory loss under descent is $+1.5\eta$ even though the pooled first-order change is zero. The moving endpoints are geometric projections, not parameter trajectories. A real A-GEM batch need not weight tasks equally; neither constraint is a finite-step or held-out accuracy guarantee.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-agem-constraints-still.svg).*
+
+#### Reservoir sampling: bounded memory in a stream
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-reservoir-sampling-still.svg" data-motion-src="../../../assets/concept-animations/continual-reservoir-sampling-motion.svg" data-still-src="../../../assets/concept-animations/continual-reservoir-sampling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A capacity-three buffer starts with items 1, 2, 3. Draws 2, 5, 1 for arrivals 4, 5, 6 replace slot 2, skip, and replace slot 1, respectively. Each processed item has inclusion probability 3/t after t arrivals.">
+</div>
+
+Reservoir sampling maintains a uniform subset of a stream without knowing its final length.[^continual-reservoir] For capacity $K$, store the first $K$ arrivals. At arrival $t>K$, draw an integer $j$ uniformly from $1,\ldots,t$; replace slot $j$ with item $t$ if $j\leq K$, otherwise discard the arriving item. In the constructed path, $K=3$: arrival 4 draws 2, replacing item 2; arrival 5 draws 5 and is skipped; arrival 6 draws 1, replacing item 1. The animation reveals the draw and the old slot before committing a replacement. The small numbers at left are slot indices, the larger numbers are arrival identities.
+
+At every completed step $t\geq K$, each processed item has marginal inclusion probability $K/t$. The new item enters with probability $K/t$; an older item that was included at $t-1$ survives the next draw with conditional probability $1-1/t$, giving $(K/(t-1))(1-1/t)=K/t$. This is a distribution over random draws, not the empirical frequency of the fixed animated path, and uniformity over items does not guarantee equal representation of classes or tasks.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-reservoir-sampling-still.svg).*
+
 ## Continual learning for LLMs
 
 - Continued pre-training on new domains or fresher data, mixed with replay of general data to avoid forgetting
@@ -152,6 +174,9 @@ See [Memory & Learning in the Brain](../../../brain-mind/memory-learning/index.m
 
 - Chaudhry, A. et al. (2019). On Tiny Episodic Memories in Continual Learning. https://arxiv.org/abs/1902.10486 — Studies simple joint training on current examples and stored examples under small memory budgets.
 
+- Chaudhry, A. et al. (2019). Efficient Lifelong Learning with A-GEM. ICLR. https://arxiv.org/abs/1812.00420 — Introduces a sampled pooled-memory gradient constraint instead of per-task constraints.
+- Vitter, J. S. (1985). Random Sampling with a Reservoir. ACM Transactions on Mathematical Software 11(1), 37–57. https://ittc.ku.edu/~jsv/Papers/Vit85.Reservoir.pdf — Describes uniform sampling from streams of unknown length, including Algorithm R.
+
 ### Surveys and textbooks
 
 - De Lange et al. (2021), "A continual learning survey: defying forgetting in classification tasks", IEEE TPAMI, [arXiv:1909.08383](https://arxiv.org/abs/1909.08383) — Survey and comparison of the main families of methods under one protocol.
@@ -160,3 +185,5 @@ See [Memory & Learning in the Brain](../../../brain-mind/memory-learning/index.m
 [^continual-gem]: Lopez-Paz and Ranzato (2017), [Gradient Episodic Memory for Continual Learning](https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html) — Defines average accuracy and backward transfer over task checkpoints.
 [^continual-scenarios]: van de Ven et al. (2022), [Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3) — Distinguishes task identity access and class prediction requirements.
 [^continual-tiny-replay]: Chaudhry et al. (2019), [On Tiny Episodic Memories in Continual Learning](https://arxiv.org/abs/1902.10486) — Studies joint training on current and stored examples.
+[^continual-agem]: Chaudhry et al. (2019), [Efficient Lifelong Learning with A-GEM](https://arxiv.org/abs/1812.00420) — Replaces individual task constraints with one sampled reference gradient.
+[^continual-reservoir]: Vitter (1985), [Random Sampling with a Reservoir](https://ittc.ku.edu/~jsv/Papers/Vit85.Reservoir.pdf) — Describes uniform subset sampling with bounded memory in a stream.
