@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "omniglot-episode-query": {
+      "origins": [
+        {
+          "origin_blob": "6715492d11970ccb190cfbb4231651529ae029a8",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/omniglot-episode-query-motion.svg"
+        },
+        {
+          "origin_blob": "92b2a7a76eaed50463bf4921b2f65de61ed633c2",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/omniglot-episode-query-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mini-imagenet-shot-prototype": {
+      "origins": [
+        {
+          "origin_blob": "472acbb6b70815360cf77159cc23fba1ef3afb6d",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/mini-imagenet-shot-prototype-motion.svg"
+        },
+        {
+          "origin_blob": "5443adee11c2ebca99e89b9ce6dcd4c833c367f8",
+          "origin_commit": "e9e39e981d9ea571177060bfbac793d50a7970c5",
+          "path": "docs/assets/concept-animations/mini-imagenet-shot-prototype-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

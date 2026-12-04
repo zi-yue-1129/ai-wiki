@@ -20,6 +20,14 @@ Omniglot 是來自多種書寫系統的手寫字元集合，每個字元只有�
 
 常見協定是 N-way K-shot 分類，例如 20-way one-shot，即每類只看到一個有標籤範例（Vinyals et al., 2016）。指標是多個隨機情節的平均準確率，通常附信賴區間。訓練字母與測試字母的選擇必須說明，因為它決定測試類別與訓練類別的距離。
 
+### 單樣本情節的評估過程
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/omniglot-episode-query-still.svg" data-motion-src="../../../../assets/concept-animations/omniglot-episode-query-motion.svg" data-still-src="../../../../assets/concept-animations/omniglot-episode-query-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三個有標籤的支持字形與三個獨立繪製的查詢字形；預測 C、C、A 與隱藏標籤 B、C、A 比對，得到 2/3 正確。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停按鈕（鍵盤 Enter 或空白鍵）。 一個 3-way 1-shot 情節以三個有標籤的支持字形（每類一個）作為預測條件。查詢集是另外繪製、順序不同的字形，標籤不提供給學習者，而由評估器在預測後使用（Vinyals et al., 2016）。在此人工算例中，預測 C、C、A 與真實標籤 B、C、A 比對，得到查詢準確率 2/3；支持集不列入計分。字形與預測均為示意，不是真實 Omniglot 影像或模型實測輸出；逐項掃描呈現評估程序，而非 Matching Networks 分類器的具體實作。 [GitHub 靜態預覽](../../../../assets/concept-animations/omniglot-episode-query-still.svg).*
+
 ## 它能說明什麼
 
 它顯示方法能否在極少範例下泛化到新字元，而這些影像簡單且幾乎是二值的。在此表現良好的方法，不會自動適用於自然影像；後者由 miniImageNet 提供較困難的測試（Snell et al., 2017）。
