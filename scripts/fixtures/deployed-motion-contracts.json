@@ -458,6 +458,66 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "maml-jacobian-order": {
+      "origins": [
+        {
+          "origin_blob": "5405b2fd16217dfa6e6501cf72ffc59e90f9cc70",
+          "origin_commit": "982141070085ccf509fd2b1ff638bf6cf0647a93",
+          "path": "docs/assets/concept-animations/maml-jacobian-order-motion.svg"
+        },
+        {
+          "origin_blob": "c31ec6599e409d16c867796e8929fbf7b0e9e2a5",
+          "origin_commit": "982141070085ccf509fd2b1ff638bf6cf0647a93",
+          "path": "docs/assets/concept-animations/maml-jacobian-order-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "maml-inner-step-overfit": {
+      "origins": [
+        {
+          "origin_blob": "a66064e95f770f0d4ac4c857d8cbd4782bbc8451",
+          "origin_commit": "982141070085ccf509fd2b1ff638bf6cf0647a93",
+          "path": "docs/assets/concept-animations/maml-inner-step-overfit-motion.svg"
+        },
+        {
+          "origin_blob": "7a8ab06fdd575cc3173b93f4570dc35fedc6c8cc",
+          "origin_commit": "982141070085ccf509fd2b1ff638bf6cf0647a93",
+          "path": "docs/assets/concept-animations/maml-inner-step-overfit-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "maml-chain-rule-sign": {
+      "origins": [
+        {
+          "origin_blob": "8dd22b3e09042740ecddce42b38e17f7dd21fd7f",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-chain-rule-sign-motion.svg"
+        },
+        {
+          "origin_blob": "e496556985c51810e12858e9f993e572c0a59e19",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-chain-rule-sign-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "maml-post-adaptation-objective": {
+      "origins": [
+        {
+          "origin_blob": "c841cc12e719292ed46daa24fcad68640a271cd8",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-post-adaptation-objective-motion.svg"
+        },
+        {
+          "origin_blob": "1fda22813a9c9aa9cc8a231449978be605eaa799",
+          "origin_commit": "6424205e8a4f2848e0b22a4668ec34adab2381ba",
+          "path": "docs/assets/concept-animations/maml-post-adaptation-objective-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

@@ -54,6 +54,75 @@ Finn、Abbeel 與 Levine（2017）在 ICML 2017（PMLR 70）發表 MAML。此方
 
 在 MkDocs 網站可透過**播放／暫停**控制八秒循環；GitHub Markdown 也可開啟靜態概覽。此原創圖以 **CC BY-SA 4.0** 授權，流程依據下方已列出的 Finn、Abbeel 與 Levine（2017）論文。
 
+### 為什麼內層雅可比矩陣很重要
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學圖">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/maml-chain-rule-sign-still.svg" data-motion-src="../../../../assets/concept-animations/maml-chain-rule-sign-motion.svg" data-still-src="../../../../assets/concept-animations/maml-chain-rule-sign-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="純量內層更新將參數由 0 移至 -3；查詢梯度 +1 乘上內層雅可比因子 -0.5，得到完整元梯度 -0.5。外層步長為 1 時，完整 MAML 更新至 +0.5，一階 MAML 更新至 -1。">
+</div>
+
+對一次內層更新，令 $L_S$ 為支持集損失、$L_Q$ 為查詢集損失。依鏈鎖律，
+
+$
+\nabla_\theta L_Q(\theta')=(I-\alpha H_S(\theta))^\top\nabla_{\theta'}L_Q(\theta'),\qquad H_S=\nabla_\theta^2 L_S.
+$
+
+完整 MAML 保留此雅可比因子，一階 MAML 則以單位矩陣近似（Finn 等人，2017；Nichol 等人，2018）。在純量教學算例中，令 $L_S(\theta)=(\theta+2)^2$、$L_Q(u)=(u+4)^2/2$、$\theta=0$、$\alpha=0.75$。支持梯度為 4，適應後參數為 $\theta'=-3$。查詢梯度為 +1，內層雅可比因子為 $1-0.75(2)=-0.5$，因此完整元梯度為 -0.5，一階近似卻是 +1。若外層示意步長 $\beta=1$，兩者更新後的共享參數分別為 +0.5 與 -1。下方箭頭表示外層更新，而非內層軌跡。此處刻意選擇能造成符號反轉的曲率與步長，並不表示一階 MAML 通常會失敗。
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（聚焦按鈕後按 Enter 或空白鍵）。數值為人工算例，非模型實測梯度。[GitHub 可直接閱讀的靜態圖](../../../../assets/concept-animations/maml-chain-rule-sign-still.svg)。*
+
+### 適應前後的最佳初始化可能不同
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學圖">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/maml-post-adaptation-objective-still.svg" data-motion-src="../../../../assets/concept-animations/maml-post-adaptation-objective-motion.svg" data-still-src="../../../../assets/concept-animations/maml-post-adaptation-objective-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩條二次損失曲線以相同初始參數為橫軸，適應前最低點為 +1，適應後最低點為 -1。橘色標記同步掃描相同初始化。">
+</div>
+
+考慮兩個等權任務，其示意支持集與查詢集損失函數具有相同二次形式：$L_A(\theta)=(\theta+2)^2/2$、$L_B(\theta)=3(\theta-2)^2/2$。這項理想化假設並不要求將支持樣本重複用作查詢樣本。適應前兩項損失總和在 $\theta=1$ 時最小。以步長 $\alpha=0.25$ 執行一次內層更新後，各任務相對於其最佳點的殘差乘上 $1-\alpha h_i$（曲率為 1 與 3 時分別為 0.75 與 0.25）。適應後的目標函數為
+
+$
+L_{\mathrm{meta}}(\theta)=\tfrac12[0.5625(\theta+2)^2+0.1875(\theta-2)^2].
+$
+
+其最低點在 $\theta=-1$。初始化為 +1 與 -1 時，適應後的損失總和分別為 2.625 與 1.125。橘色標記同步掃描相同初始化，而非模擬梯度下降軌跡；兩圖縱軸刻度不同，應依數值標籤比較。此算例解釋為何 MAML 最小化的是適應後的損失，因而可能選擇不同於最小化原任務損失的初始化（Finn 等人，2017）。
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（聚焦按鈕後按 Enter 或空白鍵）。此為人工設計的二次損失，非基準測試結果。[GitHub 可直接閱讀的靜態圖](../../../../assets/concept-animations/maml-post-adaptation-objective-still.svg)。*
+
+### 多步內層更新：反向模式的雅可比矩陣順序
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學圖">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/maml-jacobian-order-still.svg" data-motion-src="../../../../assets/concept-animations/maml-jacobian-order-motion.svg" data-still-src="../../../../assets/concept-animations/maml-jacobian-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="查詢梯度 (2, 0) 先通過第二步內層雅可比矩陣的轉置，得到 (1, 1)，再通過第一步得到 (0.5, 1)；若顛倒順序則得到 (0.5, 0.5)。">
+</div>
+
+
+令 $\theta_0$ 為初始參數，$\theta_{k+1}=\theta_k-\alpha\nabla L_{S_k}(\theta_k)$，且 $J_k=I-\alpha H_{S_k}(\theta_k)$。經過兩步內層更新後，令查詢梯度為 $g_2=\nabla_{\theta_2}L_Q$，反向模式微分計算
+
+$
+g_0=J_0^\top J_1^\top g_2.
+$
+
+在二維人工算例中，令 $J_0=\begin{pmatrix}0.5&0\\0&1\end{pmatrix}$、$J_1=\begin{pmatrix}0.5&0.5\\0.5&0.5\end{pmatrix}$，以及 $g_2=(2,0)^\top$。各步支持集損失可以是不同小批次的二次函數：當 $\alpha=1$ 時，其 Hessian 分別為 $I-J_0$ 與 $I-J_1$，皆為半正定矩陣。沿著箭頭由右往左觀察：先得到 $J_1^\top g_2=(1,1)^\top$，接著得到 $J_0^\top(1,1)^\top=(0.5,1)^\top$。若顛倒矩陣乘法順序，則得到 $(0.5,0.5)^\top$。即使各因子都是對稱矩陣，一般仍不具交換性。此算例將 MAML 的鏈鎖律延伸至多步內層更新（Finn 等人，2017）；圖中的向量使用相同尺度，代表梯度而非參數軌跡。
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（聚焦按鈕後按 Enter 或空白鍵）。數值為人工算例，非模型實測結果。[GitHub 可直接閱讀的靜態圖](../../../../assets/concept-animations/maml-jacobian-order-still.svg)。*
+
+### 增加內層更新步數不保證查詢損失改善
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學圖">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/maml-inner-step-overfit-still.svg" data-motion-src="../../../../assets/concept-animations/maml-inner-step-overfit-motion.svg" data-still-src="../../../../assets/concept-animations/maml-inner-step-overfit-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩張損失對內層步數的曲線：支持損失由 2 降至 0.03125；查詢損失由 0.5 降至第一步的零，接著於第三步升至 0.28125。兩圖縱軸尺度不同。">
+</div>
+
+
+在純量算例中，從 $\theta_0=0$ 出發，令支持集損失為 $L_S(\theta)=(\theta-2)^2/2$、查詢集損失為 $L_Q(\theta)=(\theta-1)^2/2$，且 $\alpha=0.5$。支持集梯度更新得到 $\theta_{k+1}=(\theta_k+2)/2$。兩張圖逐步揭露**離散**的內層更新，且縱軸尺度不同：
+
+| 內層步數 | 參數 | 支持集損失 | 查詢集損失 |
+|---:|---:|---:|---:|
+| 0 | 0 | 2 | 0.5 |
+| 1 | 1 | 0.5 | 0 |
+| 2 | 1.5 | 0.125 | 0.125 |
+| 3 | 1.75 | 0.03125 | 0.28125 |
+
+支持集損失持續單調下降，查詢集損失卻在第一步之後增加。此反例呈現支持集與查詢集目標不一致的可能性，不代表增加適應步數通常會降低表現。MAML 最佳化指定適應程序之後的查詢損失；改變步數也會改變該目標。應透過元驗證任務選擇適應超參數，而非使用保留的測試查詢標籤。
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（聚焦按鈕後按 Enter 或空白鍵）。數值為人工算例，非模型實測結果。[GitHub 可直接閱讀的靜態圖](../../../../assets/concept-animations/maml-inner-step-overfit-still.svg)。*
+
 ## 關鍵方法
 
 ### Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks（Finn、Abbeel 與 Levine，2017）
