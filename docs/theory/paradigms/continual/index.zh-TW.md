@@ -122,6 +122,36 @@ A-GEM 將 GEM 的逐任務梯度約束替換為單一參考梯度，該梯度由
 
 *原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-reservoir-sampling-still.svg)。*
 
+### iCaRL：固定容量範例與知識蒸餾
+
+#### 新類別到達時保留排序前綴
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-exemplar-budget-still.svg" data-motion-src="../../../assets/concept-animations/icarl-exemplar-budget-motion.svg" data-still-src="../../../assets/concept-animations/icarl-exemplar-budget-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="容量 12，A 與 B 各存六個範例。依序刪除兩類的第六與第五個範例，再加入 C 類四個範例。總量由 12 降至 8 再回到 12。">
+</div>
+
+iCaRL 為每個已見類別維護依優先順序排列的範例影像串列，而非無序蓄水池。總預算 $K$、類別數 $t$ 時，保守的整數分配為每類 $m=\lfloor K/t\rfloor$。Herding 依累積前綴挑選下一個範例，使其特徵平均逼近完整類別的平均特徵；預算縮減時，演算法 5 只保留前 $m$ 個範例，不必重新取得已捨棄的完整資料。[^continual-icarl]
+
+動畫中 $K=12$，A、B 原先各有六張影像。C 到達後，依序刪除兩個舊類別的第 6、5 個範例，剩八張，再逐一加入四個 C 類範例。三個面板是同一記憶的不同時間狀態，並非同時存在的三個緩衝區。動畫將容量管理與表徵更新分開呈現；原始演算法 2 先更新表徵，再縮減舊串列及建立新串列。序號表示選擇順序，不是信心分數。若 $K$ 無法整除 $t$，向下取整可能留下未使用容量；此例假設每類至少有一個範例。保留前綴不保證特徵擷取器變動後的原型或準確率不變。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工示例，非模型實測。[GitHub 可讀靜態圖](../../../assets/concept-animations/icarl-exemplar-budget-still.svg)。*
+
+#### 舊類別蒸餾分數與新類別監督
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-distillation-targets-still.svg" data-motion-src="../../../assets/concept-animations/icarl-distillation-targets-motion.svg" data-still-src="../../../assets/concept-animations/icarl-distillation-targets-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="C 類影像的 A、B、C 目前 sigmoid 機率為 0.4、0.6、0.3。舊類別固定目標為 0.8、0.2，新類別目標為 1，logit 梯度為負 0.4、正 0.4、負 0.7。">
+</div>
+
+iCaRL 表徵更新的舊類別目標為預先儲存的舊模型 sigmoid 分數，新類別則使用類別指示值（演算法 3）。[^continual-icarl] 以人工建構的 C 類影像為例，目前機率 $p=(0.4,0.6,0.3)$、目標 $q=(0.8,0.2,1)$。對獨立 logits $z_i$ 使用加總的二元交叉熵，
+
+$
+L=-\sum_i[q_i\log p_i+(1-q_i)\log(1-p_i)],\qquad p_i=\sigma(z_i),\qquad \frac{\partial L}{\partial z_i}=p_i-q_i.
+$
+
+動畫先揭露舊分數，再揭露新類別指示值，最後逐項呈現有號 logit 導數 $(-0.4,+0.4,-0.7)$。箭頭表示導數方向而非梯度下降方向（兩者相反），也不是共享網路權重的更新軌跡。舊分數於此更新期間固定，不會因影像標為 C 就強制歸零。這是獨立 sigmoid 監督，不是單一 softmax 機率分布。iCaRL 推論使用最近範例平均分類，而非必然使用訓練時的輸出頭。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工示例，非模型實測。[GitHub 可讀靜態圖](../../../assets/concept-animations/icarl-distillation-targets-still.svg)。*
+
 ## LLM 的持續學習
 
 - 在新領域或較新資料上持續預訓練，並混入一般資料重播以避免遺忘
@@ -160,3 +190,5 @@ A-GEM 將 GEM 的逐任務梯度約束替換為單一參考梯度，該梯度由
 [^continual-tiny-replay]: Chaudhry 等人（2019），[On Tiny Episodic Memories in Continual Learning](https://arxiv.org/abs/1902.10486) — 研究目前樣本與記憶樣本的共同訓練。
 [^continual-agem]: Chaudhry 等人（2019），[Efficient Lifelong Learning with A-GEM](https://arxiv.org/abs/1812.00420) — 以抽樣參考梯度替代逐任務約束。
 [^continual-reservoir]: Vitter（1985），[Random Sampling with a Reservoir](https://ittc.ku.edu/~jsv/Papers/Vit85.Reservoir.pdf) — 說明固定容量記憶中的均勻資料流抽樣。
+
+[^continual-icarl]: Rebuffi 等人（2017），[iCaRL: Incremental Classifier and Representation Learning](https://openaccess.thecvf.com/content_cvpr_2017/html/Rebuffi_iCaRL_Incremental_Classifier_CVPR_2017_paper.html) — 說明範例排序、容量縮減與舊類別蒸餾目標。

@@ -128,6 +128,36 @@ At every completed step $t\geq K$, each processed item has marginal inclusion pr
 
 *Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-reservoir-sampling-still.svg).*
 
+### iCaRL: bounded exemplars and distillation
+
+#### Keep the prefix when new classes arrive
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-exemplar-budget-still.svg" data-motion-src="../../../assets/concept-animations/icarl-exemplar-budget-motion.svg" data-still-src="../../../assets/concept-animations/icarl-exemplar-budget-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A fixed capacity of 12 holds six exemplars for each of A and B. Remove ranks six and five from each class, then fill four positions for C. The total changes from 12 to 8 and returns to 12.">
+</div>
+
+iCaRL maintains a prioritised list of exemplar images for each observed class, rather than an unordered reservoir. With a total budget $K$ and $t$ classes, a conservative integer allocation is $m=\lfloor K/t\rfloor$ per class. Herding selects each new exemplar to approximate the full class mean in feature space using the accumulated prefix; when the budget shrinks, Algorithm 5 keeps the first $m$ examples without needing the discarded original dataset.[^continual-icarl]
+
+In the animation $K=12$: A and B initially keep six images each. When C arrives, remove ranks 6 and 5 of both old classes, leaving eight images, then add four prioritised C exemplars one at a time. The three panels are successive views of the same memory, not three simultaneous buffers. The animation separates bookkeeping from the representation update; in iCaRL Algorithm 2, the representation is updated before reducing old lists and constructing new ones. Ranks represent selection order, not confidence scores. If $K$ is not divisible by $t$, flooring can leave unused capacity; the illustration assumes at least one exemplar per class. Prefix retention does not guarantee unchanged prototypes or accuracy after the feature extractor changes.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/icarl-exemplar-budget-still.svg).*
+
+#### Distil old scores, supervise new classes
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/icarl-distillation-targets-still.svg" data-motion-src="../../../assets/concept-animations/icarl-distillation-targets-motion.svg" data-still-src="../../../assets/concept-animations/icarl-distillation-targets-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="On a class C image, current sigmoid probabilities for A B C are 0.4, 0.6, 0.3. Old frozen targets are 0.8 and 0.2; new class target is 1. Logit gradients are minus 0.4, plus 0.4 and minus 0.7.">
+</div>
+
+iCaRL's representation update uses stored old-class sigmoid scores as targets for old outputs, and class indicators for new outputs (Algorithm 3).[^continual-icarl] For a constructed new-class C image, let the current probabilities be $p=(0.4,0.6,0.3)$ and the targets $q=(0.8,0.2,1)$. With independent logits $z_i$ and summed binary cross-entropy,
+
+$
+L=-\sum_i[q_i\log p_i+(1-q_i)\log(1-p_i)],\qquad p_i=\sigma(z_i),\qquad \frac{\partial L}{\partial z_i}=p_i-q_i.
+$
+
+The old targets are revealed first, then the new indicator, then each signed logit derivative: $(-0.4,+0.4,-0.7)$. The arrows show the sign of the derivative, not the descent step (which has opposite sign), and not a trajectory of shared network weights. The old scores are held fixed during this update; they are not forced to zero just because the image is labelled C. This is independent sigmoid supervision, not a single softmax distribution. At inference iCaRL uses nearest mean of exemplars, not necessarily the output head used for training.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/icarl-distillation-targets-still.svg).*
+
 ## Continual learning for LLMs
 
 - Continued pre-training on new domains or fresher data, mixed with replay of general data to avoid forgetting
@@ -187,3 +217,5 @@ See [Memory & Learning in the Brain](../../../brain-mind/memory-learning/index.m
 [^continual-tiny-replay]: Chaudhry et al. (2019), [On Tiny Episodic Memories in Continual Learning](https://arxiv.org/abs/1902.10486) — Studies joint training on current and stored examples.
 [^continual-agem]: Chaudhry et al. (2019), [Efficient Lifelong Learning with A-GEM](https://arxiv.org/abs/1812.00420) — Replaces individual task constraints with one sampled reference gradient.
 [^continual-reservoir]: Vitter (1985), [Random Sampling with a Reservoir](https://ittc.ku.edu/~jsv/Papers/Vit85.Reservoir.pdf) — Describes uniform subset sampling with bounded memory in a stream.
+
+[^continual-icarl]: Rebuffi et al. (2017), [iCaRL: Incremental Classifier and Representation Learning](https://openaccess.thecvf.com/content_cvpr_2017/html/Rebuffi_iCaRL_Incremental_Classifier_CVPR_2017_paper.html) — Specifies exemplar list construction, reduction and old-class distillation targets.

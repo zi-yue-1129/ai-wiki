@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "icarl-exemplar-budget": {
+      "origins": [
+        {
+          "origin_blob": "f07b7e3c1ed6e69a81f377fc851ec32a3ee8373d",
+          "origin_commit": "a7dc61059af8f08aae90a838ce82a70ada6788d1",
+          "path": "docs/assets/concept-animations/icarl-exemplar-budget-motion.svg"
+        },
+        {
+          "origin_blob": "0663e39933ce92ec60b68a52d8a2cf3932a7ef48",
+          "origin_commit": "a7dc61059af8f08aae90a838ce82a70ada6788d1",
+          "path": "docs/assets/concept-animations/icarl-exemplar-budget-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "icarl-distillation-targets": {
+      "origins": [
+        {
+          "origin_blob": "6d28eca87102b89bc58677d6ca7014e5f904ac72",
+          "origin_commit": "a7dc61059af8f08aae90a838ce82a70ada6788d1",
+          "path": "docs/assets/concept-animations/icarl-distillation-targets-motion.svg"
+        },
+        {
+          "origin_blob": "10f4a39cf297025abb7838b4e1d70e495a219636",
+          "origin_commit": "a7dc61059af8f08aae90a838ce82a70ada6788d1",
+          "path": "docs/assets/concept-animations/icarl-distillation-targets-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "continual-agem-constraints": {
       "origins": [
         {
