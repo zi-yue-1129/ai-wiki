@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "lwf-dual-supervision": {
+      "origins": [
+        {
+          "origin_blob": "197bf87cad06d0810217e6c401a991ea536c31ea",
+          "origin_commit": "639f99ba0edac53edcf08ee638b69053cc0399a5",
+          "path": "docs/assets/concept-animations/lwf-dual-supervision-motion.svg"
+        },
+        {
+          "origin_blob": "dca1387519b1d39e59fdb99dfcb036b6cad30eb4",
+          "origin_commit": "639f99ba0edac53edcf08ee638b69053cc0399a5",
+          "path": "docs/assets/concept-animations/lwf-dual-supervision-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "lwf-input-support": {
+      "origins": [
+        {
+          "origin_blob": "c7dceb515918b143fff7b4c1955dd720d9ba06f8",
+          "origin_commit": "639f99ba0edac53edcf08ee638b69053cc0399a5",
+          "path": "docs/assets/concept-animations/lwf-input-support-motion.svg"
+        },
+        {
+          "origin_blob": "9354526f439e05fec183a463e3da4718068c76fb",
+          "origin_commit": "639f99ba0edac53edcf08ee638b69053cc0399a5",
+          "path": "docs/assets/concept-animations/lwf-input-support-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ewc-local-kl": {
       "origins": [
         {

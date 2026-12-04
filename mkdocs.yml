@@ -1519,6 +1519,7 @@ nav:
                   - theory/paradigms/continual/regularisation-based/index.md
                   - EWC: theory/paradigms/continual/regularisation-based/ewc.md
                   - Synaptic Intelligence: theory/paradigms/continual/regularisation-based/synaptic-intelligence.md
+                  - LwF: theory/paradigms/continual/regularisation-based/lwf.md
               - Replay & Memory: theory/paradigms/continual/replay-and-memory/index.md
               - Architecture-based: theory/paradigms/continual/architecture-based/index.md
               - Evaluation & Scenarios: theory/paradigms/continual/evaluation-and-scenarios/index.md

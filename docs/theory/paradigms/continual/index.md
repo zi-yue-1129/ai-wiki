@@ -60,7 +60,7 @@ See [evaluation and scenarios](evaluation-and-scenarios/index.md) for forward tr
 | Regularisation | Penalise changes to weights important for old tasks | EWC (Kirkpatrick et al., 2017), [Synaptic Intelligence](regularisation-based/synaptic-intelligence.md), MAS |
 | Replay (rehearsal) | Mix stored or generated old examples with new data | Experience replay, iCaRL, generative replay, dark experience replay |
 | Parameter isolation / architectural | Dedicate different parameters to different tasks | Progressive networks, PackNet, adapters/LoRA per task |
-| Knowledge distillation | Keep new model's outputs close to old model's | LwF (Learning without Forgetting) |
+| Knowledge distillation | Keep new model's outputs close to old model's | [LwF (Learning without Forgetting)](regularisation-based/lwf.md) |
 | Pre-trained models + prompts | Freeze a strong backbone; learn small prompts or heads | L2P, CODA-Prompt |
 
 **Elastic Weight Consolidation** adds a quadratic penalty weighted by the Fisher information \(F_i\):

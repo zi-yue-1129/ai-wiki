@@ -243,10 +243,10 @@ The blue and orange contributions share one linear scale. With input probabiliti
 
 For a fixed input, consider the old Bernoulli model with logit zero and the new logit displacement $\delta$. In natural logarithm units the exact old-to-new divergence and the fixed-anchor Fisher penalty with $\lambda=1$ are
 
-$
+$$
 D_{\mathrm{KL}}(p_0\|p_\delta)=\log\cosh(\delta/2),\qquad
 P(\delta)=\tfrac12 F_0\delta^2=\delta^2/8.
-$
+$$
 
 The Fisher metric describes the second-order local expansion of KL, not a globally exact distance.[^fisher-local]
 <div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
@@ -263,10 +263,10 @@ The algebra of combining fixed quadratics above is exact, but their centers matt
 
 Take the constructed losses $L_A(\theta)=\theta^2$ and $L_B(\theta)=(\theta-6)^2$ with unit EWC strength and exact per-task curvature 2. After A, the optimum is 0; minimizing B with A's penalty gives the joint optimum 3. Before C, compare
 
-$
+$$
 P_{\mathrm{separate}}(\theta)=\theta^2+(\theta-3)^2,\qquad
 P_{\mathrm{recursive}}(\theta)=2(\theta-3)^2.
-$
+$$
 
 <div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
   <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-recursive-anchor-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" width="640" height="360" alt="Task A optimum zero and B-only optimum six give joint optimum three. The separate sequential anchors create center 1.5 with gradient +6 at three; the recursive anchor stays at three with gradient zero." />

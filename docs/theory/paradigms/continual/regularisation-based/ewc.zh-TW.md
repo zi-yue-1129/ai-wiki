@@ -234,10 +234,10 @@ $$
 
 固定輸入，考慮舊 Bernoulli 模型的 logit 為零，新 logit 的位移為 $\delta$。使用自然對數時，舊分布到新分布的精確 KL 散度，以及 $\lambda=1$ 的固定錨點 Fisher 懲罰分別為
 
-$
+$$
 D_{\mathrm{KL}}(p_0\|p_\delta)=\log\cosh(\delta/2),\qquad
 P(\delta)=\tfrac12 F_0\delta^2=\delta^2/8.
-$
+$$
 
 Fisher 度量描述 KL 的局部二階展開，而非全域精確距離。[^fisher-local]
 <div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
@@ -254,10 +254,10 @@ Fisher 度量描述 KL 的局部二階展開，而非全域精確距離。[^fish
 
 考慮人工損失 $L_A(\theta)=\theta^2$、$L_B(\theta)=(\theta-6)^2$，EWC 強度為 1，各任務精確曲率為 2。A 的最佳點為 0；最小化 B 加上 A 的懲罰得到聯合最佳點 3。在學習 C 前比較
 
-$
+$$
 P_{\mathrm{separate}}(\theta)=\theta^2+(\theta-3)^2,\qquad
 P_{\mathrm{recursive}}(\theta)=2(\theta-3)^2.
-$
+$$
 
 <div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
   <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-recursive-anchor-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-recursive-anchor-still.svg" width="640" height="360" alt="任務 A 最佳點為零，單獨 B 最佳點為六，聯合最佳點為三。個別序列錨點的合併中心為 1.5，在三處梯度為 +6；遞迴錨點仍為三，梯度為零。" />
