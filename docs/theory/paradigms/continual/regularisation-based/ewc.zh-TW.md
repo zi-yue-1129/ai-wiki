@@ -102,10 +102,10 @@ L_B(\theta)=\tfrac12(\theta-1)^2
 
 對單一參數，設兩項舊任務懲罰的錨點為 $-2$ 與 $2$、剛度為 $1$ 與 $3$（剛度已包含 $\lambda$）。引入人工建構的新任務損失 $\tfrac{s}{2}(\theta+1)^2$，則
 
-$
+$$
 L_s(\theta)=\tfrac12(\theta+2)^2+\tfrac32(\theta-2)^2+\tfrac{s}{2}(\theta+1)^2,
 \qquad \theta^*(s)=\frac{4-s}{4+s}.
-$
+$$
 
 兩項舊任務懲罰的總剛度為 4、加權中心為 1，總和等於 $2(\theta-1)^2+6$。新任務剛度 $s$ 依序增加至 0、1、2、4 時，藍色標記顯示精確駐點 1、0.6、1/3、0。固定二次懲罰的加總可用加權中心與總剛度表示（相差一個常數），但這項代數等價不是 Fisher 的估計方法，也不代表所有循序 EWC 變體都採用此中心。動畫掃描的是不同的目標函數，不是訓練迭代。
 
@@ -121,15 +121,48 @@ $
 
 設 $\lambda=1$，並人工建構二維正定曲率矩陣：
 
-$
+$$
 F=\begin{bmatrix}2&1.5\\1.5&2\end{bmatrix},
 \quad F_{\mathrm{diag}}=\begin{bmatrix}2&0\\0&2\end{bmatrix},
 \quad P(\delta)=\tfrac12\delta^\top F\delta.
-$
+$$
 
 位移 $(a,a)$ 與 $(a,-a)$ 的完整懲罰分別為 $3.5a^2$ 與 $0.5a^2$，對角近似則皆為 $2a^2$。動畫同步增加兩個位移的尺度至 0、0.5、1；實線橢圓與虛線圓形分別為完整及對角懲罰值等於 2 的等高線。尺度為 1 時，兩個向量的歐氏長度相同，完整懲罰卻相差七倍。即使對角元素完全正確，對角近似仍會遺失方向資訊。這是人工曲率示例，並非 Fisher 實測矩陣，也不代表經驗 Fisher 必然等於精確 Hessian。
 
 *原創教學動畫與靜態回退，CC BY-SA 4.0。*
+
+### 動畫解讀：模型 Fisher 與經驗 Fisher
+
+固定輸入與純量 Bernoulli logit $a$，令 $p=\sigma(a)$，分數梯度為 $g(y)=\partial_a\log p(y\mid a)=y-p$。模型 Fisher 對模型自身分布下的標籤取分數平方的期望；經驗 Fisher 則使用觀測標籤。[^fisher-estimator] 採用樣本平均正規化時，兩者是不同的估計量，一般不能互換。
+
+$$
+F=p(1-p)^2+(1-p)p^2=p(1-p),\qquad \widetilde F=(y_{\rm obs}-p)^2
+$$
+
+<div role="region" tabindex="0" aria-label="可左右捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-label-source-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-label-source-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-label-source-still.svg" width="640" height="360" alt="當 p=0.8 時，標籤 1 對模型 Fisher 的貢獻是 0.032，標籤 0 是 0.128，合計 0.16；單一觀測標籤 1 的經驗 Fisher 為 0.04。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/ewc-fisher-label-source-still.svg). 在 MkDocs 網站可按播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測。
+
+當 $p=0.8$ 時，標籤 1 的分數梯度為 $+0.2$，標籤 0 則為 $-0.8$。動畫長條依序累加機率加權的平方值 $0.8(0.2)^2=0.032$ 與 $0.2(0.8)^2=0.128$，合計 0.16。若唯一觀測標籤為 1，其經驗 Fisher 貢獻為 0.04；若觀測標籤為 0，則為 0.64。動畫呈現固定項的加總，而非模型的變化。在相同參數位移與 EWC 強度下，此人工算例的模型 Fisher 會給出經驗值 0.04 的四倍懲罰。對一般網路參數，分數梯度還包含 logit 的 Jacobian。這項比較並未判定特定 EWC 實作採用哪種估計量。
+
+### 動畫解讀：逐樣本平方後再平均
+
+經驗 Fisher 對角元素需要逐樣本的分數梯度平方後取平均，而不是先平均 mini-batch 梯度再平方。對單一座標的分數梯度 $g_j$ 與批次大小 $B$，
+
+$$
+\frac1B\sum_j g_j^2-\left(\frac1B\sum_j g_j\right)^2
+=\frac1B\sum_j(g_j-\bar g)^2\ge 0.
+$$
+
+<div role="region" tabindex="0" aria-label="可左右捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-batch-cancellation-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-batch-cancellation-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-batch-cancellation-still.svg" width="640" height="360" alt="兩個樣本分數梯度為正負 0.5，個別平方皆為 0.25，平均得到 0.25；若先平均，兩者抵銷，平方後為零。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/ewc-fisher-batch-cancellation-still.svg). 在 MkDocs 網站可按播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測。
+
+設兩個樣本的標籤為 1 與 0，且 logit 皆為 $a=0$（$p=0.5$）。左側先平方，再累加兩項各為 $0.125$ 的平均值貢獻；右側將帶符號分數梯度移向中點，再將零均值平方。移動標記是平均運算示意，而非參數更新。若使用批次平均損失梯度再平方，結果仍為零，因為全部分數梯度反號不影響平方。錯誤聚合可能讓個別梯度非零的座標失去保護。此結論針對特定聚合方式，並非所有批次 Fisher 估計器都不正確；可以使用向量化逐樣本梯度或其他正確正規化的估計器。報告 EWC 實作時，應說明標籤來源、聚合方式及正規化。
 
 ## 關鍵方法
 
@@ -162,7 +195,11 @@ $
 - Zenke, F., Poole, B. & Ganguli, S. (2017). Continual Learning Through Synaptic Intelligence. arXiv:1703.04200. https://arxiv.org/abs/1703.04200 — 每個連接在訓練中追蹤自己對早期任務的貢獻，是基於 Fisher 懲罰的替代方法。
 - Li, Z. & Hoiem, D. (2016). Learning without Forgetting. arXiv:1606.09282. https://arxiv.org/abs/1606.09282 — 以在新資料上蒸餾舊模型的輸出來保留早期行為，因此不需要舊的訓練資料。
 
+- Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — 區分模型 Fisher 與觀測標籤的梯度外積，分析經驗 Fisher 近似的限制。
+
 ### 綜述與教科書
 
 - De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://doi.org/10.1109/TPAMI.2021.3057446 (arXiv:1909.08383, https://arxiv.org/abs/1909.08383) — 在常見基準上比較正則化、重播與架構方法。
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. arXiv:1802.07569. https://arxiv.org/abs/1802.07569 — 回顧減少災難性遺忘的持續學習方法，以及它們與生物學習的關聯。
+
+[^fisher-estimator]: Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — 以不同標籤分布定義模型 Fisher 與經驗 Fisher。

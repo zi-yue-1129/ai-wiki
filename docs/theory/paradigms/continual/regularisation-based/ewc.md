@@ -111,10 +111,10 @@ The interactive controls identify coordinates 1 and 2 rather than assuming a fix
 
 For a single coordinate, let two stored old-task penalties have anchors $-2$ and $2$ and stiffnesses $1$ and $3$ (stiffness includes $\lambda$). Introduce a constructed new-task loss $\tfrac{s}{2}(\theta+1)^2$. Then
 
-$
+$$
 L_s(\theta)=\tfrac12(\theta+2)^2+\tfrac32(\theta-2)^2+\tfrac{s}{2}(\theta+1)^2,
 \qquad \theta^*(s)=\frac{4-s}{4+s}.
-$
+$$
 
 The old penalties alone have total stiffness 4 and weighted center 1: their sum equals $2(\theta-1)^2+6$. As the new-task stiffness $s$ increases through 0, 1, 2 and 4, the blue marker displays the exact stationary points 1, 0.6, 1/3 and 0. The sum of fixed quadratic penalties can be represented by a weighted center and summed stiffness up to an additive constant; this algebra is not a prescription for estimating the Fisher or a claim that every sequential EWC variant uses that center. The sweep shows distinct objectives, not training iterates.
 
@@ -130,15 +130,48 @@ The old penalties alone have total stiffness 4 and weighted center 1: their sum 
 
 For a **constructed** two-coordinate positive-definite curvature matrix, take $\lambda=1$ and
 
-$
+$$
 F=\begin{bmatrix}2&1.5\\1.5&2\end{bmatrix},
 \quad F_{\mathrm{diag}}=\begin{bmatrix}2&0\\0&2\end{bmatrix},
 \quad P(\delta)=\tfrac12\delta^\top F\delta.
-$
+$$
 
 For the displacements $(a,a)$ and $(a,-a)$, the full penalties are $3.5a^2$ and $0.5a^2$, while the diagonal approximation assigns both $2a^2$. The animation grows both displacements together at scales 0, 0.5 and 1; the solid ellipse and dashed circle are the full and diagonal contours at penalty 2. At scale 1 the vectors have identical Euclidean length but the full penalties differ by a factor of seven. The diagonal approximation loses that directional information even when its individual diagonal entries are exact. This is illustrative curvature, not a measured Fisher matrix or an assertion about the empirical Fisher being an exact Hessian.
 
 *Original instructional animation and static fallback, CC BY-SA 4.0.*
+
+### Animated walkthrough: model Fisher versus empirical Fisher
+
+For a fixed input and a scalar Bernoulli logit $a$, write $p=\sigma(a)$ and the score $g(y)=\partial_a\log p(y\mid a)=y-p$. The model Fisher averages squared scores over labels drawn from the model itself; the empirical Fisher uses observed labels instead.[^fisher-estimator] With a mean-over-examples normalization, these are different estimators, not generally interchangeable.
+
+$$
+F=p(1-p)^2+(1-p)p^2=p(1-p),\qquad \widetilde F=(y_{\rm obs}-p)^2
+$$
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-label-source-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-label-source-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-label-source-still.svg" width="640" height="360" alt="At p=0.8, label 1 contributes 0.032 and label 0 contributes 0.128 to the model Fisher, totaling 0.16. An observed label 1 gives empirical Fisher 0.04." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-fisher-label-source-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original teaching animation, CC BY-SA 4.0; constructed values, not model measurements.
+
+At $p=0.8$, the score is $+0.2$ for label 1 and $-0.8$ for label 0. The animated bar accumulates their probability-weighted squared scores, $0.8(0.2)^2=0.032$ and $0.2(0.8)^2=0.128$, totaling 0.16. If the only observed label is 1, its empirical Fisher contribution is 0.04; if it were 0, it would instead be 0.64. The animation shows accumulation of fixed terms, not changes in the model. With identical parameter displacement and EWC strength, using the former estimate rather than 0.04 gives four times the penalty in this constructed example. For general network parameters, the logit Jacobian also enters the score. This comparison does not identify which estimator a particular EWC implementation uses.
+
+### Animated walkthrough: square per-example scores before averaging
+
+The empirical Fisher diagonal requires averaging the square of each example's score, not squaring an averaged mini-batch gradient. For scores $g_j$ of a single coordinate and a batch of size $B$,
+
+$$
+\frac1B\sum_j g_j^2-\left(\frac1B\sum_j g_j\right)^2
+=\frac1B\sum_j(g_j-\bar g)^2\ge 0.
+$$
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/ewc-fisher-batch-cancellation-still.svg" data-motion-src="../../../../assets/concept-animations/ewc-fisher-batch-cancellation-motion.svg" data-still-src="../../../../assets/concept-animations/ewc-fisher-batch-cancellation-still.svg" width="640" height="360" alt="Two sample scores plus and minus 0.5 yield two squared scores of 0.25; averaging these gives 0.25. Averaging scores first cancels them, then squaring gives zero." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/ewc-fisher-batch-cancellation-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original teaching animation, CC BY-SA 4.0; constructed values, not model measurements.
+
+Take two labels 1 and 0 at the same logit $a=0$ ($p=0.5$). The left branch squares each score, then adds two contributions of $0.125$ to the mean; the right branch moves the two signed scores toward their midpoint, then squares that zero mean. The moving markers illustrate averaging, not parameter updates. Squaring the batch-mean loss gradient gives the same zero because changing the sign of all scores does not affect a square. The incorrect aggregation could eliminate protection for this coordinate despite nonzero individual score magnitudes. This is a statement about a particular aggregation, not a claim that all batched Fisher estimators are invalid: vectorized per-example gradients or other correctly normalized estimators can be used. Specify label source, reduction and normalization when reporting an EWC implementation.
 
 ## Key methods
 
@@ -171,7 +204,11 @@ For the displacements $(a,a)$ and $(a,-a)$, the full penalties are $3.5a^2$ and 
 - Zenke, F., Poole, B. & Ganguli, S. (2017). Continual Learning Through Synaptic Intelligence. arXiv:1703.04200. https://arxiv.org/abs/1703.04200 — Each connection tracks how useful it has been for earlier tasks during training, an alternative to a Fisher-based penalty.
 - Li, Z. & Hoiem, D. (2016). Learning without Forgetting. arXiv:1606.09282. https://arxiv.org/abs/1606.09282 — Keeps earlier behaviour by distilling the old model's outputs on new data, so the old training data is not needed.
 
+- Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — Distinguishes the model Fisher from observed-label gradient outer products and analyses their limitations.
+
 ### Surveys and textbooks
 
 - De Lange, M. et al. (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://doi.org/10.1109/TPAMI.2021.3057446 (arXiv:1909.08383, https://arxiv.org/abs/1909.08383) — Compares regularisation, replay and architecture methods on common benchmarks.
 - Parisi, G. I. et al. (2019). Continual Lifelong Learning with Neural Networks: A Review. arXiv:1802.07569. https://arxiv.org/abs/1802.07569 — Reviews continual learning methods for reducing catastrophic forgetting and their links to biological learning.
+
+[^fisher-estimator]: Kunstner, F., Balles, L. & Hennig, P. (2019). Limitations of the empirical Fisher approximation for natural gradient descent. NeurIPS. https://papers.neurips.cc/paper_files/paper/2019/hash/46a558d97954d0692411c861cf78ef79-Abstract.html — Defines model and empirical Fisher using different label distributions.
