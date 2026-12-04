@@ -86,6 +86,47 @@ $$
 
 for some finite constant $C$. Damping and approximate solves affect the rate achieved before or within this regime.[^convergence][^large-scale]
 
+### Check an approximate solve before using the decrement
+
+At one iterate, write the gradient and Hessian as $g$ and $H$. For an approximate direction $\tilde p$, the linear-system residual is $r=H\tilde p+g$. Multiplication by $\tilde p^\top$ gives
+
+$$
+g^\top\tilde p=-\tilde p^\top H\tilde p+\tilde p^\top r.
+$$
+
+Thus the two expressions in the exact Newton-decrement identity can differ. The predicted model improvement for this particular direction is
+
+$$
+\begin{aligned}
+\Delta m&=m(0)-m(\tilde p)\\
+&=-g^\top\tilde p-\tfrac12\tilde p^\top H\tilde p.
+\end{aligned}
+$$
+
+A relative Euclidean residual measures solve accuracy; the sign of $g^\top\tilde p$ tests descent. A residual bound alone does not make an arbitrary approximate vector a descent direction.[^inexact-check]
+
+For a **constructed quadratic**, take $m(p)=g^\top p+\tfrac12p^\top Hp$ with
+
+$$
+\begin{aligned}
+H&=\operatorname{diag}(1,10^6),\\
+g&=(1,100)^\top,\\
+p_*&=(-1,-10^{-4})^\top,\\
+\tilde p&=(0.1,-10^{-4})^\top.
+\end{aligned}
+$$
+
+Here $p_*$ is the exact Newton direction. The approximate vector has $r=(1.1,0)^\top$, so its relative residual is $1.1/\sqrt{10001}\approx0.011$, below a tolerance of $0.02$:
+
+| Direction | Relative residual $\|r\|_2/\|g\|_2$ | Slope $g^\top p$ | Change $m(p)-m(0)$ |
+| --- | --- | --- | --- |
+| Exact $p_*$ | 0 | −1.01 | −0.505 |
+| Constructed $\tilde p$ | ≈0.011 | +0.09 | +0.10 |
+
+The large second gradient coordinate hides the first coordinate's error in this norm test. For the approximate vector, $-g^\top\tilde p=-0.09$ while $\tilde p^\top H\tilde p=0.02$. The predicted improvement is $-0.10$, so the model predicts an increase. Moreover, any positive damping gives a change $0.09\alpha+0.01\alpha^2>0$: backtracking cannot repair this particular ascent direction.
+
+These are exact toy calculations, not solver measurements. In exact arithmetic, zero-initialised conjugate gradient on a positive-definite system has additional descent structure; the constructed vector is not presented as one of its iterates. Solver assumptions and safeguards matter alongside the residual test.[^inexact-check]
+
 ## Animated example: curvature-adjusted updates
 
 <div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
@@ -158,6 +199,8 @@ The Newton direction can be a descent direction yet a **full step** may increase
 [^line-search]: Boyd & Vandenberghe (2004), §9.2, and revised lecture slide 9.10 describe backtracking line search.
 [^convergence]: Boyd & Vandenberghe (2004), §9.5.3, and revised lecture slides 9.25–9.26 state the positive-definiteness and Hessian Lipschitz assumptions in the classical convergence analysis.
 [^large-scale]: Bottou et al. (2018), §6.1, discuss Hessian-free inexact Newton methods, solve accuracy and nonconvex curvature.
+
+[^inexact-check]: Bottou et al. (2018), §6.1 and Algorithm 6.1, discuss inexact solves, residual stopping and zero-initialised CG; Boyd & Vandenberghe (2004), §9.5.1, give the exact decrement identities. Both sources are listed below. The residual identity and counterexample here are direct algebra.
 
 ## References
 
