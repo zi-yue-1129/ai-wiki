@@ -49,7 +49,7 @@ $
 
 | 家族 | 想法 | 例子 |
 |---|---|---|
-| 正規化 | 懲罰對舊任務重要的權重改變 | EWC（Kirkpatrick et al., 2017）、Synaptic Intelligence、MAS |
+| 正規化 | 懲罰對舊任務重要的權重改變 | EWC（Kirkpatrick et al., 2017）、[突觸智慧（SI）](regularisation-based/synaptic-intelligence.md)、MAS |
 | 重播（複習） | 把儲存或生成的舊樣本混入新資料 | 經驗重播、iCaRL、生成式重播、dark experience replay |
 | 參數隔離／架構式 | 不同任務用不同參數 | Progressive networks、PackNet、每任務一個 adapter/LoRA |
 | 知識蒸餾 | 讓新模型輸出接近舊模型 | LwF（Learning without Forgetting） |

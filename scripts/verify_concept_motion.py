@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'si-path-credit': 'theory/paradigms/continual/regularisation-based/synaptic-intelligence',
+    'si-task-importance': 'theory/paradigms/continual/regularisation-based/synaptic-intelligence',
     'icarl-herding-prefix': 'theory/paradigms/continual/index',
     'icarl-refresh-prototypes': 'theory/paradigms/continual/index',
     'icarl-exemplar-budget': 'theory/paradigms/continual/index',
@@ -507,7 +509,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'icarl-herding-prefix': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'si-path-credit': '0 0 640 360',
+ 'si-task-importance': '0 0 640 360',
+ 'icarl-herding-prefix': '0 0 640 360',
  'icarl-refresh-prototypes': '0 0 640 360',
  'icarl-exemplar-budget': '0 0 640 360',
  'icarl-distillation-targets': '0 0 640 360',
@@ -1403,7 +1407,12 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
+            if stem in {"si-path-credit", "si-task-importance"}:
+                errors.extend(verify_source_pair(page, text, stem))
+                preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
+                if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
+                    errors.append(f"{page}: missing GitHub-readable fallback link for {stem}")
+            elif ((stem in NAS_STEMS | {"ddim-eta-coefficients", "ddim-strided-sampling", "ddpm-progressive-noising", "gqa-head-sharing", "gqa-uptraining-pooling"}) or (stem.startswith("ddpg-"))) or (stem in NAS_STEMS or stem.startswith("rainbow-")) or stem.startswith(("rnd-", "icm-")):
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem in {"tpu-systolic-wavefront", "analog-crossbar-current-sum"}:
                 errors.extend(verify_source_pair(page, text, stem))
