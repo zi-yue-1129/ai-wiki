@@ -26,9 +26,9 @@ Three scenarios are common. In task-incremental learning, the task identity is k
 
 Let $R_{i,j}$ denote task $j$ test accuracy after training task $i$, and $b_j$ its test accuracy at random initialization. GEM defines forward transfer as the mean of the entries immediately above the diagonal, after subtracting the corresponding initial scores:[^fwt]
 
-$
+$$
 \mathrm{FWT}=\frac{1}{T-1}\sum_{j=2}^{T}(R_{j-1,j}-b_j),\qquad T>1.
-$
+$$
 
 <div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
   <img data-source-asset-urls src="../../../../assets/concept-animations/continual-forward-transfer-still.svg" data-motion-src="../../../../assets/concept-animations/continual-forward-transfer-motion.svg" data-still-src="../../../../assets/concept-animations/continual-forward-transfer-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Task B scores 40% at initialization and 55% after A, before B training. Task C scores 50% at initialization and 45% after B, before C training. Forward transfer is plus 5 percentage points.">
@@ -42,9 +42,9 @@ In a three-task example, the evaluator records the initial scores for B and C. A
 
 GEM compares the final score with the score just after learning a task. RWalk instead compares it with the best recorded earlier score.[^fwt][^peak] For an old task $j<T$, the signed contribution to BWT is $R_{T,j}-R_{j,j}$; historical-peak forgetting is
 
-$
+$$
 f_j^T=\max_{1\le i<T} R_{i,j}-R_{T,j},\qquad F_T=\frac{1}{T-1}\sum_{j=1}^{T-1}f_j^T.
-$
+$$
 
 The maximum uses earlier measured checkpoints (here every displayed checkpoint is available for task A). In the RWalk convention it excludes the current checkpoint and is not clipped to zero, so forgetting can be negative if the current score exceeds all earlier scores.
 
@@ -55,6 +55,39 @@ The maximum uses earlier measured checkpoints (here every displayed checkpoint i
 *Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-peak-forgetting-still.svg).*
 
 For task A, the scores after A, B, C and D are 70%, 90%, 80% and 75%. Its BWT contribution is +5 percentage points, yet it has lost 15 percentage points from its earlier peak. These are per-task quantities, not averages across the three old tasks. The animation connects measured checkpoints for readability; intervening accuracies are unknown. Use comparable evaluation protocols and state the checkpoint frequency: more evaluations may reveal a higher peak.
+
+### Intransigence uses a joint-training reference
+
+RWalk measures new-task learning after task $k$ has been trained, against a reference trained on the union of training data through $k$. Both are evaluated on the same held-out examples from task $k$, using the same prediction protocol.[^intransigence]
+
+$$
+I_k=a_k^*-R_{k,k}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-intransigence-still.svg" data-motion-src="../../../../assets/concept-animations/continual-intransigence-motion.svg" data-still-src="../../../../assets/concept-animations/continual-intransigence-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Joint reference and incremental accuracy for task B are 80% and 60%, giving plus 20 percentage points. For C they are 75% and 80%, giving minus 5 percentage points.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-intransigence-still.svg).*
+
+Task B has a positive gap of 20 percentage points; task C has a negative gap of 5 percentage points. Each comparison reveals the two scores before showing their signed difference. Lower intransigence means a smaller shortfall relative to the chosen reference. The reference is not a theoretical upper bound, and the gap alone does not identify its cause. Unlike forgetting, the metric compares two models on the current task rather than the same model across time. Unlike GEM forward transfer, it is measured after training the current task. Joint training may be costly or infeasible; document any approximation, and keep test labels out of training.
+
+### Equal task weighting versus pooled accuracy
+
+GEM's final average accuracy gives every task equal weight.[^fwt] If task $j$ has $n_j$ held-out samples and $c_j$ correct predictions at the final checkpoint, then the task mean and pooled sample accuracy are
+
+$$
+A_{\mathrm{task}}=\frac1T\sum_j\frac{c_j}{n_j},\qquad
+A_{\mathrm{pool}}=\frac{\sum_j c_j}{\sum_j n_j}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-task-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/continual-task-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/continual-task-pooling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two models on tasks with 20 and 80 samples. A has 18 and 40 correct; B has 10 and 64 correct. Equal-task scores are A 70%, B 65%; pooled scores are A 58%, B 74%.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../../assets/concept-animations/continual-task-pooling-still.svg).*
+
+With 20 and 80 examples, model A achieves 90% and 50%, while model B achieves 50% and 80%. The equal-task mean ranks A above B (70% versus 65%), but pooling correct predictions ranks B above A (74% versus 58%). Each coloured segment represents a task's contribution to the weighted sum, not the number of examples by itself. The pale remainder represents weighted errors. The animation accumulates those contributions first with weights 0.5 and 0.5, then with weights 0.2 and 0.8. The predictions are unchanged: only the aggregation changes. These two scores coincide for equal task sizes; neither weighting is universally preferable. Report the intended unit of evaluation and use disjoint test partitions (or explicitly define how repeated samples are counted).
 
 ## Practical issues
 
@@ -99,3 +132,4 @@ No further entries for this page.
 
 [^fwt]: Lopez-Paz & Ranzato (2017), [Gradient Episodic Memory for Continual Learning](https://arxiv.org/abs/1706.08840), equations 2–4. — Defines transfer using the accuracy matrix and random initialization baseline.
 [^peak]: Chaudhry et al. (2018), [Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112), equation 3. — Defines historical peak forgetting separately from diagonal based backward transfer.
+[^intransigence]: Chaudhry et al. (2018), [Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112), equation 4. — Defines the new-task shortfall relative to a joint-training reference.

@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'continual-intransigence': 'theory/paradigms/continual/evaluation-and-scenarios/index',
+    'continual-task-pooling': 'theory/paradigms/continual/evaluation-and-scenarios/index',
     'continual-forward-transfer': 'theory/paradigms/continual/evaluation-and-scenarios/index',
     'continual-peak-forgetting': 'theory/paradigms/continual/evaluation-and-scenarios/index',
     'si-finite-step-bias': 'theory/paradigms/continual/regularisation-based/synaptic-intelligence',
@@ -513,7 +515,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'continual-forward-transfer': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'continual-intransigence': '0 0 640 360',
+ 'continual-task-pooling': '0 0 640 360',
+ 'continual-forward-transfer': '0 0 640 360',
  'continual-peak-forgetting': '0 0 640 360',
  'si-finite-step-bias': '0 0 640 360',
  'si-momentum-credit': '0 0 640 360',
@@ -1415,7 +1419,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting"}:
+            if stem in {"si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:

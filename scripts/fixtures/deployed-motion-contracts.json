@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "continual-intransigence": {
+      "origins": [
+        {
+          "origin_blob": "eb793e991409d018417e2a7bd9ca62af81cb64a6",
+          "origin_commit": "7d38eb0d4fe9ed1b68310e376241801607034f08",
+          "path": "docs/assets/concept-animations/continual-intransigence-motion.svg"
+        },
+        {
+          "origin_blob": "d22edf22ac4edb1d6766ff47522f4c2c3b1ba0dd",
+          "origin_commit": "7d38eb0d4fe9ed1b68310e376241801607034f08",
+          "path": "docs/assets/concept-animations/continual-intransigence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "continual-task-pooling": {
+      "origins": [
+        {
+          "origin_blob": "ad3ec14f278be7008966f572ecf87ca8aa3d176c",
+          "origin_commit": "7d38eb0d4fe9ed1b68310e376241801607034f08",
+          "path": "docs/assets/concept-animations/continual-task-pooling-motion.svg"
+        },
+        {
+          "origin_blob": "1b48c35ea9b6949d4df065be1a4dd059b4e901f8",
+          "origin_commit": "7d38eb0d4fe9ed1b68310e376241801607034f08",
+          "path": "docs/assets/concept-animations/continual-task-pooling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "continual-forward-transfer": {
       "origins": [
         {

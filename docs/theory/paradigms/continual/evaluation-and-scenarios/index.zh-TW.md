@@ -47,6 +47,39 @@ $$
 
 任務 A 學完 A、B、C、D 後的分數依序為 70%、90%、80%、75%。它對 BWT 的貢獻為正 5 個百分點，卻比先前峰值下降 15 個百分點。這是單一任務的量，不是三個舊任務的平均。動畫連接已量測的檢查點方便閱讀，中間的準確率未知。應使用可比較的評估協定並說明檢查點頻率，較頻繁的評估可能發現更高的峰值。
 
+### 新任務學習困難使用聯合訓練基準
+
+RWalk 在完成任務 $k$ 訓練後，將增量模型與使用截至 $k$ 的所有訓練資料聯合訓練的基準模型比較。兩者須使用任務 $k$ 的同一保留測試集及相同預測協定。[^intransigence]
+
+$$
+I_k=a_k^*-R_{k,k}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-intransigence-still.svg" data-motion-src="../../../../assets/concept-animations/continual-intransigence-motion.svg" data-still-src="../../../../assets/concept-animations/continual-intransigence-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="任務 B 的聯合訓練基準與增量準確率為 80% 和 60%，差距正 20 個百分點；任務 C 為 75% 和 80%，差距負 5 個百分點。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-intransigence-still.svg).*
+
+任務 B 的差距為正 20 個百分點；任務 C 則為負 5 個百分點。動畫依序呈現兩組分數與帶符號差值。新任務學習困難指標愈低，代表相對於所選基準的落差愈小。基準並非理論上限，差值本身也無法判定成因。不同於遺忘，此指標比較兩個模型在目前任務的表現，而不是同一模型跨時間的表現；也不同於 GEM 前向遷移，它在目前任務訓練後量測。聯合訓練可能昂貴或不可行，應明確交代採用的近似基準，且不得以測試標籤訓練。
+
+### 任務等權平均與樣本合併準確率
+
+GEM 的最終平均準確率賦予每個任務相同權重。[^fwt] 若任務 $j$ 有 $n_j$ 個保留測試樣本，最終檢查點正確預測 $c_j$ 個，則任務平均與樣本合併準確率分別為
+
+$$
+A_{\mathrm{task}}=\frac1T\sum_j\frac{c_j}{n_j},\qquad
+A_{\mathrm{pool}}=\frac{\sum_j c_j}{\sum_j n_j}.
+$$
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/continual-task-pooling-still.svg" data-motion-src="../../../../assets/concept-animations/continual-task-pooling-motion.svg" data-still-src="../../../../assets/concept-animations/continual-task-pooling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩個模型在含 20 與 80 個樣本的任務上評估。A 正確 18 與 40 個，B 正確 10 與 64 個。任務等權平均 A 為 70%、B 為 65%；合併準確率 A 為 58%、B 為 74%。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，非模型實測。 [GitHub 靜態預覽](../../../../assets/concept-animations/continual-task-pooling-still.svg).*
+
+兩任務分別含 20 與 80 個樣本，模型 A 準確率為 90% 與 50%，模型 B 為 50% 與 80%。任務等權平均下 A 勝過 B（70% 相對於 65%），合併正確預測數後則 B 勝過 A（74% 相對於 58%）。彩色長條各段代表任務對加權總和的貢獻，而非直接表示樣本數；淺色剩餘部分為加權錯誤比例。動畫先以 0.5、0.5 為權重累加，再以 0.2、0.8 累加。模型預測完全不變，僅改變聚合方式。各任務樣本數相等時兩指標一致，沒有普遍適用的最佳加權方式。應明確報告評估單位，並使用互不重疊的測試分割（若有重複樣本則明定計數方式）。
+
 ## 實務議題
 
 基準測試常使用排列或切分後的標準資料集，評估協定的微小差異可能改變方法排名。應報告情境、記憶容量與任務數，並與簡單的基準方法（如含重播緩衝區的微調）比較。
@@ -77,3 +110,4 @@ $$
 
 [^fwt]: Lopez-Paz 與 Ranzato（2017），[Gradient Episodic Memory for Continual Learning](https://arxiv.org/abs/1706.08840)，公式 2–4。 — 定義準確率矩陣與隨機初始化基準下的遷移指標。
 [^peak]: Chaudhry 等人（2018），[Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112)，公式 3。 — 定義歷史峰值遺忘並區分以對角線為基準的反向遷移。
+[^intransigence]: Chaudhry 等人（2018），[Riemannian Walk for Incremental Learning](https://arxiv.org/abs/1801.10112)，公式 4。 — 定義相對於聯合訓練基準的新任務學習落差。
