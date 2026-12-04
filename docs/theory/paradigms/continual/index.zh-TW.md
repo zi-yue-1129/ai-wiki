@@ -18,6 +18,33 @@
 
 （van de Ven, Tuytelaars & Tolias, 2022）
 
+### 任務身分改變候選類別
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-task-mask-still.svg" data-motion-src="../../../assets/concept-animations/continual-task-mask-motion.svg" data-still-src="../../../assets/concept-animations/continual-task-mask-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="固定 logits 為 A=2、B=3、C=4、D=1。已知任務包含 A 與 B 時預測 B；四個類別共同競爭時預測 C，但真實類別為 B。">
+</div>
+
+假設兩個任務的類別互不重疊，分別為 {A, B} 與 {C, D}。真實類別為 B 的查詢樣本，其四個 logits 固定為 (2, 3, 4, 1)。已知第一個任務身分時，任務增量評估可將 argmax 限制於 A 與 B，因此預測 B。類別增量評估不能利用真實任務身分選出該子集，四個已見類別共同競爭，因此預測 C。灰色且標有 × 的長條代表排除候選，而不是將 logit 設為零。觀察其他候選類別揭露後，預測如何改變。這是固定分數的示意，不表示分別訓練的任務增量與類別增量模型必定有相同分數。領域增量學習則是在輸入分布改變下維持相同的預測問題。[^continual-scenarios]
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-task-mask-still.svg)。*
+
+### 每個訓練階段後重新評估早期任務
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-accuracy-matrix-still.svg" data-motion-src="../../../assets/concept-animations/continual-accuracy-matrix-motion.svg" data-still-src="../../../assets/concept-animations/continual-accuracy-matrix-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="準確率矩陣：學完 A 為 90%；學完 B 為 80%、85%；學完 C 為 70%、90%、80%。最終平均 80%，反向遷移為負 7.5 個百分點。">
+</div>
+
+令 $R_{i,j}$ 為學完任務 $i$ 後，在任務 $j$ 測試集上的準確率。依 Lopez-Paz 與 Ranzato 定義的平均準確率與反向遷移：[^continual-gem]
+
+$
+\mathrm{ACC}=\frac{1}{T}\sum_{j=1}^{T}R_{T,j},\qquad
+\mathrm{BWT}=\frac{1}{T-1}\sum_{j=1}^{T-1}(R_{T,j}-R_{j,j}),\quad T>1.
+$
+
+動畫逐步揭露評估檢查點。學完 A 後準確率為 90%；學完 B 後 A、B 分別為 80%、85%；學完 C 後 A、B、C 為 70%、90%、80%。最終任務等權平均為 80%。相對於各任務剛學完時的對角線數值，A 下降 20 個百分點、B 上升 5 個百分點，因此 BWT 為負 7.5 個百分點。某任務的正向反向遷移可能抵銷另一任務的遺忘。BWT 比較的是剛學完時的準確率，而非歷史最佳準確率。破折號表示尚未量測的未來任務，不是零準確率；此部分矩陣無法估計前向遷移。各檢查點應採用相同的評估協定與保留測試集。
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值為人工算例，不是模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/continual-accuracy-matrix-still.svg)。*
+
 ## 方法家族
 
 | 家族 | 想法 | 例子 |
@@ -58,3 +85,11 @@ L(\theta) = L_B(\theta) + \sum_i \frac{\lambda}{2} F_i\,(\theta_i - \theta^*_{A,
 - Kudithipudi et al. (2022)，《Biological underpinnings for lifelong learning machines》，*Nature Machine Intelligence*。https://www.nature.com/articles/s42256-022-00452-0
 - Wang et al. (2024)，《A Comprehensive Survey of Continual Learning》，*IEEE TPAMI*。https://arxiv.org/abs/2302.00487
 - [Avalanche](https://avalanche.continualai.org/) 函式庫（ContinualAI）
+
+## 參考文獻
+
+- Lopez-Paz, D. & Ranzato, M. (2017). Gradient Episodic Memory for Continual Learning. NeurIPS. https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html — 定義準確率矩陣以及前向與反向遷移指標。
+- van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — 定義任務、領域與類別增量評估情境。
+
+[^continual-gem]: Lopez-Paz 與 Ranzato（2017），[Gradient Episodic Memory for Continual Learning](https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html) — 定義各任務訓練檢查點的平均準確率與反向遷移。
+[^continual-scenarios]: van de Ven 等人（2022），[Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3) — 區分任務身分資訊與類別預測條件。

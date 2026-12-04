@@ -24,6 +24,33 @@ A learner must be **plastic** enough to acquire new knowledge yet **stable** eno
 
 (van de Ven, Tuytelaars & Tolias, 2022)
 
+### Task identity changes the candidate set
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-task-mask-still.svg" data-motion-src="../../../assets/concept-animations/continual-task-mask-motion.svg" data-still-src="../../../assets/concept-animations/continual-task-mask-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Fixed logits A=2, B=3, C=4, D=1. With a known task containing A and B, B is predicted; when all four classes compete, C is predicted although the true class is B.">
+</div>
+
+In a disjoint-class example, the two tasks contain classes {A, B} and {C, D}. The same four logits (2, 3, 4, 1) are evaluated for a query whose true class is B. Given the first task's identity, a task-incremental evaluator may restrict the argmax to A and B, yielding B. A class-incremental evaluator cannot use the true task identity to select that subset; all four seen classes compete, yielding C. The grey bars marked × are excluded, not zero-valued logits. Follow the reveal of the other candidates and the resulting prediction. This is a fixed-score illustration, not a claim that separately trained task- and class-incremental models have identical scores. Domain-incremental learning instead retains the same prediction problem across changing input distributions.[^continual-scenarios]
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-task-mask-still.svg).*
+
+### Evaluate earlier tasks after each training stage
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/continual-accuracy-matrix-still.svg" data-motion-src="../../../assets/concept-animations/continual-accuracy-matrix-motion.svg" data-still-src="../../../assets/concept-animations/continual-accuracy-matrix-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Accuracy matrix: after A, 90%; after B, 80% and 85%; after C, 70%, 90% and 80%. Final average 80%, backward transfer minus 7.5 percentage points.">
+</div>
+
+Let $R_{i,j}$ be the test accuracy on task $j$ after training on task $i$. Following Lopez-Paz and Ranzato's average accuracy and backward transfer definitions:[^continual-gem]
+
+$
+\mathrm{ACC}=\frac{1}{T}\sum_{j=1}^{T}R_{T,j},\qquad
+\mathrm{BWT}=\frac{1}{T-1}\sum_{j=1}^{T-1}(R_{T,j}-R_{j,j}),\quad T>1.
+$
+
+The animation reveals successive evaluation checkpoints. After A, its accuracy is 90%; after B, the A/B scores are 80% and 85%; after C, the A/B/C scores are 70%, 90% and 80%. The final task-macro average is 80%. Compared with the diagonal entries, A loses 20 percentage points and B gains 5, so BWT is −7.5 percentage points. Positive transfer on one task can partially offset forgetting on another. BWT is relative to the immediately post-training diagonal, not the best historical accuracy. Dashes mean unmeasured future tasks, not zero accuracy; this partial matrix cannot estimate forward transfer. Keep the evaluation protocol and held-out test sets fixed across checkpoints.
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not model measurements. [GitHub-readable still](../../../assets/concept-animations/continual-accuracy-matrix-still.svg).*
+
 ## Method families
 
 | Family | Idea | Examples |
@@ -83,7 +110,13 @@ See [Memory & Learning in the Brain](../../../brain-mind/memory-learning/index.m
 - Rusu et al. (2016), "Progressive neural networks", [arXiv:1606.04671](https://arxiv.org/abs/1606.04671) — Adds a frozen-plus-new column per task, which avoids forgetting by design.
 - Van de Ven & Tolias (2019), "Three scenarios for continual learning", [arXiv:1904.07734](https://arxiv.org/abs/1904.07734) — Defines the scenarios that most continual learning work is evaluated under.
 
+- Lopez-Paz, D. & Ranzato, M. (2017). Gradient Episodic Memory for Continual Learning. NeurIPS. https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html — Defines the accuracy matrix and forward and backward transfer metrics.
+- van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — Formalises evaluation scenarios with different context and class information.
+
 ### Surveys and textbooks
 
 - De Lange et al. (2021), "A continual learning survey: defying forgetting in classification tasks", IEEE TPAMI, [arXiv:1909.08383](https://arxiv.org/abs/1909.08383) — Survey and comparison of the main families of methods under one protocol.
 - Parisi, Kemker, Part, Kanan & Wermter (2019), "Continual lifelong learning with neural networks: a review", Neural Networks, [arXiv:1802.07569](https://arxiv.org/abs/1802.07569) — Review that links continual learning to biological learning.
+
+[^continual-gem]: Lopez-Paz and Ranzato (2017), [Gradient Episodic Memory for Continual Learning](https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html) — Defines average accuracy and backward transfer over task checkpoints.
+[^continual-scenarios]: van de Ven et al. (2022), [Three types of incremental learning](https://www.nature.com/articles/s42256-022-00568-3) — Distinguishes task identity access and class prediction requirements.
