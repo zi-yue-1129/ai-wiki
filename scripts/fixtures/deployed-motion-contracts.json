@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ltp-test-conditioning": {
+      "origins": [
+        {
+          "origin_blob": "3412732a7653bd293bc265f982ad12d05149c568",
+          "origin_commit": "97f4ffee7bccfe69cb210ddbdd09602ae27ba15a",
+          "path": "docs/assets/concept-animations/ltp-test-conditioning-motion.svg"
+        },
+        {
+          "origin_blob": "c16519404f64fb626e7b3b242de0888cb7741cce",
+          "origin_commit": "97f4ffee7bccfe69cb210ddbdd09602ae27ba15a",
+          "path": "docs/assets/concept-animations/ltp-test-conditioning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ltp-nmda-gate": {
+      "origins": [
+        {
+          "origin_blob": "0b8073953bd67bca9e34084f6c28f703a11090c5",
+          "origin_commit": "97f4ffee7bccfe69cb210ddbdd09602ae27ba15a",
+          "path": "docs/assets/concept-animations/ltp-nmda-gate-motion.svg"
+        },
+        {
+          "origin_blob": "c55efc3cb31dba40690720ceb390ec724e6e9264",
+          "origin_commit": "97f4ffee7bccfe69cb210ddbdd09602ae27ba15a",
+          "path": "docs/assets/concept-animations/ltp-nmda-gate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "cls-key-overlap": {
       "origins": [
         {

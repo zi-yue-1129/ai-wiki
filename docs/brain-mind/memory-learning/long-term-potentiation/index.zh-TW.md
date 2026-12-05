@@ -40,6 +40,26 @@ Bliss 與 Lømo 刺激麻醉兔子的穿通路徑，並在齒狀回記錄反應�
 
 描述基本結果不需要方程式，但後來的研究把 LTP 表述為突觸權重 $w$ 的改變，其大小取決於突觸前與突觸後活動的時序與頻率。1973 年的論文屬於描述性研究：它測量反應及其改變，而非建立形式化模型。
 
+### 誘發與量測的區別
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ltp-test-conditioning-still.svg" data-motion-src="../../../assets/concept-animations/ltp-test-conditioning-motion.svg" data-still-src="../../../assets/concept-animations/ltp-test-conditioning-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="時間游標依序經過相同的單次測試脈衝、密集制約刺激及後續相同的測試脈衝。制約刺激後，示意正規化反應由 1.0 提升至 1.5。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。示意數值並非實測結果。 [GitHub 靜態預覽](../../../assets/concept-animations/ltp-test-conditioning-still.svg).*
+
+藍色脈衝是用於量測反應的低頻探測刺激，橘色脈衝串則是制約刺激。在此人工算例中，以制約刺激前的反應為基準正規化，刺激前反應為 1.0，之後的測試時點為 1.5，探測刺激強度並未改變。游標前進時逐步顯示反應軌跡；斜虛線僅連接前後兩段量測，不代表誘發期間的實測軌跡。橫軸壓縮了時間，繪出的脈衝數量也不代表實驗頻率。這有助區分刺激結束後持續的改變與脈衝串期間的即時反應。Bliss 與 Lømo（1973，見參考文獻）量測的是神經元群體反應，因此不能直接將變化歸因於單一突觸。
+
+### NMDA 受體的巧合偵測機制
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ltp-nmda-gate-still.svg" data-motion-src="../../../assets/concept-animations/ltp-nmda-gate-motion.svg" data-still-src="../../../assets/concept-animations/ltp-nmda-gate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="比較兩個已結合配體的 NMDA 受體示意圖。靜止膜電位時鎂離子阻塞通道；去極化解除阻塞後，鈣離子標記通過通道。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。示意數值並非實測結果。 [GitHub 靜態預覽](../../../assets/concept-animations/ltp-nmda-gate-still.svg).*
+
+一種廣為研究的長期增強形式需要 NMDA 受體活化。藍色圓點示意配體結合（麩胺酸及共同致效劑）；靜止膜電位時，細胞外鎂離子大幅阻塞通道。突觸後膜去極化減弱電壓依賴性阻塞，使已活化的受體允許鈣離子內流。右側移動的綠色標記表示鈣離子通量，並非實測離子軌跡或電導。鈣依賴訊號傳遞可誘發較持久的突觸傳遞改變，但此圖不是二元生理規則：電壓、鈣離子動態、受體亞型及刺激歷史均會影響結果。單獨去極化不會提供配體，而鈣離子內流也不保證發生長期增強。並非所有形式的 LTP 都依賴 NMDA 受體。見參考文獻 Bliss 與 Collingridge（1993）及 Malenka 與 Bear（2004）。
+
 ## 結果
 
 在 18 隻兔子中，有 15 隻的群體反應在一次或多次條件刺激串之後，對單一穿通路徑脈衝的反應被增強，持續時間從 30 分鐘到 10 小時不等。兩種刺激串都產生了長期增益。每秒 10 至 20 次的刺激串使群體峰電位大幅增強，而每秒 100 次的刺激串則在刺激期間抑制了峰電位。論文分析了三個參數：EPSP 振幅、峰電位振幅與峰電位潛時。在所有實驗中，潛時縮短是最常見的增強徵象，出現在 57% 的實驗中。作者的結論是，兩種獨立機制促成了持久的增強：突觸傳遞效率的提高，以及顆粒細胞群體興奮性的提高。
