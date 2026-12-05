@@ -35,9 +35,9 @@ A fixed-capacity reservoir keeps a uniform sample of the stream prefix without r
 
 The new item is accepted with probability $K/t$. Each already stored item is removed with conditional probability $1/t$. By induction, each earlier item has marginal inclusion probability
 
-$
+$$
 \frac{K}{t-1}\left(1-\frac1t\right)=\frac Kt.
-$
+$$
 
 The new item also has inclusion probability $K/t$. This is uniform over item identities, not over classes or tasks. The full reservoir is a uniform subset of size $K$ (without replacement); its inclusion indicators are generally dependent.
 
@@ -51,11 +51,11 @@ The new item also has inclusion probability $K/t$. This is uniform over item ide
 
 Let $N_c(t)$ count arrivals in class $c$ among the first $t$ examples. With $t\ge K$, linearity of expectation gives
 
-$
+$$
 \mathbb E[C_c(t)]=K\frac{N_c(t)}t,
 \qquad
 \Pr(C_c(t)=0)=\frac{\binom{t-N_c(t)}K}{\binom tK},
-$
+$$
 
 where the numerator is zero if fewer than $K$ non-class-$c$ items exist. The orange segment depicts the expected number of B items, not a fractional stored example. Initially the stream is A, A, B, then three more A items arrive. With $K=3$, B is unique, so its expected count equals its inclusion probability $3/t$: 1, 0.75, 0.6 and 0.5. At six arrivals there is a 50% chance the buffer contains no B, even though all six item identities have equal inclusion probability. Bar widths interpolate between exact discrete arrival states only for visual clarity.
 
