@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "lwf-bn-state-drift": {
+      "origins": [
+        {
+          "origin_blob": "76fc3402e4f67ab006b0d9dc32ae52b5486140ce",
+          "origin_commit": "9250e9b4ec683197df0265c45e8ed656c0d18edd",
+          "path": "docs/assets/concept-animations/lwf-bn-state-drift-motion.svg"
+        },
+        {
+          "origin_blob": "99f481e0225943a03267eb539ac8c09c4ab687ea",
+          "origin_commit": "9250e9b4ec683197df0265c45e8ed656c0d18edd",
+          "path": "docs/assets/concept-animations/lwf-bn-state-drift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "lwf-old-head-reduction": {
+      "origins": [
+        {
+          "origin_blob": "23ac0e90261ca16da519a4806cc475e1d6d0eebc",
+          "origin_commit": "9250e9b4ec683197df0265c45e8ed656c0d18edd",
+          "path": "docs/assets/concept-animations/lwf-old-head-reduction-motion.svg"
+        },
+        {
+          "origin_blob": "fdbe048894c635a94bc9681f982b3c5becd3e750",
+          "origin_commit": "9250e9b4ec683197df0265c45e8ed656c0d18edd",
+          "path": "docs/assets/concept-animations/lwf-old-head-reduction-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "lwf-warmup-joint": {
       "origins": [
         {

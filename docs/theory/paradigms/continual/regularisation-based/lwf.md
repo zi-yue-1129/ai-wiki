@@ -135,6 +135,44 @@ Because the recorded old responses in original LwF correspond to particular new 
 
 For a Bernoulli student that predicts 0.5 on all three samples at temperature one, the correct old-loss logit gradients are $(+0.3,-0.3,0)$ in shuffled order. The mismatched targets produce $(-0.3,0,+0.3)$. Even when a batch contains the same multiset of targets and the scalar mean loss happens to coincide, per-example gradients need not agree. Shared parameter gradients also depend on each input's logit Jacobian. Store the cached response with the example or retrieve it using stable sample identifiers, not batch positions. If augmentation changes the input, specify whether the cached original-view response is intentionally a cross-view target or recompute the fixed teacher response for the same augmented view; those objectives need not coincide. This is a constructed data-alignment failure, not a reported experimental result.
 
+## Frozen weights versus frozen normalization state
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-bn-state-drift-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-bn-state-drift-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-bn-state-drift-still.svg" width="640" height="360" alt="Three batches move the training-mode running mean from zero to 0.875, reducing a fixed evaluation probe from one to 0.125; evaluation-mode statistics and probe stay unchanged." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-bn-state-drift-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+For a BatchNorm layer with running statistics enabled, disabling parameter gradients does not disable training-mode updates to the running buffers.[^lwf-bn] This matters when using a frozen teacher or warming up only a new head in an architecture with stateful normalization; it is an implementation example, not a claim that the original LwF experiments used BatchNorm.
+
+With initial running mean $\mu_0=0$, batch means of one, momentum $m=0.5$ (PyTorch convention), fixed affine scale one and bias zero, and each batch having unbiased variance one with initial running variance one, the running mean evolves as
+
+$
+\mu_{k+1}=(1-m)\mu_k+m,
+\qquad
+\mu_k=1-2^{-k}.
+$
+
+At the fixed probe $x=1$, temporarily using evaluation mode after each batch, the normalized output is $(1-\mu_k)/\sqrt{1+\epsilon}$, illustrated with $\epsilon=0$ for arithmetic clarity. In the blue path, three training-mode forwards shift the running mean to 0.875 and the probe to 0.125. In the dashed green path, the same batches are processed with the normalization layer in evaluation mode, so its running mean remains zero and the probe stays one. The moving markers interpolate between integer batch states for readability; the buffer updates themselves are discrete. Both paths keep affine parameters fixed, and probe evaluation does not update buffers. Freeze teacher parameters and explicitly manage its module mode (including dropout and BatchNorm); a separate teacher snapshot or previously recorded outputs also avoids inadvertent student state changes. Evaluation mode alone does not turn off parameter gradients.
+
+## Summing versus averaging old-task losses
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-old-head-reduction-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-old-head-reduction-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-old-head-reduction-still.svg" width="640" height="360" alt="For one shared coordinate each old head contributes plus 0.4 and the new gradient is minus 0.6. The summed total rises from minus 0.2 to plus 0.6 while the mean total stays minus 0.2." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-old-head-reduction-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+Original LwF sums the losses of multiple old tasks.[^lwf] In a variant that averages across old heads instead, the effective old-task weight changes with the number of heads. Let $K\geq1$ be the number of old heads, each with an already reduced per-task loss $L_i$, and keep the same $\lambda$:
+
+$
+L_{\rm sum}=L_{\rm new}+\lambda\sum_{i=1}^{K}L_i,
+\qquad
+L_{\rm mean}=L_{\rm new}+\frac{\lambda}{K}\sum_{i=1}^{K}L_i.
+$
+
+For one shared coordinate at a fixed model and input, take $\lambda=1$, $g_{\rm new}=-0.6$ and $g_i=+0.4$ for each old head. Adding heads changes the sum-based total gradient from $-0.2$ to $+0.2$ and $+0.6$; the mean-based total remains $-0.2$. The moving marker compares integer head counts (lines interpolate only for display), not optimizer iterations or a fractional head. For fixed $K$, these objectives can be made identical by setting the mean convention's weight to $K$ times the sum convention's weight. With changing $K$, one fixed weight cannot in general preserve that equivalence. This is a constructed coordinate example, not a claim that all old-task gradients align; the reduction across heads is distinct from reduction across samples or classes.
+
 ## Connections and limitations
 
 - [EWC](ewc.md) constrains parameters with a Fisher-weighted quadratic; LwF constrains outputs on accessible inputs. Both can restrict plasticity.
@@ -151,8 +189,12 @@ For a Bernoulli student that predicts 0.5 on all three samples at temperature on
 
 - van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — Defines task, domain and class incremental scenarios and their distinct inference requirements.
 
+- PyTorch. BatchNorm1d documentation. https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html — Explains running mean and variance updates, momentum, and evaluation-mode normalization.
+
 [^lwf]: Li, Z. & Hoiem, D. (2016). Learning without Forgetting. https://arxiv.org/abs/1606.09282 — Expanded preprint, Sections 3–4 describe training, softened probabilities and domain differences.
 
 [^scenarios]: van de Ven et al. (2022). Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — Distinguishes the prediction spaces and available context identity.
 
 [^lwf-temperature]: Hinton, G., Vinyals, O. & Dean, J. (2015). Distilling the Knowledge in a Neural Network. https://arxiv.org/abs/1503.02531 — Sections 2 and 2.1 explain softened outputs, temperature scaling and the high-temperature gradient approximation.
+
+[^lwf-bn]: PyTorch. BatchNorm1d documentation. https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html — Describes running statistics and training versus evaluation behavior.

@@ -136,6 +136,44 @@ $$
 
 取溫度一，若 Bernoulli 學生對三筆樣本均預測 0.5，依打亂後順序，正確的舊損失 logit 梯度為 $(+0.3,-0.3,0)$，配對錯誤則得到 $(-0.3,0,+0.3)$。即使批次包含相同的目標多重集合，且純量平均損失恰好相同，逐樣本梯度仍可能不同。共享參數梯度亦取決於各輸入的 logit Jacobian。應將快取輸出與樣本一同保存，或使用穩定的樣本識別碼查詢，而非批次位置。若資料增強改變輸入，應明確指定原始視角的快取輸出是否刻意作為跨視角目標，或使用固定教師對相同增強視角重新推論；兩種目標不一定相同。此為人工建構的資料配對錯誤，非論文實驗結果。
 
+## 凍結權重與凍結正規化狀態
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-bn-state-drift-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-bn-state-drift-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-bn-state-drift-still.svg" width="640" height="360" alt="三個批次使訓練模式的移動平均由零變為 0.875，固定評估探測值由一變為 0.125；評估模式的移動統計量及探測值保持不變。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-bn-state-drift-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測值。
+
+對啟用移動統計量的批次正規化層，關閉參數梯度不會停止訓練模式下緩衝區的更新。[^lwf-bn] 在使用固定教師或只暖身新輸出頭的具狀態正規化架構中，這是重要的實作差異；此例不表示原始 LwF 實驗使用了批次正規化。
+
+初始移動平均 $\mu_0=0$，每批次平均皆為一，動量 $m=0.5$（PyTorch 定義），固定仿射縮放為一、偏移為零；初始移動變異數及每批次的不偏變異數皆為一。移動平均依下式更新：
+
+$
+\mu_{k+1}=(1-m)\mu_k+m,
+\qquad
+\mu_k=1-2^{-k}.
+$
+
+固定探測輸入 $x=1$，每次批次處理後暫時切換至評估模式，正規化輸出為 $(1-\mu_k)/\sqrt{1+\epsilon}$；圖中為簡化算術取 $\epsilon=0$。藍線代表三次訓練模式的前向運算，移動平均增至 0.875，探測值降至 0.125；綠色虛線代表正規化層以評估模式處理相同批次，移動平均仍為零，探測值維持一。移動標記在整數批次狀態之間插值以方便閱讀，緩衝區實際更新為離散事件。兩條路徑皆固定仿射參數，探測時的評估不更新緩衝區。固定教師參數之外，應明確管理其模組模式（包括 dropout 與 BatchNorm）；獨立教師快照或預先記錄輸出也可避免學生狀態變動影響教師。僅設定評估模式並不會關閉參數梯度。
+
+## 舊任務損失的加總與平均
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-old-head-reduction-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-old-head-reduction-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-old-head-reduction-still.svg" width="640" height="360" alt="單一共享座標中，每個舊輸出頭的梯度為正 0.4，新任務梯度為負 0.6；加總時總梯度由負 0.2 增至正 0.6，平均時總梯度保持負 0.2。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-old-head-reduction-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測值。
+
+原始 LwF 對多個舊任務的損失採加總。[^lwf] 若變體改用舊輸出頭平均，舊任務的有效權重會隨輸出頭數量改變。令 $K\geq1$ 為舊輸出頭數，每個任務的損失 $L_i$ 已完成其內部聚合，並固定相同的 $\lambda$：
+
+$
+L_{\rm sum}=L_{\rm new}+\lambda\sum_{i=1}^{K}L_i,
+\qquad
+L_{\rm mean}=L_{\rm new}+\frac{\lambda}{K}\sum_{i=1}^{K}L_i.
+$
+
+固定模型與輸入，對單一共享參數座標取 $\lambda=1$、$g_{\rm new}=-0.6$，且每個舊輸出頭的梯度 $g_i=+0.4$。增加舊輸出頭使加總方式的總梯度由 $-0.2$ 變為 $+0.2$ 及 $+0.6$，平均方式則維持 $-0.2$。移動標記比較整數輸出頭數量（連線僅為顯示插值），並非最佳化迭代或分數個輸出頭。固定 $K$ 時，將平均方式的權重設為加總方式的 $K$ 倍，即可使兩個目標相同；若 $K$ 隨任務變動，單一固定權重通常無法維持此等價關係。這是人工座標算例，不代表所有舊任務梯度皆同向；跨輸出頭聚合也不同於跨樣本或類別聚合。
+
 ## 關聯與限制
 
 - [EWC](ewc.md) 使用 Fisher 加權二次懲罰限制參數移動；LwF 限制可取得輸入上的輸出行為。兩者都可能限制可塑性。
@@ -152,8 +190,12 @@ $$
 
 - van de Ven, G. M., Tuytelaars, T. & Tolias, A. S. (2022). Three types of incremental learning. Nature Machine Intelligence. https://www.nature.com/articles/s42256-022-00568-3 — 定義任務、領域與類別增量情境，說明測試時任務身分的差異。
 
+- PyTorch. BatchNorm1d 文件。https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html — 說明移動平均、變異數更新、動量及評估模式的正規化行為。
+
 [^lwf]: Li, Z. & Hoiem, D. (2016). Learning without Forgetting. https://arxiv.org/abs/1606.09282 — 擴充預印本第 3–4 節說明訓練演算法、軟化機率及領域差異。
 
 [^scenarios]: van de Ven et al. (2022). Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — 定義三種增量學習情境。
 
 [^lwf-temperature]: Hinton, G., Vinyals, O. & Dean, J. (2015). Distilling the Knowledge in a Neural Network. https://arxiv.org/abs/1503.02531 — 第 2 與 2.1 節說明軟化輸出、溫度縮放與高溫梯度近似。
+
+[^lwf-bn]: PyTorch. BatchNorm1d 文件。https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html — 說明移動統計量與訓練、評估模式的行為。
