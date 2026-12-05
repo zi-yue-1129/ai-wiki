@@ -49,9 +49,9 @@ Rusu et al. evaluated sequential Atari and 3D maze reinforcement learning tasks 
 ## References
 
 - Rusu, A. A. et al. (2016). *Progressive Neural Networks*. https://arxiv.org/abs/1606.04671 — Introduces lateral connections and sequential RL experiments.
-- Mallya, A. & Lazebnik, S. (2018). *PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning*. CVPR. https://arxiv.org/abs/1711.05769 — Contrasts fixed capacity and pruning.
-- Yoon, J. et al. (2018). *Lifelong Learning with Dynamically Expandable Networks*. ICLR. https://arxiv.org/abs/1708.01547 — Studies selective retraining and expansion.
-- Parisi, G. I. et al. (2019). *Continual Lifelong Learning with Neural Networks: A Review*. Neural Networks. https://arxiv.org/abs/1802.07569 — Reviews structural plasticity.
-- De Lange, M. et al. (2021). *A continual learning survey: Defying forgetting in classification tasks*. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — Compares task-incremental methods.
+- Mallya, A. & Lazebnik, S. (2018). *PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning*. CVPR. https://arxiv.org/abs/1711.05769 — Uses iterative magnitude pruning and retraining to free capacity in an existing network for subsequent tasks.
+- Yoon, J. et al. (2018). *Lifelong Learning with Dynamically Expandable Networks*. ICLR. https://arxiv.org/abs/1708.01547 — Combines selective retraining with dynamic network expansion when existing capacity is insufficient for a new task.
+- Parisi, G. I. et al. (2019). *Continual Lifelong Learning with Neural Networks: A Review*. Neural Networks. https://arxiv.org/abs/1802.07569 — Surveys structural plasticity, replay and knowledge transfer as mechanisms for continual learning.
+- De Lange, M. et al. (2021). *A continual learning survey: Defying forgetting in classification tasks*. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — Compares continual classification methods in task-incremental settings, including their stability and plasticity trade-offs.
 
 [^pnn]: Rusu, A. A. et al. (2016). *Progressive Neural Networks*. https://arxiv.org/abs/1606.04671 — Section 2 defines columns and lateral connections.
