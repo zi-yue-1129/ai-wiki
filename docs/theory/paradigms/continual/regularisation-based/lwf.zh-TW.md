@@ -84,6 +84,36 @@ $
 
 均具有相同的舊類別條件分布 $p(A,B\mid\{A,B\})=q$，故舊類別條件 KL 為零。動畫將 $m$ 由 $0.8$ 降至 $0.2$，全類別機率由 $(0.6,0.2,0.2)$ 變為 $(0.15,0.05,0.8)$；最高機率類別由 A 變為 C，兩者在 $m=4/7$ 時平手。這是正規化的人工反例，不是實驗結果，起始的聯合分布已包含 C。此例不將原始多頭 LwF 描述為聯合 softmax 演算法，亦不可直接套用於獨立 sigmoid 目標或全類別聯合機率蒸餾。未知任務身分的類別增量推論需要跨類別競爭，任務增量推論則可使用已知的任務輸出頭。[^scenarios]
 
+## 溫度與梯度尺度
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-temperature-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-temperature-gradient-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-temperature-gradient-still.svg" width="640" height="360" alt="固定教師與學生 logit 為 2 與 0，溫度由一增至四時，目標機率差及原始梯度幅度下降；損失乘上溫度平方後，梯度幅度接近二分之一。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-temperature-gradient-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測值。
+
+固定教師 logit $b$ 與學生 logit $a$，對兩者使用相同溫度 $T>0$，令 $q_T=\sigma(b/T)$ 與 $p_T=\sigma(a/T)$。教師不參與梯度回傳時，
+
+$
+g_T=\partial_a\operatorname{CE}(q_T,p_T)=\frac{p_T-q_T}{T},
+\qquad
+\partial_a[T^2\operatorname{CE}(q_T,p_T)]=T(p_T-q_T).
+$
+
+此二元算例中 $b=2$、$a=0$，故 $p_T=0.5$。當 $T=1$，機率差及兩種梯度幅度皆約為 0.381；當 $T=4$，機率差為 0.122，未縮放梯度幅度為 0.031，縮放後為 0.490。三條曲線以固定 logit 的 13 個溫度取樣點進行分段線性插值。在固定 logit 且 $T$ 很大時，sigmoid 展開得到 $g_T\approx(a-b)/(4T^2)$，這是一般知識蒸餾使用 $T^2$ 縮放慣例的動機。[^lwf-temperature] 此慣例在有限溫度下不會精確保持梯度，也不是原始 LwF 的必要條件。應明確指定損失加權方式；單獨改變溫度亦會改變蒸餾目標。這並非訓練軌跡。
+
+## 固定教師與即時複製目標
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-frozen-target-drift-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-frozen-target-drift-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-frozen-target-drift-still.svg" width="640" height="360" alt="相同的指定學生機率路徑由 0.8 降至 0.2，固定教師仍為 0.8，使舊損失梯度降至負 0.6；即時複製且停止梯度的目標在每個探測點的梯度皆為零。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-frozen-target-drift-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；數值為人工算例，非模型實測值。
+
+原始 LwF 在適應學生前記錄舊模型的輸出。[^lwf] 為說明其重要性，考慮固定輸入、溫度一，以及預先指定的學生機率序列 $(0.8,0.65,0.5,0.35,0.2)$。若固定教師 $q=0.8$，舊損失的 logit 梯度為 $p-q$，依序為 $(0,-0.15,-0.30,-0.45,-0.60)$。反之，若每次計算梯度前直接從相同輸入、當前學生複製目標並停止梯度，則 $q=p$，舊損失的 logit 梯度恆為零。藍色梯度可抵抗使舊機率降低的新任務更新方向；複製目標沒有此回復訊號。
+
+圖中兩種設定都探測相同的外部指定機率，並非模擬兩條最佳化軌跡。退化情形要求同一輸入與同一模型狀態的精確複製。延遲教師、指數移動平均、不同資料增強或隨機前向運算不一定產生零梯度；它們也不同於原始 LwF 的固定教師。兩個分布相等時，交叉熵本身不一定為零。
+
 ## 關聯與限制
 
 - [EWC](ewc.md) 使用 Fisher 加權二次懲罰限制參數移動；LwF 限制可取得輸入上的輸出行為。兩者都可能限制可塑性。
@@ -103,3 +133,5 @@ $
 [^lwf]: Li, Z. & Hoiem, D. (2016). Learning without Forgetting. https://arxiv.org/abs/1606.09282 — 擴充預印本第 3–4 節說明訓練演算法、軟化機率及領域差異。
 
 [^scenarios]: van de Ven et al. (2022). Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — 定義三種增量學習情境。
+
+[^lwf-temperature]: Hinton, G., Vinyals, O. & Dean, J. (2015). Distilling the Knowledge in a Neural Network. https://arxiv.org/abs/1503.02531 — 第 2 與 2.1 節說明軟化輸出、溫度縮放與高溫梯度近似。

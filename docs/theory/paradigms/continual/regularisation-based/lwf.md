@@ -83,6 +83,36 @@ $
 
 has the same old-class conditional distribution $p(A,B\mid\{A,B\})=q$ and hence zero old-only KL. As the animation moves $m$ from $0.8$ to $0.2$, global probabilities change from $(0.6,0.2,0.2)$ to $(0.15,0.05,0.8)$. A is the initial winner, C the final winner; their scores tie at $m=4/7$. This is a counterexample about normalization, not an empirical result, and the initial joint distribution already includes C. It does not describe the original multi-head LwF as a joint-softmax algorithm, nor apply unchanged to independent sigmoid targets or distillation of full joint probabilities. Class-incremental inference without task identity needs cross-class competition; task-incremental inference can instead use the known task head.[^scenarios]
 
+## Temperature and gradient scaling
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-temperature-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-temperature-gradient-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-temperature-gradient-still.svg" width="640" height="360" alt="At fixed teacher and student logits 2 and 0, temperature from one to four reduces the target probability gap and raw gradient magnitude; multiplying the loss by temperature squared keeps the gradient magnitude near one half." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-temperature-gradient-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+For a fixed teacher logit $b$ and student logit $a$, use the same temperature $T>0$ in both probabilities, $q_T=\sigma(b/T)$ and $p_T=\sigma(a/T)$. With the teacher detached,
+
+$
+g_T=\partial_a\operatorname{CE}(q_T,p_T)=\frac{p_T-q_T}{T},
+\qquad
+\partial_a[T^2\operatorname{CE}(q_T,p_T)]=T(p_T-q_T).
+$
+
+In this binary example $b=2$, $a=0$, so $p_T=0.5$. At $T=1$ the probability gap and both gradient magnitudes are about 0.381; at $T=4$ the gap is 0.122, the unscaled magnitude is 0.031, and the scaled magnitude is 0.490. The three curves use 13 fixed-logit temperature samples with piecewise-linear interpolation. For fixed logits and large $T$, the sigmoid expansion gives $g_T\approx(a-b)/(4T^2)$, which motivates the $T^2$ convention in general knowledge distillation.[^lwf-temperature] It does not exactly preserve the gradient at finite temperatures, nor is it required by original LwF. Choose the weighting convention explicitly; a change of temperature alone also changes the targets. This is not a training trajectory.
+
+## Frozen versus freshly copied targets
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-frozen-target-drift-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-frozen-target-drift-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-frozen-target-drift-still.svg" width="640" height="360" alt="On the same prescribed probability path 0.8 to 0.2, the frozen target remains 0.8 and the old loss gradient falls to minus 0.6; an immediately copied detached target yields zero at every probe." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-frozen-target-drift-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+Original LwF records the old responses before adapting the student.[^lwf] To see why this matters, consider a prescribed sequence of student probabilities $(0.8,0.65,0.5,0.35,0.2)$ on one fixed input, with temperature one. With a frozen teacher $q=0.8$, the old-loss logit gradient is $p-q$, taking values $(0,-0.15,-0.30,-0.45,-0.60)$. In contrast, if a target is copied from the current student on the same input immediately before every gradient calculation and detached, $q=p$, so its old-loss logit gradient is identically zero. The blue gradient can oppose a new-task change that lowers the old probability; the copied target supplies no such restoring signal.
+
+The graph probes the same externally prescribed probabilities in both cases; it does not simulate two optimization trajectories. The degeneracy requires an exact same-input, same-state copy. Delayed teachers, exponential moving averages, different augmentations and stochastic forward passes need not give zero gradients; they are not the original frozen LwF teacher. Cross-entropy itself need not vanish at equality.
+
 ## Connections and limitations
 
 - [EWC](ewc.md) constrains parameters with a Fisher-weighted quadratic; LwF constrains outputs on accessible inputs. Both can restrict plasticity.
@@ -102,3 +132,5 @@ has the same old-class conditional distribution $p(A,B\mid\{A,B\})=q$ and hence 
 [^lwf]: Li, Z. & Hoiem, D. (2016). Learning without Forgetting. https://arxiv.org/abs/1606.09282 — Expanded preprint, Sections 3–4 describe training, softened probabilities and domain differences.
 
 [^scenarios]: van de Ven et al. (2022). Three types of incremental learning. https://www.nature.com/articles/s42256-022-00568-3 — Distinguishes the prediction spaces and available context identity.
+
+[^lwf-temperature]: Hinton, G., Vinyals, O. & Dean, J. (2015). Distilling the Knowledge in a Neural Network. https://arxiv.org/abs/1503.02531 — Sections 2 and 2.1 explain softened outputs, temperature scaling and the high-temperature gradient approximation.

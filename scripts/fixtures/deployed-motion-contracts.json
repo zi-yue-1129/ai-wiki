@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "lwf-temperature-gradient": {
+      "origins": [
+        {
+          "origin_blob": "36643b6b941b91dc08176a6b90496ef56df8689c",
+          "origin_commit": "d066cee8572cea5919e492e1ffeb98c9525827aa",
+          "path": "docs/assets/concept-animations/lwf-temperature-gradient-motion.svg"
+        },
+        {
+          "origin_blob": "890e2a4c8555d92bf6bd1f8b3828398072324692",
+          "origin_commit": "d066cee8572cea5919e492e1ffeb98c9525827aa",
+          "path": "docs/assets/concept-animations/lwf-temperature-gradient-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "lwf-frozen-target-drift": {
+      "origins": [
+        {
+          "origin_blob": "7f6a7a0eab028a6e8ce9ce43d29c1a4aca253cee",
+          "origin_commit": "d066cee8572cea5919e492e1ffeb98c9525827aa",
+          "path": "docs/assets/concept-animations/lwf-frozen-target-drift-motion.svg"
+        },
+        {
+          "origin_blob": "365eafa0694f234db797c247d21e58767ccef529",
+          "origin_commit": "d066cee8572cea5919e492e1ffeb98c9525827aa",
+          "path": "docs/assets/concept-animations/lwf-frozen-target-drift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "lwf-shared-gradient-conflict": {
       "origins": [
         {
