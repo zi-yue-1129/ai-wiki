@@ -70,6 +70,26 @@ $$
 
 兩個獨立人工群組 A = (3, 4)、B = (0, 2) 的範數分別為 5 與 2。門檻從 0 掃描至 3，得到 A = (1.2, 1.6)、B = (0, 0)。B 在門檻達 2 時縮至零，且在門檻繼續上升時保持為零；A 保持原方向。虛線顯示原始向量，數字標籤為初始及最終端點。此為獨立近端計算，不是完整 DEN 訓練演算法或實測最佳化軌跡；實際移除須配合權重群組及相關單元的連線。
 
+## 權重漂移為何只是代理指標
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-rescale-proxy-still.svg" data-motion-src="../../../../assets/concept-animations/den-rescale-proxy-motion.svg" data-still-src="../../../../assets/concept-animations/den-rescale-proxy-still.svg" width="640" height="360" alt="傳入權重從 1 增至 2，傳出權重依倒數縮放從 2 降至 1；輸入為 1 時 ReLU 單元輸出保持 2。虛線標示初始值。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/den-rescale-proxy-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意，非模型實測結果。
+
+DEN 以傳入權重距離決定是否複製單元。[^den] 此距離不具函數保持式重新參數化的不變性。考慮無偏移的純量 ReLU 單元，輸出為 $y=v\operatorname{ReLU}(wx)$，初始權重 $(w,v)=(1,2)$，正尺度為 $c$。由於 ReLU 的正齊次性，將權重改為 $(c,2/c)$ 後，對所有輸入的函數 $y=2\operatorname{ReLU}(x)$ 皆不變。當 $c=2$ 時，傳入權重距離為 1；若門檻為 0.5，即使預測完全相同也會觸發判定。長條將尺度從 1 掃描至 2，倒數值以 0.05 的間距取樣並在線性插值下顯示；輸出長條呈現精確的數學不變量。這是人工建構的反例，不是實測 DEN 最佳化軌跡。
+
+## 共享權重可能傳遞任務干擾
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-shared-update-still.svg" data-motion-src="../../../../assets/concept-animations/den-shared-update-motion.svg" data-still-src="../../../../assets/concept-animations/den-shared-update-still.svg" width="640" height="360" alt="共享權重及兩個任務輸出皆從 1 增至 2。舊任務目標三角形維持在 1，新任務目標維持在 2；新任務誤差下降而舊任務誤差增加。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/den-shared-update-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意，非模型實測結果。
+
+選擇性重新訓練限制更新的參數範圍，但不一定能隔離共享這些參數的任務函數。[^den] 此刻意簡化的算例將兩個任務輸出頭固定為恆等映射，輸入為 1，兩個輸出皆等於共享權重 $w$。舊任務目標為 1，新任務目標為 2。使用平方誤差的一半作為損失，將 $w$ 從 1 更新至 2，會讓新任務損失從 0.5 降至 0，而舊任務損失從 0 增至 0.5。三角形標示固定目標，虛線標示初始值。動畫在兩端點之間掃描參數，並非實測訓練。容量擴張或複製單元可讓任務具有不同函數；此反例不表示 DEN 必然遺忘，也不表示只要擴張就能保證保留舊知識。
+
 ## 結果與限制
 
 原始研究在序列分類資料集上評估前饋及卷積網路，並與固定成長及其他持續學習基準比較，分析選擇性重新訓練、自適應擴張與時間戳記推論。[^den] 結果取決於特定架構、任務順序與評估設定。網路容量仍可能成長，擴張與複製門檻控制重用與隔離之間的取捨。傳入權重漂移是代理指標，不直接衡量舊任務預測變化。此方法假設可識別任務階段。可對照凍結舊欄的 [Progressive Neural Networks](progressive-networks.md)，以及透過剪枝釋出共享網路容量的 [PackNet](packnet.md)。

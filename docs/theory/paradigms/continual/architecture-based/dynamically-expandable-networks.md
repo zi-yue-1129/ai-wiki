@@ -70,6 +70,26 @@ $$
 
 For independent illustrative groups A = (3, 4) and B = (0, 2), the norms are 5 and 2. Sweeping the threshold from 0 to 3 gives A = (1.2, 1.6) and B = (0, 0). B reaches zero at threshold 2 and stays there during the increasing sweep; A preserves its direction. Dashed segments show original vectors; numeric labels give start and final endpoints. This is an isolated proximal calculation, not the complete DEN training algorithm or an empirical optimizer trajectory. Actual removal must respect the grouping of weights and connected units.
 
+## Why weight drift is only a proxy
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-rescale-proxy-still.svg" data-motion-src="../../../../assets/concept-animations/den-rescale-proxy-motion.svg" data-still-src="../../../../assets/concept-animations/den-rescale-proxy-still.svg" width="640" height="360" alt="Incoming weight grows from 1 to 2 while outgoing weight falls from 2 to 1 by reciprocal rescaling. The ReLU output stays at 2 for input 1. Dashed lines mark initial values." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/den-rescale-proxy-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic, not measured model results.
+
+DEN uses incoming-weight distance to decide whether to duplicate a unit.[^den] This distance is not invariant under function-preserving reparameterization. Consider a bias-free scalar ReLU unit with output $y=v\operatorname{ReLU}(wx)$, initial weights $(w,v)=(1,2)$, and positive scale $c$. Replacing them by $(c,2/c)$ leaves the function $y=2\operatorname{ReLU}(x)$ unchanged for every input, by positive homogeneity. At $c=2$, the incoming-weight distance is 1; a threshold of 0.5 would flag it despite identical predictions. The bars sweep $c$ from 1 to 2 with reciprocal values sampled at increments of 0.05 and linearly interpolated between samples; the output bar depicts the exact mathematical invariant. This is a constructed counterexample, not an observed DEN optimizer trajectory.
+
+## Shared weights can transmit interference
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-shared-update-still.svg" data-motion-src="../../../../assets/concept-animations/den-shared-update-motion.svg" data-still-src="../../../../assets/concept-animations/den-shared-update-still.svg" width="640" height="360" alt="A shared weight and both task outputs increase from 1 to 2. The old target triangle stays at 1 and the new target triangle stays at 2; the new error decreases while the old error increases." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/den-shared-update-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic, not measured model results.
+
+Selective retraining reduces which parameters are updated, but it does not necessarily separate the functions of tasks that share them.[^den] In this deliberately restricted example both task heads are fixed identity maps, the input is 1, and both outputs equal the same shared weight $w$. The old target is 1 and the new target is 2. For half-squared error, updating $w$ from 1 to 2 reduces new-task loss from 0.5 to 0 while increasing old-task loss from 0 to 0.5. Triangles mark fixed targets; dashed lines mark initial values. The animation sweeps the parameter between these endpoints, not a recorded training run. Capacity expansion or duplication can permit different task functions; this toy conflict does not imply that DEN always forgets or that expansion alone guarantees preservation.
+
 ## Results and limitations
 
 The original study reports experiments with feedforward and convolutional networks on sequential classification datasets, comparing selective retraining, adaptive expansion and timestamped inference against fixed-growth and other continual-learning baselines.[^den] Results depend on architecture, task sequence and evaluation settings. Capacity can still grow; expansion and split thresholds govern the reuse–isolation trade-off. Incoming-weight drift is a proxy, not a direct measure of changes in old-task predictions. The method assumes identifiable task stages. Compare [Progressive Neural Networks](progressive-networks.md), which freezes earlier columns, and [PackNet](packnet.md), which releases fixed-network capacity through pruning.

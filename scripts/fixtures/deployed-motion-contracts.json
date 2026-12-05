@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "den-rescale-proxy": {
+      "origins": [
+        {
+          "origin_blob": "a26db6804ccc1e8e1019beca2889e5b9edbd9623",
+          "origin_commit": "acbc62ead484eca00a337f39d798ba65402a5bfd",
+          "path": "docs/assets/concept-animations/den-rescale-proxy-motion.svg"
+        },
+        {
+          "origin_blob": "5b9188439c1b070a14eea2f575b7d1f9bc00a533",
+          "origin_commit": "acbc62ead484eca00a337f39d798ba65402a5bfd",
+          "path": "docs/assets/concept-animations/den-rescale-proxy-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "den-shared-update": {
+      "origins": [
+        {
+          "origin_blob": "b75943f33c8b0d18237eaaea8692d433a262b29b",
+          "origin_commit": "acbc62ead484eca00a337f39d798ba65402a5bfd",
+          "path": "docs/assets/concept-animations/den-shared-update-motion.svg"
+        },
+        {
+          "origin_blob": "3198ca34fac85ecb7a269c8bcdf08b385c0602ca",
+          "origin_commit": "acbc62ead484eca00a337f39d798ba65402a5bfd",
+          "path": "docs/assets/concept-animations/den-shared-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "den-sparse-trace": {
       "origins": [
         {
