@@ -74,9 +74,9 @@ These are exact constructed mixture weights under ideal reproduction and the cho
 
 Gradient Episodic Memory (GEM) uses gradients $g_k$ of losses on earlier task memories to constrain the current gradient $g$.[^gem-projection] For a plain SGD step $\theta'=\theta-\eta z$, the first-order loss change of old task $k$ is $-\eta g_k^\top z$. Thus GEM's local projection problem is
 
-$
+$$
 \min_z \tfrac12\|z-g\|_2^2,\qquad g_k^\top z\geq 0\quad\text{for every old task }k.
-$
+$$
 
 In the two-dimensional example, $g=(-2,1)$, $g_A=(1,0)$, and $g_B=(0,1)$. Writing $z=(u,v)$, the green region is the intersection $u\geq0,\ v\geq0$. The orange dashed arrow is the original gradient. The blue arrow moves to the nearest feasible point $g^*=(0,1)$, giving dot products 0 and 1. The animation interpolates the projection displacement for explanation, not the iterations of a quadratic-program solver. Its right panel always shows the endpoint, not intermediate values.
 
@@ -93,13 +93,46 @@ This is the basic projection without a positive-transfer bias. The first-order c
 
 A-GEM instead uses one reference gradient $g_{\rm ref}$ from a sampled memory batch, rather than computing and constraining every old task separately.[^agem-projection] If $g^\top g_{\rm ref}<0$ and $g_{\rm ref}\ne0$, the closest feasible gradient is
 
-$
+$$
 g^*=g-\frac{g^\top g_{\rm ref}}{\|g_{\rm ref}\|^2}g_{\rm ref}.
-$
+$$
 
 Otherwise no projection is needed. For an illustrative equally weighted reference $g_{\rm ref}=(g_A+g_B)/2=(0.5,0.5)$, the feasible region expands to $u+v\geq0$. The same input gradient projects to $(-1.5,1.5)$. Its mean dot product is zero, but its dot product with $g_A$ is negative: task A's stored loss has a positive first-order change $1.5\eta$, balanced by task B's negative change $-1.5\eta$. The animation shows this orthogonal displacement and the endpoint dot products.
 
 A-GEM reduces the need for separate memory gradients and a multi-constraint quadratic program. The example isolates the weaker average constraint, not an empirical claim that A-GEM necessarily forgets more. The actual sampled reference need not assign equal weights to tasks.
+
+### GEM: finite steps and curvature
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/gem-finite-step-curvature-still.svg" data-motion-src="../../../../assets/concept-animations/gem-finite-step-curvature-motion.svg" data-still-src="../../../../assets/concept-animations/gem-finite-step-curvature-still.svg" width="640" height="360" alt="A tangent step leaves the initial circular loss contour; the exact quadratic loss increase reaches 1.125 at step size 1.5 while the linear prediction remains zero." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/gem-finite-step-curvature-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+The local GEM constraint is first-order.[^gem-projection] For a constructed old memory loss $L_A(\theta)=\frac12(\theta_1^2+\theta_2^2)$ at $\theta=(1,0)$, take a feasible gradient $z=(0,1)$, so $\nabla L_A^\top z=0$. For plain SGD the exact change is
+
+$$
+L_A((1,-\eta))-L_A((1,0))=\frac{\eta^2}{2}.
+$$
+
+The left marker follows the tangent step away from the initial contour; the right marker follows the exact increase (orange) while the first-order prediction stays zero (green). At $\eta=1.5$, the exact increase is 1.125. The scan varies the size of one step from the same anchor, not successive training steps. For a general twice-differentiable loss the quadratic term is locally $\frac{\eta^2}{2}z^\top H_A z$; its sign is not universally positive. This counterexample concerns the basic local constraint and does not measure GEM's empirical retention.
+
+### A-GEM: cancellation in the reference gradient
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/agem-reference-cancellation-still.svg" data-motion-src="../../../../assets/concept-animations/agem-reference-cancellation-motion.svg" data-still-src="../../../../assets/concept-animations/agem-reference-cancellation-still.svg" width="640" height="360" alt="As the share of task A grows from one quarter to three quarters, opposing gradients +1 and -1 cancel at one half. The projected positive gradient switches from zero to +1 at that threshold." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/agem-reference-cancellation-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+For the sampled reference formulation of A-GEM,[^agem-projection] consider a scalar gradient $g=+1$ and two groups of memory examples with fixed mean gradients $g_A=+1$ and $g_B=-1$. If group A has fraction $p$ of a mean-reduced reference batch, then
+
+$$
+g_{\rm ref}=p-(1-p)=2p-1,\qquad
+g^*=\begin{cases}0&p<1/2\\1&p\geq 1/2.\end{cases}
+$$
+
+The blue and orange widths represent group fractions. The purple dot tracks the reference gradient, and the green dot switches discretely when the conflict disappears. The static preview depicts exact cancellation at $p=1/2$: the inequality $g_{\rm ref}z\geq0$ imposes no constraint and the nearest feasible gradient is the input itself. Do not divide by a zero squared norm. At that point the first-order change for group B is $+\eta$, although the reference gradient is zero. Per-task GEM with both opposing gradients would require $z=0$. This is a fixed scalar counterexample, not a claim that cancellation is frequent or that a numerically tiny reference should always be treated as zero. Real sampled batches are discrete; the continuous fraction sweep illustrates the limiting weighted mixture, not a training trajectory.
 
 ## Connections
 

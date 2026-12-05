@@ -74,9 +74,9 @@ $$
 
 梯度情節記憶（Gradient Episodic Memory，GEM）使用舊任務記憶樣本損失的梯度 $g_k$，限制目前梯度 $g$。[^gem-projection] 對普通 SGD 更新 $\theta'=\theta-\eta z$，舊任務 $k$ 的一階損失變化為 $-\eta g_k^\top z$。因此 GEM 的局部投影問題為
 
-$
+$$
 \min_z \tfrac12\|z-g\|_2^2,\qquad g_k^\top z\geq 0\quad\text{for every old task }k.
-$
+$$
 
 二維算例令 $g=(-2,1)$、$g_A=(1,0)$、$g_B=(0,1)$，並寫 $z=(u,v)$。綠色區域是 $u\geq0,\ v\geq0$ 的交集。橘色虛線箭頭為原始梯度，藍色箭頭移動至最近的可行點 $g^*=(0,1)$，兩個內積為 0 與 1。動畫以插值展示投影位移，並非二次規劃求解器的迭代；右側始終顯示終點數值，而非中間值。
 
@@ -93,13 +93,46 @@ $
 
 A-GEM 改用從記憶取樣的批次所得到的單一參考梯度 $g_{\rm ref}$，而非分別計算並限制每個舊任務梯度。[^agem-projection] 若 $g^\top g_{\rm ref}<0$ 且 $g_{\rm ref}\ne0$，最近的可行梯度為
 
-$
+$$
 g^*=g-\frac{g^\top g_{\rm ref}}{\|g_{\rm ref}\|^2}g_{\rm ref}.
-$
+$$
 
 否則無須投影。人工算例採用等權參考梯度 $g_{\rm ref}=(g_A+g_B)/2=(0.5,0.5)$，可行區域擴大為 $u+v\geq0$。同一輸入梯度投影至 $(-1.5,1.5)$。平均內積為零，但與 $g_A$ 的內積為負：任務 A 記憶損失的一階變化為正值 $1.5\eta$，被任務 B 的負值 $-1.5\eta$ 抵銷。動畫展示這個正交位移及終點內積。
 
 A-GEM 減少分別計算舊任務梯度與求解多限制二次規劃的需求。算例只用來呈現較弱的平均限制，並非實證聲稱 A-GEM 必然遺忘較多。實際抽樣的參考梯度不一定對任務等權。
+
+### GEM：有限步長與曲率
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/gem-finite-step-curvature-still.svg" data-motion-src="../../../../assets/concept-animations/gem-finite-step-curvature-motion.svg" data-still-src="../../../../assets/concept-animations/gem-finite-step-curvature-still.svg" width="640" height="360" alt="切線更新離開初始的圓形損失等高線；步長為 1.5 時精確二次損失增量為 1.125，一階預測仍為零。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/gem-finite-step-curvature-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意數值，非模型實測結果。
+
+GEM 的局部限制是一階近似。[^gem-projection] 考慮人工舊記憶損失 $L_A(\theta)=\frac12(\theta_1^2+\theta_2^2)$，在 $\theta=(1,0)$ 採用可行梯度 $z=(0,1)$，故 $\nabla L_A^\top z=0$。對普通 SGD，精確損失變化為
+
+$$
+L_A((1,-\eta))-L_A((1,0))=\frac{\eta^2}{2}.
+$$
+
+左側標記沿切線離開初始等高線；右側橘色標記顯示精確增量，綠色一階預測維持零。當 $\eta=1.5$ 時，精確增量為 1.125。動畫掃描同一錨點的一次更新步長，並非連續訓練步驟。對一般二次可微損失，局部二次項為 $\frac{\eta^2}{2}z^\top H_A z$，其正負不一定為正。此反例針對基本局部限制，而非 GEM 知識保留效果的實測結果。
+
+### A-GEM：參考梯度抵銷
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/agem-reference-cancellation-still.svg" data-motion-src="../../../../assets/concept-animations/agem-reference-cancellation-motion.svg" data-still-src="../../../../assets/concept-animations/agem-reference-cancellation-still.svg" width="640" height="360" alt="任務 A 的比例從四分之一增加到四分之三，相反方向的梯度 +1 與 -1 在等權時抵銷；投影後的正梯度於此門檻從零切換為 +1。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/agem-reference-cancellation-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意數值，非模型實測結果。
+
+對 A-GEM 的抽樣參考梯度形式，[^agem-projection] 考慮純量目前梯度 $g=+1$ 與兩組記憶樣本，其固定平均梯度為 $g_A=+1$、$g_B=-1$。若平均聚合的參考批次中 A 組比例為 $p$，則
+
+$$
+g_{\rm ref}=p-(1-p)=2p-1,\qquad
+g^*=\begin{cases}0&p<1/2\\1&p\geq 1/2.\end{cases}
+$$
+
+藍色及橘色區段寬度代表兩組比例，紫色標記追蹤參考梯度，綠色標記在衝突消失時離散切換。靜態預覽呈現 $p=1/2$ 的精確抵銷：不等式 $g_{\rm ref}z\geq0$ 不再限制方向，最近的可行梯度就是原始梯度。不可除以零平方範數。此時 B 組的一階損失變化為 $+\eta$，即使參考梯度為零。若採用兩個相反梯度的逐任務 GEM 限制，則必須令 $z=0$。這是固定純量反例，不表示抵銷經常發生或極小參考梯度必然應視為零。實際批次比例是離散的；連續比例掃描僅示意加權混合的極限，並非訓練軌跡。
 
 ## 相關概念
 
