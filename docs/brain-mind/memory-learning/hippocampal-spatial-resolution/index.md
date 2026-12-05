@@ -47,6 +47,17 @@ Repeated traversal enlarges place fields, and the expansion is asymmetric, exten
 
 These findings are often read as tracking novelty and familiarity rather than importance. Grid expansion on first exposure is a signal of novelty, which is different from the value of a goal.
 
+
+#### Why a field can expand backward
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-field-expansion-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="An initial firing profile is compared with a later profile whose rising edge extends backward, opposite the direction of traversal. The dashed line marks the initial profile.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-field-expansion-still.svg).*
+
+Read position from left to right, with profile height representing relative firing rate. Across repeated traversals the green profile extends toward earlier positions while its peak and right edge are held fixed for illustration; the added area also shifts the centre of mass backward. Mehta et al. (1997), cited below, observed asymmetric expansion and backward shifts, not this particular polygon or timing. The result is indirect evidence for asymmetric sequence learning rather than a direct measurement of the synaptic rule. Reversing the animation is not a model of biological reversal; the loop resets the example.
+
 ### Goals and rewards over-represent space
 
 Place fields accumulate near a hidden platform in a water maze (Hollup et al., 2001). The entorhinal map shifts toward learned goals (Boccara et al., 2019), and remembered reward locations restructure entorhinal maps so that positional decoding improves near the reward (Butler et al., 2019). Over-representation of the reward zone in CA1 depends on entorhinal input, and inhibiting layer 3 of the entorhinal cortex largely removes it (Grienberger & Magee, 2022). Reorganisation toward a new goal is seen in CA1 but not CA3 (Dupret et al., 2010).
@@ -62,6 +73,17 @@ Terrain shape is another driver that does not depend on where the animal went. F
 ### Measurement
 
 Estimating field density is itself a source of bias. Naive spatial-information estimates are biased upward when samples are few, so the bias is worst where sampling is lowest (Sheintuch et al., 2022). The authors of a study that reported accumulation at preferred locations acknowledged that oversampling could explain part of the effect (Mamad et al., 2017). Any comparison of density across regions or conditions therefore needs an occupancy-matched or surrogate-normalised control.
+
+
+#### Spike counts versus occupancy-normalised rates
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-occupancy-rate-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Zone A has four spikes in two seconds. Zone B accumulates up to twelve spikes in six seconds, but both rates remain two hertz.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg).*
+
+For a spatial bin with nonzero dwell time, estimate its firing rate as spike count divided by occupancy time. Zone A has 4 spikes in 2 seconds; Zone B accumulates 12 spikes over 6 seconds. Raw counts differ threefold, but the estimated rate is 2 Hz in both. Each bar is scaled to its own column maximum (6 seconds, 12 spikes, 2 Hz); the animation advances in integer-second examples, not a recorded spike train. An unvisited bin has an undefined rate, not a measured zero. Occupancy normalisation alone does not remove finite-sample uncertainty or prove that field density is unbiased; the sampling controls discussed above are still needed.
 
 ## Evidence summary
 

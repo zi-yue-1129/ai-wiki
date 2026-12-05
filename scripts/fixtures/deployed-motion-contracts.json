@@ -10908,6 +10908,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "hippocampal-field-expansion": {
+      "origins": [
+        {
+          "origin_blob": "01daf40ed76138a67f5ba20e9879f6965c73a978",
+          "origin_commit": "b17490bee47a21841e9d5fd6647444d97bd01d65",
+          "path": "docs/assets/concept-animations/hippocampal-field-expansion-motion.svg"
+        },
+        {
+          "origin_blob": "5557dfab37c112af7f3acf34c76eb44290066ce8",
+          "origin_commit": "b17490bee47a21841e9d5fd6647444d97bd01d65",
+          "path": "docs/assets/concept-animations/hippocampal-field-expansion-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hippocampal-occupancy-rate": {
+      "origins": [
+        {
+          "origin_blob": "a32c772d755af18757702a6629b8292c4b7c3462",
+          "origin_commit": "b17490bee47a21841e9d5fd6647444d97bd01d65",
+          "path": "docs/assets/concept-animations/hippocampal-occupancy-rate-motion.svg"
+        },
+        {
+          "origin_blob": "33ea57fabf6c38a13dbcb305cf0b29b94539e855",
+          "origin_commit": "b17490bee47a21841e9d5fd6647444d97bd01d65",
+          "path": "docs/assets/concept-animations/hippocampal-occupancy-rate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

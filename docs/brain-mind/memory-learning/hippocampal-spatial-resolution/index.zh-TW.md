@@ -43,6 +43,17 @@ aliases:
 
 這些發現常被解讀為追蹤新穎性與熟悉度，而非重要性。格狀擴張在初次接觸時就會發生，這是新穎性的訊號，與目標的價值是不同的訊號。
 
+
+#### 位置場為何能向後擴張
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-field-expansion-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="比較初始與後續放電率輪廓，後續輪廓向行進方向的反方向延伸，虛線標示初始輪廓。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。圖中數值及時間皆為示意，非實測資料。 [GitHub 可閱讀的靜態圖](../../../assets/concept-animations/hippocampal-field-expansion-still.svg).*
+
+由左向右讀取位置，輪廓高度代表相對放電率。重複穿越時，綠色輪廓向較早經過的位置延伸；為便於示意，固定峰值位置與右側邊界，新增面積也使質心向後移動。下列參考文獻中的 Mehta 等人（1997）觀察到不對稱擴張及向後位移，但不是圖中的多邊形或時間尺度。結果為不對稱序列學習的間接證據，並非直接量測突觸更新規則。循環重新開始僅代表重播算例，不代表生理上的逆轉。
+
 ### 目標與獎勵使空間過度表徵
 
 在水迷宮中，位置場會在隱藏平台附近累積（Hollup 等人，2001）。內嗅地圖會向已學會的目標偏移（Boccara 等人，2019）；記住的獎勵位置會重組內嗅地圖，使獎勵附近的位置解碼更準確（Butler 等人，2019）。CA1 中獎勵區的過度表徵依賴內嗅皮質的輸入，抑制內嗅皮質第 3 層時，這種過度表徵大部分會消失（Grienberger 與 Magee，2022）。朝向新目標的重組出現在 CA1，而非 CA3（Dupret 等人，2010）。
@@ -58,6 +69,17 @@ aliases:
 ### 測量
 
 估計場的密度本身就是偏差的來源。樣本數有限時，粗略的空間資訊估計會被高估，而取樣最少的地方偏差最大（Sheintuch 等人，2022）。一項報告偏好位置上場累積的研究，其作者也承認，過度取樣可能解釋部分效應（Mamad 等人，2017）。因此，比較不同區域或條件下的密度時，需要佔用量匹配或代理資料正規化的對照。
+
+
+#### 放電計數與佔用時間正規化放電率
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-occupancy-rate-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="區域 A 在兩秒內放電四次，區域 B 在六秒內累積十二次放電，但兩者的放電率皆為 2 Hz。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。圖中數值及時間皆為示意，非實測資料。 [GitHub 可閱讀的靜態圖](../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg).*
+
+對停留時間非零的空間區間，以放電次數除以佔用時間估計放電率。區域 A 在 2 秒內放電 4 次；區域 B 在 6 秒內累積 12 次。原始計數相差三倍，但兩者的估計放電率皆為 2 Hz。各欄長條以各自的最大值（6 秒、12 次放電、2 Hz）縮放；動畫依整數秒算例推進，不是真實放電序列。從未造訪的區間沒有定義良好的放電率，而非實測為零。佔用時間正規化本身並不能消除有限樣本的不確定性，也不能證明位置場密度沒有偏差，因此仍需前述取樣對照。
 
 ## 證據摘要
 
