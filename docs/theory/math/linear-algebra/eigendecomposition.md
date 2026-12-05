@@ -66,6 +66,38 @@ $$
 
 Thus $J^k e_2=(k,1)^\top$ grows even though both eigenvalues are one. In contrast, $I^k=I$ stays bounded. For a continuous-time system $\dot{x}=Ax$, decay of every trajectory requires all eigenvalues to have strictly negative real parts.[^dynamics]
 
+### Stable eigenvalues can still allow temporary growth
+
+The condition $\rho(A)<1$ describes eventual decay. It does not require the Euclidean norm of every state to decrease at every step. For a **constructed example**, compute the raw iterates $x_k=B^k x_0$ without normalisation:
+
+$$
+\begin{aligned}
+B&=\begin{bmatrix}\tfrac12&4\\0&\tfrac12\end{bmatrix},\\
+x_0&=e_2=(0,1)^\top.
+\end{aligned}
+$$
+
+Both eigenvalues are $1/2$, so $\rho(B)=1/2$. Write $B=\tfrac12I+N$ with $N^2=0$. The binomial expansion gives, for integers $k\ge0$,
+
+$$
+\begin{aligned}
+B^k&=2^{-k}\begin{bmatrix}1&8k\\0&1\end{bmatrix},\\
+x_k&=2^{-k}(8k,1)^\top.
+\end{aligned}
+$$
+
+| $k$ | State $x_k$ | $\lVert x_k\rVert_2$, rounded |
+| --- | --- | --- |
+| 0 | $(0,1)^\top$ | 1.000 |
+| 1 | $(4,1/2)^\top$ | 4.031 |
+| 2 | $(4,1/4)^\top$ | 4.008 |
+| 4 | $(2,1/16)^\top$ | 2.001 |
+| 8 | $(1/4,1/256)^\top$ | 0.250 |
+
+These are analytic teaching values, with norms rounded to three decimals. The off-diagonal term initially transfers the second coordinate into the first, increasing the norm. Nevertheless, both $2^{-k}$ and $k2^{-k}$ tend to zero, so every entry of $B^k$ tends to zero. Temporary amplification is consistent with asymptotic stability.[^transient]
+
+The table follows one particular initial vector. The largest possible one-step Euclidean gain over all unit inputs is the largest singular value, $\lVert B\rVert_2=\sigma_{\max}(B)$; the corresponding $k$-step gain is $\lVert B^k\rVert_2$ (see [SVD](svd.md)). For a real symmetric matrix, orthogonal diagonalisation gives $\lVert A\rVert_2=\rho(A)$, so $\rho(A)<1$ does imply a norm bound that contracts at every step. The general square-matrix case needs the distinction between finite-step gain and eventual decay.[^transient]
+
 ### Animated example: power iteration follows the dominant eigenvector
 
 <div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
@@ -169,6 +201,8 @@ Use eigendecomposition when the matrix is square and symmetric, such as a covari
 [^diagonalization]: MIT OpenCourseWare (2011), *Diagonalization and powers of A*, explains the eigenbasis condition and repeated eigenvalues.
 [^curvature]: Boyd & Vandenberghe (2004), Appendix A.4.3 and §9.3, explain second-order approximations and conditioning of positive-definite quadratic problems.
 [^dynamics]: Boyd (2008), EE263 slides *Eigenvectors and diagonalization* and *Jordan canonical form*, give the discrete- and continuous-time stability criteria and powers of Jordan blocks.
+
+[^transient]: Boyd (2008, course archive below), [Lecture 11: discrete-time stability](https://ee263.stanford.edu/archive/eig.pdf) and [Lecture 15: matrix norm and SVD](https://ee263.stanford.edu/archive/symm.pdf), give the stability criterion and maximum-gain interpretation. The matrix powers and table here are original calculations.
 
 ## References
 

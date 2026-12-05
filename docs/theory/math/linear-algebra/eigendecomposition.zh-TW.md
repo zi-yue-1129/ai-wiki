@@ -1,5 +1,5 @@
 ---
-translation_reviewed: 2026-11-20
+translation_reviewed: 2026-12-05
 ---
 
 # 特徵值分解
@@ -52,6 +52,38 @@ J^k=\begin{bmatrix}1&k\\0&1\end{bmatrix}.
 $$
 
 因此，即使兩個特徵值皆為一，$J^k e_2=(k,1)^\top$ 仍會增長。$I^k=I$ 則維持有界。對連續時間系統 $\dot{x}=Ax$，所有軌跡衰減的條件是全部特徵值的實部嚴格小於零。[^dynamics]
+
+### 穩定的特徵值仍可能伴隨暫時增長
+
+條件 $\rho(A)<1$ 描述的是最終衰減，並不要求每個狀態的歐幾里得範數在每一步都下降。考慮以下**人工構造的範例**，不進行正規化，直接計算迭代 $x_k=B^k x_0$：
+
+$$
+\begin{aligned}
+B&=\begin{bmatrix}\tfrac12&4\\0&\tfrac12\end{bmatrix},\\
+x_0&=e_2=(0,1)^\top.
+\end{aligned}
+$$
+
+兩個特徵值皆為 $1/2$，因此 $\rho(B)=1/2$。將矩陣寫成 $B=\tfrac12I+N$，其中 $N^2=0$。由二項式展開，對整數 $k\ge0$ 可得
+
+$$
+\begin{aligned}
+B^k&=2^{-k}\begin{bmatrix}1&8k\\0&1\end{bmatrix},\\
+x_k&=2^{-k}(8k,1)^\top.
+\end{aligned}
+$$
+
+| $k$ | 狀態 $x_k$ | $\lVert x_k\rVert_2$，四捨五入 |
+| --- | --- | --- |
+| 0 | $(0,1)^\top$ | 1.000 |
+| 1 | $(4,1/2)^\top$ | 4.031 |
+| 2 | $(4,1/4)^\top$ | 4.008 |
+| 4 | $(2,1/16)^\top$ | 2.001 |
+| 8 | $(1/4,1/256)^\top$ | 0.250 |
+
+這些是解析的教學數值，範數四捨五入至小數點後三位。非對角項起初把第二個座標的量轉入第一個，使範數增加。然而，$2^{-k}$ 與 $k2^{-k}$ 都趨近零，因此 $B^k$ 的每個元素最終皆趨近零。暫時放大與漸近穩定性並不矛盾。[^transient]
+
+表格追蹤的是一個特定初始向量。對所有單位輸入，單步歐幾里得增益的最大值是最大奇異值，即 $\lVert B\rVert_2=\sigma_{\max}(B)$；對應的 $k$ 步增益為 $\lVert B^k\rVert_2$（見 [SVD](svd.md)）。對實對稱矩陣，正交對角化給出 $\lVert A\rVert_2=\rho(A)$，因此 $\rho(A)<1$ 確實能提供每步收縮的範數界。對一般方陣，則須區分有限步增益與最終衰減。[^transient]
 
 ### 動態範例：冪迭代逐步靠近主特徵向量
 
@@ -156,6 +188,8 @@ $$
 [^diagonalization]: MIT OpenCourseWare（2011）〈Diagonalization and powers of A〉說明特徵基底與重複特徵值的條件。
 [^curvature]: Boyd 與 Vandenberghe（2004）附錄 A.4.3 與第 9.3 節說明二階近似與正定二次問題的條件數。
 [^dynamics]: Boyd（2008）EE263 的〈Eigenvectors and diagonalization〉與〈Jordan canonical form〉講義說明離散、連續時間穩定性，以及 Jordan 區塊的冪次。
+
+[^transient]: Boyd（2008，下方課程存檔）的[第 11 講：離散時間穩定性](https://ee263.stanford.edu/archive/eig.pdf)與[第 15 講：矩陣範數及 SVD](https://ee263.stanford.edu/archive/symm.pdf)說明穩定性條件及最大增益的解讀。本節的矩陣冪次與表格則為原創計算。
 
 ## 參考文獻
 
