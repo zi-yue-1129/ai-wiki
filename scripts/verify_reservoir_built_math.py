@@ -85,6 +85,8 @@ def main():
         verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path))
     print("Verified four reservoir display equations in the built bilingual pages.")
     der_bodies = (
+        r"""g_{\mathrm{replay}}=2\alpha(a-z)+\beta(\sigma(a)-1)=\tfrac12-\tfrac{\beta}{2},\quad a=0,\ z=-1,\ \alpha=\tfrac14.""",
+        r"""L_{\mathrm{position}}=(2-(-1))^2+(-1-2)^2=18,\qquad L_{\mathrm{class\ ID}}=(2-2)^2+(-1-(-1))^2=0.""",
         r"""L_{\mathrm{DER}}=L_{\mathrm{new}}+\alpha\,\mathbb E_{(x,z)\sim M}\|h_\theta(x)-z\|_2^2.""",
         r"""\operatorname{softmax}(z+c\mathbf 1)=\operatorname{softmax}(z),\qquad \|(z+c\mathbf 1)-z\|_2^2=2c^2.""",
         r"""L_{\mathrm{DER++}}=L_{\mathrm{DER}}+\beta\,\mathbb E_{(x,y,z)\sim M}\operatorname{CE}(y,\operatorname{softmax}(h_\theta(x))).""",
@@ -108,7 +110,7 @@ g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
                 raise ValueError(f"{source}: lone dollar delimiter")
             html_path = args.site_dir / prefix / built
             verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), bodies)
-    print("Verified six DER and ten continual-overview display equations in the built bilingual pages.")
+    print("Verified ten DER and ten continual-overview display equations in the built bilingual pages.")
 
 
 if __name__ == "__main__":

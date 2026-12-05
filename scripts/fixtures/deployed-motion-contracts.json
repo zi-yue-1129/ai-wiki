@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "der-label-gradient-balance": {
+      "origins": [
+        {
+          "origin_blob": "feb8a67aa887959699d458cb2f8bfb76ec0c54f7",
+          "origin_commit": "9283395908eef3c194396073fee532ce705a5c4e",
+          "path": "docs/assets/concept-animations/der-label-gradient-balance-motion.svg"
+        },
+        {
+          "origin_blob": "97dd74983448c2d699255ea6706e007bd9289513",
+          "origin_commit": "9283395908eef3c194396073fee532ce705a5c4e",
+          "path": "docs/assets/concept-animations/der-label-gradient-balance-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "der-coordinate-alignment": {
+      "origins": [
+        {
+          "origin_blob": "bcef05396de2f28689259f330ea5462ad51733cd",
+          "origin_commit": "9283395908eef3c194396073fee532ce705a5c4e",
+          "path": "docs/assets/concept-animations/der-coordinate-alignment-motion.svg"
+        },
+        {
+          "origin_blob": "eef398c95fcd099f37eab613de241146db6606ad",
+          "origin_commit": "9283395908eef3c194396073fee532ce705a5c4e",
+          "path": "docs/assets/concept-animations/der-coordinate-alignment-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "der-historical-targets": {
       "origins": [
         {

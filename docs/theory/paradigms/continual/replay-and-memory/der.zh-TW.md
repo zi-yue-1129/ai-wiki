@@ -51,6 +51,39 @@ $$
 
 Logit 項與標籤項可分別使用不同的重播小批次估計。額外權重設為零即退化為 DER。新增損失可以修正舊預測錯誤，但兩種目標都不保證完全不遺忘。
 
+
+### 歷史 logits 與真實標籤衝突
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/der-label-gradient-balance-still.svg" data-motion-src="../../../../assets/concept-animations/der-label-gradient-balance-motion.svg" data-still-src="../../../../assets/concept-animations/der-label-gradient-balance-still.svg" width="640" height="360" alt="固定學生 logit 為零；加權歷史 logit 梯度維持 +0.5，當 beta 從零增至二時，正類別標籤梯度從零變為 -1，總重播梯度在 beta 為一時跨越零點。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/der-label-gradient-balance-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意數值，非模型實測結果。
+
+考慮 logits 為 $(a,0)$ 的二類別分類器，保存的歷史向量為 $(z,0)$，真實標籤為第一類。使用平方歐氏距離（非座標平均 MSE），只考慮此樣本的兩項重播損失，暫不計新資料梯度。固定學生 logit 為零、歷史 logit 為負一、logit 損失權重為四分之一，對 $a$ 的導數為：
+
+$$
+g_{\mathrm{replay}}=2\alpha(a-z)+\beta(\sigma(a)-1)=\tfrac12-\tfrac{\beta}{2},\quad a=0,\ z=-1,\ \alpha=\tfrac14.
+$$
+
+藍色長條維持 +0.5，橘色標籤項從 0 變為 -1，綠色總和從 +0.5 變為 -0.5。權重為一時兩項重播梯度抵銷；大於一時，普通梯度下降反而使第一類 logit 增加，而非減少。這是固定模型狀態下的損失權重掃描，並非訓練軌跡。抵銷權重取決於樣本及損失聚合方式，不代表整個 DER++ 目標已達最佳解，也不是通用的建議權重。
+
+## 類別座標對齊
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/der-coordinate-alignment-still.svg" data-motion-src="../../../../assets/concept-animations/der-coordinate-alignment-motion.svg" data-still-src="../../../../assets/concept-animations/der-coordinate-alignment-still.svg" width="640" height="360" alt="保存向量為 A=2、B=-1；目前向量只將儲存順序由 A、B 交換成 B、A，不改變各類別分數。按位置計算的平方距離變為 18，按類別 ID 對齊則為零。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/der-coordinate-alignment-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意數值，非模型實測結果。
+
+歷史 logit 向量以類別識別碼為索引。若系統改變輸出座標順序，計算 logit 損失前必須使保存向量與目前向量對應相同的類別 ID。例如保存 A=2、B=-1，目前 B=-1、A=2，其實包含相同類別分數；直接依儲存位置比較卻會產生虛假的懲罰：
+
+$$
+L_{\mathrm{position}}=(2-(-1))^2+(-1-2)^2=18,\qquad L_{\mathrm{class\ ID}}=(2-2)^2+(-1-(-1))^2=0.
+$$
+
+動畫交換目前向量的兩個儲存槽位，但不改變各類別分數。只有順序穩定時才顯示損失值，返回起點僅是循環重設。此例是實作反例，並非聲稱原始 DER 會重新排列分類器。若採固定全域類別映射，就沒有這個特定的排列問題。若輸出頭擴張，歷史目標中不存在的座標需另訂明確策略；補零不等於曾觀測到歷史 logit 為零。
+
 ## 結果與限制
 
 原始研究在依任務區分的基準及無明確任務邊界的 MNIST-360 情境中比較 DER、DER++，作者報告相對於比較基準的良好結果。[^der] 結果取決於記憶容量、資料流、網路與評估協定。保存輸入仍有記憶體及隱私成本；保存 logits 也需要相容的類別座標，且可能保留有偏差的歷史預測。水庫抽樣與類別覆蓋率請見[重播與記憶](index.md)。

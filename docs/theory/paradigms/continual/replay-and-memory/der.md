@@ -51,6 +51,39 @@ $$
 
 The logit and label terms can be estimated from separate replay minibatches. Setting the additional weight to zero recovers DER. The added loss can correct old prediction errors, but neither objective guarantees zero forgetting.
 
+
+### When historical logits and labels disagree
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/der-label-gradient-balance-still.svg" data-motion-src="../../../../assets/concept-animations/der-label-gradient-balance-motion.svg" data-still-src="../../../../assets/concept-animations/der-label-gradient-balance-still.svg" width="640" height="360" alt="At fixed student logit zero, the weighted historical logit gradient stays +0.5 while the positive-label gradient moves from zero to -1 as beta increases from zero to two. The combined replay gradient crosses zero at beta one." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/der-label-gradient-balance-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+Consider a binary classifier with logits $(a,0)$, a stored logit vector $(z,0)$ and true label for the first class. Use the squared Euclidean loss (not a coordinate-mean MSE), and examine only the two replay terms for this one example, ignoring the new-data gradient. With the student logit fixed at zero, the historical logit at minus one, and logit weight one quarter, the derivative with respect to $a$ is:
+
+$$
+g_{\mathrm{replay}}=2\alpha(a-z)+\beta(\sigma(a)-1)=\tfrac12-\tfrac{\beta}{2},\quad a=0,\ z=-1,\ \alpha=\tfrac14.
+$$
+
+The blue bar remains +0.5, the orange label term changes from 0 to -1, and the green sum changes from +0.5 to -0.5. At weight one the two replay gradients cancel; above one, ordinary gradient descent increases the first-class logit instead of decreasing it. This is a sweep of the loss weights at a fixed model state, not a training trajectory. The cancellation value depends on the example and reduction convention; it does not imply an optimum of the full DER++ objective or a universally preferred weight.
+
+## Class-coordinate alignment
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/der-coordinate-alignment-still.svg" data-motion-src="../../../../assets/concept-animations/der-coordinate-alignment-motion.svg" data-still-src="../../../../assets/concept-animations/der-coordinate-alignment-still.svg" width="640" height="360" alt="The stored vector has A=2 and B=-1. The current vector changes storage order from A,B to B,A without changing either class score. Position-wise squared distance becomes 18, but matching by class ID yields zero." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/der-coordinate-alignment-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+Historical logit vectors are indexed by class identity. In a system that changes the output-coordinate order, the stored and current vectors must be aligned to the same class IDs before computing the logit loss. For instance, stored A=2, B=-1 and current B=-1, A=2 contain the same class scores. Comparing them in raw storage order creates a spurious penalty:
+
+$$
+L_{\mathrm{position}}=(2-(-1))^2+(-1-2)^2=18,\qquad L_{\mathrm{class\ ID}}=(2-2)^2+(-1-(-1))^2=0.
+$$
+
+The animation swaps the two current storage slots without changing the underlying class scores. Loss values appear only when the ordering is settled; the return is a visual reset. The example is an implementation counterexample, not a claim that original DER reorders its classifier. With a fixed global class mapping, this specific permutation problem does not arise. If the head expands, a separate explicit policy is needed for coordinates absent from historical targets; zero-padding is not equivalent to observing a zero historical logit.
+
 ## Results and limitations
 
 The original study compares DER and DER++ on task-based benchmarks and MNIST-360, a setting without sharp task boundaries; the authors report strong results against their comparison baselines.[^der] Results depend on memory budget, data stream, network and evaluation protocol. Storing inputs still has memory and privacy costs; storing logits requires compatible class coordinates and may preserve biased historical predictions. See [replay and memory](index.md) for reservoir sampling and class coverage.
