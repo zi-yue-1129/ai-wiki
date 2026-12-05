@@ -34,6 +34,8 @@ jobs:
           python scripts/test_built_asset_urls.py
           python scripts/test_source_asset_urls.py
       - run: mkdocs build --strict
+      - name: Verify reservoir display math in built bilingual pages
+        run: python scripts/verify_reservoir_built_math.py --site-dir site
       - name: Verify built asset URLs
         run: |
           site_url="$(python -c 'from mkdocs.config import load_config; print(load_config()["site_url"])')"

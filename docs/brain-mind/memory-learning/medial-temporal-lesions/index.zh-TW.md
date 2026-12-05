@@ -48,6 +48,26 @@ last_reviewed: 2026-10-28
 
 後續研究強化了這個結果。Vargha-Khadem 等人（1997）描述了三名兒童，他們在早期即有雙側海馬迴損傷，對日常生活事件有全面性的順行性失憶，但仍能就讀一般學校，其語言、識字與事實知識達到一般至偏低的水準。這支持了一種看法：記憶的情節成分與語意成分部分可分離，而只有情節成分完全依賴海馬迴。
 
+### 主動複誦與注意力干擾
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mtl-rehearsal-distraction-still.svg" data-motion-src="../../../assets/concept-animations/mtl-rehearsal-distraction-motion.svg" data-still-src="../../../assets/concept-animations/mtl-rehearsal-distraction-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩組示意試驗呈現相同數字，延遲期間一組持續複誦，另一組由無關算術任務轉移注意力；後續回憶在前者成功、後者失敗。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。示意內容，非患者實測資料。 [GitHub 靜態預覽](../../../assets/concept-animations/mtl-rehearsal-distraction-still.svg).*
+
+Scoville 與 Milner（1957）及 Squire（2009，見參考文獻）描述 H.M. 在注意力足以維持複誦時，即時記憶相對保留，但轉移注意力後可能無法回憶該資訊。游標依序經過呈現、延遲與回憶測驗。兩組獨立試驗分別示意複誦 3、8、1 與執行干擾算術任務。問號代表回憶失敗，而非感官輸入缺失。數字、干擾任務及時間皆為人工教學算例，並非重建真實測驗。持續複誦不等同於形成持久的陳述性記憶；健康個體也不必然因干擾而失憶。
+
+### 技能習得與練習事件回憶的分離
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mtl-skill-recollection-still.svg" data-motion-src="../../../assets/concept-animations/mtl-skill-recollection-motion.svg" data-still-src="../../../assets/concept-animations/mtl-skill-recollection-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三個示意練習日依序畫出愈來愈準確的窄通道描線軌跡，但先前練習事件的回憶仍缺失。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。示意內容，非患者實測資料。 [GitHub 靜態預覽](../../../assets/concept-animations/mtl-skill-recollection-still.svg).*
+
+後續鏡像描線研究發現，H.M. 在三天內逐漸改善視覺動作技能，卻無法回憶先前練習的事件（Squire，2009，見參考文獻，其討論 Milner 的研究）。動畫依序畫出窄通道內的代表性描線片段，後續練習的偏離較少；下方標籤表示對先前練習事件的回憶。原實驗使用透過鏡子觀看的雙輪廓星形；本圖的簡化片段是原創示意，並非實測軌跡、錯誤數量或完美表現的主張。特定程序性技能的改善支持它與有意識回憶的分離，不代表所有非陳述性學習皆完好，也不代表內側顳葉不參與任何技能。
+
 ## 限制
 
 樣本很小，而且損傷是手術造成的，無法精確控制。患者在年齡、病因與切除範圍上各不相同，因此結論依據的是比較，而非受控實驗。當時可用的測驗，也可能無法捕捉所有形式的記憶。

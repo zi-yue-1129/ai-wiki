@@ -43,6 +43,46 @@ The 1995 paper uses connectionist simulations rather than a single equation. The
 
 A generic way to write the neocortical update is $w \leftarrow w - \eta_{\text{ctx}} \nabla_w L(\mathcal{B})$, where $\eta_{\text{ctx}}$ is small and the batch $\mathcal{B}$ mixes old and new items. This is a gradient-descent notation used to illustrate the idea, not an equation copied from the paper.
 
+### Fast storage versus slow integration
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-fast-slow-replay-still.svg" data-motion-src="../../../assets/concept-animations/cls-fast-slow-replay-motion.svg" data-still-src="../../../assets/concept-animations/cls-fast-slow-replay-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="The store receives 2, 4, and 6 as distinct records. Each replay moves the shared weight toward the recorded target, producing 0, 0.5, 1.375, and 2.53125.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not measured model results. [GitHub-readable still](../../../assets/concept-animations/cls-fast-slow-replay-still.svg).*
+
+Consider a toy learner with a separate exact record for each arriving scalar and a single shared parameter. Start at 0 and replay targets 2, 4, 6 once each, using the update w ← 0.75w + 0.25y (gradient descent on half squared error with learning rate 0.25). Each record becomes available immediately; the shared parameter changes only after replay, from 0 to 0.5, 1.375 and 2.53125. The moving marker represents data transfer, and the chart connects discrete updates for readability. The shared weight is neither a copy of every episode nor the arithmetic mean after one pass. This deliberately restricted artificial example illustrates separate storage and integration timescales, not a quantitative model of hippocampal or cortical activity. The updated CLS theory also permits rapid integration when new information agrees with existing structure (Kumaran et al., 2016, in References).
+
+### Replay order at finite learning rates
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-replay-order-still.svg" data-motion-src="../../../assets/concept-animations/cls-replay-order-motion.svg" data-still-src="../../../assets/concept-animations/cls-replay-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two sequences use A=0 and B=1 twice each. Starting at 0.5, blocked AABB ends at 0.78125, interleaved ABAB ends at 0.65625. The dashed line is the equal-task optimum 0.5.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not measured model results. [GitHub-readable still](../../../assets/concept-animations/cls-replay-order-still.svg).*
+
+Take two targets A = 0 and B = 1, with a shared scalar initially 0.5 and step size 0.5 for half squared error. Each sample update is w ← (w + y)/2. Both sequences visit the same multiset of samples, but AABB produces 0.5 → 0.25 → 0.125 → 0.5625 → 0.78125; ABAB produces 0.5 → 0.25 → 0.625 → 0.3125 → 0.65625. The dashed line marks 0.5, the minimizer of the equal-weight average of the two losses. The interleaved sequence ends closer to that optimum in this example; it does not eliminate order effects. The sample outline indicates the active update, and the path interpolates between discrete parameter values. This is a finite-step optimization illustration of interleaving, not a biological measurement or a general guarantee about replay. See the original CLS simulations and the 2016 update in References.
+
+### Pattern separation: overlap and associative interference
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-key-overlap-still.svg" data-motion-src="../../../assets/concept-animations/cls-key-overlap-motion.svg" data-still-src="../../../assets/concept-animations/cls-key-overlap-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="The query and key A stay at (1,0). Key B moves from (0,1) to (1,1), raising its dot product with the query from zero to one. The retrieved value changes from A to A plus B.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not measured model results. [GitHub-readable still](../../../assets/concept-animations/cls-key-overlap-still.svg).*
+
+A simple linear associative memory illustrates why reducing overlap between stored codes can reduce interference. Let the keys be kA = (1, 0) and kB = (r, 1), with 0 ≤ r ≤ 1, and let vA and vB be independent unit value vectors. Store the sum of their outer products, M = vA kAᵀ + vB kBᵀ. Query with q = kA. The readout is Mq = vA + r vB: the correct association has coefficient 1, while the other contributes r. The animation sweeps r continuously; the dashed marker shows the orthogonal starting key, and the still shows r = 1. These are unnormalized keys, so r is a dot product, not cosine similarity or a probability. The example isolates cross-talk in a linear memory; it does not implement dentate gyrus coding, establish a universal interference bound, or describe measured neural activity. See O'Reilly et al. (2014) and Kumaran et al. (2016, Box 3) in References for the pattern separation hypothesis.
+
+### Pattern completion: recall from a partial cue
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-partial-cue-still.svg" data-motion-src="../../../assets/concept-animations/cls-partial-cue-motion.svg" data-still-src="../../../assets/concept-animations/cls-partial-cue-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Stored patterns A=1100 and B=1011 initially match the single observed bit equally. When bit three is revealed as zero, A matches both observed bits and B matches one. Recalled A fills the unobserved bits, marked by dashed outlines.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Constructed values, not measured model results. [GitHub-readable still](../../../assets/concept-animations/cls-partial-cue-still.svg).*
+
+Consider two stored binary patterns, A = 1100 and B = 1011. A cue of 1??? has one matching observed bit for each candidate, so this toy decoder waits rather than breaking a tie arbitrarily. When the third bit is observed to be zero (1?0?), A has two matches and B one. Select the unique maximum and copy A to fill the missing second and fourth bits. The solid blue cells are observations; dashed cells are inferred from the selected memory. A question mark is missing evidence, not a zero. Counting matches only at observed positions is equivalent to minimizing Hamming distance restricted to those positions. A wrong or ambiguous cue can still retrieve the wrong memory or no unique memory. This is a deterministic nearest-template analogy, not a recurrent CA3 attractor simulation. Kumaran et al. (2016, Box 3, in References) discuss pattern separation and completion as complementary computations in the hippocampus.
+
 ## Results
 
 The 1995 paper reports simulations of sequential and interleaved training. When a network learned new facts in sequence, without mixing in old material, it acquired the new facts quickly, but its performance on existing knowledge deteriorated sharply. This is catastrophic interference. When the new facts were added to the full training set, so that they were mixed with ongoing examples, the network learned them more slowly, caused little interference, and integrated them with its existing structured knowledge. The paper also compares its network with human learners on a paradigm in which two lists are learned in sequence. The network lost the first list almost entirely, while people retained much of it.

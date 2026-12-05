@@ -396,6 +396,7 @@ plugins:
             Meta-Learning & Few-Shot Learning: 元學習與少樣本學習
             Continual Learning: 持續學習
             EWC: EWC：彈性權重鞏固
+            Synaptic Intelligence: SI：突觸智慧
             Support Vector Machines: 支援向量機
             Random Forests: 隨機森林
             Gradient Boosting: 梯度提升
@@ -1517,8 +1518,16 @@ nav:
               - Regularisation-based:
                   - theory/paradigms/continual/regularisation-based/index.md
                   - EWC: theory/paradigms/continual/regularisation-based/ewc.md
-              - Replay & Memory: theory/paradigms/continual/replay-and-memory/index.md
-              - Architecture-based: theory/paradigms/continual/architecture-based/index.md
+                  - Synaptic Intelligence: theory/paradigms/continual/regularisation-based/synaptic-intelligence.md
+                  - LwF: theory/paradigms/continual/regularisation-based/lwf.md
+              - Replay & Memory:
+                  - Overview: theory/paradigms/continual/replay-and-memory/index.md
+                  - DER: theory/paradigms/continual/replay-and-memory/der.md
+              - Architecture-based:
+                  - Overview: theory/paradigms/continual/architecture-based/index.md
+                  - PackNet: theory/paradigms/continual/architecture-based/packnet.md
+                  - Progressive Neural Networks: theory/paradigms/continual/architecture-based/progressive-networks.md
+                  - Dynamically Expandable Networks: theory/paradigms/continual/architecture-based/dynamically-expandable-networks.md
               - Evaluation & Scenarios: theory/paradigms/continual/evaluation-and-scenarios/index.md
               - Neuroscience & Continual Learning: theory/paradigms/continual/neuroscience-and-continual-learning/index.md
           - Active Learning:
