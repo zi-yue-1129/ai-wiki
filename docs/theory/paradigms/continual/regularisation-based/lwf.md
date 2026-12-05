@@ -61,9 +61,9 @@ The curves and markers sweep fixed functions across 11 sampled inputs, with line
 
 At a fixed model and input, let the new-task and old-task loss gradients with respect to one shared parameter be $g_{\rm new}=-0.9$ and $g_{\rm old}=0.6$ after applying their respective head Jacobians. The total gradient is
 
-$
+$$
 g(\lambda)=g_{\rm new}+\lambda g_{\rm old}=-0.9+0.6\lambda.
-$
+$$
 
 The blue segment grows as $\lambda$ increases; the green sum changes from $-0.9$ through zero at $\lambda=1.5$ to $+0.3$ at $\lambda=2$. Plain gradient descent moves in the opposite direction. This is a fixed-gradient weight sweep, not a training trajectory or a recommended weight. Cancellation on one coordinate need not cancel the whole gradient, and a zero gradient does not imply both losses are minimized. This illustrates a possible stability-plasticity conflict under the LwF objective, not an extra step of the original algorithm.[^lwf]
 
@@ -77,9 +77,9 @@ The blue segment grows as $\lambda$ increases; the green sum changes from $-0.9$
 
 In a hypothetical class-incremental adaptation with a joint softmax over old classes A and B and new class C, an old-only normalized distillation target constrains the ratio of A to B but not their total probability mass. Write $m=p_A+p_B>0$ and $q=(0.75,0.25)$. Every distribution
 
-$
+$$
 p=(0.75m,0.25m,1-m)
-$
+$$
 
 has the same old-class conditional distribution $p(A,B\mid\{A,B\})=q$ and hence zero old-only KL. As the animation moves $m$ from $0.8$ to $0.2$, global probabilities change from $(0.6,0.2,0.2)$ to $(0.15,0.05,0.8)$. A is the initial winner, C the final winner; their scores tie at $m=4/7$. This is a counterexample about normalization, not an empirical result, and the initial joint distribution already includes C. It does not describe the original multi-head LwF as a joint-softmax algorithm, nor apply unchanged to independent sigmoid targets or distillation of full joint probabilities. Class-incremental inference without task identity needs cross-class competition; task-incremental inference can instead use the known task head.[^scenarios]
 
@@ -93,11 +93,11 @@ has the same old-class conditional distribution $p(A,B\mid\{A,B\})=q$ and hence 
 
 For a fixed teacher logit $b$ and student logit $a$, use the same temperature $T>0$ in both probabilities, $q_T=\sigma(b/T)$ and $p_T=\sigma(a/T)$. With the teacher detached,
 
-$
+$$
 g_T=\partial_a\operatorname{CE}(q_T,p_T)=\frac{p_T-q_T}{T},
 \qquad
 \partial_a[T^2\operatorname{CE}(q_T,p_T)]=T(p_T-q_T).
-$
+$$
 
 In this binary example $b=2$, $a=0$, so $p_T=0.5$. At $T=1$ the probability gap and both gradient magnitudes are about 0.381; at $T=4$ the gap is 0.122, the unscaled magnitude is 0.031, and the scaled magnitude is 0.490. The three curves use 13 fixed-logit temperature samples with piecewise-linear interpolation. For fixed logits and large $T$, the sigmoid expansion gives $g_T\approx(a-b)/(4T^2)$, which motivates the $T^2$ convention in general knowledge distillation.[^lwf-temperature] It does not exactly preserve the gradient at finite temperatures, nor is it required by original LwF. Choose the weighting convention explicitly; a change of temperature alone also changes the targets. This is not a training trajectory.
 
