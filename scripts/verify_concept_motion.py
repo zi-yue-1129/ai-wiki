@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "pnn-lateral-transfer": "theory/paradigms/continual/architecture-based/progressive-networks",
+    "pnn-column-growth": "theory/paradigms/continual/architecture-based/progressive-networks",
     "packnet-capacity-budget": "theory/paradigms/continual/architecture-based/packnet",
     "packnet-optimizer-drift": "theory/paradigms/continual/architecture-based/packnet",
     "packnet-prune-reuse": "theory/paradigms/continual/architecture-based/packnet",
@@ -557,7 +559,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'packnet-capacity-budget': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'pnn-lateral-transfer': '0 0 640 360',
+ 'pnn-column-growth': '0 0 640 360',
+ 'packnet-capacity-budget': '0 0 640 360',
  'packnet-optimizer-drift': '0 0 640 360',
  'packnet-prune-reuse': '0 0 640 360',
  'packnet-inference-mask': '0 0 640 360',

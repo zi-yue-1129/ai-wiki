@@ -18,7 +18,7 @@ tags:
 
 ## 主要方法
 
-- **Progressive networks**：每個任務新增網路欄，透過側向連線重用先前凍結的特徵。
+- **[Progressive networks](progressive-networks.md)**：每個任務新增網路欄，透過側向連線重用先前凍結的特徵。
 - **[PackNet](packnet.md)**：反覆剪枝及重新訓練，凍結保留權重，並用剩餘容量學習下一個任務；推論時套用任務專屬遮罩。
 - **Dynamically expandable networks**：依容量需求擴張神經元，盡量保持網路精簡。
 

@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "pnn-lateral-transfer": {
+      "origins": [
+        {
+          "origin_blob": "d4e25e8e8d5aa394e956cdb54baa4ff837dfa227",
+          "origin_commit": "662cbaddd0166e2a09e8d084ea565cc095d2341c",
+          "path": "docs/assets/concept-animations/pnn-lateral-transfer-motion.svg"
+        },
+        {
+          "origin_blob": "5c3d730a10aa917f8557e81452b9767570ddff24",
+          "origin_commit": "662cbaddd0166e2a09e8d084ea565cc095d2341c",
+          "path": "docs/assets/concept-animations/pnn-lateral-transfer-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "pnn-column-growth": {
+      "origins": [
+        {
+          "origin_blob": "46639ca8b74bd83fe46091e30ed449716a44aa66",
+          "origin_commit": "662cbaddd0166e2a09e8d084ea565cc095d2341c",
+          "path": "docs/assets/concept-animations/pnn-column-growth-motion.svg"
+        },
+        {
+          "origin_blob": "284e07f0ecc922c570f6e84ff1db61aa65edbcd8",
+          "origin_commit": "662cbaddd0166e2a09e8d084ea565cc095d2341c",
+          "path": "docs/assets/concept-animations/pnn-column-growth-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "packnet-capacity-budget": {
       "origins": [
         {

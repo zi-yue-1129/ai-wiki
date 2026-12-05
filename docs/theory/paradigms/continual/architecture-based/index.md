@@ -18,7 +18,7 @@ There are two broad options. Fixed-capacity methods assign subsets of parameters
 
 ## Main methods
 
-- **Progressive networks**: add a new column for each task and connect it to the frozen earlier columns through lateral connections, which allows transfer without forgetting.
+- **[Progressive networks](progressive-networks.md)**: add a trainable column per task with lateral feature transfer from frozen earlier columns.
 - **[PackNet](packnet.md)**: iteratively prunes and retrains a shared network, freezes retained weights, and restores task-specific masks for inference.
 - **Dynamically expandable networks**: add neurons only when the current capacity is not enough, which keeps the network compact.
 
