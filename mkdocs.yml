@@ -1523,7 +1523,9 @@ nav:
               - Replay & Memory:
                   - Overview: theory/paradigms/continual/replay-and-memory/index.md
                   - DER: theory/paradigms/continual/replay-and-memory/der.md
-              - Architecture-based: theory/paradigms/continual/architecture-based/index.md
+              - Architecture-based:
+                  - Overview: theory/paradigms/continual/architecture-based/index.md
+                  - PackNet: theory/paradigms/continual/architecture-based/packnet.md
               - Evaluation & Scenarios: theory/paradigms/continual/evaluation-and-scenarios/index.md
               - Neuroscience & Continual Learning: theory/paradigms/continual/neuroscience-and-continual-learning/index.md
           - Active Learning:

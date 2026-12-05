@@ -111,6 +111,18 @@ g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
             html_path = args.site_dir / prefix / built
             verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), bodies)
     print("Verified ten DER and ten continual-overview display equations in the built bilingual pages.")
+    packnet_page = PAGE.parent / "architecture-based"
+    packnet_bodies = (
+        r"""m_i^{(t)}=\mathbf 1[1\le a_i\le t],\qquad y_t=\sum_i m_i^{(t)}w_i x_i.""",
+        r"""y_A=2-1=1,\qquad y_B=2-1+3=4,\qquad y_C=2-1+3+4=8.""",
+    )
+    for lang, prefix, suffix in (("en", "", ""), ("zh-TW", "zh-TW", ".zh-TW")):
+        source = Path("docs") / packnet_page / f"packnet{suffix}.md"
+        if re.search(r"(?m)^\s*\$\s*$", source.read_text(encoding="utf-8")):
+            raise ValueError(f"{source}: lone dollar delimiter")
+        html_path = args.site_dir / prefix / packnet_page / "packnet" / "index.html"
+        verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), packnet_bodies)
+    print("Verified four PackNet display equations in the built bilingual pages.")
 
 
 if __name__ == "__main__":
