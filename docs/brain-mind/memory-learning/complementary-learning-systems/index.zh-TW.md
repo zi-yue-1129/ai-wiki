@@ -43,6 +43,26 @@ last_reviewed: 2026-10-28
 
 新皮質更新的一般寫法為 $w \leftarrow w - \eta_{\text{ctx}} \nabla_w L(\mathcal{B})$，其中 $\eta_{\text{ctx}}$ 很小，而批次 $\mathcal{B}$ 混合了舊項目與新項目。這是用來說明概念的梯度下降記號，並非直接取自原論文的方程式。
 
+### 快速儲存與緩慢整合
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-fast-slow-replay-still.svg" data-motion-src="../../../assets/concept-animations/cls-fast-slow-replay-motion.svg" data-still-src="../../../assets/concept-animations/cls-fast-slow-replay-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="儲存器依序保留 2、4、6 三筆獨立紀錄；每次回放使共享權重朝目標移動，依序得到 0、0.5、1.375、2.53125。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。人工示意數值，非模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/cls-fast-slow-replay-still.svg)。*
+
+考慮一個人工學習器：每筆抵達的純量均獨立保存，而共享模型只有一個參數。初始值為 0，將目標 2、4、6 各回放一次，以 w ← 0.75w + 0.25y 更新（半平方誤差的梯度下降，學習率 0.25）。每筆紀錄立即可用，共享參數則於回放後才從 0 變為 0.5、1.375 與 2.53125。移動標記表示資料傳遞，曲線連接離散更新值以利閱讀。共享參數既不是每筆情節的複本，也不會在一次回放後直接等於算術平均值。此人工算例只用來區分儲存與整合的時間尺度，不是海馬迴或新皮質活動的定量模型。修訂版 CLS 理論也容許與既有結構一致的新資訊快速整合（見參考文獻 Kumaran 等人，2016）。
+
+### 有限學習率下的回放順序
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-replay-order-still.svg" data-motion-src="../../../assets/concept-animations/cls-replay-order-motion.svg" data-still-src="../../../assets/concept-animations/cls-replay-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩種序列各使用 A=0、B=1 兩次，初始值皆為 0.5；分塊 AABB 最終為 0.78125，交錯 ABAB 最終為 0.65625，虛線代表等權重最佳解 0.5。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。人工示意數值，非模型實測結果。[GitHub 靜態預覽](../../../assets/concept-animations/cls-replay-order-still.svg)。*
+
+設定兩個目標 A = 0、B = 1，共享純量初始值為 0.5，使用半平方誤差與學習率 0.5。每筆樣本的更新為 w ← (w + y)/2。兩個序列使用相同的樣本及次數，但分塊 AABB 的結果依序是 0.5 → 0.25 → 0.125 → 0.5625 → 0.78125；交錯 ABAB 則是 0.5 → 0.25 → 0.625 → 0.3125 → 0.65625。虛線 0.5 是兩項損失等權重平均的最小值位置。本算例中交錯序列的終點較接近該最佳解，但仍有順序效應。樣本外框標示當前更新，曲線在離散參數值之間插值。此為交錯學習的有限步最佳化示意，非生物量測或回放普遍有效的保證；詳見參考文獻中的原始 CLS 模擬與 2016 年修訂版。
+
 ## 結果
 
 1995 年的論文報告了依序訓練與交錯訓練的模擬。當網路依序學習新事實，而不混入舊材料時，它能快速習得新事實，但對既有知識的表現急劇惡化。這就是災難性干擾。當新事實被加入完整的訓練集，與持續進行的範例混合時，網路學習它們的速度較慢，造成的干擾很少，並能把它們整合進既有的結構性知識。論文也把其網路與人類學習者在一個依序學習兩份清單的範式中作比較。網路幾乎完全失去了第一份清單，而人則保留了相當多。
