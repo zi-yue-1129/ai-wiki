@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "gem-task-projection": {
+      "origins": [
+        {
+          "origin_blob": "7f6e2856e3f62fa99052c34656526c9880e20379",
+          "origin_commit": "e07690ee1feb014f04b5a6025ad5ea6cdde5d533",
+          "path": "docs/assets/concept-animations/gem-task-projection-motion.svg"
+        },
+        {
+          "origin_blob": "ea08555fa81ca2a3f3414dbbc5cdae9adb58aebc",
+          "origin_commit": "e07690ee1feb014f04b5a6025ad5ea6cdde5d533",
+          "path": "docs/assets/concept-animations/gem-task-projection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "agem-average-projection": {
+      "origins": [
+        {
+          "origin_blob": "1a31e47fe7e628e11773ef158b1f46bc73fd33c3",
+          "origin_commit": "e07690ee1feb014f04b5a6025ad5ea6cdde5d533",
+          "path": "docs/assets/concept-animations/agem-average-projection-motion.svg"
+        },
+        {
+          "origin_blob": "9952f26df30b6a9aaa08e45cad00e84e1eb4699d",
+          "origin_commit": "e07690ee1feb014f04b5a6025ad5ea6cdde5d533",
+          "path": "docs/assets/concept-animations/agem-average-projection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "dgr-snapshot-flow": {
       "origins": [
         {

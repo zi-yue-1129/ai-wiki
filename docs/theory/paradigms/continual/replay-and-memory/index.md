@@ -63,6 +63,44 @@ The upper row uses $r_t=1/2$ for $t\ge2$: the new segment takes half of the bar 
 
 These are exact constructed mixture weights under ideal reproduction and the chosen mixing policy, not measured sample counts, solver accuracy, generator quality, or a universally optimal replay schedule. Generator errors and finite sampling can further distort the mixture; task-balanced weighting does not guarantee equal retention.
 
+## Gradient constraints: per-task versus averaged projection
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/gem-task-projection-still.svg" data-motion-src="../../../../assets/concept-animations/gem-task-projection-motion.svg" data-still-src="../../../../assets/concept-animations/gem-task-projection-still.svg" width="640" height="360" alt="The input gradient (-2,1) moves to (0,1), the closest point satisfying both old-task constraints. Both endpoint dot products are nonnegative." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/gem-task-projection-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+
+Gradient Episodic Memory (GEM) uses gradients $g_k$ of losses on earlier task memories to constrain the current gradient $g$.[^gem-projection] For a plain SGD step $\theta'=\theta-\eta z$, the first-order loss change of old task $k$ is $-\eta g_k^\top z$. Thus GEM's local projection problem is
+
+$
+\min_z \tfrac12\|z-g\|_2^2,\qquad g_k^\top z\geq 0\quad\text{for every old task }k.
+$
+
+In the two-dimensional example, $g=(-2,1)$, $g_A=(1,0)$, and $g_B=(0,1)$. Writing $z=(u,v)$, the green region is the intersection $u\geq0,\ v\geq0$. The orange dashed arrow is the original gradient. The blue arrow moves to the nearest feasible point $g^*=(0,1)$, giving dot products 0 and 1. The animation interpolates the projection displacement for explanation, not the iterations of a quadratic-program solver. Its right panel always shows the endpoint, not intermediate values.
+
+This is the basic projection without a positive-transfer bias. The first-order constraints apply to stored-memory losses and plain SGD direction; finite steps, higher-order terms, momentum or a nonrepresentative memory can invalidate a guarantee of actual non-increase. A zero dot product only cancels the linear term.
+
+### Averaged Gradient Episodic Memory (A-GEM)
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/agem-average-projection-still.svg" data-motion-src="../../../../assets/concept-animations/agem-average-projection-motion.svg" data-still-src="../../../../assets/concept-animations/agem-average-projection-still.svg" width="640" height="360" alt="The same gradient projects to (-1.5,1.5) on the average constraint boundary; task A has dot product -1.5 while task B has 1.5 and their mean is zero." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/agem-average-projection-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+
+A-GEM instead uses one reference gradient $g_{\rm ref}$ from a sampled memory batch, rather than computing and constraining every old task separately.[^agem-projection] If $g^\top g_{\rm ref}<0$ and $g_{\rm ref}\ne0$, the closest feasible gradient is
+
+$
+g^*=g-\frac{g^\top g_{\rm ref}}{\|g_{\rm ref}\|^2}g_{\rm ref}.
+$
+
+Otherwise no projection is needed. For an illustrative equally weighted reference $g_{\rm ref}=(g_A+g_B)/2=(0.5,0.5)$, the feasible region expands to $u+v\geq0$. The same input gradient projects to $(-1.5,1.5)$. Its mean dot product is zero, but its dot product with $g_A$ is negative: task A's stored loss has a positive first-order change $1.5\eta$, balanced by task B's negative change $-1.5\eta$. The animation shows this orthogonal displacement and the endpoint dot products.
+
+A-GEM reduces the need for separate memory gradients and a multi-constraint quadratic program. The example isolates the weaker average constraint, not an empirical claim that A-GEM necessarily forgets more. The actual sampled reference need not assign equal weights to tasks.
+
 ## Connections
 
 Replay resembles the sampling used in [active learning](../../active/index.md), where the choice of which examples to keep matters. Episodic memory also appears in [memory-based meta-learning](../../meta-learning/memory-and-model-based/index.md). The same stored-data idea underlies the generalisation discussion in [supervised learning](../../supervised/index.md).
@@ -81,6 +119,7 @@ Storing real data raises privacy and storage concerns, and generative replay can
 
 - Rebuffi, Kolesnikov, Sperl & Lampert (2017), "iCaRL: incremental classifier and representation learning", CVPR, [arXiv:1611.07725](https://arxiv.org/abs/1611.07725) — Exemplar replay combined with distillation for class-incremental learning.
 - Lopez-Paz & Ranzato (2017), "Gradient episodic memory for continual learning", NeurIPS, [arXiv:1706.08840](https://arxiv.org/abs/1706.08840) — Uses stored examples to constrain updates so that past losses do not increase.
+- Chaudhry, Ranzato, Rohrbach & Elhoseiny (2019), *Efficient Lifelong Learning with A-GEM*, ICLR, https://arxiv.org/abs/1812.00420 — Replaces per-task gradient constraints with a sampled memory reference gradient to reduce computation.
 - Chaudhry et al. (2019), "On tiny episodic memories in continual learning", ICLR, [arXiv:1902.10486](https://arxiv.org/abs/1902.10486) — Shows that very small episodic memories with simple replay are strong baselines.
 - Shin, Lee, Kim & Kim (2017), "Continual learning with deep generative replay", NeurIPS, [arXiv:1705.08690](https://arxiv.org/abs/1705.08690) — Generates pseudo-examples of earlier tasks with a generative model instead of storing data.
 
@@ -101,3 +140,7 @@ No further entries for this page.
 - Robins (1995), "Catastrophic forgetting, rehearsal and pseudorehearsal", *Connection Science* 7. https://doi.org/10.1080/09540099550039318 — Introduces pseudorehearsal, which replays items generated by the network instead of stored data.
 
 [^dgr]: Shin, H., Lee, J. K., Kim, J. & Kim, J. (2017). Continual Learning with Deep Generative Replay. NeurIPS. https://arxiv.org/abs/1705.08690 — Section 3.1 defines the previous scholar and mixed training objective.
+
+[^gem-projection]: Lopez-Paz & Ranzato (2017), Gradient Episodic Memory for Continual Learning. https://arxiv.org/abs/1706.08840 — Section 3 describes local gradient constraints and Euclidean projection.
+
+[^agem-projection]: Chaudhry et al. (2019), Efficient Lifelong Learning with A-GEM. https://arxiv.org/abs/1812.00420 — Section 4 derives the sampled reference gradient and projection.

@@ -63,6 +63,44 @@ $$
 
 這些是在理想重現及指定混合策略下的人工算例精確權重，而非樣本數、求解器準確率或生成器品質的實測值，也不是通用的最佳重播排程。生成器誤差及有限抽樣可能進一步扭曲混合分布；任務等權無法保證各任務的知識保留程度相同。
 
+## 梯度限制：逐任務投影與平均投影
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/gem-task-projection-still.svg" data-motion-src="../../../../assets/concept-animations/gem-task-projection-motion.svg" data-still-src="../../../../assets/concept-animations/gem-task-projection-still.svg" width="640" height="360" alt="輸入梯度 (-2,1) 移動至同時滿足兩個舊任務限制的最近點 (0,1)，兩個終點內積皆非負。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/gem-task-projection-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意數值，非模型實測結果。
+
+
+梯度情節記憶（Gradient Episodic Memory，GEM）使用舊任務記憶樣本損失的梯度 $g_k$，限制目前梯度 $g$。[^gem-projection] 對普通 SGD 更新 $\theta'=\theta-\eta z$，舊任務 $k$ 的一階損失變化為 $-\eta g_k^\top z$。因此 GEM 的局部投影問題為
+
+$
+\min_z \tfrac12\|z-g\|_2^2,\qquad g_k^\top z\geq 0\quad\text{for every old task }k.
+$
+
+二維算例令 $g=(-2,1)$、$g_A=(1,0)$、$g_B=(0,1)$，並寫 $z=(u,v)$。綠色區域是 $u\geq0,\ v\geq0$ 的交集。橘色虛線箭頭為原始梯度，藍色箭頭移動至最近的可行點 $g^*=(0,1)$，兩個內積為 0 與 1。動畫以插值展示投影位移，並非二次規劃求解器的迭代；右側始終顯示終點數值，而非中間值。
+
+這是未加入正向遷移偏置的基本投影。一階限制只針對記憶樣本損失與普通 SGD 方向；有限步長、高階項、動量或缺乏代表性的記憶均可能使實際損失增加。內積為零只代表線性項抵銷。
+
+### 平均梯度情節記憶（A-GEM）
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/agem-average-projection-still.svg" data-motion-src="../../../../assets/concept-animations/agem-average-projection-motion.svg" data-still-src="../../../../assets/concept-animations/agem-average-projection-still.svg" width="640" height="360" alt="相同梯度投影到平均限制邊界 (-1.5,1.5)，任務 A 內積為 -1.5、任務 B 為 1.5，平均為零。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/agem-average-projection-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意數值，非模型實測結果。
+
+
+A-GEM 改用從記憶取樣的批次所得到的單一參考梯度 $g_{\rm ref}$，而非分別計算並限制每個舊任務梯度。[^agem-projection] 若 $g^\top g_{\rm ref}<0$ 且 $g_{\rm ref}\ne0$，最近的可行梯度為
+
+$
+g^*=g-\frac{g^\top g_{\rm ref}}{\|g_{\rm ref}\|^2}g_{\rm ref}.
+$
+
+否則無須投影。人工算例採用等權參考梯度 $g_{\rm ref}=(g_A+g_B)/2=(0.5,0.5)$，可行區域擴大為 $u+v\geq0$。同一輸入梯度投影至 $(-1.5,1.5)$。平均內積為零，但與 $g_A$ 的內積為負：任務 A 記憶損失的一階變化為正值 $1.5\eta$，被任務 B 的負值 $-1.5\eta$ 抵銷。動畫展示這個正交位移及終點內積。
+
+A-GEM 減少分別計算舊任務梯度與求解多限制二次規劃的需求。算例只用來呈現較弱的平均限制，並非實證聲稱 A-GEM 必然遺忘較多。實際抽樣的參考梯度不一定對任務等權。
+
 ## 相關概念
 
 重播類似[主動學習](../../active/index.md)的取樣策略，樣本保留的選擇十分重要。情節記憶也出現在[記憶式元學習](../../meta-learning/memory-and-model-based/index.md)中。相同的資料保存概念亦與[監督式學習](../../supervised/index.md)的泛化討論相關。
@@ -81,6 +119,7 @@ $$
 
 - Rebuffi, Kolesnikov, Sperl & Lampert (2017), "iCaRL: incremental classifier and representation learning", CVPR, [arXiv:1611.07725](https://arxiv.org/abs/1611.07725) — 結合代表樣本重播與蒸餾的類別增量學習。
 - Lopez-Paz & Ranzato (2017), "Gradient episodic memory for continual learning", NeurIPS, [arXiv:1706.08840](https://arxiv.org/abs/1706.08840) — 以保存樣本限制更新，避免增加舊任務損失。
+- Chaudhry, Ranzato, Rohrbach & Elhoseiny (2019), *Efficient Lifelong Learning with A-GEM*, ICLR, https://arxiv.org/abs/1812.00420 — 使用取樣記憶的參考梯度取代逐任務梯度限制，降低運算需求。
 - Chaudhry et al. (2019), "On tiny episodic memories in continual learning", ICLR, [arXiv:1902.10486](https://arxiv.org/abs/1902.10486) — 說明使用極小情節記憶與簡單重播的基準方法。
 - Shin, Lee, Kim & Kim (2017), "Continual learning with deep generative replay", NeurIPS, [arXiv:1705.08690](https://arxiv.org/abs/1705.08690) — 用生成模型產生舊任務的偽樣本，而非保存資料。
 
@@ -101,3 +140,7 @@ $$
 - Robins (1995), "Catastrophic forgetting, rehearsal and pseudorehearsal", *Connection Science* 7. https://doi.org/10.1080/09540099550039318 — 提出以網路生成的項目取代保存資料的偽重播。
 
 [^dgr]: Shin, H., Lee, J. K., Kim, J. & Kim, J. (2017). Continual Learning with Deep Generative Replay. NeurIPS. https://arxiv.org/abs/1705.08690 — 第 3.1 節定義上一階段的雙模型與混合訓練目標。
+
+[^gem-projection]: Lopez-Paz & Ranzato (2017), Gradient Episodic Memory for Continual Learning. https://arxiv.org/abs/1706.08840 — 第 3 節說明局部梯度限制與歐氏投影。
+
+[^agem-projection]: Chaudhry et al. (2019), Efficient Lifelong Learning with A-GEM. https://arxiv.org/abs/1812.00420 — 第 4 節推導取樣記憶的參考梯度與投影。

@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'gem-task-projection': 'theory/paradigms/continual/replay-and-memory/index',
+    'agem-average-projection': 'theory/paradigms/continual/replay-and-memory/index',
     'dgr-snapshot-flow': 'theory/paradigms/continual/replay-and-memory/index',
     'dgr-task-mixture': 'theory/paradigms/continual/replay-and-memory/index',
     'lwf-bn-state-drift': 'theory/paradigms/continual/regularisation-based/lwf',
@@ -543,7 +545,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'dgr-snapshot-flow': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'gem-task-projection': '0 0 640 360',
+ 'agem-average-projection': '0 0 640 360',
+ 'dgr-snapshot-flow': '0 0 640 360',
  'dgr-task-mixture': '0 0 640 360',
  'lwf-bn-state-drift': '0 0 640 360',
  'lwf-old-head-reduction': '0 0 640 360',
@@ -1475,7 +1479,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"dgr-snapshot-flow", "dgr-task-mixture", "lwf-bn-state-drift", "lwf-old-head-reduction", "lwf-warmup-joint", "lwf-cache-alignment", "lwf-temperature-gradient", "lwf-frozen-target-drift", "lwf-shared-gradient-conflict", "lwf-old-class-mass", "lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
+            if stem in {"gem-task-projection", "agem-average-projection", "dgr-snapshot-flow", "dgr-task-mixture", "lwf-bn-state-drift", "lwf-old-head-reduction", "lwf-warmup-joint", "lwf-cache-alignment", "lwf-temperature-gradient", "lwf-frozen-target-drift", "lwf-shared-gradient-conflict", "lwf-old-class-mass", "lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
