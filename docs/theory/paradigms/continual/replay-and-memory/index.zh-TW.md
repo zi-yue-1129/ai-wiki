@@ -23,6 +23,44 @@ tags:
 - **微量情節記憶**：每個任務僅保存少量樣本，使用簡單經驗重播，常能達到與更複雜方法相當的效果。
 - **生成式重播**：訓練生成模型產生先前任務的偽樣本，不必儲存真實資料。
 
+## 水庫抽樣：替換與拒絕
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/reservoir-stream-update-still.svg" data-motion-src="../../../../assets/concept-animations/reservoir-stream-update-motion.svg" data-still-src="../../../../assets/concept-animations/reservoir-stream-update-still.svg" width="640" height="360" alt="容量三的緩衝區起初保存 A、B、C。第四筆抽到二，以 D 替換 B；第五筆抽到五，拒絕 E。最終保存 A、D、C。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/reservoir-stream-update-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意算例，非模型實測結果。
+
+固定容量的水庫抽樣不需事先知道資料流的最終長度，即可均勻抽取目前已到達的樣本。[^reservoir] 先填滿前 $K$ 個槽位，之後在第 $t>K$ 筆到達時，獨立均勻抽取整數 $j\in\{1,\dots,t\}$。若 $j\le K$ 則替換第 $j$ 個槽位，否則捨棄新樣本。即使拒絕樣本，也必須累計到達數。令 $K=3$，動畫固定一組可能的抽樣結果：$t=4$ 時 $j=2$，以 D 替換 B；$t=5$ 時 $j=5$，拒絕 E。最終緩衝區為 A、D、C；這些抽樣結果僅供示意，並非重複隨機試驗。
+
+新樣本的接受機率為 $K/t$；對於每個已保留樣本，條件移除機率為 $1/t$。由歸納法可得每個先前樣本的邊際保留機率為
+
+$
+\frac{K}{t-1}\left(1-\frac1t\right)=\frac Kt.
+$
+
+新樣本的保留機率也為 $K/t$。均勻性針對樣本識別，而非類別或任務。整個水庫是大小為 $K$ 的均勻無放回子集；各樣本的保留指示變數通常並不獨立。
+
+## 水庫抽樣：樣本均勻性與類別平衡
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/reservoir-class-mass-still.svg" data-motion-src="../../../../assets/concept-animations/reservoir-class-mass-motion.svg" data-still-src="../../../../assets/concept-animations/reservoir-class-mass-still.svg" width="640" height="360" alt="資料流從 A、A、B 增長至 A、A、B、A、A、A。B 類別的期望數量從一降為二分之一，保留機率從 100% 降至 50%。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/reservoir-class-mass-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意算例，非模型實測結果。
+
+令 $N_c(t)$ 為前 $t$ 筆樣本中屬於類別 $c$ 的數量。當 $t\ge K$ 時，由期望值的線性性可得
+
+$
+\mathbb E[C_c(t)]=K\frac{N_c(t)}t,
+\qquad
+\Pr(C_c(t)=0)=\frac{\binom{t-N_c(t)}K}{\binom tK},
+$
+
+其中非 $c$ 類別的樣本不足 $K$ 筆時，分子為零。橘色區段代表 B 類別的期望數量，而非分數個實際儲存樣本。資料流起初為 A、A、B，接著新增三筆 A。令 $K=3$，由於 B 僅有一筆，其期望數量等於保留機率 $3/t$，依序為 1、0.75、0.6、0.5。當已到達六筆樣本時，儘管六筆樣本的邊際保留機率相同，緩衝區仍有 50% 機率完全沒有 B。長條寬度在各離散到達狀態間插值，僅為便於觀察。
+
+水庫抽樣在期望上保留資料流的經驗分布，但不能保證類別數量平衡、各任務保留程度相同，或在給定某個實際緩衝區的條件下得到無偏估計。類別平衡儲存與重播重新加權是不同的策略選擇，可能需要類別標籤及另外定義的訓練目標。
+
 ## 生成式重播：使用上一階段的快照
 
 <div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
@@ -150,6 +188,8 @@ $$
 
 ### 開創性論文
 
+- Vitter, J. S. (1985), *Random sampling with a reservoir*, ACM Transactions on Mathematical Software, https://doi.org/10.1145/3147.3165 — 說明單次掃描的水庫抽樣及更快速的跳過式均勻抽樣演算法。
+
 - Rebuffi, Kolesnikov, Sperl & Lampert (2017), "iCaRL: incremental classifier and representation learning", CVPR, [arXiv:1611.07725](https://arxiv.org/abs/1611.07725) — 結合代表樣本重播與蒸餾的類別增量學習。
 - Lopez-Paz & Ranzato (2017), "Gradient episodic memory for continual learning", NeurIPS, [arXiv:1706.08840](https://arxiv.org/abs/1706.08840) — 以保存樣本限制更新，避免增加舊任務損失。
 - Chaudhry, Ranzato, Rohrbach & Elhoseiny (2019), *Efficient Lifelong Learning with A-GEM*, ICLR, https://arxiv.org/abs/1812.00420 — 使用取樣記憶的參考梯度取代逐任務梯度限制，降低運算需求。
@@ -177,3 +217,5 @@ $$
 [^gem-projection]: Lopez-Paz & Ranzato (2017), Gradient Episodic Memory for Continual Learning. https://arxiv.org/abs/1706.08840 — 第 3 節說明局部梯度限制與歐氏投影。
 
 [^agem-projection]: Chaudhry et al. (2019), Efficient Lifelong Learning with A-GEM. https://arxiv.org/abs/1812.00420 — 第 4 節推導取樣記憶的參考梯度與投影。
+
+[^reservoir]: NIST Dictionary of Algorithms and Data Structures, *reservoir sampling*. https://xlinux.nist.gov/dads/HTML/reservoirSampling.html — 定義均勻整數抽取、槽位替換及均勻子集性質。

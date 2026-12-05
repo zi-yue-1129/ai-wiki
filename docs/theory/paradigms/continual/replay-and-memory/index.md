@@ -23,6 +23,44 @@ A typical replay learner holds a memory buffer, fills it with examples from earl
 - **Tiny episodic memory**: use only a few stored examples per task with simple experience replay, which often matches more complicated methods.
 - **Generative replay**: train a generative model to produce pseudo-examples of earlier tasks, which avoids storing real data.
 
+## Reservoir sampling: replacement and rejection
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/reservoir-stream-update-still.svg" data-motion-src="../../../../assets/concept-animations/reservoir-stream-update-motion.svg" data-still-src="../../../../assets/concept-animations/reservoir-stream-update-still.svg" width="640" height="360" alt="A three-slot buffer starts with A, B, C. Draw two at arrival four replaces B with D; draw five at arrival five rejects E. The final buffer is A, D, C." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/reservoir-stream-update-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed example, not measured model statistics.
+
+A fixed-capacity reservoir keeps a uniform sample of the stream prefix without requiring its final length.[^reservoir] Fill the first $K$ slots, then at arrival $t>K$ draw an independent uniform integer $j\in\{1,\dots,t\}$. Replace slot $j$ if $j\le K$; otherwise discard the arrival. Count every arrival, including rejected ones. For $K=3$, the animation fixes one possible sequence of draws: $j=2$ at $t=4$ replaces B with D, and $j=5$ at $t=5$ rejects E. The final buffer is A, D, C; the chosen draws are illustrative, not repeated random trials.
+
+The new item is accepted with probability $K/t$. Each already stored item is removed with conditional probability $1/t$. By induction, each earlier item has marginal inclusion probability
+
+$
+\frac{K}{t-1}\left(1-\frac1t\right)=\frac Kt.
+$
+
+The new item also has inclusion probability $K/t$. This is uniform over item identities, not over classes or tasks. The full reservoir is a uniform subset of size $K$ (without replacement); its inclusion indicators are generally dependent.
+
+## Reservoir sampling: uniform items versus class balance
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/reservoir-class-mass-still.svg" data-motion-src="../../../../assets/concept-animations/reservoir-class-mass-motion.svg" data-still-src="../../../../assets/concept-animations/reservoir-class-mass-still.svg" width="640" height="360" alt="The stream grows from A, A, B to A, A, B, A, A, A. Expected class B count falls from one to one half and its retention probability falls from 100 to 50 percent." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/reservoir-class-mass-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed example, not measured model statistics.
+
+Let $N_c(t)$ count arrivals in class $c$ among the first $t$ examples. With $t\ge K$, linearity of expectation gives
+
+$
+\mathbb E[C_c(t)]=K\frac{N_c(t)}t,
+\qquad
+\Pr(C_c(t)=0)=\frac{\binom{t-N_c(t)}K}{\binom tK},
+$
+
+where the numerator is zero if fewer than $K$ non-class-$c$ items exist. The orange segment depicts the expected number of B items, not a fractional stored example. Initially the stream is A, A, B, then three more A items arrive. With $K=3$, B is unique, so its expected count equals its inclusion probability $3/t$: 1, 0.75, 0.6 and 0.5. At six arrivals there is a 50% chance the buffer contains no B, even though all six item identities have equal inclusion probability. Bar widths interpolate between exact discrete arrival states only for visual clarity.
+
+Reservoir sampling preserves the empirical stream distribution in expectation, not balanced class counts, equal task retention, or an unbiased estimate conditional on a particular realized buffer. Class-balanced storage or replay reweighting are different policy choices and may need class labels and a separately specified training objective.
+
 ## Generative replay: use a previous snapshot
 
 <div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
@@ -150,6 +188,8 @@ Storing real data raises privacy and storage concerns, and generative replay can
 
 ### Seminal papers
 
+- Vitter, J. S. (1985), *Random sampling with a reservoir*, ACM Transactions on Mathematical Software, https://doi.org/10.1145/3147.3165 — Develops one-pass reservoir sampling and faster skip-based algorithms for uniform samples.
+
 - Rebuffi, Kolesnikov, Sperl & Lampert (2017), "iCaRL: incremental classifier and representation learning", CVPR, [arXiv:1611.07725](https://arxiv.org/abs/1611.07725) — Exemplar replay combined with distillation for class-incremental learning.
 - Lopez-Paz & Ranzato (2017), "Gradient episodic memory for continual learning", NeurIPS, [arXiv:1706.08840](https://arxiv.org/abs/1706.08840) — Uses stored examples to constrain updates so that past losses do not increase.
 - Chaudhry, Ranzato, Rohrbach & Elhoseiny (2019), *Efficient Lifelong Learning with A-GEM*, ICLR, https://arxiv.org/abs/1812.00420 — Replaces per-task gradient constraints with a sampled memory reference gradient to reduce computation.
@@ -177,3 +217,5 @@ No further entries for this page.
 [^gem-projection]: Lopez-Paz & Ranzato (2017), Gradient Episodic Memory for Continual Learning. https://arxiv.org/abs/1706.08840 — Section 3 describes local gradient constraints and Euclidean projection.
 
 [^agem-projection]: Chaudhry et al. (2019), Efficient Lifelong Learning with A-GEM. https://arxiv.org/abs/1812.00420 — Section 4 derives the sampled reference gradient and projection.
+
+[^reservoir]: NIST Dictionary of Algorithms and Data Structures, *reservoir sampling*. https://xlinux.nist.gov/dads/HTML/reservoirSampling.html — Defines the uniform integer draw, slot replacement and uniform subset property.

@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "reservoir-stream-update": {
+      "origins": [
+        {
+          "origin_blob": "edcf4f197b22b616f2cfc48d7275228bd53af308",
+          "origin_commit": "e5165555c27f9aef5703e3f95604f3c91389f30f",
+          "path": "docs/assets/concept-animations/reservoir-stream-update-motion.svg"
+        },
+        {
+          "origin_blob": "a3eda13bae4677de49d52dfbf78ef9a05dfc1ec8",
+          "origin_commit": "e5165555c27f9aef5703e3f95604f3c91389f30f",
+          "path": "docs/assets/concept-animations/reservoir-stream-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "reservoir-class-mass": {
+      "origins": [
+        {
+          "origin_blob": "194ec97ee7af6c2c6e0c40d182a33cea2fa16b4b",
+          "origin_commit": "e5165555c27f9aef5703e3f95604f3c91389f30f",
+          "path": "docs/assets/concept-animations/reservoir-class-mass-motion.svg"
+        },
+        {
+          "origin_blob": "6c4ab70fd58500e8c21c60b387efc14b0110783a",
+          "origin_commit": "e5165555c27f9aef5703e3f95604f3c91389f30f",
+          "path": "docs/assets/concept-animations/reservoir-class-mass-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gem-finite-step-curvature": {
       "origins": [
         {

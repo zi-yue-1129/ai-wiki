@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    'reservoir-stream-update': 'theory/paradigms/continual/replay-and-memory/index',
+    'reservoir-class-mass': 'theory/paradigms/continual/replay-and-memory/index',
     'gem-finite-step-curvature': 'theory/paradigms/continual/replay-and-memory/index',
     'agem-reference-cancellation': 'theory/paradigms/continual/replay-and-memory/index',
     'gem-task-projection': 'theory/paradigms/continual/replay-and-memory/index',
@@ -547,7 +549,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'gem-finite-step-curvature': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'reservoir-stream-update': '0 0 640 360',
+ 'reservoir-class-mass': '0 0 640 360',
+ 'gem-finite-step-curvature': '0 0 640 360',
  'agem-reference-cancellation': '0 0 640 360',
  'gem-task-projection': '0 0 640 360',
  'agem-average-projection': '0 0 640 360',
@@ -1483,7 +1487,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"gem-finite-step-curvature", "agem-reference-cancellation", "gem-task-projection", "agem-average-projection", "dgr-snapshot-flow", "dgr-task-mixture", "lwf-bn-state-drift", "lwf-old-head-reduction", "lwf-warmup-joint", "lwf-cache-alignment", "lwf-temperature-gradient", "lwf-frozen-target-drift", "lwf-shared-gradient-conflict", "lwf-old-class-mass", "lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
+            if stem in {"reservoir-stream-update", "reservoir-class-mass", "gem-finite-step-curvature", "agem-reference-cancellation", "gem-task-projection", "agem-average-projection", "dgr-snapshot-flow", "dgr-task-mixture", "lwf-bn-state-drift", "lwf-old-head-reduction", "lwf-warmup-joint", "lwf-cache-alignment", "lwf-temperature-gradient", "lwf-frozen-target-drift", "lwf-shared-gradient-conflict", "lwf-old-class-mass", "lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
