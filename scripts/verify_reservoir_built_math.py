@@ -42,14 +42,14 @@ class DisplayMath(HTMLParser):
             self.capture = False
 
 
-def verify(html, label):
+def verify(html, label, bodies=BODIES):
     blocks = DisplayMath(html).blocks
-    for body in BODIES:
+    for body in bodies:
         expected = r"\[" + compact(body) + r"\]"
         if blocks.count(expected) != 1:
             raise ValueError(f"{label}: expected exactly one display: {expected}")
         print(f"{label}: confirmed built div.arithmatex {expected}")
-    return len(BODIES)
+    return len(bodies)
 
 
 def self_test():
@@ -84,6 +84,31 @@ def main():
         html_path = args.site_dir / prefix / PAGE / "index.html"
         verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path))
     print("Verified four reservoir display equations in the built bilingual pages.")
+    der_bodies = (
+        r"""L_{\mathrm{DER}}=L_{\mathrm{new}}+\alpha\,\mathbb E_{(x,z)\sim M}\|h_\theta(x)-z\|_2^2.""",
+        r"""\operatorname{softmax}(z+c\mathbf 1)=\operatorname{softmax}(z),\qquad \|(z+c\mathbf 1)-z\|_2^2=2c^2.""",
+        r"""L_{\mathrm{DER++}}=L_{\mathrm{DER}}+\beta\,\mathbb E_{(x,y,z)\sim M}\operatorname{CE}(y,\operatorname{softmax}(h_\theta(x))).""",
+    )
+    overview_bodies = (
+        r"""\mathrm{ACC}=\frac{1}{T}\sum_{j=1}^{T}R_{T,j},\qquad
+\mathrm{BWT}=\frac{1}{T-1}\sum_{j=1}^{T-1}(R_{T,j}-R_{j,j}),\quad T>1.""",
+        r"""\tilde g=g-\frac{\min(0,m^\top g)}{\|m\|^2}m,\quad m\ne 0.""",
+        r"""L_r=(1-r)L_{\mathrm{new}}+rL_{\mathrm{mem}},\qquad
+g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
+        r"""L=-\sum_i[q_i\log p_i+(1-q_i)\log(1-p_i)],\qquad p_i=\sigma(z_i),\qquad \frac{\partial L}{\partial z_i}=p_i-q_i.""",
+        r"""p_k=\arg\min_{x\in X\setminus P_{k-1}}\|\mu-N(S_{k-1}+\varphi(x))\|_2.""",
+    )
+    for lang, prefix, suffix in (("en", "", ""), ("zh-TW", "zh-TW", ".zh-TW")):
+        for folder, name, built, bodies in (
+            (PAGE, "der", PAGE / "der" / "index.html", der_bodies),
+            (PAGE.parent, "index", PAGE.parent / "index.html", overview_bodies),
+        ):
+            source = Path("docs") / folder / f"{name}{suffix}.md"
+            if re.search(r"(?m)^\s*\$\s*$", source.read_text(encoding="utf-8")):
+                raise ValueError(f"{source}: lone dollar delimiter")
+            html_path = args.site_dir / prefix / built
+            verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), bodies)
+    print("Verified six DER and ten continual-overview display equations in the built bilingual pages.")
 
 
 if __name__ == "__main__":

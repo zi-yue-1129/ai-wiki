@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "der-historical-targets": {
+      "origins": [
+        {
+          "origin_blob": "a8f10bc71ed71a54d91b3b586cc331d6a5bbc1d1",
+          "origin_commit": "6de505b95c5f1332ccf6c3100321aa810101fc23",
+          "path": "docs/assets/concept-animations/der-historical-targets-motion.svg"
+        },
+        {
+          "origin_blob": "37463c6845affa5804bf768a22d7d7e926a32dce",
+          "origin_commit": "6de505b95c5f1332ccf6c3100321aa810101fc23",
+          "path": "docs/assets/concept-animations/der-historical-targets-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "der-common-logit-shift": {
+      "origins": [
+        {
+          "origin_blob": "4c7a2abe64481b23aeab2c62952d8c27c7f66d77",
+          "origin_commit": "6de505b95c5f1332ccf6c3100321aa810101fc23",
+          "path": "docs/assets/concept-animations/der-common-logit-shift-motion.svg"
+        },
+        {
+          "origin_blob": "d907499a333d138b95788e3ece48207d1c4ae46d",
+          "origin_commit": "6de505b95c5f1332ccf6c3100321aa810101fc23",
+          "path": "docs/assets/concept-animations/der-common-logit-shift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "reservoir-stream-update": {
       "origins": [
         {

@@ -42,10 +42,10 @@ In a disjoint-class example, the two tasks contain classes {A, B} and {C, D}. Th
 
 Let $R_{i,j}$ be the test accuracy on task $j$ after training on task $i$. Following Lopez-Paz and Ranzato's average accuracy and backward transfer definitions:[^continual-gem]
 
-$
+$$
 \mathrm{ACC}=\frac{1}{T}\sum_{j=1}^{T}R_{T,j},\qquad
 \mathrm{BWT}=\frac{1}{T-1}\sum_{j=1}^{T-1}(R_{T,j}-R_{j,j}),\quad T>1.
-$
+$$
 
 The animation reveals successive evaluation checkpoints. After A, its accuracy is 90%; after B, the A/B scores are 80% and 85%; after C, the A/B/C scores are 70%, 90% and 80%. The final task-macro average is 80%. Compared with the diagonal entries, A loses 20 percentage points and B gains 5, so BWT is −7.5 percentage points. Positive transfer on one task can partially offset forgetting on another. BWT is relative to the immediately post-training diagonal, not the best historical accuracy. Dashes mean unmeasured future tasks, not zero accuracy; this partial matrix cannot estimate forward transfer. Keep the evaluation protocol and held-out test sets fixed across checkpoints.
 
@@ -58,7 +58,7 @@ See [evaluation and scenarios](evaluation-and-scenarios/index.md) for forward tr
 | Family | Idea | Examples |
 |---|---|---|
 | Regularisation | Penalise changes to weights important for old tasks | EWC (Kirkpatrick et al., 2017), [Synaptic Intelligence](regularisation-based/synaptic-intelligence.md), MAS |
-| Replay (rehearsal) | Mix stored or generated old examples with new data | Experience replay, iCaRL, generative replay, dark experience replay |
+| Replay (rehearsal) | Mix stored or generated old examples with new data | Experience replay, iCaRL, generative replay, [dark experience replay](replay-and-memory/der.md) |
 | Parameter isolation / architectural | Dedicate different parameters to different tasks | Progressive networks, PackNet, adapters/LoRA per task |
 | Knowledge distillation | Keep new model's outputs close to old model's | [LwF (Learning without Forgetting)](regularisation-based/lwf.md) |
 | Pre-trained models + prompts | Freeze a strong backbone; learn small prompts or heads | L2P, CODA-Prompt |
@@ -83,9 +83,9 @@ In [replay and memory](replay-and-memory/index.md), earlier examples can supply 
 
 Let $g$ be the gradient of the current loss and $m$ the gradient of a previous task's memory loss at the same parameters. Under a proposed descent update $\theta'=\theta-\eta v$, the first-order change in memory loss is $-\eta m^\top v$. The idealised single-constraint GEM projection is the closest vector to $g$ subject to $m^\top v\geq 0$.[^continual-gem]
 
-$
+$$
 \tilde g=g-\frac{\min(0,m^\top g)}{\|m\|^2}m,\quad m\ne 0.
-$
+$$
 
 Here $g=(-2,1)$ and $m=(1,0)$, so the dot product is −2 and the nearest feasible vector is $(0,1)$. The moving endpoint visualises the geometric projection, not a sequence of optimiser updates; the final dot product is zero. With more old tasks, GEM constrains each memory gradient simultaneously rather than projecting once onto their mean. The condition is a first-order statement about stored examples, not a guarantee that finite steps or held-out task accuracy cannot worsen.
 
@@ -99,10 +99,10 @@ Here $g=(-2,1)$ and $m=(1,0)$, so the dot product is −2 and the nearest feasib
 
 Experience replay can train jointly on current examples and stored examples.[^continual-tiny-replay] To isolate the effect of loss weighting, hold the model parameters fixed and let $r$ denote the coefficient of the mean memory loss:
 
-$
+$$
 L_r=(1-r)L_{\mathrm{new}}+rL_{\mathrm{mem}},\qquad
 g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.
-$
+$$
 
 In the constructed scalar example $g_{\mathrm{new}}=-2$ and $g_{\mathrm{mem}}=1$, so $g_r=-2+3r$. The marker sweeps $r$ from 0 to 1; the upper bar shows the two coefficients, not a literal count of examples. The mixture crosses zero at $r=2/3$. Under a descent step, the sign of the first-order change of the old loss is the opposite of the sign of $g_r$ in this example. At the crossing, the two gradients cancel. This is not a training trajectory or an optimal replay ratio; an actual minibatch has sampling noise, and the effective weights depend on the reduction and loss scaling. Unlike GEM, a fixed mixture does not impose a separate nonnegative inner-product constraint for every old task.
 
@@ -152,9 +152,9 @@ In the animation $K=12$: A and B initially keep six images each. When C arrives,
 
 iCaRL's representation update uses stored old-class sigmoid scores as targets for old outputs, and class indicators for new outputs (Algorithm 3).[^continual-icarl] For a constructed new-class C image, let the current probabilities be $p=(0.4,0.6,0.3)$ and the targets $q=(0.8,0.2,1)$. With independent logits $z_i$ and summed binary cross-entropy,
 
-$
+$$
 L=-\sum_i[q_i\log p_i+(1-q_i)\log(1-p_i)],\qquad p_i=\sigma(z_i),\qquad \frac{\partial L}{\partial z_i}=p_i-q_i.
-$
+$$
 
 The old targets are revealed first, then the new indicator, then each signed logit derivative: $(-0.4,+0.4,-0.7)$. The arrows show the sign of the derivative, not the descent step (which has opposite sign), and not a trajectory of shared network weights. The old scores are held fixed during this update; they are not forced to zero just because the image is labelled C. This is independent sigmoid supervision, not a single softmax distribution. At inference iCaRL uses nearest mean of exemplars, not necessarily the output head used for training.
 
@@ -168,9 +168,9 @@ The old targets are revealed first, then the new indicator, then each signed log
 
 Algorithm 4 of iCaRL greedily chooses the next distinct exemplar by minimizing the distance between the full class mean and the mean of the enlarged prefix. The paper uses unit feature vectors and renormalizes averages.[^continual-icarl] Write $N(v)=v/\|v\|_2$ for nonzero $v$, let $\mu=N(\sum_{x\in X}\varphi(x))$, and let $S_{k-1}=\sum_{j<k}\varphi(p_j)$. Then the normalized candidate comparison in this example is
 
-$
+$$
 p_k=\arg\min_{x\in X\setminus P_{k-1}}\|\mu-N(S_{k-1}+\varphi(x))\|_2.
-$
+$$
 
 The five constructed unit vectors A–E have angles −60°, −20°, 10°, 50°, 75°. The full mean direction is approximately 11.845°. The animation displays the candidate errors, then highlights the minimum and commits the new exemplar and prefix mean. At the first step C wins (error 0.032); at the second step B wins (0.293, rather than D's 0.316); at the third step D wins (0.022). The resulting ordered prefix is C, B, D. The prefix error need not decrease monotonically: here it increases at step two. This greedy rule neither guarantees a globally optimal subset of a given size nor keeps the mean fixed after an encoder update. All displayed averages are normalized; no zero sum occurs in the example.
 

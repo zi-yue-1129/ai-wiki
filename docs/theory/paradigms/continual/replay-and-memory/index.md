@@ -23,6 +23,8 @@ A typical replay learner holds a memory buffer, fills it with examples from earl
 - **Tiny episodic memory**: use only a few stored examples per task with simple experience replay, which often matches more complicated methods.
 - **Generative replay**: train a generative model to produce pseudo-examples of earlier tasks, which avoids storing real data.
 
+- **[Dark Experience Replay (DER / DER++)](der.md)**: replay historical logits, optionally adding supervised replay of true labels.
+
 ## Reservoir sampling: replacement and rejection
 
 <div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
