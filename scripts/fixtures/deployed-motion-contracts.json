@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "cls-key-overlap": {
+      "origins": [
+        {
+          "origin_blob": "f02c9fce9ca49e16c7760820e55a56abff39073c",
+          "origin_commit": "b2eccf74a03218a9f41eebbad7d09d7618d8b605",
+          "path": "docs/assets/concept-animations/cls-key-overlap-motion.svg"
+        },
+        {
+          "origin_blob": "1e3c633bc0ff3a2be7bcb934ad92da5ff771f702",
+          "origin_commit": "b2eccf74a03218a9f41eebbad7d09d7618d8b605",
+          "path": "docs/assets/concept-animations/cls-key-overlap-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "cls-partial-cue": {
+      "origins": [
+        {
+          "origin_blob": "011aebfd367b7b7b6a6a5ebc57c57658c955809c",
+          "origin_commit": "b2eccf74a03218a9f41eebbad7d09d7618d8b605",
+          "path": "docs/assets/concept-animations/cls-partial-cue-motion.svg"
+        },
+        {
+          "origin_blob": "84bd0dafc1ac66583d8178ffabbfc13b139f9ecb",
+          "origin_commit": "b2eccf74a03218a9f41eebbad7d09d7618d8b605",
+          "path": "docs/assets/concept-animations/cls-partial-cue-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "cls-fast-slow-replay": {
       "origins": [
         {

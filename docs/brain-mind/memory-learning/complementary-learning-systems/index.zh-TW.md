@@ -63,6 +63,26 @@ last_reviewed: 2026-10-28
 
 設定兩個目標 A = 0、B = 1，共享純量初始值為 0.5，使用半平方誤差與學習率 0.5。每筆樣本的更新為 w ← (w + y)/2。兩個序列使用相同的樣本及次數，但分塊 AABB 的結果依序是 0.5 → 0.25 → 0.125 → 0.5625 → 0.78125；交錯 ABAB 則是 0.5 → 0.25 → 0.625 → 0.3125 → 0.65625。虛線 0.5 是兩項損失等權重平均的最小值位置。本算例中交錯序列的終點較接近該最佳解，但仍有順序效應。樣本外框標示當前更新，曲線在離散參數值之間插值。此為交錯學習的有限步最佳化示意，非生物量測或回放普遍有效的保證；詳見參考文獻中的原始 CLS 模擬與 2016 年修訂版。
 
+### 模式分離：表徵重疊與聯想干擾
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-key-overlap-still.svg" data-motion-src="../../../assets/concept-animations/cls-key-overlap-motion.svg" data-still-src="../../../assets/concept-animations/cls-key-overlap-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="查詢與鍵 A 固定為 (1,0)。鍵 B 從 (0,1) 移動至 (1,1)，使其與查詢的內積由零增加至一；讀出從 A 變為 A 加上 B。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。人工示意數值，非模型實測結果。 [GitHub 靜態預覽](../../../assets/concept-animations/cls-key-overlap-still.svg).*
+
+簡化的線性聯想記憶可說明，為何降低已儲存編碼之間的重疊可能減少干擾。令鍵 kA = (1, 0)、kB = (r, 1)，其中 0 ≤ r ≤ 1；vA、vB 為互相獨立的單位值向量。儲存外積總和 M = vA kAᵀ + vB kBᵀ，再以 q = kA 查詢。讀出結果為 Mq = vA + r vB：正確聯想的係數為 1，另一筆聯想的貢獻為 r。動畫連續掃描 r；虛線標記正交的起始鍵，靜態圖呈現 r = 1。鍵未正規化，因此 r 是內積，不是餘弦相似度或機率。此算例只隔離線性記憶的交叉干擾，並非齒狀迴編碼實作、普遍干擾界限或神經活動的實測值。模式分離假說請參考文獻中的 O'Reilly 等人（2014）及 Kumaran 等人（2016，Box 3）。
+
+### 模式補全：由部分線索回憶
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/cls-partial-cue-still.svg" data-motion-src="../../../assets/concept-animations/cls-partial-cue-motion.svg" data-still-src="../../../assets/concept-animations/cls-partial-cue-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="儲存的 A=1100 與 B=1011 起初都符合唯一已觀察的位元；第三位元揭露為零時，A 符合兩個已觀察位元而 B 只符合一個。回憶 A 補全缺失位元，以虛線外框標記推論值。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。人工示意數值，非模型實測結果。 [GitHub 靜態預覽](../../../assets/concept-animations/cls-partial-cue-still.svg).*
+
+考慮兩筆儲存的二元模式 A = 1100、B = 1011。線索 1??? 對兩者皆只有一個已觀察位元相符，因此這個人工解碼器等待，不任意打破平手。當第三位元被觀察為零（1?0?）後，A 有兩個相符位元，B 有一個。選擇唯一最高分者，複製 A 以填補缺少的第二及第四位元。藍色實線方格表示觀察值，虛線方格則是依選定記憶推論的內容。問號代表缺少證據，而非零。只對已觀察位置計算相符數，等同最小化限制於該些位置的漢明距離。錯誤或模糊的線索仍可能導致錯誤回憶或無唯一結果。此為確定性的最近模板類比，而非 CA3 循環式吸引子網路模擬。參考文獻中的 Kumaran 等人（2016，Box 3）討論了海馬迴模式分離與模式補全的互補運算。
+
 ## 結果
 
 1995 年的論文報告了依序訓練與交錯訓練的模擬。當網路依序學習新事實，而不混入舊材料時，它能快速習得新事實，但對既有知識的表現急劇惡化。這就是災難性干擾。當新事實被加入完整的訓練集，與持續進行的範例混合時，網路學習它們的速度較慢，造成的干擾很少，並能把它們整合進既有的結構性知識。論文也把其網路與人類學習者在一個依序學習兩份清單的範式中作比較。網路幾乎完全失去了第一份清單，而人則保留了相當多。
