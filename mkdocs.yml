@@ -1527,6 +1527,7 @@ nav:
                   - Overview: theory/paradigms/continual/architecture-based/index.md
                   - PackNet: theory/paradigms/continual/architecture-based/packnet.md
                   - Progressive Neural Networks: theory/paradigms/continual/architecture-based/progressive-networks.md
+                  - Dynamically Expandable Networks: theory/paradigms/continual/architecture-based/dynamically-expandable-networks.md
               - Evaluation & Scenarios: theory/paradigms/continual/evaluation-and-scenarios/index.md
               - Neuroscience & Continual Learning: theory/paradigms/continual/neuroscience-and-continual-learning/index.md
           - Active Learning:

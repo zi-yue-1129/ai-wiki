@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "den-loss-gate": {
+      "origins": [
+        {
+          "origin_blob": "23fb0b64b50411239acb16ed9f8d1ae58921ab39",
+          "origin_commit": "cc87a8d1ef9a59011423c6cee3f387055418d3b1",
+          "path": "docs/assets/concept-animations/den-loss-gate-motion.svg"
+        },
+        {
+          "origin_blob": "4061efc169f44afbf85632a3defa7c1f8ab78dcf",
+          "origin_commit": "cc87a8d1ef9a59011423c6cee3f387055418d3b1",
+          "path": "docs/assets/concept-animations/den-loss-gate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "den-drift-timestamp": {
+      "origins": [
+        {
+          "origin_blob": "b572eb85b1c7a5d85b2894cd141c599fed1ee07a",
+          "origin_commit": "cc87a8d1ef9a59011423c6cee3f387055418d3b1",
+          "path": "docs/assets/concept-animations/den-drift-timestamp-motion.svg"
+        },
+        {
+          "origin_blob": "86dea75d643e12c013a93b319f5ac673b0eb8d36",
+          "origin_commit": "cc87a8d1ef9a59011423c6cee3f387055418d3b1",
+          "path": "docs/assets/concept-animations/den-drift-timestamp-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "pnn-lateral-gradient": {
       "origins": [
         {

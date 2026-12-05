@@ -20,7 +20,7 @@ tags:
 
 - **[Progressive networks](progressive-networks.md)**：每個任務新增網路欄，透過側向連線重用先前凍結的特徵。
 - **[PackNet](packnet.md)**：反覆剪枝及重新訓練，凍結保留權重，並用剩餘容量學習下一個任務；推論時套用任務專屬遮罩。
-- **Dynamically expandable networks**：依容量需求擴張神經元，盡量保持網路精簡。
+- **[Dynamically expandable networks](dynamically-expandable-networks.md)**：選擇性重新訓練既有特徵，損失超過門檻時擴張，並複製權重漂移過大的單元。
 
 ## 關聯
 

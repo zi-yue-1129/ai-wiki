@@ -139,6 +139,18 @@ g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
         verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), pnn_bodies)
     print("Verified six progressive-network display equations in the built bilingual pages.")
 
+    den_bodies = (
+        r"""L_t>\tau\ \Longrightarrow\ \text{expand capacity}.""",
+        r"""\rho_i^t=\|w_i^t-w_i^{t-1}\|_2,\qquad \rho_i^t>\sigma\ \Longrightarrow\ \text{duplicate unit }i.""",
+    )
+    for lang, prefix, suffix in (("en", "", ""), ("zh-TW", "zh-TW", ".zh-TW")):
+        source = Path("docs") / packnet_page / f"dynamically-expandable-networks{suffix}.md"
+        if re.search(r"(?m)^\s*\$\s*$", source.read_text(encoding="utf-8")):
+            raise ValueError(f"{source}: lone dollar delimiter")
+        html_path = args.site_dir / prefix / packnet_page / "dynamically-expandable-networks" / "index.html"
+        verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), den_bodies)
+    print("Verified four DEN display equations in the built bilingual pages.")
+
 
 if __name__ == "__main__":
     main()

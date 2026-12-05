@@ -59,7 +59,7 @@ See [evaluation and scenarios](evaluation-and-scenarios/index.md) for forward tr
 |---|---|---|
 | Regularisation | Penalise changes to weights important for old tasks | EWC (Kirkpatrick et al., 2017), [Synaptic Intelligence](regularisation-based/synaptic-intelligence.md), MAS |
 | Replay (rehearsal) | Mix stored or generated old examples with new data | Experience replay, iCaRL, generative replay, [dark experience replay](replay-and-memory/der.md) |
-| Parameter isolation / architectural | Dedicate different parameters to different tasks | [Progressive networks](architecture-based/progressive-networks.md), [PackNet](architecture-based/packnet.md), adapters/LoRA per task |
+| Parameter isolation / architectural | Dedicate different parameters to different tasks | [Progressive networks](architecture-based/progressive-networks.md), [PackNet](architecture-based/packnet.md), [DEN](architecture-based/dynamically-expandable-networks.md), adapters/LoRA per task |
 | Knowledge distillation | Keep new model's outputs close to old model's | [LwF (Learning without Forgetting)](regularisation-based/lwf.md) |
 | Pre-trained models + prompts | Freeze a strong backbone; learn small prompts or heads | L2P, CODA-Prompt |
 
@@ -208,7 +208,7 @@ See [Memory & Learning in the Brain](../../../brain-mind/memory-learning/index.m
 
 - [Regularisation-based methods](regularisation-based/index.md): EWC, synaptic intelligence and learning without forgetting.
 - [Replay and memory](replay-and-memory/index.md): exemplar replay, gradient episodic memory and generative replay.
-- [Architecture-based methods](architecture-based/index.md): progressive networks, PackNet and expandable networks.
+- [Architecture-based methods](architecture-based/index.md): progressive networks, PackNet and [DEN](architecture-based/dynamically-expandable-networks.md).
 - [Evaluation and scenarios](evaluation-and-scenarios/index.md): task-, domain- and class-incremental settings and forgetting metrics.
 - [Neuroscience and continual learning](neuroscience-and-continual-learning/index.md): complementary learning systems and synaptic consolidation.
 
