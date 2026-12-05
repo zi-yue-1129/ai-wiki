@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "packnet-capacity-budget": {
+      "origins": [
+        {
+          "origin_blob": "31990d69c1908cd261baceb313d85120f381a534",
+          "origin_commit": "19120c4ce23eb6cdc9af048267decd8cae5e8028",
+          "path": "docs/assets/concept-animations/packnet-capacity-budget-motion.svg"
+        },
+        {
+          "origin_blob": "57c2436efe704e776f4afd9899b4c98d50606cde",
+          "origin_commit": "19120c4ce23eb6cdc9af048267decd8cae5e8028",
+          "path": "docs/assets/concept-animations/packnet-capacity-budget-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "packnet-optimizer-drift": {
+      "origins": [
+        {
+          "origin_blob": "793663d8ec9539259cb6b5966fa33b896b456de5",
+          "origin_commit": "19120c4ce23eb6cdc9af048267decd8cae5e8028",
+          "path": "docs/assets/concept-animations/packnet-optimizer-drift-motion.svg"
+        },
+        {
+          "origin_blob": "a2776616aecb8cc9c5a5785286286add847852c4",
+          "origin_commit": "19120c4ce23eb6cdc9af048267decd8cae5e8028",
+          "path": "docs/assets/concept-animations/packnet-optimizer-drift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "packnet-prune-reuse": {
       "origins": [
         {

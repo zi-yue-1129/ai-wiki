@@ -44,6 +44,40 @@ $$
 
 The colored pulses identify active channels; the ON/OFF mask and output change discretely with task selection. The three tasks here share a toy scalar output for comparison, not a real classification head. Evaluating A with the final all-active mask would give 8 instead of 1 even though its original weights were unchanged. Correct task routing and masking are therefore essential. Preservation is relative to the model after each task's pruning and retraining, and requires all other state affecting that task (including its head, biases and normalization statistics) to remain compatible.
 
+## Finite capacity across tasks
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/packnet-capacity-budget-still.svg" data-motion-src="../../../../assets/concept-animations/packnet-capacity-budget-motion.svg" data-still-src="../../../../assets/concept-animations/packnet-capacity-budget-still.svg" width="640" height="360" alt="A sixteen-slot network starts with all slots free. After successive pruning rounds the free segment shrinks to eight, four, two and one slot. The cursor follows these discrete counts." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/packnet-capacity-budget-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+Suppose that each round prunes a fraction $p$ of the weights eligible for the current task, retaining the rest permanently after retraining. If $F_t$ denotes the free slots after task $t$, ignoring integer rounding and using a uniform fraction across a single toy layer,
+
+$$
+F_t=pF_{t-1}=F_0p^t.
+$$
+
+For sixteen initially free slots and $p=1/2$, the counts after zero through four completed tasks are 16, 8, 4, 2 and 1. The blue segment denotes cumulative allocation, not the current task's newly assigned weights. The bar and cursor interpolate between exact counts only to show the transition; no fractional slot is actually allocated. The original method prunes eligible weights layer by layer, so rounding, layer-specific bottlenecks and task-dependent pruning ratios can change the schedule.[^packnet] This is a capacity accounting example, not a forecast of task accuracy. It does not imply that arbitrarily many tasks can fit: a future task may need more usable capacity than remains.
+
+## Zero gradient versus exact parameter isolation
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/packnet-optimizer-drift-still.svg" data-motion-src="../../../../assets/concept-animations/packnet-optimizer-drift-motion.svg" data-still-src="../../../../assets/concept-animations/packnet-optimizer-drift-still.svg" width="640" height="360" alt="Two trajectories start at weight one. The exact freeze remains at one; zeroing only the data gradient while applying coupled SGD decay gives weights 0.8, 0.64 and 0.512." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/packnet-optimizer-drift-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; constructed values, not measured model statistics.
+
+An implementation must preserve previously assigned coordinates, not just mask their data-loss gradient. For example, an optimizer that still applies coupled weight decay to a masked coordinate can change that coordinate. For ordinary SGD without momentum, with learning rate $\eta$ and decay coefficient $\lambda$, a zero data gradient gives[^packnet-sgd]
+
+$$
+w_{s+1}=w_s-\eta(0+\lambda w_s)=(1-\eta\lambda)w_s.
+$$
+
+In this constructed example $w_0=1$, $\eta=0.2$ and $\lambda=1$. The orange trajectory reaches 0.8, 0.64 and 0.512 after three steps, while exact freezing stays at one. The lines interpolate between discrete optimizer steps for illustration. These hyperparameters deliberately exaggerate drift; they are not a recommended training configuration or measurements from PackNet.
+
+Momentum or decoupled weight decay can also make a zero data gradient insufficient. Use an update rule that excludes protected coordinates from the entire parameter update, or restore those coordinates after each step and handle their optimizer state explicitly. If using an optimizer that skips parameters with a missing gradient, note that a zero element in a larger gradient tensor is not a missing gradient for that tensor. Test invariance of the protected weights and the relevant task-specific state. This is a general implementation counterexample, not a claim that the original PackNet implementation makes this error.
+
 ## Results and limitations
 
 Mallya and Lazebnik report that several fine-grained image classification tasks can be added to an ImageNet-pretrained VGG-16 backbone with performance close to separate models.[^packnet] These results depend on architecture, task sequence and available capacity. PackNet assumes task identity for selecting the appropriate mask and head. Fixed shared parameter capacity can run out, and pruning can reduce accuracy before retraining. Mask storage and task-specific heads add overhead; unstructured sparsity does not automatically yield faster inference on ordinary dense hardware. See the [architecture-based overview](index.md) for methods that instead expand the model.
@@ -56,4 +90,8 @@ Mallya and Lazebnik report that several fine-grained image classification tasks 
 - Parisi, G. I. et al. (2019). *Continual Lifelong Learning with Neural Networks: A Review*. Neural Networks. https://arxiv.org/abs/1802.07569 — Surveys continual learning and structural plasticity.
 - De Lange, M. et al. (2021). *A continual learning survey: Defying forgetting in classification tasks*. IEEE TPAMI. https://arxiv.org/abs/1909.08383 — Compares task-incremental learning and resource trade-offs.
 
+- PyTorch. *SGD*. https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD — Documents weight decay, momentum and zero-gradient update semantics.
+
 [^packnet]: Mallya, A. & Lazebnik, S. (2018). *PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning*. CVPR. https://arxiv.org/abs/1711.05769 — Section 3 describes the pruning, retraining and inference-mask procedure.
+
+[^packnet-sgd]: PyTorch. *SGD*. https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD — Documents weight decay, momentum and zero-gradient update semantics.

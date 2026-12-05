@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "packnet-capacity-budget": "theory/paradigms/continual/architecture-based/packnet",
+    "packnet-optimizer-drift": "theory/paradigms/continual/architecture-based/packnet",
     "packnet-prune-reuse": "theory/paradigms/continual/architecture-based/packnet",
     "packnet-inference-mask": "theory/paradigms/continual/architecture-based/packnet",
     "der-label-gradient-balance": "theory/paradigms/continual/replay-and-memory/der",
@@ -555,7 +557,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'packnet-prune-reuse': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'packnet-capacity-budget': '0 0 640 360',
+ 'packnet-optimizer-drift': '0 0 640 360',
+ 'packnet-prune-reuse': '0 0 640 360',
  'packnet-inference-mask': '0 0 640 360',
  'der-label-gradient-balance': '0 0 640 360',
  'der-coordinate-alignment': '0 0 640 360',
@@ -1499,7 +1503,7 @@ def main() -> int:
             # The site enhances GitHub-readable <img> fallbacks via data-motion-src.
             links.extend(re.findall(r'data-motion-src="([^"]+\.svg)"', text))
             linked_images = {(page.parent / link).resolve() for link in links}
-            if stem in {"packnet-prune-reuse", "packnet-inference-mask", "der-label-gradient-balance", "der-coordinate-alignment", "der-historical-targets", "der-common-logit-shift", "reservoir-stream-update", "reservoir-class-mass", "gem-finite-step-curvature", "agem-reference-cancellation", "gem-task-projection", "agem-average-projection", "dgr-snapshot-flow", "dgr-task-mixture", "lwf-bn-state-drift", "lwf-old-head-reduction", "lwf-warmup-joint", "lwf-cache-alignment", "lwf-temperature-gradient", "lwf-frozen-target-drift", "lwf-shared-gradient-conflict", "lwf-old-class-mass", "lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
+            if stem in {"packnet-capacity-budget", "packnet-optimizer-drift", "packnet-prune-reuse", "packnet-inference-mask", "der-label-gradient-balance", "der-coordinate-alignment", "der-historical-targets", "der-common-logit-shift", "reservoir-stream-update", "reservoir-class-mass", "gem-finite-step-curvature", "agem-reference-cancellation", "gem-task-projection", "agem-average-projection", "dgr-snapshot-flow", "dgr-task-mixture", "lwf-bn-state-drift", "lwf-old-head-reduction", "lwf-warmup-joint", "lwf-cache-alignment", "lwf-temperature-gradient", "lwf-frozen-target-drift", "lwf-shared-gradient-conflict", "lwf-old-class-mass", "lwf-dual-supervision", "lwf-input-support", "ewc-local-kl", "ewc-recursive-anchor", "ewc-fisher-coordinate-scale", "ewc-fisher-input-mixture", "ewc-fisher-monte-carlo", "ewc-fisher-batch-weighting", "ewc-fisher-label-source", "ewc-fisher-batch-cancellation", "continual-feedback-window-order", "continual-paired-cohort", "continual-fading-accuracy", "continual-label-coverage", "continual-delayed-feedback", "continual-window-accuracy", "continual-domain-shift", "continual-prequential-order", "si-path-credit", "si-task-importance", "si-finite-step-bias", "si-momentum-credit", "continual-forward-transfer", "continual-peak-forgetting", "continual-intransigence", "continual-task-pooling"}:
                 errors.extend(verify_source_pair(page, text, stem))
                 preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
