@@ -140,6 +140,7 @@ g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
     print("Verified six progressive-network display equations in the built bilingual pages.")
 
     den_bodies = (
+        r"""P_\kappa(v)=\begin{cases}(1-\kappa/\|v\|_2)v,&\|v\|_2>\kappa,\\0,&\|v\|_2\le\kappa.\end{cases}""",
         r"""L_t>\tau\ \Longrightarrow\ \text{expand capacity}.""",
         r"""\rho_i^t=\|w_i^t-w_i^{t-1}\|_2,\qquad \rho_i^t>\sigma\ \Longrightarrow\ \text{duplicate unit }i.""",
     )
@@ -149,7 +150,7 @@ g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
             raise ValueError(f"{source}: lone dollar delimiter")
         html_path = args.site_dir / prefix / packnet_page / "dynamically-expandable-networks" / "index.html"
         verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), den_bodies)
-    print("Verified four DEN display equations in the built bilingual pages.")
+    print("Verified six DEN display equations in the built bilingual pages.")
 
 
 if __name__ == "__main__":

@@ -44,6 +44,32 @@ $$
 
 For distances 0.2 and 0.8 and threshold 0.5, only U2 is duplicated. The original method trains again after introducing the duplicate and its connections. The moving orange marker illustrates copying, not a gradient or parameter value. Each added unit records the task stage at which it was introduced. The matrix shows **eligibility**, not mandatory connectivity: task 1 cannot use a unit introduced at task 2; task 2 may use earlier and newly added units if the connections exist. Older eligible units can still be updated. Timestamping alone does not guarantee exact preservation of an old function.
 
+## Tracing the selected sparse subnetwork
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-sparse-trace-still.svg" data-motion-src="../../../../assets/concept-animations/den-sparse-trace-motion.svg" data-still-src="../../../../assets/concept-animations/den-sparse-trace-still.svg" width="640" height="360" alt="Backward tracing from output O reaches B1 and B3, then A1 and A2, then X1 and X2. B2, A3 and X3 remain unselected." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/den-sparse-trace-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic, not measured model results.
+
+After fitting sparse output connections, DEN traces nonzero incoming edges backward, collecting the units that have paths to the new output before retraining the selected weights.[^den] In this toy graph, O reaches B1 and B3; their predecessors are A1 and A2 (A2 is shared), and the reachable inputs are X1 and X2. B2, A3 and X3 are excluded. Green edges represent selected structural dependencies, not backpropagated gradient magnitudes. Crossing lines without a node do not connect. Earlier tasks sharing these weights can still be affected.
+
+## Why group sparsity can eliminate whole candidates
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-group-shrink-still.svg" data-motion-src="../../../../assets/concept-animations/den-group-shrink-motion.svg" data-still-src="../../../../assets/concept-animations/den-group-shrink-still.svg" width="640" height="360" alt="A threshold increases from zero to three. Vector A moves from (3,4) to (1.2,1.6), while B moves from (0,2) to zero when the threshold reaches two. Dashed vectors are the original values." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/den-group-shrink-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic, not measured model results.
+
+DEN uses group sparsity to discard unnecessary expansion candidates.[^den] To isolate the mechanism, consider the proximal operator of the Euclidean group penalty: minimize one half of the squared distance to a fixed vector v plus a nonnegative coefficient times the norm of the updated vector. Here the group threshold is distinct from the expansion loss threshold. The solution is
+
+$$
+P_\kappa(v)=\begin{cases}(1-\kappa/\|v\|_2)v,&\|v\|_2>\kappa,\\0,&\|v\|_2\le\kappa.\end{cases}
+$$
+
+For independent illustrative groups A = (3, 4) and B = (0, 2), the norms are 5 and 2. Sweeping the threshold from 0 to 3 gives A = (1.2, 1.6) and B = (0, 0). B reaches zero at threshold 2 and stays there during the increasing sweep; A preserves its direction. Dashed segments show original vectors; numeric labels give start and final endpoints. This is an isolated proximal calculation, not the complete DEN training algorithm or an empirical optimizer trajectory. Actual removal must respect the grouping of weights and connected units.
+
 ## Results and limitations
 
 The original study reports experiments with feedforward and convolutional networks on sequential classification datasets, comparing selective retraining, adaptive expansion and timestamped inference against fixed-growth and other continual-learning baselines.[^den] Results depend on architecture, task sequence and evaluation settings. Capacity can still grow; expansion and split thresholds govern the reuse–isolation trade-off. Incoming-weight drift is a proxy, not a direct measure of changes in old-task predictions. The method assumes identifiable task stages. Compare [Progressive Neural Networks](progressive-networks.md), which freezes earlier columns, and [PackNet](packnet.md), which releases fixed-network capacity through pruning.

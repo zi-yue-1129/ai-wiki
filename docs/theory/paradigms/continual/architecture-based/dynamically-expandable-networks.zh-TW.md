@@ -44,6 +44,32 @@ $$
 
 人工算例中，兩個距離分別為 0.2 與 0.8，門檻為 0.5，因此只有 U2 被複製。原始方法新增複製單元與相關連線後會再次訓練。橘色移動標記表示複製流程，不代表梯度或參數值。每個新增單元記錄其加入時的任務階段。右側表格表示**使用資格**，而非必然存在的連線：任務 1 不可使用在任務 2 才加入的單元；若有對應連線，任務 2 可以使用既有及新增單元。具有使用資格的舊單元仍可能被更新，因此僅靠時間戳記並不保證舊任務函數完全不變。
 
+## 追蹤選中的稀疏子網路
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-sparse-trace-still.svg" data-motion-src="../../../../assets/concept-animations/den-sparse-trace-motion.svg" data-still-src="../../../../assets/concept-animations/den-sparse-trace-still.svg" width="640" height="360" alt="從輸出 O 反向追蹤至 B1、B3，再至 A1、A2，最後到達 X1、X2；B2、A3 與 X3 未被選中。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/den-sparse-trace-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意，非模型實測結果。
+
+DEN 建立稀疏輸出連線後，沿非零傳入連線反向追蹤，收集可通往新輸出的單元，再重新訓練選中的權重。[^den] 人工圖例中，O 連至 B1、B3；其前驅為 A1、A2（A2 由兩者共享），可達輸入為 X1、X2。B2、A3、X3 不在選擇範圍內。綠線代表結構依賴而非反向傳播的梯度幅度；未標記節點的交叉線不相連。共享這些權重的舊任務仍可能受到影響。
+
+## 群組稀疏為何能移除整個候選單元
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/den-group-shrink-still.svg" data-motion-src="../../../../assets/concept-animations/den-group-shrink-motion.svg" data-still-src="../../../../assets/concept-animations/den-group-shrink-still.svg" width="640" height="360" alt="門檻從零增加至三，向量 A 從 (3,4) 移至 (1.2,1.6)，B 從 (0,2) 在門檻達二時縮至零。虛線為原始向量。" />
+</div></div>
+
+[GitHub 與減少動態效果的靜態預覽](../../../../assets/concept-animations/den-group-shrink-still.svg). 在 MkDocs 網站使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；人工示意，非模型實測結果。
+
+DEN 利用群組稀疏正規化移除不必要的擴張候選單元。[^den] 為單獨解釋此機制，考慮歐氏群組懲罰的近端算子：最小化更新向量與固定向量 v 的平方距離之一半，加上非負係數乘以更新向量的範數。此群組門檻與擴張損失門檻不同，其解為
+
+$$
+P_\kappa(v)=\begin{cases}(1-\kappa/\|v\|_2)v,&\|v\|_2>\kappa,\\0,&\|v\|_2\le\kappa.\end{cases}
+$$
+
+兩個獨立人工群組 A = (3, 4)、B = (0, 2) 的範數分別為 5 與 2。門檻從 0 掃描至 3，得到 A = (1.2, 1.6)、B = (0, 0)。B 在門檻達 2 時縮至零，且在門檻繼續上升時保持為零；A 保持原方向。虛線顯示原始向量，數字標籤為初始及最終端點。此為獨立近端計算，不是完整 DEN 訓練演算法或實測最佳化軌跡；實際移除須配合權重群組及相關單元的連線。
+
 ## 結果與限制
 
 原始研究在序列分類資料集上評估前饋及卷積網路，並與固定成長及其他持續學習基準比較，分析選擇性重新訓練、自適應擴張與時間戳記推論。[^den] 結果取決於特定架構、任務順序與評估設定。網路容量仍可能成長，擴張與複製門檻控制重用與隔離之間的取捨。傳入權重漂移是代理指標，不直接衡量舊任務預測變化。此方法假設可識別任務階段。可對照凍結舊欄的 [Progressive Neural Networks](progressive-networks.md)，以及透過剪枝釋出共享網路容量的 [PackNet](packnet.md)。
