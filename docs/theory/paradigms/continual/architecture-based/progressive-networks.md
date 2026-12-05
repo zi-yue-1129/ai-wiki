@@ -42,6 +42,32 @@ $$
 
 Rows denote targets and columns denote sources. New rows add a diagonal block and blocks from earlier sources; previous rows remain unchanged. The orange outline tracks the current cumulative total. These are illustrative block counts, not scalar parameter counts or measured memory. With equally sized dense blocks, lateral parameter cost grows quadratically while own blocks grow linearly; varying widths, adapters or sparse connectivity change the actual cost.
 
+## Learning a lateral weight
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/pnn-lateral-gradient-still.svg" data-motion-src="../../../../assets/concept-animations/pnn-lateral-gradient-motion.svg" data-still-src="../../../../assets/concept-animations/pnn-lateral-gradient-still.svg" width="640" height="360" alt="A fixed feature h equals 2 feeds a trainable lateral weight U. A gradient pulse updates U from 0.5 to 1.5 and the output from 1 to 3; the old feature remains fixed." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/pnn-lateral-gradient-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic, not measured model results.
+
+Freezing a source column does not prevent a new lateral projection from learning. For a scalar linear example with fixed source feature $h=2$, trainable weight $U$ and target $y=3$, use half squared error:
+
+$$
+L=\tfrac12(Uh-y)^2,\qquad \frac{\partial L}{\partial U}=(Uh-y)h.
+$$
+
+At $U=0.5$ the output is 1 and the gradient is −4. With plain SGD at learning rate 0.25, the next weight is 1.5 and the output is 3. The source feature is unchanged. The orange pulse represents the initial gradient, and the bar interpolates between the two discrete outputs, not intermediate optimizer steps. The gradient is with respect to the new projection; freezing the old parameters does not require the mathematical derivative with respect to its activation to vanish. This simplified example omits the new column's other contributions and nonlinearities.[^pnn]
+
+## Inference dependency closure
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/pnn-inference-closure-still.svg" data-motion-src="../../../../assets/concept-animations/pnn-inference-closure-motion.svg" data-still-src="../../../../assets/concept-animations/pnn-inference-closure-still.svg" width="640" height="360" alt="To evaluate C3, signals pass through A1, B1, C1, then A2, B2, C2, then C3; A3 and B3 remain inactive." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/pnn-inference-closure-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic, not measured model results.
+
+Selecting a late task output is different from evaluating only that column. In this three-column, three-layer toy network with dense lateral connections between successive layers, C3 needs A2, B2 and C2; recursively these need A1, B1 and C1. The orange outlines track computed nodes and green pulses traverse required edges. A3 and B3 are not ancestors of C3 and can be skipped. Seven layer activations are computed, not all nine; this is a graph dependency count rather than FLOPs, latency or memory. The exact closure depends on connectivity, depth and any shared features or adapters.[^pnn]
+
 ## Results and limitations
 
 Rusu et al. evaluated sequential Atari and 3D maze reinforcement learning tasks and reported improvements over common pretraining and fine-tuning baselines, with transfer at different feature levels.[^pnn] Task identity or routing is needed to select the output. Computing a late column may require earlier feature paths; freezing must also preserve compatible state. Compare fixed-capacity [PackNet](packnet.md) and the [architecture-based overview](index.md).

@@ -127,6 +127,7 @@ g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
     print("Verified eight PackNet display equations in the built bilingual pages.")
 
     pnn_bodies = (
+        r"""L=\tfrac12(Uh-y)^2,\qquad \frac{\partial L}{\partial U}=(Uh-y)h.""",
         r"""h_i^{(k)}=f\left(W_i^{(k)}h_{i-1}^{(k)}+\sum_{j<k}U_i^{(k:j)}h_{i-1}^{(j)}\right).""",
         r"""N_{\mathrm{own}}=K,\qquad N_{\mathrm{lateral}}=\sum_{k=1}^K(k-1)=\frac{K(K-1)}2,\qquad N_{\mathrm{total}}=\frac{K(K+1)}2.""",
     )
@@ -136,7 +137,7 @@ g_r=(1-r)g_{\mathrm{new}}+rg_{\mathrm{mem}}.""",
             raise ValueError(f"{source}: lone dollar delimiter")
         html_path = args.site_dir / prefix / packnet_page / "progressive-networks" / "index.html"
         verify(html_path.read_text(encoding="utf-8"), lang + ": " + str(html_path), pnn_bodies)
-    print("Verified four progressive-network display equations in the built bilingual pages.")
+    print("Verified six progressive-network display equations in the built bilingual pages.")
 
 
 if __name__ == "__main__":

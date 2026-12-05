@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "pnn-lateral-gradient": {
+      "origins": [
+        {
+          "origin_blob": "9e4d8efb1e2b05c9c9fa5b6263eac77888d8e560",
+          "origin_commit": "7d962f0d9e699cc43b6f57270802a6f89cbe6cb0",
+          "path": "docs/assets/concept-animations/pnn-lateral-gradient-motion.svg"
+        },
+        {
+          "origin_blob": "ce9d1a206149b690c42abbca0c67d5c00a68ed5a",
+          "origin_commit": "7d962f0d9e699cc43b6f57270802a6f89cbe6cb0",
+          "path": "docs/assets/concept-animations/pnn-lateral-gradient-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "pnn-inference-closure": {
+      "origins": [
+        {
+          "origin_blob": "a80a6825eae25f4e259f73525370188670020363",
+          "origin_commit": "7d962f0d9e699cc43b6f57270802a6f89cbe6cb0",
+          "path": "docs/assets/concept-animations/pnn-inference-closure-motion.svg"
+        },
+        {
+          "origin_blob": "3be02a8cd5cb6ccc18ddeb94078f13ce8b5d95f7",
+          "origin_commit": "7d962f0d9e699cc43b6f57270802a6f89cbe6cb0",
+          "path": "docs/assets/concept-animations/pnn-inference-closure-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "pnn-lateral-transfer": {
       "origins": [
         {
