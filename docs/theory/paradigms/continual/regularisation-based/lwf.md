@@ -113,6 +113,28 @@ Original LwF records the old responses before adapting the student.[^lwf] To see
 
 The graph probes the same externally prescribed probabilities in both cases; it does not simulate two optimization trajectories. The degeneracy requires an exact same-input, same-state copy. Delayed teachers, exponential moving averages, different augmentations and stochastic forward passes need not give zero gradients; they are not the original frozen LwF teacher. Cross-entropy itself need not vanish at equality.
 
+## Warm-up versus joint adaptation
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-warmup-joint-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-warmup-joint-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-warmup-joint-still.svg" width="640" height="360" alt="Warm-up sends the new loss gradient only to the new head; joint adaptation sends both losses through their respective student heads to shared parameters." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-warmup-joint-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic process and constructed values, not measured model statistics.
+
+Original LwF first initializes and warms up the new head while keeping the shared and old-head parameters fixed, then jointly adapts the student.[^lwf] The moving markers represent active backpropagation paths in each phase. In the warm-up, only the new-head parameters receive updates; the dashed paths are inactive for parameter updates. In joint adaptation, both heads are trainable, and the shared parameters receive $\nabla_{\theta_s}L_{\rm new}+\lambda\nabla_{\theta_s}L_{\rm old}$, with any separate regularizer omitted from this schematic. The teacher responses stay fixed in both phases. Freezing parameters prevents their updates, not necessarily all computation of intermediate derivatives; stateful layers such as batch normalization may also require explicit control of running statistics if unchanged outputs are intended. The animation illustrates the original training schedule rather than a requirement for every LwF variant.
+
+## Keep cached targets aligned with the input
+
+<div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-cache-alignment-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-cache-alignment-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-cache-alignment-still.svg" width="640" height="360" alt="Cached teacher targets A 0.8, B 0.5 and C 0.2 are matched by sample identity to shuffled inputs C A B; row-index lookup instead mismatches all three targets." />
+</div></div>
+
+[Static GitHub and reduced-motion preview](../../../../assets/concept-animations/lwf-cache-alignment-still.svg). On MkDocs, use Play/Pause (Tab, then Enter or Space). Original instructional animation, CC BY-SA 4.0; schematic process and constructed values, not measured model statistics.
+
+Because the recorded old responses in original LwF correspond to particular new inputs,[^lwf] shuffling must preserve each input–target pair. This implementation example fixes teacher probabilities for samples A, B, C to 0.8, 0.5, 0.2. After shuffling to C, A, B, identity-based lookup gives $(0.2,0.8,0.5)$; indexing an unchanged cache by the new row positions instead gives $(0.8,0.5,0.2)$.
+
+For a Bernoulli student that predicts 0.5 on all three samples at temperature one, the correct old-loss logit gradients are $(+0.3,-0.3,0)$ in shuffled order. The mismatched targets produce $(-0.3,0,+0.3)$. Even when a batch contains the same multiset of targets and the scalar mean loss happens to coincide, per-example gradients need not agree. Shared parameter gradients also depend on each input's logit Jacobian. Store the cached response with the example or retrieve it using stable sample identifiers, not batch positions. If augmentation changes the input, specify whether the cached original-view response is intentionally a cross-view target or recompute the fixed teacher response for the same augmented view; those objectives need not coincide. This is a constructed data-alignment failure, not a reported experimental result.
+
 ## Connections and limitations
 
 - [EWC](ewc.md) constrains parameters with a Fisher-weighted quadratic; LwF constrains outputs on accessible inputs. Both can restrict plasticity.

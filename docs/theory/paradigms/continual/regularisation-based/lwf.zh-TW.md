@@ -114,6 +114,28 @@ $$
 
 圖中兩種設定都探測相同的外部指定機率，並非模擬兩條最佳化軌跡。退化情形要求同一輸入與同一模型狀態的精確複製。延遲教師、指數移動平均、不同資料增強或隨機前向運算不一定產生零梯度；它們也不同於原始 LwF 的固定教師。兩個分布相等時，交叉熵本身不一定為零。
 
+## 暖身訓練與聯合適應
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-warmup-joint-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-warmup-joint-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-warmup-joint-still.svg" width="640" height="360" alt="暖身階段只有新任務損失的梯度更新新輸出頭；聯合適應階段兩項損失分別經學生的對應輸出頭傳向共享參數。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-warmup-joint-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；示意流程與人工算例，非模型實測值。
+
+原始 LwF 先初始化並暖身訓練新輸出頭，保持共享與舊輸出頭參數固定，接著聯合適應學生模型。[^lwf] 移動標記呈現各階段作用中的反向傳播路徑。暖身階段僅更新新輸出頭參數，虛線路徑不參與參數更新；聯合適應時兩個輸出頭均可訓練，共享參數接收 $\nabla_{\theta_s}L_{\rm new}+\lambda\nabla_{\theta_s}L_{\rm old}$，示意圖省略其他正則化項。兩階段的教師輸出皆維持固定。凍結參數代表不更新該參數，不一定完全禁止中間導數計算；若要維持輸出不變，批次正規化等具狀態的層也可能需要明確控制其移動統計量。動畫呈現原始方法的訓練流程，並非所有 LwF 變體的必要條件。
+
+## 快取教師目標與輸入配對
+
+<div role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
+  <img data-source-asset-urls src="../../../../assets/concept-animations/lwf-cache-alignment-still.svg" data-motion-src="../../../../assets/concept-animations/lwf-cache-alignment-motion.svg" data-still-src="../../../../assets/concept-animations/lwf-cache-alignment-still.svg" width="640" height="360" alt="快取教師目標 A 0.8、B 0.5、C 0.2 依樣本身分配對至重新排序的 C A B；若依目前列位置查詢，三筆目標皆配對錯誤。" />
+</div></div>
+
+[GitHub 靜態與減少動態效果預覽](../../../../assets/concept-animations/lwf-cache-alignment-still.svg). 網站上使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。原創教學動畫，CC BY-SA 4.0；示意流程與人工算例，非模型實測值。
+
+原始 LwF 記錄的舊任務輸出對應至特定新輸入，[^lwf] 因此打亂資料順序時必須保留各輸入與教師目標的配對關係。人工算例固定樣本 A、B、C 的教師機率為 0.8、0.5、0.2；打亂為 C、A、B 後，依樣本身分查詢得到 $(0.2,0.8,0.5)$，若直接以新列位置索引未重新排序的快取，則錯誤得到 $(0.8,0.5,0.2)$。
+
+取溫度一，若 Bernoulli 學生對三筆樣本均預測 0.5，依打亂後順序，正確的舊損失 logit 梯度為 $(+0.3,-0.3,0)$，配對錯誤則得到 $(-0.3,0,+0.3)$。即使批次包含相同的目標多重集合，且純量平均損失恰好相同，逐樣本梯度仍可能不同。共享參數梯度亦取決於各輸入的 logit Jacobian。應將快取輸出與樣本一同保存，或使用穩定的樣本識別碼查詢，而非批次位置。若資料增強改變輸入，應明確指定原始視角的快取輸出是否刻意作為跨視角目標，或使用固定教師對相同增強視角重新推論；兩種目標不一定相同。此為人工建構的資料配對錯誤，非論文實驗結果。
+
 ## 關聯與限制
 
 - [EWC](ewc.md) 使用 Fisher 加權二次懲罰限制參數移動；LwF 限制可取得輸入上的輸出行為。兩者都可能限制可塑性。
