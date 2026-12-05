@@ -10848,6 +10848,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "ltp-input-specificity": {
+      "origins": [
+        {
+          "origin_blob": "74c7184dea58ae624f69e8c22fe0de8e28b2b66d",
+          "origin_commit": "1d58a4d1928aa7b0c8038af91209a326ff0da846",
+          "path": "docs/assets/concept-animations/ltp-input-specificity-motion.svg"
+        },
+        {
+          "origin_blob": "5edf55e6a0ddb9682c8cef9385d97dc38a6848e7",
+          "origin_commit": "1d58a4d1928aa7b0c8038af91209a326ff0da846",
+          "path": "docs/assets/concept-animations/ltp-input-specificity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ltp-population-recruitment": {
+      "origins": [
+        {
+          "origin_blob": "12765999a70f217b4436848db978e8226317fe05",
+          "origin_commit": "1d58a4d1928aa7b0c8038af91209a326ff0da846",
+          "path": "docs/assets/concept-animations/ltp-population-recruitment-motion.svg"
+        },
+        {
+          "origin_blob": "69ad5d28121b815ae2fb5ffd79bae2abcbb4b176",
+          "origin_commit": "1d58a4d1928aa7b0c8038af91209a326ff0da846",
+          "path": "docs/assets/concept-animations/ltp-population-recruitment-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
