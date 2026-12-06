@@ -46,6 +46,20 @@ Train a recurrent agent to navigate virtual environments to goal locations, usin
 3. Inspect its hidden units for hexagonal firing patterns over the environment.
 4. Test whether the units support navigation to goals placed at new locations.
 
+### Path integration drift and landmark correction
+
+<img data-source-asset-urls src="../../../assets/concept-animations/grid-path-integration-drift-still.svg" data-motion-src="../../../assets/concept-animations/grid-path-integration-drift-motion.svg" data-still-src="../../../assets/concept-animations/grid-path-integration-drift-still.svg" alt="Two moving position markers diverge during biased velocity integration; a landmark observation corrects the estimated position and reduces the error bar to zero">
+
+*Original teaching animation (CC BY-SA 4.0).* Starting at zero, suppose a unit-speed agent moves for four arbitrary time units, while its velocity estimate is biased upward to 1.25. Integrating the estimate gives 5 instead of the true position 4, so the position error grows to 1. An ideal landmark observation at position 4 corrects the estimate to 4; the dashed ring marks the pre-correction estimate. The smooth correction depicts one observation update, not physical backward motion. Banino et al. (2018, Extended Data Fig. 5) used occasional visual inputs in their navigation agent to support spatial anchoring; this scalar deterministic example is not their learned LSTM update, a Kalman filter, or measured neural data. Use Play/Pause on MkDocs or the [GitHub-readable static preview](../../../assets/concept-animations/grid-path-integration-drift-still.svg).
+
+### Joint periodic phases disambiguate position
+
+<img data-source-asset-urls src="../../../assets/concept-animations/grid-joint-phase-code-still.svg" data-motion-src="../../../assets/concept-animations/grid-joint-phase-code-motion.svg" data-still-src="../../../assets/concept-animations/grid-joint-phase-code-still.svg" alt="Candidate positions matching a period-three phase and a period-five phase appear on two tracks; the lower track eliminates incompatible candidates until only position eight remains">
+
+*Original teaching animation (CC BY-SA 4.0).* On an integer track from 0 to 14, suppose two idealized periodic modules encode residues 2 modulo 3 and 3 modulo 5. The first module leaves five candidates (2, 5, 8, 11, 14); the second allows three (3, 8, 13). Their intersection is position 8. The lower track initially retains the first set and then removes candidates inconsistent with the second. The joint code repeats every 15 units (the least common multiple of 3 and 5), so uniqueness holds only within one such window. Fiete, Burak and Brookings (2008) analyze how multiple periodic grid phases extend the range of unambiguous position encoding. This discrete one-dimensional noiseless example uses illustrative periods, not measured grid-cell scales; it does not reconstruct a two-dimensional grid population or claim that neurons perform explicit set intersection. Use Play/Pause on MkDocs or the [GitHub-readable static preview](../../../assets/concept-animations/grid-joint-phase-code-still.svg).
+
+Focus each figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.
+
 ## Results
 
 The paper reports that a subset of the agent's hidden units has grid-like firing, with the regular lattice seen in biological grid cells. It also reports that the agent navigates to goals by vectors, and that the grid-like code supports this. The results come from simulated environments and a specific architecture, and the paper does not give a single benchmark score for them.
@@ -79,6 +93,8 @@ The paper reports that a subset of the agent's hidden units has grid-like firing
 
 - Banino, A., et al. (2018). Vector-based navigation using grid-like representations in artificial agents. *Nature*. https://doi.org/10.1038/s41586-018-0102-6 — Shows that grid-like units emerge in a recurrent agent trained to navigate, and that the code supports vector-based navigation.
 - Yamins, D. L. K., et al. (2014). Performance-optimized hierarchical models predict neural responses in higher visual cortex. *PNAS*. https://doi.org/10.1073/pnas.1403112111 — Shows that deep networks trained for object recognition predict neural responses in higher visual cortex, an early example of comparing trained networks with brain data.
+
+- Fiete, I. R., Burak, Y. & Brookings, T. (2008). What grid cells convey about rat location. *Journal of Neuroscience*, 28(27), 6858–6871. https://doi.org/10.1523/JNEUROSCI.5684-07.2008 — Analyzes the combinatorial capacity and arithmetic properties of joint periodic grid phases for spatial position coding.
 
 ### Surveys and reviews
 

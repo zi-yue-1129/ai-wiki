@@ -45,6 +45,20 @@ aliases:
 3. 檢查它的隱藏單元，看在整個環境中是否出現六角形的放電圖樣。
 4. 測試它能否導航到新位置上的目標。
 
+### 路徑積分漂移與地標修正
+
+<img data-source-asset-urls src="../../../assets/concept-animations/grid-path-integration-drift-still.svg" data-motion-src="../../../assets/concept-animations/grid-path-integration-drift-motion.svg" data-still-src="../../../assets/concept-animations/grid-path-integration-drift-still.svg" alt="兩個位置標記隨有偏速度積分逐漸分離；地標觀測修正估計位置，並使誤差長條降至零">
+
+*原創教學動畫（CC BY-SA 4.0）。* 從位置零開始，假設代理以單位速度移動四個任意時間單位，但其速度估計有向上偏差，為 1.25。積分估計位置為 5，真實位置為 4，因此位置誤差累積至 1。位於 4 的理想地標觀測將估計修正為 4；虛線圓環標示修正前的估計。平滑移動僅呈現一次觀測更新，不是實際向後移動。Banino 等人（2018，Extended Data Fig. 5）的導航代理使用偶爾提供的視覺輸入協助空間定位；此純量確定性算例並非其學得的 LSTM 更新、卡爾曼濾波器或神經實測資料。在 MkDocs 使用播放／暫停，或查看[GitHub 可讀的靜態預覽](../../../assets/concept-animations/grid-path-integration-drift-still.svg)。
+
+### 聯合週期相位消除位置歧義
+
+<img data-source-asset-urls src="../../../assets/concept-animations/grid-joint-phase-code-still.svg" data-motion-src="../../../assets/concept-animations/grid-joint-phase-code-motion.svg" data-still-src="../../../assets/concept-animations/grid-joint-phase-code-still.svg" alt="兩條位置軸分別揭露符合週期三及週期五相位的候選位置；下方逐步排除不相容候選，最後只保留位置八">
+
+*原創教學動畫（CC BY-SA 4.0）。* 在 0 至 14 的整數位置軸上，假設兩個理想化週期模組分別編碼除以 3 餘 2、除以 5 餘 3 的相位。第一個模組留下五個候選位置（2、5、8、11、14），第二個允許三個（3、8、13），交集為位置 8。下方位置軸先保留第一組候選，再排除不符合第二組的候選。聯合編碼每隔 15 個單位（3 與 5 的最小公倍數）重複，因此唯一性僅適用於一個此長度的範圍。Fiete、Burak 與 Brookings（2008）分析多個週期相位如何擴大無歧義的位置編碼範圍。此一維離散、無雜訊算例採用示意週期，並非網格細胞實測尺度；它不重建二維網格群體，也不主張神經元直接執行集合交集運算。在 MkDocs 使用播放／暫停，或查看[GitHub 可讀的靜態預覽](../../../assets/concept-animations/grid-joint-phase-code-still.svg)。
+
+以 Tab 聚焦圖形視窗，再使用左右方向鍵捲動；播放控制仍可使用。
+
 ## 結果
 
 論文報告，代理隱藏單元中有一部分具有網格狀放電，其規律的格點與生物網格細胞相似。論文也報告，代理能以向量方式導航到目標，而網格式編碼支持這種導航。這些結果來自模擬環境與特定的架構，論文並未給出單一的基準分數。
@@ -78,6 +92,8 @@ aliases:
 
 - Banino, A., et al.（2018）。Vector-based navigation using grid-like representations in artificial agents. *Nature*。https://doi.org/10.1038/s41586-018-0102-6 — 顯示一個被訓練來導航的循環代理會出現網格狀單元，且此編碼支持向量式導航。
 - Yamins, D. L. K., et al.（2014）。Performance-optimized hierarchical models predict neural responses in higher visual cortex. *PNAS*。https://doi.org/10.1073/pnas.1403112111 — 顯示為物件辨識訓練的深度網路，能預測高階視覺皮質的神經反應，是比較訓練後網路與大腦資料的早期例子。
+
+- Fiete, I. R., Burak, Y. & Brookings, T.（2008）。What grid cells convey about rat location. *Journal of Neuroscience*, 28(27), 6858–6871。https://doi.org/10.1523/JNEUROSCI.5684-07.2008 — 分析聯合週期網格相位在空間位置編碼中的組合容量與算術性質。
 
 ### 綜述與回顧
 
