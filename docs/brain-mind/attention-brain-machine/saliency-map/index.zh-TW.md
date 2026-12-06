@@ -36,6 +36,26 @@ Itti、Koch 與 Niebur（1998）建立了一個由下而上注意力的模型，
 
 第 4 步是把靜態的圖轉變為一連串注視點的關鍵。如果沒有返回抑制，模型會不斷回到同一位置。
 
+### 跨尺度亮度對比
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/saliency-cross-scale-contrast-still.svg" data-motion-src="../../../assets/concept-animations/saliency-cross-scale-contrast-motion.svg" data-still-src="../../../assets/concept-animations/saliency-cross-scale-contrast-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="依序比較六個已對齊的細尺度與粗尺度亮度樣本；只有位置 3、4 的絕對差為非零的 0.3。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（按 Tab 聚焦，再按 Enter 或空白鍵）。數值為教學示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/saliency-cross-scale-contrast-still.svg)。*
+
+Itti 等人（1998）第 2.1 節公式（1）的亮度特徵，是細尺度亮度圖與插值至細尺度網格的粗尺度圖之間的絕對差。此人工一維算例的細尺度樣本為（0.8、0.8、0.2、0.8、0.2、0.2），已對齊的粗尺度樣本為（0.8、0.8、0.5、0.5、0.2、0.2）。橘色外框逐一比較對應樣本，並揭露絕對差。即使亮度高，相同樣本仍會相消。位置 3、4 分別為偏暗及偏亮的變化，帶正負號的差值相反，但取絕對值後皆為 0.3。粗尺度樣本為預先給定，非動畫計算所得；這不是原論文高斯金字塔的實作，也不是依序推論的模擬。
+
+### 依競爭峰值正規化特徵圖
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/saliency-peak-normalization-still.svg" data-motion-src="../../../assets/concept-animations/saliency-peak-normalization-motion.svg" data-still-src="../../../assets/concept-animations/saliency-peak-normalization-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩張圖的最大值均為 1，其餘局部最大值分別為 0.2、0.2 或 0.8、0.8。各圖的所有峰值以共同倍率 0.64 或 0.04 縮減，虛線輪廓保留原高度。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（按 Tab 聚焦，再按 Enter 或空白鍵）。數值為教學示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/saliency-peak-normalization-still.svg)。*
+
+Itti 等人（1998）第 2.2 節的正規化運算先將各特徵圖調整至共同範圍，再計算全域最大值 M 與其餘局部最大值的平均 m 之間的差距，並將圖中所有值乘以（M − m）的平方。此處兩張人工特徵圖已正規化至 [0, 1]，只繪出各自三個彼此分離的峰值。其餘峰值為 0.2、0.2 時，倍率為 0.64；為 0.8、0.8 時，倍率為 0.04。因此即使原最大值相同，最強峰值分別變成 0.64、0.04，相差 16 倍；較小峰值分別變成 0.128、0.032。虛線保留原值，實心長條在同一張圖中同步縮放，最終標籤於視覺轉場結束後出現。各圖內部的相對排序不因共同正倍率而改變。輸入到輸出的插值僅為教學轉場，而非原模型的時間動力學；此處不實作局部最大值偵測、尺度對齊或後續的多特徵圖融合。
+
 ### 勝者選擇與返回抑制
 
 <div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">

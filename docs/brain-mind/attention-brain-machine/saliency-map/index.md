@@ -37,6 +37,26 @@ The steps were:
 
 Step 4 is what turns a static map into a sequence of fixations. Without inhibition of return, the model would keep returning to the same location.
 
+### Cross-scale intensity contrast
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/saliency-cross-scale-contrast-still.svg" data-motion-src="../../../assets/concept-animations/saliency-cross-scale-contrast-motion.svg" data-still-src="../../../assets/concept-animations/saliency-cross-scale-contrast-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Six aligned fine and coarse intensity samples are compared in order; only locations 3 and 4 have nonzero absolute differences of 0.3.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values are illustrative, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/saliency-cross-scale-contrast-still.svg).*
+
+The intensity feature in Itti et al. (1998), section 2.1, equation (1), is the absolute difference between a fine-scale intensity map and a coarse map interpolated onto the fine grid. In this invented one-dimensional example, the fine samples are (0.8, 0.8, 0.2, 0.8, 0.2, 0.2) and the already-aligned coarse samples are (0.8, 0.8, 0.5, 0.5, 0.2, 0.2). The orange outline visits each pair and reveals its absolute difference. Equal samples cancel even at high intensity. The dark and bright deviations at locations 3 and 4 have opposite signed differences but both yield 0.3 after rectification. The coarse samples are supplied, not computed by the animation: this is neither the original Gaussian pyramid nor a simulation of sequential inference.
+
+### Map normalization by competing peaks
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/saliency-peak-normalization-still.svg" data-motion-src="../../../assets/concept-animations/saliency-peak-normalization-motion.svg" data-still-src="../../../assets/concept-animations/saliency-peak-normalization-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two maps with the same maximum of 1 have other local maxima of 0.2 and 0.2 or 0.8 and 0.8. All peaks in each map shrink by their common gain of 0.64 or 0.04; dashed outlines retain their original heights.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values are illustrative, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/saliency-peak-normalization-still.svg).*
+
+The normalization operator in Itti et al. (1998), section 2.2, first places feature maps in a common range. It then uses the gap between the global maximum M and the mean of the other local maxima m, multiplying every map value by (M − m) squared. Here both toy maps are already normalized to [0, 1]; only their three isolated peak values are drawn. With other maxima 0.2 and 0.2, the gain is 0.64; with 0.8 and 0.8, it is 0.04. The strongest peaks therefore become 0.64 and 0.04 respectively, a sixteenfold difference despite identical initial maxima. Smaller peaks become 0.128 or 0.032 respectively. The dashed outlines show initial values; the solid bars scale together within each map and the final labels appear after the visual transition. Relative ordering within each map is unchanged by its positive common gain. The animation interpolates from input to output for teaching, not the temporal dynamics of the original model. It does not implement local-maximum detection, scale alignment, or the later fusion of all feature maps.
+
 ### Winner selection and inhibition of return
 
 <div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">

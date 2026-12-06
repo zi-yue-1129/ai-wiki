@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "saliency-cross-scale-contrast": {
+      "origins": [
+        {
+          "origin_blob": "118f38e129f3569f7beb3227c1891c6eb845762f",
+          "origin_commit": "28e00c361141c52fa6d25686cddeb9cc14683cf5",
+          "path": "docs/assets/concept-animations/saliency-cross-scale-contrast-motion.svg"
+        },
+        {
+          "origin_blob": "b219e9b5e1750e061d9ca41bf476334254e7951d",
+          "origin_commit": "28e00c361141c52fa6d25686cddeb9cc14683cf5",
+          "path": "docs/assets/concept-animations/saliency-cross-scale-contrast-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "saliency-peak-normalization": {
+      "origins": [
+        {
+          "origin_blob": "2489d2b2302571e8020087b43d7a9abc7cf84ddd",
+          "origin_commit": "28e00c361141c52fa6d25686cddeb9cc14683cf5",
+          "path": "docs/assets/concept-animations/saliency-peak-normalization-motion.svg"
+        },
+        {
+          "origin_blob": "4fc3d6c6fdc24eedc766a8a254df30cd85c8996e",
+          "origin_commit": "28e00c361141c52fa6d25686cddeb9cc14683cf5",
+          "path": "docs/assets/concept-animations/saliency-peak-normalization-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ram-retina-scales": {
       "origins": [
         {
