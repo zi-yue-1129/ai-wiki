@@ -43,6 +43,26 @@ Wilson 與 McNaughton（1994）在大鼠身上同時記錄多個位置細胞。�
 3. 對每個爆發，解碼各個活躍細胞所代表的位置，並依其放電時間排序。
 4. 將此順序與跑動的順序比較。順向或反向的高度吻合，是重播的證據；這須與打亂序列的對照組比較後才能判定。
 
+### 序列方向與時間壓縮
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-replay-direction-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-replay-direction-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-replay-direction-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三條時間軸逐步顯示四個細胞的身分：跑動與順向重播為 A B C D，反向重播為 D C B A。示意時間分別為四秒與 0.2 秒。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。數值與時間皆為示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/hippocampal-replay-direction-still.svg).*
+
+各列使用獨立縮放的時間軸：四秒的跑動與 0.2 秒的重播都是人工算例，而非由放電記錄估計的結果。字母代表細胞身分，列上的位置代表活化順序，而非動物的實際位置。同步播放的動畫進度用於比較正規化的事件順序，不表示生理時間同步。Diba 與 Buzsáki（2007）報告跑動前的順向序列及跑動後的反向序列；Foster 與 Wilson（2006）則觀察到清醒休息期間的反向序列。細胞活動順序反轉並不表示動物休息時向後移動，也不能據此認定所有重播事件都有特定行為功能。
+
+### 序列順序的精確排列對照
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-replay-shuffle-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-replay-shuffle-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-replay-shuffle-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="四個細胞的順序依序切換，列舉全部 24 種排列。每個排列依其等級相關係數增加一個圓點；只有兩種極端順序的相關係數絕對值為一。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。數值與時間皆為示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/hippocampal-replay-shuffle-still.svg).*
+
+假設參考順序為 A–B–C–D，四個細胞各放電一次，且沒有相同的放電時間。Spearman 等級相關係數比較事件順序與參考順序：順向為 +1、反向為 −1，B–D–A–C 則為 0。在假設 24 種排列等機率的簡化虛無模型下，動畫列舉全部排列，並依各自的相關係數加入一個圓點。若事先指定雙尾統計量，只有兩種排列至少與觀察到的相關係數絕對值 1 一樣極端，因此精確 p 值為 2/24（約 0.0833）。在這個小樣本算例中，即使完全吻合也未達 0.05 顯著水準。Diba 與 Buzsáki（2007）將等級相關係數與打亂的替代事件比較；此四細胞窮舉例子僅為教學計算，並非重現原始統計程序或資料。實際分析須選擇符合記錄結構的替代資料、處理重複放電及同名次，並在適用時處理多重比較。
+
 ## 結果
 
 - 清醒時位置細胞的活動模式，已在睡眠中觀察到重播（Wilson & McNaughton, 1994；Skaggs & McNaughton, 1996）。

@@ -10998,6 +10998,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "hippocampal-replay-direction": {
+      "origins": [
+        {
+          "origin_blob": "e1a4d41dc2df9aff806d5126b3bde94d23ae610b",
+          "origin_commit": "86889d8ff33cd58f8f6f9f1df727a7bc4681f7b9",
+          "path": "docs/assets/concept-animations/hippocampal-replay-direction-motion.svg"
+        },
+        {
+          "origin_blob": "4924f510b3e0a63f705db99456349dc6d21a889d",
+          "origin_commit": "86889d8ff33cd58f8f6f9f1df727a7bc4681f7b9",
+          "path": "docs/assets/concept-animations/hippocampal-replay-direction-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hippocampal-replay-shuffle": {
+      "origins": [
+        {
+          "origin_blob": "412d9cb2378ffd0f05a4602a1687482406f9ca9a",
+          "origin_commit": "86889d8ff33cd58f8f6f9f1df727a7bc4681f7b9",
+          "path": "docs/assets/concept-animations/hippocampal-replay-shuffle-motion.svg"
+        },
+        {
+          "origin_blob": "1d76e5839f4799aa0a004fedc4a4e0e14c514f6e",
+          "origin_commit": "86889d8ff33cd58f8f6f9f1df727a7bc4681f7b9",
+          "path": "docs/assets/concept-animations/hippocampal-replay-shuffle-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

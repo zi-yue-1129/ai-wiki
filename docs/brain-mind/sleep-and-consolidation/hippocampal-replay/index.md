@@ -42,6 +42,26 @@ Replay has no single equation. The measure is a procedure for detecting it:
 3. For each burst, decode the location each active cell represents, and order the cells by when they fire.
 4. Compare that order with the order of the run. A close forward or reverse match is evidence of replay, and it is judged against shuffled controls that break the sequence.
 
+### Sequence direction and temporal compression
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-replay-direction-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-replay-direction-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-replay-direction-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three timelines reveal four cell identities: A B C D during running and forward replay, and D C B A during reverse replay. The illustrative intervals are four seconds and 0.2 seconds.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-replay-direction-still.svg).*
+
+The rows use independently scaled time axes: the four-second run and 0.2-second replay examples are illustrative, not estimates from recordings. Each letter identifies a cell, and its position on a row is its activation order, not an animal's physical location. The shared animation progress compares normalized event order, not simultaneous biological time. Diba and Buzsáki (2007) reported forward sequences before runs and reverse sequences after runs; Foster and Wilson (2006) observed reverse sequences during awake rest. The reverse ordering of cell activity does not imply that the animal moves backward during rest, or that every replay event has a particular behavioural function.
+
+### Exact shuffle control for sequence order
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-replay-shuffle-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-replay-shuffle-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-replay-shuffle-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A four-cell order changes as all 24 permutations are enumerated. One dot is added at each permutation's rank correlation; only the two extreme orders attain absolute correlation one.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-replay-shuffle-still.svg).*
+
+Suppose the reference order is A–B–C–D and each of the four cells fires once with no tied times. The Spearman rank correlation compares the event order with the reference: the forward order has correlation +1, the reverse order −1, and B–D–A–C has correlation 0. Under a toy null in which all 24 permutations are equally likely, the animation enumerates every permutation and adds one dot at its correlation. For the pre-specified two-sided statistic, only two permutations are at least as extreme as an observed absolute correlation of 1, giving an exact p-value of 2/24 (about 0.0833). Even a perfect match is not significant at 0.05 in this tiny example. Diba and Buzsáki (2007) compared rank-order correlations to shuffled surrogate events. The exhaustive four-cell example is a teaching calculation, not a reproduction of their statistical procedure or data. Real analyses must choose surrogates appropriate to the recording structure, account for repeated spikes and ties, and address multiple comparisons where applicable.
+
 ## Results
 
 - Replay of waking place-cell patterns has been observed during sleep (Wilson & McNaughton, 1994; Skaggs & McNaughton, 1996).
