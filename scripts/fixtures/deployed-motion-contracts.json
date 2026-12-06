@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ddm-drift-absorption": {
+      "origins": [
+        {
+          "origin_blob": "c8f9f2b8c7ff0d7f9b376e81697aed707e428d2b",
+          "origin_commit": "f293838bc8329a33dd636157ab4917536550de11",
+          "path": "docs/assets/concept-animations/ddm-drift-absorption-motion.svg"
+        },
+        {
+          "origin_blob": "fbd74ad577181d6c0d6d93aded5f51eefd20b47f",
+          "origin_commit": "f293838bc8329a33dd636157ab4917536550de11",
+          "path": "docs/assets/concept-animations/ddm-drift-absorption-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ddm-nondecision-shift": {
+      "origins": [
+        {
+          "origin_blob": "bb0548e647a2b90acc8183647262d65f1fa63a72",
+          "origin_commit": "f293838bc8329a33dd636157ab4917536550de11",
+          "path": "docs/assets/concept-animations/ddm-nondecision-shift-motion.svg"
+        },
+        {
+          "origin_blob": "594ffce598d44975774e69624e49c54ca39912ed",
+          "origin_commit": "f293838bc8329a33dd636157ab4917536550de11",
+          "path": "docs/assets/concept-animations/ddm-nondecision-shift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "saliency-pyramid-decimation": {
       "origins": [
         {

@@ -52,6 +52,28 @@ The curve is an unstopped counterfactual reference shared by the two boundary se
 
 The model's form is a continuous version of sequential sampling, in which evidence is gathered one sample at a time until a threshold is reached. Its continuous form makes the predicted distributions of response times analytical, which is why it can be fitted to large datasets.
 
+### Drift and absorbing probability mass
+
+<div class="concept-motion-scroll" tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Scrollable probability mass illustration">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ddm-drift-absorption-still.svg" data-motion-src="../../../assets/concept-animations/ddm-drift-absorption-motion.svg" data-still-src="../../../assets/concept-animations/ddm-drift-absorption-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two absorbing random walks: with upward-step probability 0.5 both boundary-hit probabilities coincide; with 0.75 upper hits accumulate more rapidly and undecided mass declines.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on MkDocs (Tab, then Enter or Space); reduced motion and GitHub use the [static preview](../../../assets/concept-animations/ddm-drift-absorption-still.svg).*
+
+Unlike the single constructed trajectory above, this example follows the **exact probability mass of a toy discrete random walk**. Start at zero with absorbing boundaries at −2 and +2. Each independent step is +1 with probability p and −1 otherwise. In every pair of steps, a still-undecided path hits the upper bound with probability p², hits the lower bound with probability (1−p)², or returns to zero with probability q = 2p(1−p). After k pairs the surviving mass is qᵏ, while the cumulative upper and lower hit masses are p²(1−qᵏ)/(1−q) and (1−p)²(1−qᵏ)/(1−q). They sum with the surviving mass to one.
+
+After eight steps, p = 0.5 gives upper/lower/undecided masses 0.46875 / 0.46875 / 0.0625; the two boundary curves coincide (the dashed orange curve lies on the teal curve). With p = 0.75 they are approximately 0.8822 / 0.0980 / 0.0198. If the upper bound is designated correct, a positive step bias favours correct choices in this particular example. Only the markers at even steps are exact; the connecting lines and reveal are visual interpolation, not extra probability updates. This discrete model changes both step mean and variance as p changes, so it is **not an isolated constant-noise DDM drift manipulation**, a Wiener-process simulation, or measured participant data. Ratcliff and McKoon (2008), already in References, discuss drift and the distribution of decision times.
+
+### Fixed nondecision time shifts response times
+
+<div class="concept-motion-scroll" tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Scrollable response-time shift illustration">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ddm-nondecision-shift-still.svg" data-motion-src="../../../assets/concept-animations/ddm-nondecision-shift-motion.svg" data-still-src="../../../assets/concept-animations/ddm-nondecision-shift-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A constructed decision-time probability mass distribution at times one through five shifts two units right without changing bar heights; the dashed decision-time distribution remains as a reference.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on MkDocs (Tab, then Enter or Space); reduced motion and GitHub use the [static preview](../../../assets/concept-animations/ddm-nondecision-shift-still.svg).*
+
+The supplied decision-time probability masses at times 1 through 5 are 0.10, 0.35, 0.30, 0.15 and 0.10. Add a fixed nondecision time of two arbitrary units to every trial: the response-time masses occur at times 3 through 7 with exactly the same heights. Mean time shifts from 2.8 to 4.8; variance and choices do not change. The dashed outlines retain the unshifted distribution, and moving teal bars show the translation. The intermediate positions merely illustrate applying a delay, not a time-evolving distribution within a trial. These are fabricated masses, not measured reaction times or a fitted DDM distribution. In a full DDM, nondecision time may vary across trials, in which case its distribution also affects the shape of response times (Ratcliff and McKoon, 2008).
+
 ## Evidence and what the parameters explain
 
 Ratcliff and McKoon (2008) review the model's theory and the data it was fitted to. The central point is that each experimental manipulation maps onto a parameter, so the model can say *what* changed:
