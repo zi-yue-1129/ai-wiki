@@ -68,6 +68,26 @@ Read position from left to right, with profile height representing relative firi
 
 The green dots mark schematic firing-field centres, not field boundaries. The green segment marks one neighbour spacing: it starts at 1.5 times the blue reference spacing and contracts to the same length. The marker sizes change only because the drawing is scaled; the example fixes lattice orientation, phase and regularity to isolate spacing. Barry et al. (2012), cited below, reported expansion and reduced regularity in novel environments, followed by a return toward familiar scale. The ratio, smooth trajectory and ten-second loop are illustrative, not fitted to their recordings; the reset does not model a new biological exposure.
 
+#### A plateau can change recently active synapses
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-window-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Six input events surround a plateau at time zero; a moving time cursor passes them, then four inner weight bars rise unequally while distant inputs remain at baseline.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-btsp-window-still.svg).*
+
+Behavioural time-scale synaptic plasticity (BTSP) can potentiate inputs active seconds before or after a dendritic plateau potential, rather than requiring near-simultaneous pre- and postsynaptic spikes. Bittner et al. (2017), cited below, reported a seconds-long asymmetric plasticity rule and single-trial place-field formation. Read the upper timeline first, then compare the lower bars to the dashed baseline. Each tick denotes a different illustrative input; equal starting weights are assumed. In this example the inputs at −2, −1, +1 and +2 s strengthen, whereas those at −4 and +4 s stay at baseline. The unequal changes on either side illustrate asymmetry. The shaded interval is not a measured hard cutoff; bar heights and animation interpolation are not fitted synaptic kinetics. BTSP can also produce depression depending on existing synaptic strength and timing; this example isolates potentiation and does not specify a full learning rule.
+
+#### From temporal eligibility to spatial extent
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-speed-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two tracks show motion toward a common plateau location at different constant speeds; the green travelled segments grow simultaneously to one and two metres.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-btsp-speed-still.svg).*
+
+For a fixed two-second pre-plateau interval, motion at 0.5 m/s covers 1 m, whereas motion at 1 m/s covers 2 m. The green segments represent spatial positions traversed during that illustrative interval, not an actual firing-rate profile or the measured width of a place field. Bittner et al. (2017) found that the spatial extent of newly formed fields was related to running speed during induction. A seconds-long temporal plasticity window can therefore translate into different spatial extents, even without changing its duration. The two tracks are independent hypothetical inductions, not two speeds on a subsequent lap of the same already learned field; the post-plateau portion is omitted to isolate this geometric relationship.
+
 ### Goals and rewards over-represent space
 
 Place fields accumulate near a hidden platform in a water maze (Hollup et al., 2001). The entorhinal map shifts toward learned goals (Boccara et al., 2019), and remembered reward locations restructure entorhinal maps so that positional decoding improves near the reward (Butler et al., 2019). Over-representation of the reward zone in CA1 depends on entorhinal input, and inhibiting layer 3 of the entorhinal cortex largely removes it (Grienberger & Magee, 2022). Reorganisation toward a new goal is seen in CA1 but not CA3 (Dupret et al., 2010).

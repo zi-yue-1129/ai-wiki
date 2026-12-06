@@ -10968,6 +10968,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "hippocampal-btsp-window": {
+      "origins": [
+        {
+          "origin_blob": "550956f1217502d69b14a6228cb7419d04bfe92b",
+          "origin_commit": "8724dcae0080365273e0bcabf86077bdaa00c210",
+          "path": "docs/assets/concept-animations/hippocampal-btsp-window-motion.svg"
+        },
+        {
+          "origin_blob": "3f58722dcb0097646a5b3ae1d3e1a3ec689dd2e7",
+          "origin_commit": "8724dcae0080365273e0bcabf86077bdaa00c210",
+          "path": "docs/assets/concept-animations/hippocampal-btsp-window-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hippocampal-btsp-speed": {
+      "origins": [
+        {
+          "origin_blob": "9626b645a58c691f3f0de254fc8ab5af562eaa13",
+          "origin_commit": "8724dcae0080365273e0bcabf86077bdaa00c210",
+          "path": "docs/assets/concept-animations/hippocampal-btsp-speed-motion.svg"
+        },
+        {
+          "origin_blob": "6fb35517f1a22beb0a6002d67fa6a46e33d5f675",
+          "origin_commit": "8724dcae0080365273e0bcabf86077bdaa00c210",
+          "path": "docs/assets/concept-animations/hippocampal-btsp-speed-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

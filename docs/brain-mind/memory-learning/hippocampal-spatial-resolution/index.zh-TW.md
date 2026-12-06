@@ -64,6 +64,26 @@ aliases:
 
 綠點代表示意放電場中心，而非放電場邊界。綠色線段標示相鄰場的間距，起初為藍色參考間距的 1.5 倍，之後收縮至相同長度。標記大小的變化僅來自圖形縮放；算例固定格狀排列的方向、相位與規則性，以單獨呈現間距。下方參考文獻 Barry 等人（2012）報告新環境中的格狀尺度擴張及規則性下降，之後逐漸回到熟悉尺度。比例、平滑軌跡及十秒循環均為示意，並未擬合實際紀錄；重播不代表新的生理暴露。
 
+#### 平台電位如何改變近期活化的突觸
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-window-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="六個輸入事件分布於零秒的平台電位前後；時間游標掃過事件後，中央四個權重長條不等幅增長，遠端輸入保持基準值。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-btsp-window-still.svg)。*
+
+行為時間尺度突觸可塑性（behavioral time-scale synaptic plasticity, BTSP）可以增強在樹突平台電位前後數秒活化的輸入，不必要求突觸前、後神經元幾乎同時放電。下方參考文獻 Bittner 等人（2017）報告數秒尺度的不對稱可塑性規則，以及單次試驗形成位置場的現象。先閱讀上方時間軸，再將下方長條與虛線基準比較。各刻度代表不同的示意輸入，假設初始權重相同。本例中 −2、−1、+1、+2 秒的輸入增強，−4、+4 秒則保持基準值；前後不等幅的改變用於呈現不對稱性。陰影區間不是實測的硬性截止門檻，長條高度與動畫插值也不是擬合的突觸動力學。BTSP 亦可能依既有突觸強度與時序造成抑制性權重改變；本例僅示範增強，並非完整學習規則。
+
+#### 從時間尺度轉換至空間範圍
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-speed-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩條軌道呈現不同定速移動至共同平台電位位置；綠色已經過的線段同步增長至一公尺及兩公尺。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-btsp-speed-still.svg)。*
+
+假設平台電位前的時間區間固定為兩秒，以每秒 0.5 公尺移動會經過 1 公尺，以每秒 1 公尺移動則會經過 2 公尺。綠色線段代表該示意區間內經過的空間位置，而非真實放電率輪廓或實測位置場寬度。Bittner 等人（2017）發現，新形成位置場的空間範圍與誘發期間的移動速度有關。因此，即使數秒尺度的可塑性時間窗長度不變，也可能對應不同空間範圍。兩條軌道代表獨立的假設誘發過程，而非同一已習得位置場在後續一圈中的速度變化；本例省略平台電位後的區間，以單獨呈現幾何關係。
+
 ### 目標與獎勵使空間過度表徵
 
 在水迷宮中，位置場會在隱藏平台附近累積（Hollup 等人，2001）。內嗅地圖會向已學會的目標偏移（Boccara 等人，2019）；記住的獎勵位置會重組內嗅地圖，使獎勵附近的位置解碼更準確（Butler 等人，2019）。CA1 中獎勵區的過度表徵依賴內嗅皮質的輸入，抑制內嗅皮質第 3 層時，這種過度表徵大部分會消失（Grienberger 與 Magee，2022）。朝向新目標的重組出現在 CA1，而非 CA3（Dupret 等人，2010）。
