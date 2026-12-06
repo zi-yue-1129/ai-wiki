@@ -8135,6 +8135,36 @@
         }
       ]
     },
+    "place-cell-remapping": {
+      "origins": [
+        {
+          "origin_blob": "d34f0a81fac5aecabdd51f82f74a3a5d8049b940",
+          "origin_commit": "4caeea9dc8caba1bed0f2ca0ec5e94eeb4d22f26",
+          "path": "docs/assets/concept-animations/place-cell-remapping-motion.svg"
+        },
+        {
+          "origin_blob": "f959073dc6546291120d21e8ef0d759c59a88f02",
+          "origin_commit": "4caeea9dc8caba1bed0f2ca0ec5e94eeb4d22f26",
+          "path": "docs/assets/concept-animations/place-cell-remapping-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "place-cell-population-decoding": {
+      "origins": [
+        {
+          "origin_blob": "d31bbbb205419f6c1b73ee4d0c52b8d97e8bed78",
+          "origin_commit": "4caeea9dc8caba1bed0f2ca0ec5e94eeb4d22f26",
+          "path": "docs/assets/concept-animations/place-cell-population-decoding-motion.svg"
+        },
+        {
+          "origin_blob": "9855b59aa1f3417dfe329e4e212937c05b96ec93",
+          "origin_commit": "4caeea9dc8caba1bed0f2ca0ec5e94eeb4d22f26",
+          "path": "docs/assets/concept-animations/place-cell-population-decoding-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "pnn-column-growth": {
       "origins": [
         {

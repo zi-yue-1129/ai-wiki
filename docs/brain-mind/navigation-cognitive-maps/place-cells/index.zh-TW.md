@@ -55,7 +55,19 @@ $$
 
 *原創教學動畫（CC BY-SA 4.0）。* 橘色標記沿連續路徑移動；藍色、青綠色與紫色長條呈現三個模型位置細胞在當下位置的**正規化高斯調諧值**，使用 $r_i(x)/r_{\max}=\exp(-\lVert x-c_i\rVert^2/(2\sigma^2))$，其中 $\sigma=49$ 為圖上的任意距離單位。這是位置調諧的解析示意，**不是觀測到的動作電位、放電率紀錄、重映射或導航實驗結果**。在 MkDocs 網站可使用播放／暫停；關閉動態效果時可查看 [GitHub 靜態預覽](../../../assets/concept-animations/place-cell-firing-still.svg)。
 
-以 Tab 聚焦圖表區，再按左右方向鍵捲動；播放控制會留在可見範圍內。
+### 放電率重映射與全域重映射
+
+<img data-source-asset-urls src="../../../assets/concept-animations/place-cell-remapping-still.svg" data-motion-src="../../../assets/concept-animations/place-cell-remapping-motion.svg" data-still-src="../../../assets/concept-animations/place-cell-remapping-still.svg" alt="三個面板在相同的移動位置取樣兩條位置場曲線，依序對照原始位置場、中心不變但峰值改變的位置場，以及中心與峰值都改變的位置場">
+
+*原創教學動畫（CC BY-SA 4.0）。* 橘色游標在三種情境中同步取樣相同位置；藍色實心點及青綠色空心環代表兩個細胞的正規化活動值。基準位置場的中心為 1 與 3，峰值放電率皆為 1。放電率重映射的算例保持中心不變，但峰值變為 0.5 與 0.75。全域重映射的算例則交換中心位置，A、B 的峰值分別變為 0.75、0.5。在位置 1 時，三種情境的活動向量依序為 (1, 0)、(0.5, 0) 與 (0, 0.5)。Leutgeb 等人（2005）區分了保留位置場但改變放電率，以及位置場與放電率皆重新組織的現象。此處使用半寬為 2（任意位置單位）的三角形調諧曲線，並非神經實測資料。交換兩個位置場只是空間重新組織的簡化例子，不代表全域重映射僅是交換位置，也不代表此雙細胞算例能證明統計獨立性。游標在固定曲線上移動，並非模擬情境切換時的神經時間動力學。可在 MkDocs 網站播放／暫停，或查看[GitHub 靜態預覽](../../../assets/concept-animations/place-cell-remapping-still.svg)。
+
+### 從群體活動解碼位置
+
+<img data-source-asset-urls src="../../../assets/concept-animations/place-cell-population-decoding-still.svg" data-motion-src="../../../assets/concept-animations/place-cell-population-decoding-motion.svg" data-still-src="../../../assets/concept-animations/place-cell-population-decoding-still.svg" alt="橘色位置游標同步取樣兩條互補的線性調諧曲線，更新兩個放電率長條，並在下方座標軸移動活動加權的位置估計">
+
+*原創教學動畫（CC BY-SA 4.0）。* 編碼將位置映射至活動值，解碼則根據活動值估計位置。考慮一條從 0 到 4 的一維路徑，兩個位置場中心為 0 與 4，互補放電率為 $r_A=1-x/4$ 與 $r_B=x/4$。正規化群體向量解碼器以活動值對中心加權平均：$\hat{x}=(0r_A+4r_B)/(r_A+r_B)$。在位置 1 時，放電率分別為 0.75 與 0.25，解碼位置為 1；位置 3 時則分別為 0.25 與 0.75，解碼結果為 3。Zhang 等人（1998）探討從位置細胞群體活動重建位置的方法，包含正規化的位置向量。橘色輸出標記代表算例中的加權平均，而不是另一條實測軌跡。此處能精確重建，源自特意選定的互補曲線及無雜訊活動值；真實解碼未必精確，若總活動為零，該公式也無定義。所有數值僅為示意，並非放電紀錄或實驗誤差。可在 MkDocs 網站播放／暫停，或查看[GitHub 靜態預覽](../../../assets/concept-animations/place-cell-population-decoding-still.svg)。
+
+以 Tab 聚焦各圖表區，再按左右方向鍵捲動；播放控制會留在可見範圍內。
 
 ## 結果
 
@@ -94,6 +106,9 @@ O'Keefe 與 Dostrovsky（1971）在自由移動的大鼠身上提出初步證據
 - O'Keefe, J. 與 Dostrovsky, J.（1971）。The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat。*Brain Research*。https://doi.org/10.1016/0006-8993(71)90358-1 — 以自由移動大鼠的單元活動提供初步證據，其標題提出海馬迴是一張空間地圖。
 - Tolman, E. C.（1948）。Cognitive maps in rats and men。*Psychological Review*。https://doi.org/10.1037/h0061626 — 在一篇關於大鼠與人的論文中提出「認知地圖」一詞，是後來位置細胞研究所承接的想法。
 - Stachenfeld, K. L.、Botvinick, M. M. 與 Gershman, S. J.（2017）。The hippocampus as a predictive map。*Nature Neuroscience*。https://doi.org/10.1038/nn.4650 — 借鏡強化學習，提出海馬迴位置細胞攜帶的是預測地圖，而非純粹的空間地圖。
+
+- Leutgeb, S. 等人（2005）。Independent codes for spatial and episodic memory in hippocampal neuronal ensembles。*Science*, 309(5734), 619–623。https://doi.org/10.1126/science.1114037 — 比較位置場不變時的放電率變化，以及空間放電位置與放電率皆重新組織的現象。
+- Zhang, K.、Ginzburg, I.、McNaughton, B. L. 與 Sejnowski, T. J.（1998）。Interpreting neuronal population activity by reconstruction: unified framework with application to hippocampal place cells。*Journal of Neurophysiology*, 79(2), 1017–1044。https://doi.org/10.1152/jn.1998.79.2.1017 — 比較群體向量及其他重建方法，並應用於海馬迴位置細胞紀錄。
 
 ### 綜述與教科書
 
