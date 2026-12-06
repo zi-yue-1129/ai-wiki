@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "saliency-pyramid-decimation": "brain-mind/attention-brain-machine/saliency-map/index",
+    "saliency-conspicuity-fusion": "brain-mind/attention-brain-machine/saliency-map/index",
     "saliency-cross-scale-contrast": "brain-mind/attention-brain-machine/saliency-map/index",
     "saliency-peak-normalization": "brain-mind/attention-brain-machine/saliency-map/index",
     "ram-retina-scales": "brain-mind/attention-brain-machine/recurrent-visual-attention/index",
@@ -604,6 +606,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'saliency-pyramid-decimation': '0 0 640 360',
+ 'saliency-conspicuity-fusion': '0 0 640 360',
  'saliency-cross-scale-contrast': '0 0 640 360',
  'saliency-peak-normalization': '0 0 640 360',
  'ram-retina-scales': '0 0 640 360',
