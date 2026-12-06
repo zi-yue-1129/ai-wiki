@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "cerebellar-selective-update": {
+      "origins": [
+        {
+          "origin_blob": "5bc24337d46421eaf8b1470a9764a128a0b54213",
+          "origin_commit": "17c4f9431caf226a9544c1a1c0f4035c8fda0acd",
+          "path": "docs/assets/concept-animations/cerebellar-selective-update-motion.svg"
+        },
+        {
+          "origin_blob": "f8f497728d8eb533fb5bc7471ddc8772879f4ce7",
+          "origin_commit": "17c4f9431caf226a9544c1a1c0f4035c8fda0acd",
+          "path": "docs/assets/concept-animations/cerebellar-selective-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "cmac-shared-feature-transfer": {
+      "origins": [
+        {
+          "origin_blob": "ffa8808591f636a2d7b09d1664d08cf93ede7164",
+          "origin_commit": "17c4f9431caf226a9544c1a1c0f4035c8fda0acd",
+          "path": "docs/assets/concept-animations/cmac-shared-feature-transfer-motion.svg"
+        },
+        {
+          "origin_blob": "4186d7d38d6d272e2c1f1f38bd7753bdc4b81b3e",
+          "origin_commit": "17c4f9431caf226a9544c1a1c0f4035c8fda0acd",
+          "path": "docs/assets/concept-animations/cmac-shared-feature-transfer-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "forward-error-learning": {
       "origins": [
         {

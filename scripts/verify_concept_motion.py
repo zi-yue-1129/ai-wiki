@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "cerebellar-selective-update": "brain-mind/motor-control/marr-albus-ito/index",
+    "cmac-shared-feature-transfer": "brain-mind/motor-control/marr-albus-ito/index",
     "forward-error-learning": "brain-mind/motor-control/internal-forward-models/index",
     "ofc-effort-tradeoff": "brain-mind/motor-control/optimal-feedback-control/index",
     "mbmf-transition-revaluation": "brain-mind/decision-reward/model-based-vs-model-free/index",
@@ -612,6 +614,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'cerebellar-selective-update': '0 0 640 360',
+ 'cmac-shared-feature-transfer': '0 0 640 360',
  'forward-error-learning': '0 0 640 360',
  'ofc-effort-tradeoff': '0 0 640 360',
  'mbmf-transition-revaluation': '0 0 640 360',
