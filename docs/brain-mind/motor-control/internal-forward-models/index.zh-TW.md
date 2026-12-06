@@ -61,6 +61,14 @@ $$
 
 以 Tab 聚焦圖表區，再按左右方向鍵捲動；播放控制保持可見。結果保留到整段示範重新開始，不將返回起點畫成另一個回饋修正。頂部數值卡與虛線是固定摘要，不表示觀測值已到達。點的移動逐步揭示一次代數更新，並不是延遲補償器或多步濾波器的模擬。
 
+### 動態示例: 跨試驗的預測誤差學習
+
+<img data-source-asset-urls src="../../../assets/concept-animations/forward-error-learning-still.svg" data-motion-src="../../../assets/concept-animations/forward-error-learning-motion.svg" data-still-src="../../../assets/concept-animations/forward-error-learning-still.svg" alt="藍色預測從零依序升至 0.5、0.75、0.875，與目標值 1 的橘色虛線誤差逐步縮短。">
+
+*原創教學示意（CC BY-SA 4.0）。* GitHub 顯示最終靜態圖；MkDocs 提供 10 秒連續動畫，可播放／暫停並支援鍵盤及減少動態效果偏好。以 Tab 聚焦圖表區，再按左右方向鍵捲動。[直接開啟動畫 SVG](../../../assets/concept-animations/forward-error-learning-motion.svg)。
+
+不同於前一張圖的觀測修正，此例是在各次試驗間更新模型參數。假設純量前向模型的預測為 `y_hat = w u`，重複的指令為 `u = 1`，觀測結果為 `y = 1`，初始參數 `w = 0`，平方損失為 `L = (y_hat − y)^2 / 2`。以學習率 0.5 執行梯度下降，得到 `w_next = w + 0.5 (1 − w)`。三次更新後的預測分別是 0.5、0.75、0.875，剩餘誤差為 0.5、0.25、0.125。藍色點代表離散更新，連線只是逐步揭露結果，並非額外觀測；橘色虛線標示剩餘預測誤差。下方引用的 Shadmehr、Smith 與 Krakauer（2010）回顧感覺預測誤差驅動的運動適應。此為監督式學習的人工算例，並非該研究的適應模型、生理實測數據，亦不表示大腦執行梯度下降。
+
 ## 結果
 
 前向模型的實驗證據是間接的。前向模型不能直接觀察，它的存在是從行為推斷出來的。Wolpert、Ghahramani 與 Jordan（1995）主張感覺運動整合需要內部模型。Wolpert、Miall 與 Kawato（1998）則回顧小腦中的內部模型。
@@ -98,7 +106,7 @@ $$
 
 ### 綜述與教科書
 
-- Wolpert, D. M., Miall, R. C. & Kawato, M. (1998). Internal models in the cerebellum. *Trends in Cognitive Sciences*, 2(9), 338–347. https://doi.org/10.1016/S1364-6613(98)01221-2
+- Wolpert, D. M., Miall, R. C. & Kawato, M. (1998). Internal models in the cerebellum. *Trends in Cognitive Sciences*, 2(9), 338–347. https://doi.org/10.1016/S1364-6613(98)01221-2 — 回顧小腦中前向及反向內部模型的功能、實驗證據與配對模型的學習機制。
 - Ito, M.（2008）。Control of mental activities by internal models in the cerebellum。*Nature Reviews Neuroscience*, 9(4), 304–313。https://doi.org/10.1038/nrn2332 — 回顧小腦中內部模型的提議，即 Ito 假說的基礎。 — 回顧小腦中的內部模型。
 - Kawato, M. (1999). Internal models for motor control and trajectory planning. *Current Opinion in Neurobiology*, 9(6), 718–727. https://doi.org/10.1016/S0959-4388(99)00028-8 — 討論運動控制與軌跡規劃中的內部模型。
 - Shadmehr, R., Smith, M. A. & Krakauer, J. W. (2010). Error correction, sensory prediction, and adaptation in motor control. *Annual Review of Neuroscience*, 33, 89–108. https://doi.org/10.1146/annurev-neuro-060909-153135 — 回顧前向模型如何經由感覺預測誤差驅動的運動適應而保持校準。

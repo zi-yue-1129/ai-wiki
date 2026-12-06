@@ -56,6 +56,14 @@ For a **schematic** controller with task cost \(c(x,y,u)=q y^2+r\lVert u\rVert^2
 
 Focus the figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible. Results hold until the whole demonstration restarts, rather than depicting the reset as another feedback correction.
 
+### Worked motion: Accuracy–effort trade-off
+
+<img data-source-asset-urls src="../../../assets/concept-animations/ofc-effort-tradeoff-still.svg" data-motion-src="../../../assets/concept-animations/ofc-effort-tradeoff-motion.svg" data-still-src="../../../assets/concept-animations/ofc-effort-tradeoff-still.svg" alt="Two bars split the same initial unit error into correction and residual, with larger residual when effort is penalised more heavily.">
+
+*Original instructional illustration (CC BY-SA 4.0).* GitHub shows the completed static preview; MkDocs provides a 10-second continuous animation with Play/Pause, keyboard and reduced-motion support. Focus the figure viewport with Tab and use Left/Right to scroll. [View the animated SVG directly](../../../assets/concept-animations/ofc-effort-tradeoff-motion.svg).
+
+For an illustrative deterministic one-step system, let the initial state be `x = 1`, the next state `x_next = x + u`, and the cost `J(u) = (x + u)^2 + r u^2`, where `r > 0`. Setting the derivative to zero yields `u* = −x / (1 + r)`; the positive second derivative makes this the unique minimum. With r = 0.25 the optimal command is −0.8 and the residual state is 0.2; with r = 4 the command is −0.2 and the residual is 0.8. The blue fraction depicts correction magnitude and the pale fraction the remaining error. The numerical labels specify the final optimum; the growing bars reveal its magnitude, not successive commands or an optimisation trajectory. This isolates the role of effort cost in optimal control, the framework discussed by Todorov and Jordan (2002) below. These are analytic toy values, not a stochastic LQG simulation or measured motor trajectories.
+
 ## Results
 
 The predicted pattern is that variability is allowed in redundant, task-irrelevant directions, while deviations that affect the task outcome are corrected. This page does not quote numbers from the 2002 paper's experiments. The key evidence for the theory is the match between this predicted pattern and observed movement variability, and such a match does not by itself show that the brain runs this exact algorithm.

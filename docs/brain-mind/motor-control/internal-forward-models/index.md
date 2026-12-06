@@ -62,6 +62,14 @@ For the deliberately **one-dimensional, illustrative** example, a prediction of 
 
 Focus the figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible. Results hold until the whole demonstration restarts, rather than depicting the reset as another feedback correction.Top value cards and dashed guides are fixed summary references, not evidence that the observation has already arrived. Marker interpolation progressively reveals one algebraic update; it is not a simulation of a delay compensator or iterative filter.
 
+### Worked motion: Prediction-error learning across trials
+
+<img data-source-asset-urls src="../../../assets/concept-animations/forward-error-learning-still.svg" data-motion-src="../../../assets/concept-animations/forward-error-learning-motion.svg" data-still-src="../../../assets/concept-animations/forward-error-learning-still.svg" alt="Blue prediction rises from zero to 0.5, 0.75 and 0.875 as the dashed error to target one shrinks.">
+
+*Original instructional illustration (CC BY-SA 4.0).* GitHub shows the completed static preview; MkDocs provides a 10-second continuous animation with Play/Pause, keyboard and reduced-motion support. Focus the figure viewport with Tab and use Left/Right to scroll. [View the animated SVG directly](../../../assets/concept-animations/forward-error-learning-motion.svg).
+
+Unlike the preceding measurement correction, this example changes a model parameter across trials. Let a scalar forward model predict `y_hat = w u` with repeated command `u = 1`, observed consequence `y = 1`, initial `w = 0`, and squared loss `L = (y_hat − y)^2 / 2`. Gradient descent with learning rate 0.5 gives `w_next = w + 0.5 (1 − w)`. The three predictions are 0.5, 0.75 and 0.875; the remaining errors are 0.5, 0.25 and 0.125. The blue points are the discrete updates; the connecting lines reveal them progressively, not additional observations. The orange guides mark the remaining prediction errors. Shadmehr, Smith and Krakauer (2010), cited below, review sensory prediction error-driven motor adaptation. This is a schematic supervised-learning calculation, not their fitted adaptation model, a physiological measurement, or a claim that the brain implements gradient descent.
+
 ## Results
 
 The experimental evidence for forward models is indirect. The forward model is not observed directly, so its existence is inferred from behaviour. Wolpert, Ghahramani and Jordan (1995) argue for an internal model of sensorimotor integration, and Wolpert, Miall and Kawato (1998) review internal models in the cerebellum.

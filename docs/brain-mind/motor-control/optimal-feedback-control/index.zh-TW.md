@@ -55,6 +55,14 @@ $$
 
 以 Tab 聚焦圖表區，再按左右方向鍵捲動；播放控制保持可見。結果保留到整段示範重新開始，不將返回起點畫成另一個回饋修正。
 
+### 動態示例: 精確度與控制努力的權衡
+
+<img data-source-asset-urls src="../../../assets/concept-animations/ofc-effort-tradeoff-still.svg" data-motion-src="../../../assets/concept-animations/ofc-effort-tradeoff-motion.svg" data-still-src="../../../assets/concept-animations/ofc-effort-tradeoff-still.svg" alt="兩條長條將同樣的單位初始誤差分為修正量與殘餘誤差；控制努力的懲罰較高時，殘餘誤差也較大。">
+
+*原創教學示意（CC BY-SA 4.0）。* GitHub 顯示最終靜態圖；MkDocs 提供 10 秒連續動畫，可播放／暫停並支援鍵盤及減少動態效果偏好。以 Tab 聚焦圖表區，再按左右方向鍵捲動。[直接開啟動畫 SVG](../../../assets/concept-animations/ofc-effort-tradeoff-motion.svg)。
+
+考慮人工設定的確定性單步系統，初始狀態為 `x = 1`，下一狀態為 `x_next = x + u`，成本為 `J(u) = (x + u)^2 + r u^2`，其中 `r > 0`。令一階導數為零可得 `u* = −x / (1 + r)`；二階導數為正，因此這是唯一最小值。當 r = 0.25 時，最優控制量為 −0.8，殘餘狀態為 0.2；當 r = 4 時，最優控制量為 −0.2，殘餘狀態為 0.8。藍色比例表示修正量的大小，淺色表示剩餘誤差。數字標籤是最終最優解，長條增長只是逐步揭露其大小，並非連續的控制指令或最佳化軌跡。此例隔離最優控制中的努力成本，與下方 Todorov 和 Jordan（2002）所討論的框架相關。數值是人工解析算例，而非隨機 LQG 模擬或實測動作軌跡。
+
 ## 結果
 
 預測的模式是：在冗餘、與任務無關的方向上允許變異，而會影響任務結果的偏差則被修正。本頁不引用 2002 年論文實驗中的數字。此理論的主要證據，是此預測模式與觀察到的動作變異之間的吻合；然而這種吻合本身，並不能證明大腦確實執行這個精確演算法。
