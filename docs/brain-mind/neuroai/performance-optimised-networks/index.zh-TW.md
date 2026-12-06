@@ -54,7 +54,7 @@ aliases:
 
 <img data-source-asset-urls src="../../../assets/concept-animations/neuroai-rdm-geometry-still.svg" data-motion-src="../../../assets/concept-animations/neuroai-rdm-geometry-motion.svg" data-still-src="../../../assets/concept-animations/neuroai-rdm-geometry-still.svg" alt="兩組不同座標系統中的刺激三角形逐步繪製三條配對邊，並揭露對稱的平方距離矩陣項目，最後得到相同矩陣">
 
-*原創教學動畫（CC BY-SA 4.0）。* 三個刺激特徵 A、B、C 的位置分別為（0, 0）、（2, 0）、（0, 1）。第二組表徵空間是第一組旋轉與平移後的結果。兩個空間的 AB、AC、BC 平方歐氏相異度皆為 4、1、5；每條邊對應兩個對稱矩陣項目，對角線預先為零。相同相異度矩陣不代表單元座標或計算機制相同。表徵相似度分析（RSA）比較對應刺激配對，不必建立單元的一對一對應（Kriegeskorte、Mur 與 Bandettini，2008）；Yamins 等人（2014，圖 4）使用秩相關比較群體相異度矩陣。此無雜訊幾何算例為便於說明而採用平方歐氏距離，並非論文的實測反應或完整分析。 在 MkDocs 使用播放／暫停，或查看[GitHub 可讀的靜態預覽](../../../assets/concept-animations/neuroai-rdm-geometry-still.svg)。
+*原創教學動畫（CC BY-SA 4.0）。* 三個刺激特徵 A、B、C 的位置分別為（0, 0）、（2, 0）、（0, 1）。第二組表徵空間是第一組交換座標軸（鏡射）與平移後的結果。兩個空間的 AB、AC、BC 平方歐氏相異度皆為 4、1、5；每條邊對應兩個對稱矩陣項目，對角線預先為零。相同相異度矩陣不代表單元座標或計算機制相同。表徵相似度分析（RSA）比較對應刺激配對，不必建立單元的一對一對應（Kriegeskorte、Mur 與 Bandettini，2008）；Yamins 等人（2014，圖 4）使用秩相關比較群體相異度矩陣。此無雜訊幾何算例為便於說明而採用平方歐氏距離，並非論文的實測反應或完整分析。 在 MkDocs 使用播放／暫停，或查看[GitHub 可讀的靜態預覽](../../../assets/concept-animations/neuroai-rdm-geometry-still.svg)。
 
 以 Tab 聚焦圖形視窗，再使用左右方向鍵捲動；播放控制仍可使用。
 
@@ -97,5 +97,5 @@ aliases:
 
 ### 綜述與回顧
 
-- Kriegeskorte, N.（2008）。Matching categorical object representations in inferior temporal cortex of man and monkey. *Neuron*。https://doi.org/10.1016/j.neuron.2008.10.043 — 提出表徵相似度分析，這是本研究所用來比較模型與大腦表徵的方法。
+- Kriegeskorte, N., 等人（2008）。Matching categorical object representations in inferior temporal cortex of man and monkey. *Neuron*。https://doi.org/10.1016/j.neuron.2008.10.043 — 比較人類與獼猴 IT 的反應模式相異度，發現共通的類別組織及類別內個別樣本相似性。
 - Schrimpf, M., 等人（2021）。The neural architecture of language: Integrative modeling converges on predictive processing. *PNAS*。https://doi.org/10.1073/pnas.2105646118 — 顯示預測下一個詞的語言模型能預測語言網路的大腦反應，而預測得越好，與大腦的吻合度也越高。
