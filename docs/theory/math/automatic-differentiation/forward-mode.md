@@ -253,7 +253,17 @@ The highlighted teal seed \(s_A=(1,1,0,0)^\top\) gives \(Js_A=(1,3,5,7)^\top\); 
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" alt="Three probability bars redistribute continuously as one logit rises and another falls; the tangent vector at the centre has components 0.375, minus 0.0625, minus 0.3125, summing to zero." style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10-second animated SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg).* For a **synthetic**, three-class softmax, take $z(0)=(\ln 2,0,0)$, $p(0)=(1/2,1/4,1/4)$, and tangent seed $v=(1,0,-1)$. Each output depends on every logit through the normalization denominator. Differentiating the softmax gives
+*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10-second animated SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg).* For a **synthetic**, three-class softmax, use the logits, probabilities and tangent seed
+
+$$
+\begin{aligned}
+z(0)&=(\ln 2,0,0),\\
+p(0)&=(1/2,1/4,1/4),\\
+v&=(1,0,-1).
+\end{aligned}
+$$
+
+ Each output depends on every logit through the normalization denominator. Differentiating the softmax gives
 
 $$
 \dot p_i=p_i\left(v_i-\sum_j p_jv_j\right),\qquad
@@ -320,7 +330,16 @@ As \(h\) decreases from \(1\) to \(0.2\), the secant endpoints converge toward t
 J_u(x)v=\frac{(I-uu^\top)v}{\|x\|}.
 \]
 
-At the synthetic input \(x=(3,4)\), set \(u=(3/5,4/5)\), its orthogonal unit vector \(q=(-4/5,3/5)\), and \(v(\theta)=\cos\theta\,u+\sin\theta\,q\). The resulting directional derivative is exactly \(J_u(x)v(\theta)=(\sin\theta/5)q\). The teal radial component is **annihilated**, while the purple tangential component survives. The animation samples the rotation of \(v\) and linearly interpolates the arrow endpoints between radial (zero JVP) and tangential (JVP norm \(1/5\)); its right-hand tangent arrow is **magnified fivefold for visibility**, not a change in the derivative. Intermediate arrow geometry approximates the exact rotation; the formulas and sampled frames are exact. The derivative formula is undefined at \(x=0\). These are analytic toy values, not empirical model traces. MkDocs provides Play/Pause, keyboard activation and a reduced-motion still.
+At the synthetic input \(x=(3,4)\), define the orthogonal unit vectors
+
+$$
+\begin{aligned}
+u&=(3/5,4/5),\\
+q&=(-4/5,3/5).
+\end{aligned}
+$$
+
+Take \(v(\theta)=\cos\theta\,u+\sin\theta\,q\). The resulting directional derivative is exactly \(J_u(x)v(\theta)=(\sin\theta/5)q\). The teal radial component is **annihilated**, while the purple tangential component survives. The animation samples the rotation of \(v\) and linearly interpolates the arrow endpoints between radial (zero JVP) and tangential (JVP norm \(1/5\)); its right-hand tangent arrow is **magnified fivefold for visibility**, not a change in the derivative. Intermediate arrow geometry approximates the exact rotation; the formulas and sampled frames are exact. The derivative formula is undefined at \(x=0\). These are analytic toy values, not empirical model traces. MkDocs provides Play/Pause, keyboard activation and a reduced-motion still.
 
 ## Limitations
 

@@ -254,7 +254,17 @@ J=\begin{bmatrix}1&0&2&0\\0&3&0&4\\5&0&6&0\\0&7&0&8\end{bmatrix}.
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" alt="三個類別的機率長條會隨著兩個 logit 朝反方向改變而重新分配；在中央輸入處，切向量分量為 0.375、負 0.0625、負 0.3125，總和為零。" style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態預覽](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10 秒循環 SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg)。* 考慮**人工設定**的三類 Softmax：$z(0)=(\ln 2,0,0)$、$p(0)=(1/2,1/4,1/4)$，種子方向為 $v=(1,0,-1)$。由於分母的正規化，每個輸出都受所有 logit 影響：
+*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態預覽](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10 秒循環 SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg)。* 考慮**人工設定**的三類 Softmax，其 logit、機率及種子方向為
+
+$$
+\begin{aligned}
+z(0)&=(\ln 2,0,0),\\
+p(0)&=(1/2,1/4,1/4),\\
+v&=(1,0,-1).
+\end{aligned}
+$$
+
+由於分母的正規化，每個輸出都受所有 logit 影響：
 
 $$
 \dot p_i=p_i\left(v_i-\sum_jp_jv_j\right),\qquad
@@ -321,7 +331,16 @@ D_h=\frac{f(1+h)-f(1-h)}{2h}=3+h^2,\qquad D_h-J_f(1)\dot x=h^2.
 J_u(x)v=\frac{(I-uu^\top)v}{\|x\|}.
 \]
 
-人工設定 \(x=(3,4)\)、\(u=(3/5,4/5)\)，令其正交單位向量 \(q=(-4/5,3/5)\)，並使輸入種子 \(v(\theta)=\cos\theta\,u+\sin\theta\,q\) 旋轉。解析式給出 \(J_u(x)v(\theta)=(\sin\theta/5)q\)。青綠色的**徑向成分被消除**，紫色切向成分保留：當種子純粹沿徑向時 JVP 為零；當種子完全沿切向時 JVP 長度為 \(1/5\)。右側切向箭頭為了清晰而**放大五倍**，不是微分值被乘上五倍。箭頭依旋轉角度取樣後，以端點線性內插；中間影格是連續旋轉的近似，公式與取樣影格則為精確值。\(x=0\) 處正規化與此微分公式皆未定義。這是解析式教學示例，不是模型訓練梯度實測。MkDocs 沿用播放／暫停、鍵盤操作與低動態靜態回退。
+人工設定 \(x=(3,4)\)，定義正交單位向量：
+
+$$
+\begin{aligned}
+u&=(3/5,4/5),\\
+q&=(-4/5,3/5).
+\end{aligned}
+$$
+
+令輸入種子 \(v(\theta)=\cos\theta\,u+\sin\theta\,q\) 旋轉。解析式給出 \(J_u(x)v(\theta)=(\sin\theta/5)q\)。青綠色的**徑向成分被消除**，紫色切向成分保留：當種子純粹沿徑向時 JVP 為零；當種子完全沿切向時 JVP 長度為 \(1/5\)。右側切向箭頭為了清晰而**放大五倍**，不是微分值被乘上五倍。箭頭依旋轉角度取樣後，以端點線性內插；中間影格是連續旋轉的近似，公式與取樣影格則為精確值。\(x=0\) 處正規化與此微分公式皆未定義。這是解析式教學示例，不是模型訓練梯度實測。MkDocs 沿用播放／暫停、鍵盤操作與低動態靜態回退。
 
 ## 限制
 
