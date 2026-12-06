@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "rpe-cue-transfer": {
+      "origins": [
+        {
+          "origin_blob": "90fe0a62b886880b2f69fb599078158ee2ebec01",
+          "origin_commit": "99ffe5b7a1dc4c723f8014723116d0323dac00d5",
+          "path": "docs/assets/concept-animations/rpe-cue-transfer-motion.svg"
+        },
+        {
+          "origin_blob": "826fc216ed3b06e5d7fe41a5941b69d3c4a4ac18",
+          "origin_commit": "99ffe5b7a1dc4c723f8014723116d0323dac00d5",
+          "path": "docs/assets/concept-animations/rpe-cue-transfer-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rpe-probability-errors": {
+      "origins": [
+        {
+          "origin_blob": "50f9fd9da28d4c2473e5912b54f46cd892fd1459",
+          "origin_commit": "99ffe5b7a1dc4c723f8014723116d0323dac00d5",
+          "path": "docs/assets/concept-animations/rpe-probability-errors-motion.svg"
+        },
+        {
+          "origin_blob": "5d5486290957865de55aec7e767aa75ea7a96bb9",
+          "origin_commit": "99ffe5b7a1dc4c723f8014723116d0323dac00d5",
+          "path": "docs/assets/concept-animations/rpe-probability-errors-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "sleep-rhythm-nesting": {
       "origins": [
         {
