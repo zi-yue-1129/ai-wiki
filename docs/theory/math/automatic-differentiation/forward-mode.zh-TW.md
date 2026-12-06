@@ -1,7 +1,7 @@
 ---
 status: draft
 last_reviewed: 2026-11-15
-translation_reviewed: 2026-11-16
+translation_reviewed: 2026-12-06
 related:
   - theory/math/automatic-differentiation
   - theory/math
@@ -139,13 +139,74 @@ x_{t+1}=\tfrac12x_t+1,\qquad \dot x_{t+1}=\tfrac12\dot x_t.
 
 兩條曲線同步表示原始狀態 \(x_t=2+2^{1-t}\) 漸近固定點 \(2\)，但敏感度 \(\dot x_t=2^{-t}\) 持續衰減。到 \(t=5\)，\(x_5=2.0625\)，\(\dot x_5=0.03125\)。**狀態收斂與敏感度收斂是不同概念**：橘線表示輸出對初始狀態的導數，而非狀態值。這些數字來自可手算的精確示例，不是訓練模型的實測結果。MkDocs 網站沿用可用鍵盤操作的播放／暫停功能，偏好減少動態效果的使用者預設看到靜態回退圖。
 
+### 有限次迭代與固定點的 JVP
+
+上面的迴圈微分的是輸出對**初始狀態**的敏感度。另一種情況是參數在每次迭代都影響求解器。對固定次數的迭代微分，得到的是有限次計算的導數；對固定點方程式進行隱式微分，目標則是解映射的導數。在收斂之前，兩者是不同的對象。[^implicit]
+
+考慮以下**人工純量範例**：初始狀態固定為零，係數 $a$ 的種子為 $\dot a=1$，常數項保持不變：
+
+$$
+\begin{aligned}
+x_0&=0,&x_{t+1}&=a x_t+1,\\
+s_0&=0,&s_{t+1}&=x_t+a s_t,
+\end{aligned}
+$$
+
+其中 $s_t=\partial x_t/\partial a$。右側的 $x_t$ 來自對係數微分；省略這一項，就會錯把係數當成常數，使此處的參數切向量一直為零。對固定整數 $T\geq0$，有限次迭代的輸出與 JVP 為
+
+$$
+\begin{aligned}
+x_T(a)&=\sum_{j=0}^{T-1}a^j,\\
+s_T(a)&=\sum_{j=1}^{T-1}j a^{j-1}.
+\end{aligned}
+$$
+
+空的和式定義為零。在 $a=1/2$ 時，精確算術得到：
+
+| 迭代次數 $T$ | 狀態 $x_T$ | 參數 JVP $s_T$ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 0 |
+| 2 | 1.5 | 1 |
+| 4 | 1.875 | 2.75 |
+| 8 | 1.9921875 | 3.859375 |
+
+當 $|a|<1$ 時，固定點為 $x_*(a)=1/(1-a)$。對 $x_*=a x_*+1$ 微分得到 $(1-a)s_*=x_*$，因此 $s_*(1/2)=4$。兩個有限序列都會收斂到對應的固定點值，但在 $a=1/2$ 時的誤差不同：
+
+$$
+\begin{aligned}
+2-x_T&=2^{1-T},\\
+4-s_T&=(T+1)2^{2-T}.
+\end{aligned}
+$$
+
+迭代八次後，狀態的相對誤差為 $1/256$，JVP 的相對誤差則為 $9/256$。因此，狀態接近極限不代表導數也達到相同的相對精確度要求。這些是解析式教學數值，並非求解器效能實測。
+
+更一般地，令連續可微映射 $g$ 透過 $x_*(\theta)=g(x_*(\theta),\theta)$ 定義局部解分支。對參數種子 $v$，其 JVP $w=J_{x_*}(\theta)v$ 滿足
+
+$$
+(I-G_x)w=G_\theta v,
+$$
+
+其中 $G_x=\partial_x g(x_*,\theta)$、$G_\theta=\partial_\theta g(x_*,\theta)$。此處隱函數定理要求 $I-G_x$ 非奇異。計算這個 JVP 需要解線性方程組，不必建立完整的解映射雅可比矩陣。[^implicit] 若代入近似根，隱式導數也會帶有近似誤差。僅憑狀態收斂，並不能一般性地保證極限與微分可以交換。
+
+應先說明目標是**固定 $T$ 次迭代**的導數，還是**解方程式**的導數，並另外檢查導數精確度。若以容差比較來決定 $T$，一般依執行分支運作的 AD 不會對這個離散停止決策微分。
+
+[^implicit]: Blondel 等人，*Efficient and Modular Implicit Differentiation*（2022），見參考文獻：第 1 節比較展開迭代與解映射微分；第 2.1 節透過線性方程組推導固定點 JVP；第 3 節研究近似解所造成的雅可比誤差。
+
 ### Forward-over-reverse：沿指定方向微分梯度
 
 <div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="可用鍵盤水平捲動的 Hessian 向量積教學動畫">
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" alt="左側圓點沿輸入空間的種子方向移動，右側圓點同步顯示梯度空間的變化，對應的 Hessian 向量積為 (1,-3)。" style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態回退預覽](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12 秒循環 SVG 動畫](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg)。* 對人工二次函數 \(f(x,y)=x^2+xy+2y^2\)，先計算梯度 \(g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y)\)。從 \(p=(1,1)\) 沿種子 \(v=(1,-1)\) 前進。左側圓點表示 \(p(t)=(1+t,1-t)\)，右側圓點同步表示
+*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態回退預覽](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12 秒循環 SVG 動畫](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg)。* 對人工二次函數 \(f(x,y)=x^2+xy+2y^2\)，先計算梯度：
+
+$$
+g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y).
+$$
+
+從 \(p=(1,1)\) 沿種子 \(v=(1,-1)\) 前進。左側圓點表示 \(p(t)=(1+t,1-t)\)，右側圓點同步表示
 
 \[
 g(p(t))=(3+t,\ 5-3t),\qquad
@@ -193,7 +254,17 @@ J=\begin{bmatrix}1&0&2&0\\0&3&0&4\\5&0&6&0\\0&7&0&8\end{bmatrix}.
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" alt="三個類別的機率長條會隨著兩個 logit 朝反方向改變而重新分配；在中央輸入處，切向量分量為 0.375、負 0.0625、負 0.3125，總和為零。" style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態預覽](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10 秒循環 SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg)。* 考慮**人工設定**的三類 Softmax：$z(0)=(\ln 2,0,0)$、$p(0)=(1/2,1/4,1/4)$，種子方向為 $v=(1,0,-1)$。由於分母的正規化，每個輸出都受所有 logit 影響：
+*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態預覽](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10 秒循環 SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg)。* 考慮**人工設定**的三類 Softmax，其 logit、機率及種子方向為
+
+$$
+\begin{aligned}
+z(0)&=(\ln 2,0,0),\\
+p(0)&=(1/2,1/4,1/4),\\
+v&=(1,0,-1).
+\end{aligned}
+$$
+
+由於分母的正規化，每個輸出都受所有 logit 影響：
 
 $$
 \dot p_i=p_i\left(v_i-\sum_jp_jv_j\right),\qquad
@@ -260,7 +331,16 @@ D_h=\frac{f(1+h)-f(1-h)}{2h}=3+h^2,\qquad D_h-J_f(1)\dot x=h^2.
 J_u(x)v=\frac{(I-uu^\top)v}{\|x\|}.
 \]
 
-人工設定 \(x=(3,4)\)、\(u=(3/5,4/5)\)，令其正交單位向量 \(q=(-4/5,3/5)\)，並使輸入種子 \(v(\theta)=\cos\theta\,u+\sin\theta\,q\) 旋轉。解析式給出 \(J_u(x)v(\theta)=(\sin\theta/5)q\)。青綠色的**徑向成分被消除**，紫色切向成分保留：當種子純粹沿徑向時 JVP 為零；當種子完全沿切向時 JVP 長度為 \(1/5\)。右側切向箭頭為了清晰而**放大五倍**，不是微分值被乘上五倍。箭頭依旋轉角度取樣後，以端點線性內插；中間影格是連續旋轉的近似，公式與取樣影格則為精確值。\(x=0\) 處正規化與此微分公式皆未定義。這是解析式教學示例，不是模型訓練梯度實測。MkDocs 沿用播放／暫停、鍵盤操作與低動態靜態回退。
+人工設定 \(x=(3,4)\)，定義正交單位向量：
+
+$$
+\begin{aligned}
+u&=(3/5,4/5),\\
+q&=(-4/5,3/5).
+\end{aligned}
+$$
+
+令輸入種子 \(v(\theta)=\cos\theta\,u+\sin\theta\,q\) 旋轉。解析式給出 \(J_u(x)v(\theta)=(\sin\theta/5)q\)。青綠色的**徑向成分被消除**，紫色切向成分保留：當種子純粹沿徑向時 JVP 為零；當種子完全沿切向時 JVP 長度為 \(1/5\)。右側切向箭頭為了清晰而**放大五倍**，不是微分值被乘上五倍。箭頭依旋轉角度取樣後，以端點線性內插；中間影格是連續旋轉的近似，公式與取樣影格則為精確值。\(x=0\) 處正規化與此微分公式皆未定義。這是解析式教學示例，不是模型訓練梯度實測。MkDocs 沿用播放／暫停、鍵盤操作與低動態靜態回退。
 
 ## 限制
 
@@ -295,6 +375,8 @@ J_u(x)v=\frac{(I-uu^\top)v}{\|x\|}.
 
 - Griewank 與 Walther，*Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation*，SIAM（2008）。https://doi.org/10.1137/1.9780898717761 — 涵蓋切線性模型、各模式成本與二階導數的標準教科書。
 - Baydin、Pearlmutter、Radul 與 Siskind，*Automatic differentiation in machine learning: a survey*，arXiv（2015）。https://arxiv.org/abs/1502.05767 — 機器學習中自動微分的綜述；第 3.1 節介紹前向模式，第 3.2 節介紹反向模式。
+
+- Blondel 等人，*Efficient and Modular Implicit Differentiation*，arXiv（2022 年修訂版）。https://arxiv.org/abs/2105.15183 — 推導根與固定點的隱式導數、無須建立完整矩陣的 JVP，以及近似解的誤差界。
 
 ### 文章與文件
 
