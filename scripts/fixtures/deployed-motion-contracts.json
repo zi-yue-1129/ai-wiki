@@ -10938,6 +10938,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "hippocampal-grid-novelty": {
+      "origins": [
+        {
+          "origin_blob": "16ff5071e5ea0fb11b78187e352f0865d675d5d7",
+          "origin_commit": "675b2d5b136e85fd94a5ecbc7ebeeb5694242a16",
+          "path": "docs/assets/concept-animations/hippocampal-grid-novelty-motion.svg"
+        },
+        {
+          "origin_blob": "7094f5dfea9f11fce45142fe4b157fa41e7fe564",
+          "origin_commit": "675b2d5b136e85fd94a5ecbc7ebeeb5694242a16",
+          "path": "docs/assets/concept-animations/hippocampal-grid-novelty-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "hippocampal-goal-vector": {
+      "origins": [
+        {
+          "origin_blob": "571d1882afb35b452919d7cb0bd43084e5962211",
+          "origin_commit": "675b2d5b136e85fd94a5ecbc7ebeeb5694242a16",
+          "path": "docs/assets/concept-animations/hippocampal-goal-vector-motion.svg"
+        },
+        {
+          "origin_blob": "e346e765c722d8046309312e782cfa2a1363d08b",
+          "origin_commit": "675b2d5b136e85fd94a5ecbc7ebeeb5694242a16",
+          "path": "docs/assets/concept-animations/hippocampal-goal-vector-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

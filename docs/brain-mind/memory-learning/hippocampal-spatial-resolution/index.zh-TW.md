@@ -54,11 +54,31 @@ aliases:
 
 由左向右讀取位置，輪廓高度代表相對放電率。重複穿越時，綠色輪廓向較早經過的位置延伸；為便於示意，固定峰值位置與右側邊界，新增面積也使質心向後移動。下列參考文獻中的 Mehta 等人（1997）觀察到不對稱擴張及向後位移，但不是圖中的多邊形或時間尺度。結果為不對稱序列學習的間接證據，並非直接量測突觸更新規則。循環重新開始僅代表重播算例，不代表生理上的逆轉。
 
+#### 熟悉環境時的格狀間距
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-grid-novelty-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-grid-novelty-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-grid-novelty-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="固定的熟悉環境格狀排列與初始擴張的格狀排列並列；後者的間距逐漸收縮至虛線標示的熟悉尺度。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-grid-novelty-still.svg)。*
+
+綠點代表示意放電場中心，而非放電場邊界。綠色線段標示相鄰場的間距，起初為藍色參考間距的 1.5 倍，之後收縮至相同長度。標記大小的變化僅來自圖形縮放；算例固定格狀排列的方向、相位與規則性，以單獨呈現間距。下方參考文獻 Barry 等人（2012）報告新環境中的格狀尺度擴張及規則性下降，之後逐漸回到熟悉尺度。比例、平滑軌跡及十秒循環均為示意，並未擬合實際紀錄；重播不代表新的生理暴露。
+
 ### 目標與獎勵使空間過度表徵
 
 在水迷宮中，位置場會在隱藏平台附近累積（Hollup 等人，2001）。內嗅地圖會向已學會的目標偏移（Boccara 等人，2019）；記住的獎勵位置會重組內嗅地圖，使獎勵附近的位置解碼更準確（Butler 等人，2019）。CA1 中獎勵區的過度表徵依賴內嗅皮質的輸入，抑制內嗅皮質第 3 層時，這種過度表徵大部分會消失（Grienberger 與 Magee，2022）。朝向新目標的重組出現在 CA1，而非 CA3（Dupret 等人，2010）。
 
 目標編碼也有向量形式。蝙蝠海馬迴中的細胞會調諧於目標的方向與距離（Sarel 等人，2017）；位置細胞的向量場會收斂到目標上（Ormond 與 O'Keefe，2022）。後者發現，覓食時只有一小部分位置細胞具有朝向目標的場，這表示目標訊號取決於任務。
+
+#### 固定目標與變動的位移向量
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-goal-vector-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-goal-vector-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-goal-vector-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="藍色觀察者沿折線虛線移動，綠色箭頭持續指向固定的橘色目標，其長度與角度隨位置改變。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-goal-vector-still.svg)。*
+
+綠色箭頭是從觀察者到固定目標的直線位移，而非剩餘路徑長度。觀察者先向右再向上移動時，位移大小與方向皆會改變。灰色斜虛線代表初始位移，折線虛線則為行進路徑。下方參考文獻 Sarel 等人（2017）在蝙蝠海馬迴神經元發現目標方向及距離的調諧。此平面世界座標算例用於區分距離與方向，不代表實際神經編碼的參考座標系、調諧曲線、飛行軌跡，亦不主張細胞直接執行向量相減。
 
 ### 相反的證據
 
