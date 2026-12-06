@@ -154,8 +154,10 @@ $$
 where $s_t=\partial x_t/\partial a$. The term $x_t$ comes from differentiating the coefficient; omitting it incorrectly treats the coefficient as constant and leaves this parameter tangent at zero. For a fixed integer $T\geq0$, the finite output and its JVP are
 
 $$
-x_T(a)=\sum_{j=0}^{T-1}a^j,\qquad
-s_T(a)=\sum_{j=1}^{T-1}j a^{j-1}.
+\begin{aligned}
+x_T(a)&=\sum_{j=0}^{T-1}a^j,\\
+s_T(a)&=\sum_{j=1}^{T-1}j a^{j-1}.
+\end{aligned}
 $$
 
 Empty sums are zero. At $a=1/2$, exact arithmetic gives:
@@ -171,8 +173,10 @@ Empty sums are zero. At $a=1/2$, exact arithmetic gives:
 For $|a|<1$, the fixed point is $x_*(a)=1/(1-a)$. Differentiating $x_*=a x_*+1$ gives $(1-a)s_*=x_*$, hence $s_*(1/2)=4$. Both finite sequences converge to their fixed-point values, but their errors at $a=1/2$ differ:
 
 $$
-2-x_T=2^{1-T},\qquad
-4-s_T=(T+1)2^{2-T}.
+\begin{aligned}
+2-x_T&=2^{1-T},\\
+4-s_T&=(T+1)2^{2-T}.
+\end{aligned}
 $$
 
 At eight iterations the relative state error is $1/256$, while the relative JVP error is $9/256$. A state close to its limit therefore need not meet the same relative accuracy target for its derivative. These are analytic teaching values, not measured solver performance.
@@ -195,7 +199,13 @@ Specify whether the intended derivative is that of **$T$ fixed iterations** or t
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" alt="Synchronized dots move along a seed direction in input space and its image in gradient space; the gradient directional derivative is Hessian-vector product (1,-3)." style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12-second animated SVG](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg).* For the synthetic quadratic \(f(x,y)=x^2+xy+2y^2\), first obtain its gradient \(g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y)\). At \(p=(1,1)\), follow the seed \(v=(1,-1)\). The left marker moves along \(p(t)=(1+t,1-t)\) while the right marker follows
+*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12-second animated SVG](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg).* For the synthetic quadratic \(f(x,y)=x^2+xy+2y^2\), first obtain its gradient:
+
+$$
+g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y).
+$$
+
+At \(p=(1,1)\), follow the seed \(v=(1,-1)\). The left marker moves along \(p(t)=(1+t,1-t)\) while the right marker follows
 
 \[
 g(p(t))=(3+t,\ 5-3t),\qquad

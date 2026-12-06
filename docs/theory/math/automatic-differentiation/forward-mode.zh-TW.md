@@ -155,8 +155,10 @@ $$
 其中 $s_t=\partial x_t/\partial a$。右側的 $x_t$ 來自對係數微分；省略這一項，就會錯把係數當成常數，使此處的參數切向量一直為零。對固定整數 $T\geq0$，有限次迭代的輸出與 JVP 為
 
 $$
-x_T(a)=\sum_{j=0}^{T-1}a^j,\qquad
-s_T(a)=\sum_{j=1}^{T-1}j a^{j-1}.
+\begin{aligned}
+x_T(a)&=\sum_{j=0}^{T-1}a^j,\\
+s_T(a)&=\sum_{j=1}^{T-1}j a^{j-1}.
+\end{aligned}
 $$
 
 空的和式定義為零。在 $a=1/2$ 時，精確算術得到：
@@ -172,8 +174,10 @@ $$
 當 $|a|<1$ 時，固定點為 $x_*(a)=1/(1-a)$。對 $x_*=a x_*+1$ 微分得到 $(1-a)s_*=x_*$，因此 $s_*(1/2)=4$。兩個有限序列都會收斂到對應的固定點值，但在 $a=1/2$ 時的誤差不同：
 
 $$
-2-x_T=2^{1-T},\qquad
-4-s_T=(T+1)2^{2-T}.
+\begin{aligned}
+2-x_T&=2^{1-T},\\
+4-s_T&=(T+1)2^{2-T}.
+\end{aligned}
 $$
 
 迭代八次後，狀態的相對誤差為 $1/256$，JVP 的相對誤差則為 $9/256$。因此，狀態接近極限不代表導數也達到相同的相對精確度要求。這些是解析式教學數值，並非求解器效能實測。
@@ -196,7 +200,13 @@ $$
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" alt="左側圓點沿輸入空間的種子方向移動，右側圓點同步顯示梯度空間的變化，對應的 Hessian 向量積為 (1,-3)。" style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態回退預覽](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12 秒循環 SVG 動畫](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg)。* 對人工二次函數 \(f(x,y)=x^2+xy+2y^2\)，先計算梯度 \(g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y)\)。從 \(p=(1,1)\) 沿種子 \(v=(1,-1)\) 前進。左側圓點表示 \(p(t)=(1+t,1-t)\)，右側圓點同步表示
+*原創 CC BY-SA 4.0 教學動畫。[GitHub 靜態回退預覽](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12 秒循環 SVG 動畫](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg)。* 對人工二次函數 \(f(x,y)=x^2+xy+2y^2\)，先計算梯度：
+
+$$
+g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y).
+$$
+
+從 \(p=(1,1)\) 沿種子 \(v=(1,-1)\) 前進。左側圓點表示 \(p(t)=(1+t,1-t)\)，右側圓點同步表示
 
 \[
 g(p(t))=(3+t,\ 5-3t),\qquad
