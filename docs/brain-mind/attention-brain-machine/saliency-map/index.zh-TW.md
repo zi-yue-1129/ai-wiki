@@ -36,6 +36,16 @@ Itti、Koch 與 Niebur（1998）建立了一個由下而上注意力的模型，
 
 第 4 步是把靜態的圖轉變為一連串注視點的關鍵。如果沒有返回抑制，模型會不斷回到同一位置。
 
+### 勝者選擇與返回抑制
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/saliency-inhibition-return-still.svg" data-motion-src="../../../assets/concept-animations/saliency-inhibition-return-motion.svg" data-still-src="../../../assets/concept-animations/saliency-inhibition-return-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三個位置的初始顯著性為 10、7、4，箭頭依序選擇 A、B、C，各選中長條逐漸縮短，虛線輪廓保留原始分數。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（按 Tab 聚焦，再按 Enter 或空白鍵）。數值為教學示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/saliency-inhibition-return-still.svg)。*
+
+三個位置的初始顯著性分數為人工設定的 10、7、4。橘色箭頭標示每一步起始時選中的位置，接著其藍色長條逐漸縮至零。每次示意抑制結束後才進行下一次選擇，因此順序為 A、B、C。虛線輪廓保留原始分數。若不施加抑制且分數固定，每次取最大值都會再次選到 A。最後全部受抑制的狀態會在下一輪重設。此為 Itti、Koch 與 Niebur（1998）模型的離散選擇算例，並非原始動態神經網路或實測注視序列；實際模型的抑制具有局部且暫時的特性，而非永久遮罩。
+
 ## 結果
 
 論文指出，模型在合成影像與自然影像上的選取，在定性上會跟隨那些突出的區域，而選取的順序與人們觀看此類場景的順序相似。在本頁所用的摘要中，這些結果是定性的。引用具體數字前，請查閱全文。

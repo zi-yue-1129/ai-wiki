@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "attention-biased-mixture": {
+      "origins": [
+        {
+          "origin_blob": "986713460696531b8d748f1cbdfbe4c25f682b64",
+          "origin_commit": "2c28a775d01b5b2b1526f44631bcb9000b8013ba",
+          "path": "docs/assets/concept-animations/attention-biased-mixture-motion.svg"
+        },
+        {
+          "origin_blob": "d140e91f1630954a08a7dd85772a47733831e615",
+          "origin_commit": "2c28a775d01b5b2b1526f44631bcb9000b8013ba",
+          "path": "docs/assets/concept-animations/attention-biased-mixture-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "saliency-inhibition-return": {
+      "origins": [
+        {
+          "origin_blob": "934111850a48ff1736a13aca72123761a1db062a",
+          "origin_commit": "2c28a775d01b5b2b1526f44631bcb9000b8013ba",
+          "path": "docs/assets/concept-animations/saliency-inhibition-return-motion.svg"
+        },
+        {
+          "origin_blob": "126d2daf5e713fac0cad4f843f6a20c445b95eac",
+          "origin_commit": "2c28a775d01b5b2b1526f44631bcb9000b8013ba",
+          "path": "docs/assets/concept-animations/saliency-inhibition-return-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "rf-orientation-tuning": {
       "origins": [
         {

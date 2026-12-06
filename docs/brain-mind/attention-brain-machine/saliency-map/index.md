@@ -37,6 +37,16 @@ The steps were:
 
 Step 4 is what turns a static map into a sequence of fixations. Without inhibition of return, the model would keep returning to the same location.
 
+### Winner selection and inhibition of return
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/saliency-inhibition-return-still.svg" data-motion-src="../../../assets/concept-animations/saliency-inhibition-return-motion.svg" data-still-src="../../../assets/concept-animations/saliency-inhibition-return-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three locations have original salience scores 10, 7 and 4. An arrow selects A, then B and C as the selected bars shrink; dashed outlines retain the original scores.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values are schematic, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/saliency-inhibition-return-still.svg).*
+
+The three locations begin with arbitrary salience scores of 10, 7 and 4. The orange arrow marks the location selected at the beginning of each step, and its blue bar then shrinks to zero. The next choice is made only after that illustrative suppression ends: A, then B, then C. Dashed outlines retain the original scores. Without suppression and with fixed scores, each new maximum would be A again. The empty final state resets at the next loop. This is a discrete-selection toy example of Itti, Koch and Niebur (1998), not the paper's dynamical neural network or measured fixation sequence; real inhibition is local and transient rather than permanent masking.
+
 ## Results
 
 The paper reports that the model's selections on synthetic and natural images qualitatively follow the regions that stand out, and that the sequence of selections resembles the order in which people look at such scenes. These results are qualitative in the summary used for this page. Check the full paper before quoting figures.

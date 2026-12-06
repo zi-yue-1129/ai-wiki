@@ -35,6 +35,16 @@ Desimone 與 Duncan（1995）提出，同一感受野內的刺激會在視覺皮
 
 第 3 步是注意力與由下而上訊號的區別所在。這個偏向可以依位置設定、依顏色之類的特徵設定，也可以依學到的目標設定。
 
+### 注意力改變刺激反應的混合比例
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/attention-biased-mixture-still.svg" data-motion-src="../../../assets/concept-animations/attention-biased-mixture-motion.svg" data-still-src="../../../assets/concept-animations/attention-biased-mixture-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩個固定刺激反應為 80 與 20，注意力權重改變時，混合反應的標記在 35 至 65 之間移動。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（按 Tab 聚焦，再按 Enter 或空白鍵）。數值為教學示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/attention-biased-mixture-still.svg)。*
+
+兩個固定數值 80 與 20 分別代表刺激 A、B 單獨呈現時的反應。此簡化模型將 A 的權重設為 w、B 的權重設為 (1 − w)，混合反應為 80w + 20(1 − w)。等權重時為 50；A 的權重增至 0.75 時為 65，降至 0.25 時為 35。觀察藍色比例增減時，綠色反應標記如何同步移動；輸入本身始終不變。此算例用來說明 Desimone 與 Duncan（1995）的偏向競爭概念，並非擬合神經反應，也不表示生物迴路必然執行線性加權平均。
+
 ## 結果
 
 綜述指出，當兩個刺激位於同一感受野時，對這一對的反應相對於只有被注意刺激時會降低，而注意力會把反應拉向被注意的刺激。此效應在數個視覺區域中都有發現。本文以定性方式總結這些發現；引用具體數值前，請查閱全文。
