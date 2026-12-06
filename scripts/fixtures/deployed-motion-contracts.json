@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "sleep-rhythm-nesting": {
+      "origins": [
+        {
+          "origin_blob": "af19d6aac3205a3d7c3f922218666edd5745c0b6",
+          "origin_commit": "8111c6c481ed9f140671277eca1d1f3228e12556",
+          "path": "docs/assets/concept-animations/sleep-rhythm-nesting-motion.svg"
+        },
+        {
+          "origin_blob": "4b6dbd1eba378d079a4c45f371ed1ac94cf8e02d",
+          "origin_commit": "8111c6c481ed9f140671277eca1d1f3228e12556",
+          "path": "docs/assets/concept-animations/sleep-rhythm-nesting-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "sleep-phase-concentration": {
+      "origins": [
+        {
+          "origin_blob": "e7d47cca9bc684c8f8307d22ad48138f82cfedc6",
+          "origin_commit": "8111c6c481ed9f140671277eca1d1f3228e12556",
+          "path": "docs/assets/concept-animations/sleep-phase-concentration-motion.svg"
+        },
+        {
+          "origin_blob": "4df7a08fe453cfe27fbc82eb7daff97d1d288092",
+          "origin_commit": "8111c6c481ed9f140671277eca1d1f3228e12556",
+          "path": "docs/assets/concept-animations/sleep-phase-concentration-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "replay-backup-order": {
       "origins": [
         {
