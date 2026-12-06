@@ -47,6 +47,26 @@ At each step, the network takes a glimpse at its current location, updates a rec
 4. Repeat for a fixed number of glimpses, then output a classification.
 5. Train the classifier with backpropagation and the location policy with REINFORCE, using a reward for the final decision.
 
+### Sequential glimpses accumulate evidence
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-glimpse-memory-still.svg" data-motion-src="../../../assets/concept-animations/ram-glimpse-memory-motion.svg" data-still-src="../../../assets/concept-animations/ram-glimpse-memory-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A glimpse moves from a blue circle to an orange triangle; the memory retains the first feature while the second appears, then a decision is made.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). The scene and values are schematic, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/ram-glimpse-memory-still.svg).*
+
+In this schematic, the green window selects the circle first and the triangle second. The dashed path connects the two sampled locations; the movement between them is only a visual transition, not another observation. The first feature remains represented in memory when the second arrives, and the decision follows the second update. Mnih et al. (2014) use a recurrent hidden state and multi-resolution glimpses; the two visible slots here stand for accumulated evidence, not literal storage cells, an actual learned scanpath, or the full multi-resolution sensor.
+
+### Reward changes the sampled location probability
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-policy-credit-still.svg" data-motion-src="../../../assets/concept-animations/ram-policy-credit-motion.svg" data-still-src="../../../assets/concept-animations/ram-policy-credit-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two independent binary-policy updates start at probability 0.5. A reward of one increases the sampled location probability to 0.62; a reward of zero decreases it to 0.38.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). The scene and values are schematic, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/ram-policy-credit-still.svg).*
+
+The location policy uses a score-function gradient rather than differentiating through the sampled image coordinates. To isolate the sign of the update, consider a toy binary policy with probability p = sigmoid(z) of choosing location A. For a sampled A, the derivative of log p with respect to z is 1 − p. With a baseline b = 0.5, initial z = 0, and gradient-ascent step size 2, the logit update is 2(R − b)(1 − p): reward 1 gives z = 0.5 and reward 0 gives z = −0.5. The new probabilities are approximately 0.6225 and 0.3775. Both rows start independently from the same policy. The moving bars interpolate between the initial and final probabilities, not successive training updates. A real RAM policy samples locations from a continuous distribution and learns a baseline; these binary probabilities and the fixed baseline are illustrative. A negative advantage need not identify which individual glimpse caused a wrong decision.
+
 ## Results
 
 The paper reports that the model learns to attend to the relevant part of an image and classifies accurately on the tasks it tests, including a translated-MNIST task and a dynamic-control task. Its efficiency comes from processing a few glimpses instead of the whole image. The paper's numbers should be read from the paper itself; this page does not quote them.

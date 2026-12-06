@@ -46,6 +46,26 @@ aliases:
 4. 重複固定次數的注視，然後輸出分類。
 5. 分類器以反向傳播訓練，位置策略以 REINFORCE 訓練，獎勵來自最終判斷。
 
+### 依序注視並累積證據
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-glimpse-memory-still.svg" data-motion-src="../../../assets/concept-animations/ram-glimpse-memory-motion.svg" data-still-src="../../../assets/concept-animations/ram-glimpse-memory-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="注意力視窗從藍色圓形移至橘色三角形；記憶保留第一項特徵，加入第二項特徵後才做出決策。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。數值及場景為示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/ram-glimpse-memory-still.svg).*
+
+在此示意場景中，綠色視窗先選擇圓形，再選擇三角形。虛線連接兩個取樣位置；兩者之間的移動僅是視覺轉場，不代表額外觀察。第二項特徵出現時，第一項特徵仍保留於記憶中，第二次更新後才做出決策。Mnih 等人（2014）使用循環隱藏狀態及多解析度注意力視窗；圖中兩格代表累積的證據，而非實際的記憶儲存單元、模型學到的注視路徑或完整的多解析度感測器。
+
+### 獎勵改變已取樣位置的機率
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-policy-credit-still.svg" data-motion-src="../../../assets/concept-animations/ram-policy-credit-motion.svg" data-still-src="../../../assets/concept-animations/ram-policy-credit-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩次獨立的二元策略更新皆從機率 0.5 開始；獎勵為 1 時提高已取樣位置的機率至 0.62，獎勵為 0 時降低至 0.38。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。數值及場景為示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/ram-policy-credit-still.svg).*
+
+位置策略使用分數函數梯度（score-function gradient），而非直接對取樣出的影像座標微分。為隔離更新方向，考慮一個選擇位置 A 的機率為 p = sigmoid(z) 的二元策略。若取樣到 A，log p 對 z 的導數為 1 − p。設定基準值 b = 0.5、初始 z = 0，梯度上升的步長為 2，則 logit 的更新量為 2(R − b)(1 − p)：獎勵為 1 時得到 z = 0.5，獎勵為 0 時得到 z = −0.5，更新後機率約為 0.6225 與 0.3775。兩列各自從相同的初始策略開始；長條的移動只是初值與終值間的插值，而非連續訓練步驟。實際 RAM 的位置策略從連續分布取樣並學習基準值；此處的二元機率及固定基準值皆為教學示意。負的優勢值不一定能辨識是哪一次注視造成錯誤決策。
+
 ## 結果
 
 論文報告，此模型學會注意影像中的相關部分，並在其測試的任務上分類準確，包括平移過的 MNIST 任務與動態控制任務。它的效率來自只處理少數注視點，而非整張影像。論文中的數字應以原論文為準；本頁不引用這些數字。
