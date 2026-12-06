@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "mbmf-transition-revaluation": "brain-mind/decision-reward/model-based-vs-model-free/index",
+    "mbmf-uncertainty-arbitration": "brain-mind/decision-reward/model-based-vs-model-free/index",
     "ddm-drift-absorption": "brain-mind/decision-reward/diffusion-model/index",
     "ddm-nondecision-shift": "brain-mind/decision-reward/diffusion-model/index",
     "saliency-pyramid-decimation": "brain-mind/attention-brain-machine/saliency-map/index",
@@ -608,6 +610,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'mbmf-transition-revaluation': '0 0 640 360',
+ 'mbmf-uncertainty-arbitration': '0 0 640 360',
  'ddm-drift-absorption': '0 0 640 360',
  'ddm-nondecision-shift': '0 0 640 360',
  'saliency-pyramid-decimation': '0 0 640 360',

@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "mbmf-transition-revaluation": {
+      "origins": [
+        {
+          "origin_blob": "d3b678d6cb41a9a030650b81d2a96c9ebf734cd6",
+          "origin_commit": "50eaf34086daac97e4e88ce924a32856664efdb4",
+          "path": "docs/assets/concept-animations/mbmf-transition-revaluation-motion.svg"
+        },
+        {
+          "origin_blob": "19d3893110d342bcf6d5cdccf5979c486f9e2dd8",
+          "origin_commit": "50eaf34086daac97e4e88ce924a32856664efdb4",
+          "path": "docs/assets/concept-animations/mbmf-transition-revaluation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mbmf-uncertainty-arbitration": {
+      "origins": [
+        {
+          "origin_blob": "9ade5bad5471b3916a27df2a62dc3d8c6ea091d6",
+          "origin_commit": "50eaf34086daac97e4e88ce924a32856664efdb4",
+          "path": "docs/assets/concept-animations/mbmf-uncertainty-arbitration-motion.svg"
+        },
+        {
+          "origin_blob": "454b5131003b2d69e9da7202039234b8afa4ecb0",
+          "origin_commit": "50eaf34086daac97e4e88ce924a32856664efdb4",
+          "path": "docs/assets/concept-animations/mbmf-uncertainty-arbitration-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ddm-drift-absorption": {
       "origins": [
         {
