@@ -43,6 +43,26 @@ aliases:
 3. 依反應標定感受野，劃出開區與關區。
 4. 依反應型態把細胞歸為簡單或複雜細胞。
 
+### 固定位置下的方向選擇性
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/rf-orientation-tuning-still.svg" data-motion-src="../../../assets/concept-animations/rf-orientation-tuning-motion.svg" data-still-src="../../../assets/concept-animations/rf-orientation-tuning-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="光條從偏好的垂直方向旋轉到水平方向，示意調諧曲線上的標記由正規化反應一降至零。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，Enter 或 Space 操作）。數值為示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/rf-orientation-tuning-still.svg).*
+
+固定光條中心與對比度，改變相對於偏好軸的方向。綠色和橘色條帶示意平行排列的開區（ON）與關區（OFF）；算例調諧曲線在偏離 0°、30°、60°、90° 時的相對反應分別為 1、0.75、0.25、0，取樣點之間採用線性插值。這些數值僅為教學而設定，並非從圖中的重疊面積推導，也不是 1962 年研究的實測結果。真實調諧曲線取決於刺激對比度、空間相位及個別細胞，正交刺激不必然使放電降為零。此例單獨呈現 Hubel 與 Wiesel（1962）描述的方向選擇性。
+
+### 重疊反應整合與位置容忍性
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/rf-position-pooling-still.svg" data-motion-src="../../../assets/concept-animations/rf-position-pooling-motion.svg" data-still-src="../../../assets/concept-animations/rf-position-pooling-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="垂直光條移經三個偵測器中心 A、B、C，同步游標對應三條三角形調諧曲線；在兩側中心之間，其反應總和保持固定。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，Enter 或 Space 操作）。數值為示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/rf-position-pooling-still.svg).*
+
+接著固定方向，沿水平方向移動光條。藍色、橘色與紫色曲線分別代表偵測器 A、B、C，其中心等距排列，三角形反應曲線彼此重疊。光條位於 A 時，示意反應為（1、0、0）；位於 A 與 B 的中點時為（0.5、0.5、0）；位於 B 時為（0、1、0）。從 A 到 C 的區間內，反應總和始終為一（綠色虛線），但提供反應的偵測器會改變；在此區間外，總和可能下降。這是位置容忍性的簡化計算算例，不是擬合的複雜細胞模型，也不表示真實複雜細胞必然執行線性加總。位置敏感的輸入與較具位置容忍性的輸出之間的差異，示意 Hubel 與 Wiesel（1962）討論的階層關係。
+
 ## 結果
 
 研究在貓的初級視覺皮質中發現了具方向選擇性的細胞，並依上述的簡單與複雜兩類加以排列。所報告的階層結構，即複雜細胞整合簡單細胞的輸出，正是後來啟發電腦視覺中階層式特徵偵測器的想法。本文是對記錄細胞的定性描述，並非附有數值基準的擬合模型。

@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "rf-orientation-tuning": {
+      "origins": [
+        {
+          "origin_blob": "7b67dcf465dd0fb4f81b88639802e3a3dbb954e7",
+          "origin_commit": "109bd92e96f4bda47b80a04a39d76bb200a22014",
+          "path": "docs/assets/concept-animations/rf-orientation-tuning-motion.svg"
+        },
+        {
+          "origin_blob": "e5864a7b7d15be883fd6d7106a85fd33052f89f1",
+          "origin_commit": "109bd92e96f4bda47b80a04a39d76bb200a22014",
+          "path": "docs/assets/concept-animations/rf-orientation-tuning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rf-position-pooling": {
+      "origins": [
+        {
+          "origin_blob": "d1b5f661374fc6fec8ad9be6f13b48d30886d412",
+          "origin_commit": "109bd92e96f4bda47b80a04a39d76bb200a22014",
+          "path": "docs/assets/concept-animations/rf-position-pooling-motion.svg"
+        },
+        {
+          "origin_blob": "f21ca9cc551d1828ba50ee86164ffab6d81d987a",
+          "origin_commit": "109bd92e96f4bda47b80a04a39d76bb200a22014",
+          "path": "docs/assets/concept-animations/rf-position-pooling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "rpe-cue-transfer": {
       "origins": [
         {
