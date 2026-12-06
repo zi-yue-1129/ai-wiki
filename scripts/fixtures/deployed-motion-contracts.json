@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "neuroai-heldout-readout": {
+      "origins": [
+        {
+          "origin_blob": "04ced5e459baaf05ce56bdc292a35b45da17aab6",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-heldout-readout-motion.svg"
+        },
+        {
+          "origin_blob": "b58626af1ea02b2b02481ed3538558413f6b871c",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-heldout-readout-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "neuroai-rdm-geometry": {
+      "origins": [
+        {
+          "origin_blob": "079bee0b5e661fd53349e922eb521e61da881785",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-rdm-geometry-motion.svg"
+        },
+        {
+          "origin_blob": "74b2d8c634b5a39841ec41e85f18a18d038ef9b5",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-rdm-geometry-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "3d-unet-context-tiling": {
       "origins": [
         {

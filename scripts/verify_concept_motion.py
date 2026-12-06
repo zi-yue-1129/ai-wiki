@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "neuroai-heldout-readout": "brain-mind/neuroai/performance-optimised-networks/index",
+    "neuroai-rdm-geometry": "brain-mind/neuroai/performance-optimised-networks/index",
     "grid-path-integration-drift": "brain-mind/neuroai/grid-like-units/index",
     "grid-joint-phase-code": "brain-mind/neuroai/grid-like-units/index",
     "tem-structural-loop-closure": "brain-mind/navigation-cognitive-maps/tolman-eichenbaum-machine/index",
@@ -626,6 +628,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'neuroai-heldout-readout': '0 0 640 360',
+ 'neuroai-rdm-geometry': '0 0 640 360',
  'grid-path-integration-drift': '0 0 640 360',
  'grid-joint-phase-code': '0 0 640 360',
  'tem-structural-loop-closure': '0 0 640 360',
