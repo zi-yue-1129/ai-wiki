@@ -63,6 +63,16 @@ Wilson 與 McNaughton（1994）在大鼠身上同時記錄多個位置細胞。�
 
 假設參考順序為 A–B–C–D，四個細胞各放電一次，且沒有相同的放電時間。Spearman 等級相關係數比較事件順序與參考順序：順向為 +1、反向為 −1，B–D–A–C 則為 0。在假設 24 種排列等機率的簡化虛無模型下，動畫列舉全部排列，並依各自的相關係數加入一個圓點。若事先指定雙尾統計量，只有兩種排列至少與觀察到的相關係數絕對值 1 一樣極端，因此精確 p 值為 2/24（約 0.0833）。在這個小樣本算例中，即使完全吻合也未達 0.05 顯著水準。Diba 與 Buzsáki（2007）將等級相關係數與打亂的替代事件比較；此四細胞窮舉例子僅為教學計算，並非重現原始統計程序或資料。實際分析須選擇符合記錄結構的替代資料、處理重複放電及同名次，並在適用時處理多重比較。
 
+### 增益與需求可以選擇不同的重播記憶
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/replay-gain-need-still.svg" data-motion-src="../../../assets/concept-animations/replay-gain-need-motion.svg" data-still-src="../../../assets/concept-animations/replay-gain-need-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三個候選備份具有固定增益及變動需求。增益與需求的最大乘積由候選 C 切換至 B，A 的增益始終為零。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。所有數值均為人工算例，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/replay-gain-need-still.svg).*
+
+Mattar 與 Daw（2018，方程式 4–6）以備份的期望價值對個別候選備份排序，此價值是增益與需求的乘積。增益衡量造訪目標狀態時策略改變帶來的期望報酬改善，而非單純的預測誤差大小。需求是該狀態未來的期望折扣造訪次數，不是候選項目間正規化的機率。示意增益 A、B、C 分別為 0、0.8、0.4，初始需求為 1、0.2、0.8，故優先值為 0、0.16、0.32。當需求改變為 1、0.8、0.2，乘積變為 0、0.64、0.08。外框標記最大乘積；中間長條連續呈現需求及乘積的插值，數字則顯示兩端點。A 的增益為零，因此單憑高需求仍不足以獲得正的優先值。本例固定增益以隔離需求的作用，不從實際策略估計兩者、不模擬聯合多步備份，也不宣稱生物重播必然遵循此規則。
+
 ## 結果
 
 - 清醒時位置細胞的活動模式，已在睡眠中觀察到重播（Wilson & McNaughton, 1994；Skaggs & McNaughton, 1996）。

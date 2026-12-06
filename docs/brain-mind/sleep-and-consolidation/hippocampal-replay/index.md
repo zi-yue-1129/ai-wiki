@@ -62,6 +62,16 @@ The rows use independently scaled time axes: the four-second run and 0.2-second 
 
 Suppose the reference order is A–B–C–D and each of the four cells fires once with no tied times. The Spearman rank correlation compares the event order with the reference: the forward order has correlation +1, the reverse order −1, and B–D–A–C has correlation 0. Under a toy null in which all 24 permutations are equally likely, the animation enumerates every permutation and adds one dot at its correlation. For the pre-specified two-sided statistic, only two permutations are at least as extreme as an observed absolute correlation of 1, giving an exact p-value of 2/24 (about 0.0833). Even a perfect match is not significant at 0.05 in this tiny example. Diba and Buzsáki (2007) compared rank-order correlations to shuffled surrogate events. The exhaustive four-cell example is a teaching calculation, not a reproduction of their statistical procedure or data. Real analyses must choose surrogates appropriate to the recording structure, account for repeated spikes and ties, and address multiple comparisons where applicable.
 
+### Gain and need can select different memories
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/replay-gain-need-still.svg" data-motion-src="../../../assets/concept-animations/replay-gain-need-motion.svg" data-still-src="../../../assets/concept-animations/replay-gain-need-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three candidate backups have fixed gains and changing need. The largest gain-times-need product switches from candidate C to B; candidate A has zero gain throughout.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). All values are illustrative, not measured data. [GitHub-readable still](../../../assets/concept-animations/replay-gain-need-still.svg).*
+
+Mattar and Daw (2018, equations 4–6) rank candidate individual backups by expected value of backup, the product of gain and need. Gain measures improved expected return from the policy change when visiting the target state, not simply the magnitude of a prediction error. Need is expected discounted future occupancy of that state, not a normalized probability over candidates. The schematic gains A, B, C are 0, 0.8, 0.4; initially their needs are 1, 0.2, 0.8, giving priorities 0, 0.16, 0.32. As the needs change to 1, 0.8, 0.2, the products become 0, 0.64, 0.08. The outline marks the largest product; the intermediate bar lengths interpolate the needs and their products while numeric labels show endpoints. A has zero gain, so high need alone is insufficient. This example isolates need with gain fixed; it does not estimate either quantity from a real policy, model joint multi-step backups, or assert that biological replay follows the proposed rule.
+
 ## Results
 
 - Replay of waking place-cell patterns has been observed during sleep (Wilson & McNaughton, 1994; Skaggs & McNaughton, 1996).
