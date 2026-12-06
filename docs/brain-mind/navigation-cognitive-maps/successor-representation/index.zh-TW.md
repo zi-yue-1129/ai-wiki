@@ -69,6 +69,23 @@ $$
 
 以 Tab 聚焦圖表區，再按左右方向鍵捲動；播放控制會留在可見範圍內。每次抵達狀態時才加入一次折扣造訪；標記在兩個狀態間移動只是轉移示意，不代表部分造訪。完整列 M 保持不變直到整段示範重播；底部數字是各狀態完整造訪的權重。
 
+
+### 向量 TD 更新的動態示範
+
+<img data-source-asset-urls src="../../../assets/concept-animations/successor-td-row-backup-still.svg" data-motion-src="../../../assets/concept-animations/successor-td-row-backup-motion.svg" data-still-src="../../../assets/concept-animations/successor-td-row-backup-still.svg" alt="三列對齊的佔據向量呈現從 A 轉移到 B 時的原始估計、Bootstrap 目標與半步更新。">
+
+*原創教學動畫（CC BY-SA 4.0）。* 在確定性單回合鏈 A → B → C 中，終止狀態 C 只計一次。將 A 的估計列設為 (1, 0, 0)，B 已學得的列設為 (0, 1, 0.5)，折扣因子與學習率均為 0.5。觀察到 A → B 後，當前狀態的 one-hot 向量加上折扣後的 B 列，得到目標 (1, 0.5, 0.25)。向量 TD 誤差為 (0, 0.5, 0.25)，更新後 A 列為 (1, 0.25, 0.125)。橘色列是目標；青綠色列向目標移動一半。插值僅用於呈現一次離散更新，不代表額外的學習步驟；此次更新固定 B 列。所有數值為教學示意，並非神經活動實測值。 在 MkDocs 使用播放／暫停；亦可查看 [GitHub 靜態預覽](../../../assets/concept-animations/successor-td-row-backup-still.svg)。
+
+以 Tab 聚焦圖表區，再按左右方向鍵捲動；播放控制會留在可見範圍內。
+
+### 循環中的重複折扣佔據
+
+<img data-source-asset-urls src="../../../assets/concept-animations/successor-cycle-occupancy-still.svg" data-motion-src="../../../assets/concept-animations/successor-cycle-occupancy-motion.svg" data-still-src="../../../assets/concept-animations/successor-cycle-occupancy-still.svg" alt="標記在 A 與 B 之間交替移動，逐一揭露六次折扣造訪，並分別累積兩個狀態的佔據量。">
+
+*原創教學動畫（CC BY-SA 4.0）。* 在持續性的確定性循環 A → B → A 中，從 A 出發，折扣因子為 0.5。每次抵達才加入對應權重，包含時間零的初始造訪。至時間五為止，A 的總和為 1 + 1/4 + 1/16 = 1.3125；B 的總和為 1/2 + 1/8 + 1/32 = 0.65625。這些是截斷的累積佔據量而非機率；無限時域的等比級數分別為 4/3 與 2/3。橘色標記在抵達前後的移動只是視覺示意，不會加入部分造訪。動畫重播只是重設圖表，而非持續性過程終止。所有數值為解析教學算例，並非實測結果。 在 MkDocs 使用播放／暫停；亦可查看 [GitHub 靜態預覽](../../../assets/concept-animations/successor-cycle-occupancy-still.svg)。
+
+以 Tab 聚焦圖表區，再按左右方向鍵捲動；播放控制會留在可見範圍內。
+
 ## 結果
 
 Dayan（1993）以一個導航任務說明此方法，摘要把結果描述為在各狀態之間適當地分布。摘要把這視為方法的示範，而非關於大腦的證據。

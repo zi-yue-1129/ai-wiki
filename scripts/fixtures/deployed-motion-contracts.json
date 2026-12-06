@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "successor-td-row-backup": {
+      "origins": [
+        {
+          "origin_blob": "0f6d21c25fb2a08032fdfb36c9dd831386d267ae",
+          "origin_commit": "6e078c3f59bb37396f9dfb2f2248137ad34de93c",
+          "path": "docs/assets/concept-animations/successor-td-row-backup-motion.svg"
+        },
+        {
+          "origin_blob": "b13650e2b4ad4bb7a486417e29dcbc741c6460ed",
+          "origin_commit": "6e078c3f59bb37396f9dfb2f2248137ad34de93c",
+          "path": "docs/assets/concept-animations/successor-td-row-backup-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "successor-cycle-occupancy": {
+      "origins": [
+        {
+          "origin_blob": "86b5fc5453c556bb7485bece57f3c98fa55d7250",
+          "origin_commit": "6e078c3f59bb37396f9dfb2f2248137ad34de93c",
+          "path": "docs/assets/concept-animations/successor-cycle-occupancy-motion.svg"
+        },
+        {
+          "origin_blob": "c7371c815821900d2957fdc00151c2f4df21ed28",
+          "origin_commit": "6e078c3f59bb37396f9dfb2f2248137ad34de93c",
+          "path": "docs/assets/concept-animations/successor-cycle-occupancy-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "3d-unet-context-tiling": {
       "origins": [
         {

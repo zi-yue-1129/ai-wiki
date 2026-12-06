@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "successor-td-row-backup": "brain-mind/navigation-cognitive-maps/successor-representation/index",
+    "successor-cycle-occupancy": "brain-mind/navigation-cognitive-maps/successor-representation/index",
     "ofc-finite-horizon-gain": "brain-mind/motor-control/optimal-feedback-control/index",
     "ofc-signal-noise-variance": "brain-mind/motor-control/optimal-feedback-control/index",
     "forward-delayed-replay": "brain-mind/motor-control/internal-forward-models/index",
@@ -618,6 +620,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'successor-td-row-backup': '0 0 640 360',
+ 'successor-cycle-occupancy': '0 0 640 360',
  'ofc-finite-horizon-gain': '0 0 640 360',
  'ofc-signal-noise-variance': '0 0 640 360',
  'forward-delayed-replay': '0 0 640 360',
