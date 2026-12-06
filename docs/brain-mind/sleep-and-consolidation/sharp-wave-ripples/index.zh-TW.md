@@ -44,6 +44,26 @@ aliases:
 
 各實驗室的門檻與頻帶限制不同，因此不同研究的結果未必能直接比較。
 
+### 緩慢尖波與快速漣波
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/swr-signal-components-still.svg" data-motion-src="../../../assets/concept-animations/swr-signal-components-motion.svg" data-still-src="../../../assets/concept-animations/swr-signal-components-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三條同步顯示的曲線在同一個 100 毫秒時間軸上呈現示意寬頻訊號、緩慢負向偏轉與具有振幅包絡的 200 Hz 漣波。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站提供播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。所有波形、振幅及時間均為示意，並非實測資料。 [GitHub 靜態預覽](../../../assets/concept-animations/swr-signal-components-still.svg).*
+
+上方曲線是下方兩條曲線相對於各自基準線的分量相加而成。此圖向下偏轉代表負電位；實際尖波極性取決於記錄位置。200 Hz 正弦波的週期為 5 毫秒，示意振盪位於 25–75 毫秒之間，振幅逐漸增加後減小。Buzsáki 等人（1992）報告 CA1 中接近 200 Hz 的短暫振盪。下方曲線是用於建構訊號的已知分量，不是經實測驗證的帶通濾波器輸出；真實濾波可能扭曲暫態訊號，單憑振盪功率也不能確立重播（Liu 等人，2022）。
+
+### 振幅門檻與最短持續時間
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/swr-duration-gate-still.svg" data-motion-src="../../../assets/concept-animations/swr-duration-gate-motion.svg" data-still-src="../../../assets/concept-animations/swr-duration-gate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩個相同峰值的包絡分別超過門檻 10 與 40 毫秒；以 25 毫秒為最短持續時間，第一個被排除、第二個被保留。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站提供播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。所有波形、振幅及時間均為示意，並非實測資料。 [GitHub 靜態預覽](../../../assets/concept-animations/swr-duration-gate-still.svg).*
+
+偵測器由左至右追蹤包絡。第一段超過門檻的區間從 20 至 30 毫秒（10 毫秒），第二段從 60 至 100 毫秒（40 毫秒）。兩者峰值相同，但只有第二段滿足示意的 25 毫秒最短持續時間；各段的判定標籤在區間結束後顯示。這只是候選事件篩選的一個階段，而非確定的生理分類。此包絡為人工建構，與前一個訊號算例獨立。Liu 等人（2022）說明頻帶、振幅及持續時間的選擇會影響偵測率，雜訊也可能產生類似漣波的訊號。解讀保留的事件前，應記錄偵測參數並檢查寬頻訊號與記錄情境。
+
 ## 結果
 
 - Buzsáki 等人（1992）報告，靜止不動、進食與慢波睡眠期間，CA1 出現約 200 Hz 的短暫網路振盪。
@@ -89,3 +109,4 @@ aliases:
 ### 綜述與教科書
 
 - Buzsáki, G. (2015). Hippocampal sharp wave-ripple: A cognitive biomarker for episodic memory and planning. *Hippocampus* 25, 1073–1188. https://doi.org/10.1002/hipo.22488 — 關於尖波漣波、其迴路起源，以及其在重播、記憶鞏固與規劃中角色的長篇綜述。
+- Liu, A. A., Henin, S., Abbaspoor, S. et al. (2022). A consensus statement on detection of hippocampal sharp wave ripples and differentiation from other fast oscillations. *Nature Communications* 13, 6000. https://doi.org/10.1038/s41467-022-33536-x — 討論記錄與偵測標準、偽陽性，以及參數選擇如何影響報告的漣波發生率。

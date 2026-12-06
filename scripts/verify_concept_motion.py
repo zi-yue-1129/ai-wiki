@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "swr-signal-components": "brain-mind/sleep-and-consolidation/sharp-wave-ripples/index",
+    "swr-duration-gate": "brain-mind/sleep-and-consolidation/sharp-wave-ripples/index",
     "hippocampal-replay-direction": "brain-mind/sleep-and-consolidation/hippocampal-replay/index",
     "hippocampal-replay-shuffle": "brain-mind/sleep-and-consolidation/hippocampal-replay/index",
     "hippocampal-grid-novelty": "brain-mind/memory-learning/hippocampal-spatial-resolution/index",
@@ -586,6 +588,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'swr-signal-components': '0 0 640 360',
+ 'swr-duration-gate': '0 0 640 360',
  'hippocampal-replay-direction': '0 0 640 360',
  'hippocampal-replay-shuffle': '0 0 640 360',
  'hippocampal-grid-novelty': '0 0 640 360',

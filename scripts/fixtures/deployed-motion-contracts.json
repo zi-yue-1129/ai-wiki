@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "swr-signal-components": {
+      "origins": [
+        {
+          "origin_blob": "d61367aabc2ed665e11ca38d26409cdb9bea63db",
+          "origin_commit": "c7f758b308b3c36abb0b06525862558be464477f",
+          "path": "docs/assets/concept-animations/swr-signal-components-motion.svg"
+        },
+        {
+          "origin_blob": "96b2731a30de91de401d3fe57b69245eef5088ba",
+          "origin_commit": "c7f758b308b3c36abb0b06525862558be464477f",
+          "path": "docs/assets/concept-animations/swr-signal-components-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "swr-duration-gate": {
+      "origins": [
+        {
+          "origin_blob": "ffc17e9c9352eb6577acd01f91c13664b3d12849",
+          "origin_commit": "c7f758b308b3c36abb0b06525862558be464477f",
+          "path": "docs/assets/concept-animations/swr-duration-gate-motion.svg"
+        },
+        {
+          "origin_blob": "07c8b0be5643cee9f27f37d458532419f8001796",
+          "origin_commit": "c7f758b308b3c36abb0b06525862558be464477f",
+          "path": "docs/assets/concept-animations/swr-duration-gate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "mtl-rehearsal-distraction": {
       "origins": [
         {
