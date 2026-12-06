@@ -69,6 +69,22 @@ $$
 
 不同於前一張圖的觀測修正，此例是在各次試驗間更新模型參數。假設純量前向模型的預測為 `y_hat = w u`，重複的指令為 `u = 1`，觀測結果為 `y = 1`，初始參數 `w = 0`，平方損失為 `L = (y_hat − y)^2 / 2`。以學習率 0.5 執行梯度下降，得到 `w_next = w + 0.5 (1 − w)`。三次更新後的預測分別是 0.5、0.75、0.875，剩餘誤差為 0.5、0.25、0.125。藍色點代表離散更新，連線只是逐步揭露結果，並非額外觀測；橘色虛線標示剩餘預測誤差。下方引用的 Shadmehr、Smith 與 Krakauer（2010）回顧感覺預測誤差驅動的運動適應。此為監督式學習的人工算例，並非該研究的適應模型、生理實測數據，亦不表示大腦執行梯度下降。
 
+### 動態示例：延遲觀測與指令重播
+
+<img data-source-asset-urls src="../../../assets/concept-animations/forward-delayed-replay-still.svg" data-motion-src="../../../assets/concept-animations/forward-delayed-replay-motion.svg" data-still-src="../../../assets/concept-animations/forward-delayed-replay-still.svg" alt="時間零的觀測值 0.5 在時間二抵達；重播兩個已儲存的單位指令後，最新估計由 2 修正為 2.5。">
+
+*原創教學示意（CC BY-SA 4.0）。* GitHub 顯示最終靜態預覽；MkDocs 提供 10 秒連續動畫，可播放／暫停並支援鍵盤與減少動態效果偏好。以 Tab 聚焦圖表區，再按左右方向鍵捲動。 [直接開啟動畫 SVG](../../../assets/concept-animations/forward-delayed-replay-motion.svg).
+
+前一個量測更新示例使用時間相符的預測與觀測。真正延遲的觀測則必須對應其原始時間戳記。考慮人工設定的確定性系統 `x_next = x + u`，初始估計為零，保留兩個已執行的指令（+1、+1）；時間 0、1、2 的預測狀態依序為 (0, 1, 2)。在時間 2 收到對時間 0 狀態的精確觀測值 0.5。將歷史估計替換為 0.5（此純量算例相當於單位增益），再使用儲存的指令重新計算預測，得到 (0.5, 1.5, 2.5)。橘色虛線箭頭指出觀測的時間戳記，青綠色線段逐步揭露重新計算的結果；指令是在模型中重播，而非再次實際執行。若誤將 0.5 當作當前觀測值，便會錯誤地將估計往回拉。有量測雜訊或動力學不確定性時，增益、共變異數與中間觀測也會影響更新。此為延遲量測的人工計算示例，非實測結果或生物演算法的重現。
+
+### 動態示例：逆向指令的非唯一性
+
+<img data-source-asset-urls src="../../../assets/concept-animations/inverse-command-redundancy-still.svg" data-motion-src="../../../assets/concept-animations/inverse-command-redundancy-motion.svg" data-still-src="../../../assets/concept-animations/inverse-command-redundancy-still.svg" alt="標記沿兩個指令總和為一的直線移動，指令長條此消彼長，而平方努力成本在兩者均分時達到最小值。">
+
+*原創教學示意（CC BY-SA 4.0）。* GitHub 顯示最終靜態預覽；MkDocs 提供 10 秒連續動畫，可播放／暫停並支援鍵盤與減少動態效果偏好。以 Tab 聚焦圖表區，再按左右方向鍵捲動。 [直接開啟動畫 SVG](../../../assets/concept-animations/inverse-command-redundancy-motion.svg).
+
+前向映射不一定具有唯一的反函數。假設兩個非負純量致動器具有相同的單位效應，因此輸出位移為 `y = u1 + u2`，期望位移為 1。藍色直線上從 (0, 1) 到 (1, 0) 的所有指令組合均能達成目標；這些指令的差異位於前向映射的零空間。若努力成本為 `J = u1^2 + u2^2`，代入 `u2 = 1 − u1` 可得 `J = 2(u1 − 0.5)^2 + 0.5`。均分指令 (0.5, 0.5) 是此成本下的唯一最小值，兩個端點的成本皆為 1。移動標記與同步長條是在比較可行指令，而非連續學習更新或最佳化軌跡。努力長條以平方函數的取樣值進行插值。真實逆向動力學可能涉及非線性、不對稱致動器成本與限制條件；這些是人工示意數值，而非肌肉活動實測值。此例將上文前向模型與逆向模型的區別連結至[最優回饋控制](../optimal-feedback-control/index.md)討論的冗餘問題。
+
 ## 結果
 
 前向模型的實驗證據是間接的。前向模型不能直接觀察，它的存在是從行為推斷出來的。Wolpert、Ghahramani 與 Jordan（1995）主張感覺運動整合需要內部模型。Wolpert、Miall 與 Kawato（1998）則回顧小腦中的內部模型。

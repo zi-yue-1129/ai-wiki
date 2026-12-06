@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "forward-delayed-replay": {
+      "origins": [
+        {
+          "origin_blob": "83e47ecfbbab97b8d43d48f85eae3cfcba820594",
+          "origin_commit": "ba8b4941aa8e648dd699e002010d64e3baf8906b",
+          "path": "docs/assets/concept-animations/forward-delayed-replay-motion.svg"
+        },
+        {
+          "origin_blob": "8d936f020432eea203899d6451d17a38de80c75c",
+          "origin_commit": "ba8b4941aa8e648dd699e002010d64e3baf8906b",
+          "path": "docs/assets/concept-animations/forward-delayed-replay-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "inverse-command-redundancy": {
+      "origins": [
+        {
+          "origin_blob": "a2db48096c301d3c407a33f9f95dfdd0b305e8c0",
+          "origin_commit": "ba8b4941aa8e648dd699e002010d64e3baf8906b",
+          "path": "docs/assets/concept-animations/inverse-command-redundancy-motion.svg"
+        },
+        {
+          "origin_blob": "8b23b8c0dbf85ebbf13902177bc3759f46fdeda3",
+          "origin_commit": "ba8b4941aa8e648dd699e002010d64e3baf8906b",
+          "path": "docs/assets/concept-animations/inverse-command-redundancy-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "cerebellar-selective-update": {
       "origins": [
         {
