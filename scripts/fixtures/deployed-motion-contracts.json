@@ -11538,6 +11538,36 @@
           "blob": "4928cb237538163fbf43b346c0b975cb5e0aa17d"
         }
       ]
+    },
+    "tem-structural-loop-closure": {
+      "origins": [
+        {
+          "origin_blob": "833749a539d89bb8e94ad18667bcef330cb2e4bd",
+          "origin_commit": "30b965bea20f53615868fec92ce2f047a9ee1c90",
+          "path": "docs/assets/concept-animations/tem-structural-loop-closure-motion.svg"
+        },
+        {
+          "origin_blob": "58d6e58f2dbd10f91440a540a9f179c2423e4297",
+          "origin_commit": "30b965bea20f53615868fec92ce2f047a9ee1c90",
+          "path": "docs/assets/concept-animations/tem-structural-loop-closure-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "tem-conjunctive-binding": {
+      "origins": [
+        {
+          "origin_blob": "48551cbd1531b7b40857bcdca2955858949878ac",
+          "origin_commit": "30b965bea20f53615868fec92ce2f047a9ee1c90",
+          "path": "docs/assets/concept-animations/tem-conjunctive-binding-motion.svg"
+        },
+        {
+          "origin_blob": "84ea97b54ac48cf31794fa3bc35f20a8dad4ec84",
+          "origin_commit": "30b965bea20f53615868fec92ce2f047a9ee1c90",
+          "path": "docs/assets/concept-animations/tem-conjunctive-binding-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

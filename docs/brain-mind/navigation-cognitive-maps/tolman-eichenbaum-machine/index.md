@@ -49,6 +49,20 @@ TEM is a neural network trained by prediction, and it is not summarised by one e
 
 The full architecture and training details are in the paper. This page gives the outline only.
 
+### Structural transfer through loop closure
+
+<img data-source-asset-urls src="../../../assets/concept-animations/tem-structural-loop-closure-still.svg" data-motion-src="../../../assets/concept-animations/tem-structural-loop-closure-motion.svg" data-still-src="../../../assets/concept-animations/tem-structural-loop-closure-still.svg" alt="Two square maps share a right-down-left-up action cycle; new sensory cues are revealed on arrival and the starting cue X is predicted before the final move">
+
+*Original teaching animation (CC BY-SA 4.0).* The learned map and the new environment share the same four directed transitions, but their sensory identities differ. Starting at X in the new environment, the agent observes Y, Z and W on successive arrivals. Before moving up from W, the shared transition structure predicts a return to the starting state; the remembered local binding predicts X, not A from the old environment. Unknown cues cannot be predicted merely from the graph. This schematic deterministic example illustrates the loop-closure principle discussed by Whittington et al. (2020), not a trained TEM rollout or a recorded neural response. R, D, L and U denote right, down, left and up. Use Play/Pause on MkDocs or view the [GitHub-readable static preview](../../../assets/concept-animations/tem-structural-loop-closure-still.svg).
+
+### Binding a shared sensory cue to distinct structural states
+
+<img data-source-asset-urls src="../../../assets/concept-animations/tem-conjunctive-binding-still.svg" data-motion-src="../../../assets/concept-animations/tem-conjunctive-binding-motion.svg" data-still-src="../../../assets/concept-animations/tem-conjunctive-binding-still.svg" alt="Two different one-hot structural vectors are combined with the same sensory vector; the outer products activate different rows of a two-by-two matrix">
+
+*Original teaching animation (CC BY-SA 4.0).* Let the structural vectors for A and B be (1, 0) and (0, 1), and the same sensory cue X be (1, 0). Their outer products (structural vector as a column, sensory vector as a row) give matrices with a single active entry at row 1, column 1 and row 2, column 1, respectively. Empty cells mean the result has not yet been revealed; zero entries appear when the result is computed. This toy example isolates conjunctive coding: sensory identity alone is insufficient to distinguish the two states, but distinct structural codes can disambiguate them. TEM uses a related expanded elementwise product with compression, filtering and activation in its inference model (Whittington et al., 2020, STAR Methods); this illustration is not a reproduction of its learned distributed representations or Hebbian memory dynamics. Values are schematic. Use Play/Pause or the [GitHub-readable static preview](../../../assets/concept-animations/tem-conjunctive-binding-still.svg).
+
+Focus each figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.
+
 ## Results
 
 The results below are from the introduction and results of the earlier bioRxiv preprint of the same work (Whittington et al., 2019). The published Cell article extends the preprint, so its claims should be checked against that version.

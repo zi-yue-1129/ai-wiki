@@ -50,6 +50,20 @@ TEM 是以預測來訓練的神經網路，無法用單一方程式概括。以�
 
 完整的架構與訓練細節在論文中。本頁只給出大綱。
 
+### 透過閉環展現結構轉移
+
+<img data-source-asset-urls src="../../../assets/concept-animations/tem-structural-loop-closure-still.svg" data-motion-src="../../../assets/concept-animations/tem-structural-loop-closure-motion.svg" data-still-src="../../../assets/concept-animations/tem-structural-loop-closure-still.svg" alt="兩張方形地圖共用右、下、左、上的動作循環；新環境的感官線索在抵達時揭露，最後一步之前預測回到起始線索 X">
+
+*原創教學動畫（CC BY-SA 4.0）。* 已學得的地圖與新環境共用四個有向轉移，但感官身分不同。在新環境從 X 出發，依序抵達並觀察 Y、Z、W。從 W 向上移動之前，共用轉移結構可預測將回到起始狀態，而新環境已記住的局部綁定可預測 X，而不是舊環境的 A。單靠圖結構無法預測尚未見過的感官線索。此確定性示意算例說明 Whittington 等人（2020）討論的閉環原理，並非訓練完成的 TEM 推論軌跡或神經實測反應。R、D、L、U 分別表示右、下、左、上。MkDocs 可使用播放／暫停，亦可查看 [GitHub 靜態預覽](../../../assets/concept-animations/tem-structural-loop-closure-still.svg)。
+
+### 相同感官線索與不同結構狀態的綁定
+
+<img data-source-asset-urls src="../../../assets/concept-animations/tem-conjunctive-binding-still.svg" data-motion-src="../../../assets/concept-animations/tem-conjunctive-binding-motion.svg" data-still-src="../../../assets/concept-animations/tem-conjunctive-binding-still.svg" alt="兩個不同的 one-hot 結構向量與同一感官向量結合，外積啟用二乘二矩陣中的不同列位置">
+
+*原創教學動畫（CC BY-SA 4.0）。* 假設 A、B 的結構向量分別為 (1, 0)、(0, 1)，而相同的感官線索 X 為 (1, 0)。將結構向量視為直行向量、感官向量視為橫列向量，兩者外積所得矩陣唯一啟用的元素分別位於第 1 橫列第 1 直行、第 2 橫列第 1 直行。空白格表示尚未揭露結果，運算完成後才顯示零值。此簡化算例隔離聯合編碼的作用：僅憑感官身分無法區分兩個狀態，但不同的結構編碼可以消除歧義。TEM 在推論模型中使用相關的擴展逐元素乘積，並結合壓縮、濾波與活化（Whittington 等人，2020，STAR Methods）；此圖並非其學得的分散式表徵或 Hebbian 記憶動力學的重現。數值均為示意。可使用播放／暫停，或查看 [GitHub 靜態預覽](../../../assets/concept-animations/tem-conjunctive-binding-still.svg)。
+
+以 Tab 聚焦各圖表區，再按左右方向鍵捲動；播放控制會留在可見範圍內。
+
 ## 結果
 
 以下結果取自同一研究較早的 bioRxiv 預印本的引言與結果部分（Whittington 等人，2019）。正式發表的 Cell 文章有所擴充，相關主張應以該版本為準。
