@@ -66,6 +66,28 @@ aliases:
 
 位置策略使用分數函數梯度（score-function gradient），而非直接對取樣出的影像座標微分。為隔離更新方向，考慮一個選擇位置 A 的機率為 p = sigmoid(z) 的二元策略。若取樣到 A，log p 對 z 的導數為 1 − p。設定基準值 b = 0.5、初始 z = 0，梯度上升的步長為 2，則 logit 的更新量為 2(R − b)(1 − p)：獎勵為 1 時得到 z = 0.5，獎勵為 0 時得到 z = −0.5，更新後機率約為 0.6225 與 0.3775。兩列各自從相同的初始策略開始；長條的移動只是初值與終值間的插值，而非連續訓練步驟。實際 RAM 的位置策略從連續分布取樣並學習基準值；此處的二元機率及固定基準值皆為教學示意。負的優勢值不一定能辨識是哪一次注視造成錯誤決策。
 
+### 多解析度注視：相同輸出大小，不同視野
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-retina-scales-still.svg" data-motion-src="../../../assets/concept-animations/ram-retina-scales-motion.svg" data-still-src="../../../assets/concept-animations/ram-retina-scales-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="中央 2 × 2 裁切保留原始像素；較大的 4 × 4 裁切依序平均四個區塊，形成四個粗解析度像素。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）；數值皆為人工示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/ram-retina-scales-still.svg).*
+
+兩個裁切區域共用同一中心。藍框選取中央 2 × 2 像素，青綠框涵蓋 4 × 4 場景；橘色虛線框依序掃過較大裁切中的四個不重疊 2 × 2 區塊，將各區塊的平均值寫入對應的粗解析度輸出格。將深色像素編碼為 1、白色像素編碼為 0，細解析度輸出的兩列為 (1, 0) 與 (0, 1)，粗解析度輸出的兩列則為 (0.25, 0.75) 與 (0.75, 0.25)。兩個輸出各有四個值，因此以較低的空間解析度編碼較廣的情境資訊；串接後共有八個值。這是以區塊平均建構的人工灰階算例，並非原論文的確切縮放實作或實驗資料。Mnih 等人（2014）第 4 節描述將逐漸擴大的同心正方形影像區塊縮放至相同大小後串接。逐格揭露是為了解釋運算，不代表實際推論時間。
+
+### 與動作無關的基準值改變變異數，而非期望值
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-baseline-variance-still.svg" data-motion-src="../../../assets/concept-animations/ram-baseline-variance-motion.svg" data-still-src="../../../assets/concept-animations/ram-baseline-variance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩個等機率的梯度樣本從 0.5 與 0 移至相同的 0.25；基準值由 0 增至 0.5 時，變異數長條縮至零，而平均值不變。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）；數值皆為人工示意，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/ram-baseline-variance-still.svg).*
+
+考慮獨立的單步二元動作算例，A、B 機率各為 0.5，確定性獎勵分別為 1 與 0。策略由單一 logit z 參數化，選擇 A 的機率為 sigmoid(z)。在 z = 0 時，A、B 的分數函數導數分別為 +0.5 與 −0.5。若使用共用且與動作無關的基準值 b，梯度樣本分別是 0.5(1 − b) 與 0.5b。無論 b 為何，其期望值皆為 0.25；母體變異數為 (0.25 − 0.5b) 的平方。因此 b = 0 時，樣本為 0.5 與 0，變異數為 0.0625；b = 0.5 時兩者皆為 0.25，變異數為零。空心圓標記初始樣本，實心圓隨 b 增加而移動，垂直虛線標記不變的期望值。循環重設是重新比較，不是訓練步驟。
+
+在相同策略下，與動作無關的基準值對分數函數梯度的期望貢獻為零（計算策略梯度時固定基準值）。並非任意基準值都能降低變異數；此處零變異數是對稱且獎勵確定的特殊算例結果。這不是 RAM 的訓練軌跡，也不表示學得的基準值可消除實際軌跡的變異。參見 Mnih 等人（2014）第 3.2 節對變異數降低的討論。
+
 ## 結果
 
 論文報告，此模型學會注意影像中的相關部分，並在其測試的任務上分類準確，包括平移過的 MNIST 任務與動態控制任務。它的效率來自只處理少數注視點，而非整張影像。論文中的數字應以原論文為準；本頁不引用這些數字。

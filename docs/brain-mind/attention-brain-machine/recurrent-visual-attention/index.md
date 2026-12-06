@@ -67,6 +67,28 @@ In this schematic, the green window selects the circle first and the triangle se
 
 The location policy uses a score-function gradient rather than differentiating through the sampled image coordinates. To isolate the sign of the update, consider a toy binary policy with probability p = sigmoid(z) of choosing location A. For a sampled A, the derivative of log p with respect to z is 1 − p. With a baseline b = 0.5, initial z = 0, and gradient-ascent step size 2, the logit update is 2(R − b)(1 − p): reward 1 gives z = 0.5 and reward 0 gives z = −0.5. The new probabilities are approximately 0.6225 and 0.3775. Both rows start independently from the same policy. The moving bars interpolate between the initial and final probabilities, not successive training updates. A real RAM policy samples locations from a continuous distribution and learns a baseline; these binary probabilities and the fixed baseline are illustrative. A negative advantage need not identify which individual glimpse caused a wrong decision.
 
+### Multi-resolution glimpse: equal-sized outputs, different fields of view
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-retina-scales-still.svg" data-motion-src="../../../assets/concept-animations/ram-retina-scales-motion.svg" data-still-src="../../../assets/concept-animations/ram-retina-scales-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A central two-by-two crop retains exact pixels; a wider four-by-four crop is reduced to four cells by averaging its quadrants in order.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). All values are illustrative, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/ram-retina-scales-still.svg).*
+
+Both crops share the same center. The blue outline selects the central 2 × 2 pixels; the teal outline covers the 4 × 4 scene. The orange dashed box visits each non-overlapping 2 × 2 block of the larger crop, and its average is written to the corresponding coarse output cell. With dark pixels encoded as 1 and white pixels as 0, the fine output has rows (1, 0) and (0, 1); the coarse output has rows (0.25, 0.75) and (0.75, 0.25). Each output contains four values, so wider context is encoded at lower spatial resolution. The two outputs can be concatenated into eight values. This is an invented grayscale example using block averaging, not the paper's exact resize implementation or experimental data. Mnih et al. (2014), section 4, describe centered square patches of increasing width resized to a common size and concatenated. The sequential block reveal explains the arithmetic, not the timing of actual inference.
+
+### An action-independent baseline changes variance, not the mean
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ram-baseline-variance-still.svg" data-motion-src="../../../assets/concept-animations/ram-baseline-variance-motion.svg" data-still-src="../../../assets/concept-animations/ram-baseline-variance-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two equally probable gradient samples move from 0.5 and 0 to the same value 0.25 as the baseline rises from 0 to 0.5; the variance bar shrinks to zero while the mean stays fixed.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). All values are illustrative, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/ram-baseline-variance-still.svg).*
+
+Consider an independent one-step toy problem with binary actions A and B, probability 0.5 for each, and deterministic rewards 1 and 0 respectively. The policy is parameterized by a single logit z, with probability sigmoid(z) for A. At z = 0 the score derivatives for A and B are +0.5 and −0.5. For a shared action-independent baseline b, the gradient samples are 0.5(1 − b) and 0.5b. Their mean is 0.25 for every b; their population variance is (0.25 − 0.5b) squared. Thus at b = 0 the samples are 0.5 and 0 with variance 0.0625; at b = 0.5 they are both 0.25 with variance zero. Hollow circles mark the initial samples; solid circles move as b increases, and the dashed vertical line marks the unchanged mean. The loop resets the comparison, not a training step.
+
+An action-independent baseline has zero expected contribution to the score-function gradient under the same policy (holding the baseline fixed during the policy-gradient calculation). Variance need not decrease for every baseline; zero variance here is a special consequence of the chosen symmetric, deterministic example. This is not a RAM training trajectory or a claim that a learned baseline eliminates real trajectory variance. See the variance-reduction discussion in Mnih et al. (2014), section 3.2.
+
 ## Results
 
 The paper reports that the model learns to attend to the relevant part of an image and classifies accurately on the tasks it tests, including a translated-MNIST task and a dynamic-control task. Its efficiency comes from processing a few glimpses instead of the whole image. The paper's numbers should be read from the paper itself; this page does not quote them.

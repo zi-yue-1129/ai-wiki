@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ram-retina-scales": {
+      "origins": [
+        {
+          "origin_blob": "b5bcd71513aa5a755189f05719d0a67cc3a09dd4",
+          "origin_commit": "5cdc4c617187b506b324d9202963aac466243a7e",
+          "path": "docs/assets/concept-animations/ram-retina-scales-motion.svg"
+        },
+        {
+          "origin_blob": "a98573cb246d8a209bb4fc4a9edc32d1f8730941",
+          "origin_commit": "5cdc4c617187b506b324d9202963aac466243a7e",
+          "path": "docs/assets/concept-animations/ram-retina-scales-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ram-baseline-variance": {
+      "origins": [
+        {
+          "origin_blob": "57ae8933232dba2b8934338f285ab412e54e989f",
+          "origin_commit": "5cdc4c617187b506b324d9202963aac466243a7e",
+          "path": "docs/assets/concept-animations/ram-baseline-variance-motion.svg"
+        },
+        {
+          "origin_blob": "40dc6503c486007802badd890aeac4a65d312125",
+          "origin_commit": "5cdc4c617187b506b324d9202963aac466243a7e",
+          "path": "docs/assets/concept-animations/ram-baseline-variance-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "ram-glimpse-memory": {
       "origins": [
         {

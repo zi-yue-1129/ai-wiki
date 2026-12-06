@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "ram-retina-scales": "brain-mind/attention-brain-machine/recurrent-visual-attention/index",
+    "ram-baseline-variance": "brain-mind/attention-brain-machine/recurrent-visual-attention/index",
     "ram-glimpse-memory": "brain-mind/attention-brain-machine/recurrent-visual-attention/index",
     "ram-policy-credit": "brain-mind/attention-brain-machine/recurrent-visual-attention/index",
     "attention-biased-mixture": "brain-mind/attention-brain-machine/biased-competition/index",
@@ -600,6 +602,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'ram-retina-scales': '0 0 640 360',
+ 'ram-baseline-variance': '0 0 640 360',
  'ram-glimpse-memory': '0 0 640 360',
  'ram-policy-credit': '0 0 640 360',
  'attention-biased-mixture': '0 0 640 360',
