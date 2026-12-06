@@ -138,6 +138,57 @@ x_{t+1}=\tfrac12 x_t+1,\qquad \dot x_{t+1}=\tfrac12\dot x_t.
 
 The two synchronized curves show \(x_t=2+2^{1-t}\) approaching the fixed point \(2\) and \(\dot x_t=2^{-t}\) shrinking to zero. At \(t=5\), \(x_5=2.0625\) while \(\dot x_5=0.03125\). **Do not conflate state convergence with sensitivity:** the orange curve is the derivative with respect to the initial state, not the state itself. These are exact hand-calculated toy values, not measurements from a learned model. On MkDocs the shared player supports Play/Pause and keyboard activation; reduced-motion visitors initially see the still.
 
+### Finite iterations and the fixed-point JVP
+
+The loop above differentiates with respect to its **initial state**. A solver may instead depend on a parameter at every iteration. Differentiating a fixed number of iterations gives the derivative of that finite computation; implicitly differentiating its fixed-point equation targets the solution map. These are different objects before convergence.[^implicit]
+
+For a **constructed scalar example**, hold the initial state at zero, vary the coefficient $a$ with seed $\dot a=1$, and keep the constant term fixed:
+
+$$
+\begin{aligned}
+x_0&=0,&x_{t+1}&=a x_t+1,\\
+s_0&=0,&s_{t+1}&=x_t+a s_t,
+\end{aligned}
+$$
+
+where $s_t=\partial x_t/\partial a$. The term $x_t$ comes from differentiating the coefficient; omitting it incorrectly treats the coefficient as constant and leaves this parameter tangent at zero. For a fixed integer $T\geq0$, the finite output and its JVP are
+
+$$
+x_T(a)=\sum_{j=0}^{T-1}a^j,\qquad
+s_T(a)=\sum_{j=1}^{T-1}j a^{j-1}.
+$$
+
+Empty sums are zero. At $a=1/2$, exact arithmetic gives:
+
+| Iterations $T$ | State $x_T$ | Parameter JVP $s_T$ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 0 |
+| 2 | 1.5 | 1 |
+| 4 | 1.875 | 2.75 |
+| 8 | 1.9921875 | 3.859375 |
+
+For $|a|<1$, the fixed point is $x_*(a)=1/(1-a)$. Differentiating $x_*=a x_*+1$ gives $(1-a)s_*=x_*$, hence $s_*(1/2)=4$. Both finite sequences converge to their fixed-point values, but their errors at $a=1/2$ differ:
+
+$$
+2-x_T=2^{1-T},\qquad
+4-s_T=(T+1)2^{2-T}.
+$$
+
+At eight iterations the relative state error is $1/256$, while the relative JVP error is $9/256$. A state close to its limit therefore need not meet the same relative accuracy target for its derivative. These are analytic teaching values, not measured solver performance.
+
+More generally, let a continuously differentiable map $g$ define a local solution branch by $x_*(\theta)=g(x_*(\theta),\theta)$. For parameter seed $v$, its JVP $w=J_{x_*}(\theta)v$ satisfies
+
+$$
+(I-G_x)w=G_\theta v,
+$$
+
+where $G_x=\partial_x g(x_*,\theta)$ and $G_\theta=\partial_\theta g(x_*,\theta)$. The implicit function theorem requires $I-G_x$ to be nonsingular here. Computing this JVP entails a linear solve; it does not require forming the full solution Jacobian.[^implicit] At an approximate root, the implicit derivative also has approximation error. State convergence alone is not a general justification for interchanging a limit and differentiation.
+
+Specify whether the intended derivative is that of **$T$ fixed iterations** or the **solution equation**, and check derivative accuracy separately. If a tolerance determines $T$ through comparisons, ordinary branchwise AD does not differentiate that discrete stopping decision.
+
+[^implicit]: Blondel et al., *Efficient and Modular Implicit Differentiation* (2022), in References: Section 1 contrasts unrolled iterations with solution differentiation; Section 2.1 derives fixed-point JVPs from a linear system, and Section 3 studies approximate-solution Jacobian errors.
+
 ### Forward-over-reverse: differentiate the gradient along a direction
 
 <div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Horizontally scrollable Hessian-vector product teaching animation">
@@ -294,6 +345,8 @@ Forward mode is the efficient choice for sensitivity analysis and for Jacobian-v
 
 - Griewank and Walther, *Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation*, SIAM (2008). https://doi.org/10.1137/1.9780898717761 — Standard textbook covering tangent-linear models, the cost of each mode, and second derivatives.
 - Baydin, Pearlmutter, Radul and Siskind, *Automatic differentiation in machine learning: a survey*, arXiv (2015). https://arxiv.org/abs/1502.05767 — Survey of automatic differentiation for machine learning; Section 3.1 covers forward mode and Section 3.2 reverse mode.
+
+- Blondel et al., *Efficient and Modular Implicit Differentiation*, arXiv (2022 revision). https://arxiv.org/abs/2105.15183 — Derives implicit derivatives of roots and fixed points, matrix-free JVPs, and error bounds for approximate solutions.
 
 ### Articles and documentation
 
