@@ -52,6 +52,30 @@ $$P(\theta \mid D) \propto P(D \mid \theta)\, P(\theta)$$
 
 其中 $D$ 是觀察到的影像，$\theta$ 是候選程式，$P(\theta)$ 是編碼哪些程式較合理的先驗，$P(D \mid \theta)$ 則是該程式產生此影像的可能性。此式是貝氏定理的一般形式，也是更新信念的標準方法；它並非本文中印出的公式。
 
+### 教學動畫：重用部件，改變空間關係
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bpl-part-relations-still.svg" data-motion-src="../../../assets/concept-animations/bpl-part-relations-motion.svg" data-still-src="../../../assets/concept-animations/bpl-part-relations-still.svg" alt="重用一條垂直筆畫和一條曲線筆畫，將曲線的起點分別接到垂直筆畫的起點與終點，形成兩種不同的範本。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+在 MkDocs 網站使用播放／暫停（控制項可按 Enter 或空白鍵），聚焦圖形區域後可使用方向鍵水平捲動，窄螢幕亦可左右滑動。減少動態效果偏好保留靜態預覽。[GitHub 靜態預覽](../../../assets/concept-animations/bpl-part-relations-still.svg)。原創教學動畫，CC BY-SA 4.0。
+
+示意部件庫包含垂直筆畫 A 與曲線筆畫 B。固定兩者的部件身分，把 B 的起點接至 A 的起點或終點。青綠色筆畫移動至各自的接合位置，形成的範本具有不同的空間關係，但使用相同的部件。部件庫中的圖示經縮放以便展示。這是從 Lake 等人（2015、2017）所述的更豐富機率階層中抽離出來的組合性原理。圖形為原創示意，不是 Omniglot 字符、實測運筆軌跡或擬合的 BPL 程式。
+
+### 教學動畫：貝氏程式評分
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bpl-program-scoring-still.svg" data-motion-src="../../../assets/concept-animations/bpl-program-scoring-motion.svg" data-still-src="../../../assets/concept-animations/bpl-program-scoring-still.svg" alt="兩個程式的先驗分別為 0.80、0.20，概似分別為 0.20、0.80；兩個未正規化權重均為 0.16，後驗機率均為 0.50。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+在 MkDocs 網站使用播放／暫停（控制項可按 Enter 或空白鍵），聚焦圖形區域後可使用方向鍵水平捲動，窄螢幕亦可左右滑動。減少動態效果偏好保留靜態預覽。[GitHub 靜態預覽](../../../assets/concept-animations/bpl-program-scoring-still.svg)。原創教學動畫，CC BY-SA 4.0。
+
+考慮僅包含兩個候選程式 A、B 的離散示意假設空間，以及同一筆固定觀察 D。先驗偏好 A（0.80 對 0.20），但 D 的概似偏好 B（0.20 對 0.80）。兩者相乘得到各自未正規化權重 0.16，再同除以總和 0.32，得到相同的後驗機率 0.50。橘色長條揭露最終正規化機率，並非反覆推論的軌跡。此例說明 Lake 等人（2015）討論的貝氏準則；數字為人工設計，並非模型擬合值，兩個程式的列舉也不代表完整 BPL 推論演算法。這兩項算例彼此獨立，此處的候選標記不必對應上一張圖的兩個範本。
+
 ## 結果
 
 本文沒有報告新的基準結果。其支持來自對認知科學實驗的回顧，以及 BPL 的相關研究。文中所摘述的 2015 年《Science》論文報告，BPL 模型能對手寫字符進行分類、剖析與重建，並且在這項任務上學得比當時的深度學習演算法更好；其生成的字符也能通過類圖靈測試，與人類的輸出相比較。本頁所讀的文字未給出單次學習比較的準確率數字，因此這裡不引用數字。
