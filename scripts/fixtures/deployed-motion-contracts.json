@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "stdp-all-pairs-trace": {
+      "origins": [
+        {
+          "origin_blob": "15bdd5623e9e2c9ebbd3bfe15b6bb9c7ed8d4ba4",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/stdp-all-pairs-trace-motion.svg"
+        },
+        {
+          "origin_blob": "01955dbd5ed1848e927b6426a9244f87985411f3",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/stdp-all-pairs-trace-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "eprop-shared-learning-signal": {
+      "origins": [
+        {
+          "origin_blob": "6c82627686f9d9958e9c3fbaba016b99231a70bb",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/eprop-shared-learning-signal-motion.svg"
+        },
+        {
+          "origin_blob": "eb82669ba6a9337a6358255dd8a4f96037e1d910",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/eprop-shared-learning-signal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "snn-surrogate-window": {
       "origins": [
         {

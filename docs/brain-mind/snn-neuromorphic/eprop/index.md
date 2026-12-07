@@ -62,6 +62,16 @@ The polyline connects discrete-time samples only, not extra inputs between sampl
 
 *Original instructional motion and GitHub fallback: CC BY-SA 4.0.*
 
+## Animated walkthrough: one learning signal, two synapses
+
+<div class="snn-motion-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto"><div style="width:640px;min-width:640px"><img src="../../../assets/concept-animations/eprop-shared-learning-signal-still.svg" data-motion-src="../../../assets/concept-animations/eprop-shared-learning-signal-motion.svg" data-still-src="../../../assets/concept-animations/eprop-shared-learning-signal-still.svg" data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two local eligibility traces reach different values; a single neuron learning signal branches to both synapses and produces different positive weight steps" width="640" height="360"></div></div>
+
+[Static preview for GitHub and reduced-motion readers](../../../assets/concept-animations/eprop-shared-learning-signal-still.svg). On MkDocs use **Play animation / Pause animation**. Focus the figure with Tab and scroll with Left/Right; operate the playback button with Enter or Space.
+
+The learning signal is indexed by postsynaptic neuron j, whereas eligibility is indexed by both j and the presynaptic input i. To isolate the consequence, consider two incoming synapses A and B and the illustrative scalar recurrence e(t) = 0.5 e(t−1) + x(t), with e(−1) = 0. A receives unit input only at step 0; B receives unit input only at step 2. At step 2 their eligibilities are 0.25 and 1. A shared loss-derivative learning signal L = −0.8 then gives gradient contributions −0.20 and −0.80. With learning rate 0.1, the weight steps are +0.02 and +0.08. Moving markers follow the discrete samples (connecting lines are visual guides); the orange markers carry the same signal to both synapses and the output values appear on arrival. The signal is not a per-synapse gradient by itself. This is a schematic example, not measured data or the full e-prop recurrence; real eligibility depends on neuron dynamics and surrogate derivatives, and practical e-prop approximates the ideal learning signal. See Bellec et al. (2020), Eq. 1 and the synaptic plasticity rules below.
+
+*Original instructional motion and GitHub fallback: CC BY-SA 4.0.*
+
 ## Results
 
 The authors report that the online rule performs close to backpropagation through time on the tasks they test, which include the spiking-network tasks described in the paper. The comparison is against BPTT on the same networks, so it measures how much accuracy the approximation costs.

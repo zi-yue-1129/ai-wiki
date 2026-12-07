@@ -61,6 +61,16 @@ This diagram is restricted to the classic Hebbian pair rule; biological signs an
 
 *Original instructional motion and GitHub fallback: CC BY-SA 4.0.*
 
+## Animated walkthrough: all-pairs accumulation
+
+<div class="snn-motion-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto"><div style="width:640px;min-width:640px"><img src="../../../assets/concept-animations/stdp-all-pairs-trace-still.svg" data-motion-src="../../../assets/concept-animations/stdp-all-pairs-trace-motion.svg" data-still-src="../../../assets/concept-animations/stdp-all-pairs-trace-still.svg" data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="Two earlier presynaptic spikes each contribute potentiation at a postsynaptic spike; a later presynaptic spike contributes depression to the running sum" width="640" height="360"></div></div>
+
+[Static preview for GitHub and reduced-motion readers](../../../assets/concept-animations/stdp-all-pairs-trace-still.svg). On MkDocs use **Play animation / Pause animation**. Focus the figure with Tab and scroll with Left/Right; operate the playback button with Enter or Space.
+
+The signed window above describes one pair. An additive all-pairs rule counts every pre/post pair once, at the later event. Set both amplitudes to 1 and both time constants to the same positive tau. In units of tau ln 2, presynaptic events occur at 0, 1 and 3, and a postsynaptic event occurs at 2. At time 2 the two earlier pre events contribute +0.25 and +0.50; at time 3 the earlier post event contributes −0.50. The cumulative change is therefore 0 → 0.75 → 0.25. The moving cursor reveals pair contributions and the stepwise running sum; the curved connectors indicate pair membership, not the shape of a voltage or decay trace. This is equivalent to summing exponentially decaying pre/post traces at the opposite spike events for this additive rule. Nearest-neighbour pairing, bounds, weight-dependent amplitudes or higher-order plasticity can change the result. All numbers are schematic, not measured synaptic data; see the STDP references below, particularly Song et al. (2000) and Gerstner et al. (2014).
+
+*Original instructional motion and GitHub fallback: CC BY-SA 4.0.*
+
 ## Results
 
 The original experiments on cultured hippocampal neurons (Bi & Poo, 1998) measured the change in synaptic strength as a function of the timing of paired spikes, and found the asymmetric window described above. Markram et al. (1997) reported a related dependence of synaptic efficacy on the timing of postsynaptic action potentials and synaptic inputs in cortical pyramidal neurons. The rule's form is taken from these measurements, and the numerical windows vary between preparations.

@@ -60,6 +60,16 @@ Hebb 原則沒有說明，在短時間內突觸何時應該改變。對皮質與
 
 *原創教學動畫與 GitHub 回退圖：CC BY-SA 4.0。*
 
+## 動態解讀：全配對的時序更新累積
+
+<div class="snn-motion-scroll" tabindex="0" role="region" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto"><div style="width:640px;min-width:640px"><img src="../../../assets/concept-animations/stdp-all-pairs-trace-still.svg" data-motion-src="../../../assets/concept-animations/stdp-all-pairs-trace-motion.svg" data-still-src="../../../assets/concept-animations/stdp-all-pairs-trace-still.svg" data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩個較早的突觸前脈衝在突觸後脈衝發生時各自貢獻增強，較晚的突觸前脈衝則造成抑制，更新量逐步累積" width="640" height="360"></div></div>
+
+[GitHub 與減少動態效果模式使用的靜態預覽](../../../assets/concept-animations/stdp-all-pairs-trace-still.svg). MkDocs 網站提供**播放動畫／暫停動畫**。以 Tab 聚焦圖區，再用左右方向鍵捲動；播放按鈕可用 Enter 或空白鍵操作。
+
+前面的帶號時間窗只描述一組配對。加法式全配對規則會在每組突觸前／後脈衝中較晚的事件發生時，計入一次該組貢獻。令兩個幅度皆為 1，兩個時間常數皆為同一正值 tau。以 tau ln 2 為時間單位，突觸前脈衝發生於 0、1、3，突觸後脈衝發生於 2。在時間 2，兩個較早的突觸前脈衝分別貢獻 +0.25 與 +0.50；在時間 3，較早的突觸後脈衝貢獻 −0.50。累積更新量因此為 0 → 0.75 → 0.25。移動游標逐步揭露配對貢獻及階梯狀累積量；弧線表示配對關係，不是膜電位或衰減跡的曲線。對此加法規則，這等價於在另一側脈衝發生時讀取指數衰減的突觸前／後跡。最近鄰配對、權重界限、依權重變動的幅度或高階可塑性均可能改變結果。數值皆為教學示意，並非突觸實測資料；參見下方 Song 等人（2000）及 Gerstner 等人（2014）等既有文獻。
+
+*原創教學動畫與 GitHub 回退圖：CC BY-SA 4.0。*
+
 ## 結果
 
 Bi 與 Poo（1998）對培養的海馬神經元所做的原始實驗，量測了突觸強度的改變如何隨配對脈衝的時間而變，並發現上述不對稱的時間窗。Markram 等人（1997）則報告，在皮質錐狀神經元中，突觸效能取決於突觸後動作電位與突觸輸入之間的時間關係。此規則的形式即取自這些量測，而數值上的時間窗因標本而異。
