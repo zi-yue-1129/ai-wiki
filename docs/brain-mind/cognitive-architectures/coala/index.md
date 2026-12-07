@@ -52,6 +52,19 @@ CoALA is a framework rather than a learning algorithm, so the steps below descri
 
 The paper also notes that a cycle of this kind is an abstraction. Real agents may implement one step in several ways, and some of the steps may be merged.
 
+
+### Teaching animation: Retrieval, grounding and learning
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Retrieval, grounding and learning">
+<img data-source-asset-urls src="../../../assets/concept-animations/coala-memory-actions-still.svg" data-motion-src="../../../assets/concept-animations/coala-memory-actions-motion.svg" data-still-src="../../../assets/concept-animations/coala-memory-actions-still.svg" width="640" alt="Fact A moves from semantic to working memory; a grounding action reaches the environment, Result B returns to working memory, then learning stores it in episodic memory.">
+</div>
+
+[Static preview](../../../assets/concept-animations/coala-memory-actions-still.svg)
+
+Follow the blue retrieval marker, the orange external action and returning observation, then the teal write to episodic memory. For example, an agent retrieves a stored API fact, invokes a tool, observes its response and records the experience. Retrieval and learning have different directions; grounding interacts with the environment rather than directly writing long-term memory. CoALA is a descriptive framework (Sumers et al., 2023), not a mandatory sequence: reasoning, proposal, evaluation and selection are omitted here, and learning need not follow every action. The labels and timing are schematic, not benchmark measurements.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused). Reduced-motion preferences keep the still image; focus the region to scroll horizontally on narrow screens. GitHub readers can use the static preview below. The original illustrations are licensed **CC BY-SA 4.0**.
+
 ## Results
 
 CoALA reports no new agent and no benchmark results. Its evidence is the organisation of existing work. In its Table 2, the paper casts several recent language agents into the framework and compares their internal mechanisms.

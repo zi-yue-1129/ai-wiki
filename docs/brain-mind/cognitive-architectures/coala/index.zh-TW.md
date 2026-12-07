@@ -52,6 +52,19 @@ CoALA 是框架，而非學習演算法，因此以下步驟描述的是論文�
 
 論文也指出，這樣的循環是一種抽象。實際的代理人可能以多種方式實作某一步驟，有些步驟也可能合併。
 
+
+### 教學動畫：檢索、外部行動與學習
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="檢索、外部行動與學習">
+<img data-source-asset-urls src="../../../assets/concept-animations/coala-memory-actions-still.svg" data-motion-src="../../../assets/concept-animations/coala-memory-actions-motion.svg" data-still-src="../../../assets/concept-animations/coala-memory-actions-still.svg" width="640" alt="事實 A 從語意記憶進入工作記憶；外部行動作用於環境，結果 B 回到工作記憶，之後透過學習寫入情節記憶。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/coala-memory-actions-still.svg)
+
+依序觀察藍色的檢索標記、橘色的外部行動及返回的觀測結果，最後是青綠色的情節記憶寫入。例如，代理人先檢索已儲存的 API 資訊，再呼叫工具、觀察回應並記錄經驗。檢索和學習的資料流向不同；外部行動與環境互動，而非直接寫入長期記憶。CoALA 是描述性框架（Sumers 等人，2023），不是強制的固定順序：圖中省略推理、提案、評估與選擇，學習也不必在每次行動後發生。標籤與時間均為示意，並非基準實測數據。
+
+在 MkDocs 網站可使用**播放／暫停**（按鈕聚焦時按 Enter 或 Space）。偏好減少動態效果時保留靜態圖；窄螢幕可聚焦圖區後水平捲動。GitHub 讀者可使用下方靜態預覽。兩份原創視覺資產採 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 CoALA 沒有提出新的代理人，也沒有報告基準測試的結果。它的證據來自對既有研究的組織。在論文的表 2 中，作者把數個近期語言代理人納入此框架，並比較其內部機制。
