@@ -49,6 +49,18 @@ $$\mathbf{v}_t = W\,\mathbf{x}_t + \mathbf{b}$$
 
 第 4 步使系統成為閉環：受試者對手臂的觀察，本身就是控制的一部分。
 
+### 視覺直覺：從脈衝計數到末端速度
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bci-binned-velocity-still.svg" data-motion-src="../../../assets/concept-animations/bci-binned-velocity-motion.svg" data-still-src="../../../assets/concept-animations/bci-binned-velocity-still.svg" alt="三個已完成的時間分箱包含脈衝計數 (3, 1)、(1, 3) 與 (2, 2)，解碼後的速度使二維末端從 (0, 0) 移至 (0, 3)。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 此固定線性解碼器的示意算例，以兩個脈衝計數之差的一半作為水平速度、總和的四分之一作為垂直速度。三個已完成的時間分箱計數依序為 (3, 1)、(1, 3) 與 (2, 2)，得到速度 (1, 1)、(−1, 1) 與 (0, 1)。假設每次命令持續一個時間單位，初始位置為 (0, 0)，逐次積分速度得到 (1, 1)、(0, 2) 與 (0, 3)。每個醒目標示的分箱提供下一段移動的命令，移動標記代表解碼後的末端位置，並非實體肢體的模擬。計數、係數及位置皆為示意數值，不是受試者實測資料。Hochberg 等人（2012）實際使用卡爾曼濾波器解碼末端速度，並另行解碼手部抓握狀態；此簡化解碼器只隔離計數轉速度及積分步驟，不重現完整閉迴路系統、抓握狀態或濾波器校準。
+
+在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/bci-binned-velocity-still.svg) 不需播放動畫即可查看完整算例。
+
 ## 結果
 
 依論文摘要，兩位長期四肢癱瘓的受試者能控制機械手臂，在寬廣的三維空間中運動。其中一位的植入已有數年，他用這支手臂從瓶中喝水。機械手臂的伸手與抓取，比健康受試者的動作慢，也比較不精準。

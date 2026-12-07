@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "bci-binned-velocity": {
+      "origins": [
+        {
+          "origin_blob": "c445a1d720cf9dd6272c9bc92e436fa856ae7ab7",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/bci-binned-velocity-motion.svg"
+        },
+        {
+          "origin_blob": "b73d41280669b9e6f365093b56f7304a262dce8b",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/bci-binned-velocity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "fmri-predictor-residual": {
+      "origins": [
+        {
+          "origin_blob": "c39b7a8a17fa5a28398215abe378d1a1db03b9ad",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/fmri-predictor-residual-motion.svg"
+        },
+        {
+          "origin_blob": "4108710b8e6c9d5e1af146742df0234d7d8d0fff",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/fmri-predictor-residual-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "stdp-all-pairs-trace": {
       "origins": [
         {

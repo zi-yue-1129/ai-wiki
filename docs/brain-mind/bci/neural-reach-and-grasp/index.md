@@ -49,6 +49,18 @@ Here $\mathbf{x}_t$ is the vector of spike counts from all recorded neurons in t
 
 Step 4 is what makes the system closed loop: the participant's view of the arm is part of the control.
 
+### Visual intuition: spike counts to endpoint velocity
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bci-binned-velocity-still.svg" data-motion-src="../../../assets/concept-animations/bci-binned-velocity-motion.svg" data-still-src="../../../assets/concept-animations/bci-binned-velocity-still.svg" alt="Three completed bins contain spike counts (3, 1), (1, 3), and (2, 2); their decoded velocities move a two-dimensional endpoint from (0, 0) to (0, 3)." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* For this fixed illustrative linear decoder, the horizontal velocity is half the difference of the two spike counts and the vertical velocity is one quarter of their sum. The three completed bins have counts (3, 1), (1, 3), and (2, 2), giving velocities (1, 1), (−1, 1), and (0, 1). With a unit command duration and an initial position (0, 0), integrating each velocity gives successive positions (1, 1), (0, 2), and (0, 3). Each highlighted bin supplies the command for the next movement segment; the moving marker is the decoded endpoint, not a physical limb simulation. These counts, coefficients and positions are schematic, not participant measurements. Hochberg et al. (2012) actually used a Kalman filter for endpoint velocity and a separate decoded hand state for grasping; the toy decoder isolates the count-to-velocity and integration steps, not the full closed-loop system, grasp state, or filter calibration.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/bci-binned-velocity-still.svg) shows the completed example without motion.
+
 ## Results
 
 According to the paper's abstract, two people with long-standing tetraplegia controlled the robotic arm through a wide three-dimensional space. One of them, implanted several years earlier, used the arm to drink from a bottle. The reaching and grasping were slower and less accurate than an able-bodied person's movements.

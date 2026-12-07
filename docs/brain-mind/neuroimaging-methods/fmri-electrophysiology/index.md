@@ -36,6 +36,18 @@ The steps were:
 
 Step 3 is the key comparison. The answer depends on the fact that local field potentials and spiking can diverge, so the two measures give different predictions.
 
+### Visual intuition: comparing BOLD predictors
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/fmri-predictor-residual-still.svg" data-motion-src="../../../assets/concept-animations/fmri-predictor-residual-motion.svg" data-still-src="../../../assets/concept-animations/fmri-predictor-residual-still.svg" alt="Two fixed schematic prediction curves are compared with the same synthetic BOLD observations; successive residuals contribute squared errors of 0.12 and 2.16 in total." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* The study compared neural measures as predictors of the haemodynamic response using linear systems analysis (Logothetis et al., 2001). This schematic example isolates the evaluation step after the predictors have been fixed. At five equally spaced sample times, the synthetic BOLD observations are (0, 1, 2, 1, 0), the illustrative LFP-based predictions are (0, 0.8, 1.8, 1.2, 0), and the spike-based predictions are (0, 1.6, 0.8, 0.4, 0). The vertical residual segments join each prediction to the same observation; their squared lengths in signal units are accumulated in the bars below on a common scale. The final sums of squared errors are 0.12 and 2.16 respectively. These are chosen synthetic predictions, not measured signals or results from the paper. A fair real comparison requires matched observations and a separate evaluation set; the example neither fits a response kernel nor establishes a universal advantage for LFPs. The paper reports that neurovascular impulse responses depend on the recording site and animal.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/fmri-predictor-residual-still.svg) shows the completed example without motion.
+
 ## Results
 
 The summary reports that the BOLD signal tracks local field potentials more closely than spiking, which suggests the fMRI response reflects the input and local processing around a site. These results are qualitative in the summary used for this page. Check the full paper before quoting specific values.
