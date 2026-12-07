@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "gnw-local-broadcast": {
+      "origins": [
+        {
+          "origin_blob": "32d2df0c1eb6896f27840980de00c52118240430",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/gnw-local-broadcast-motion.svg"
+        },
+        {
+          "origin_blob": "5ff6c3155c9c0b7b0e5bdda9f64cf51e1720fa6e",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/gnw-local-broadcast-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "iit-directional-cut": {
+      "origins": [
+        {
+          "origin_blob": "e7a83807bae30288d2d18cd34fef37c93a97fba5",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/iit-directional-cut-motion.svg"
+        },
+        {
+          "origin_blob": "3b718f05849bbac7e5ed8825660700af02b31cad",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/iit-directional-cut-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "coala-memory-actions": {
       "origins": [
         {

@@ -44,6 +44,18 @@ Dehaene 與 Naccache 以三項實證發現來界定問題，認為理論應能�
 
 此想法的計算版本見於 Dehaene、Kerszberg 與 Changeux（1998）。在他們對 Stroop 任務的模型中，工作空間活動在學習新任務、費力執行與出錯之後都會上升。這是此框架最著名的模擬。
 
+### 教學動畫：局部處理與全域廣播
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="局部處理與全域廣播">
+<img data-source-asset-urls src="../../../assets/concept-animations/gnw-local-broadcast-still.svg" data-motion-src="../../../assets/concept-animations/gnw-local-broadcast-motion.svg" data-still-src="../../../assets/concept-animations/gnw-local-broadcast-still.svg" width="640" alt="兩個示意迴路接收感覺活化；左側只在局部活化後衰退，右側活化進入工作空間，分流至記憶和行動模組，並回饋感覺處理。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/gnw-local-broadcast-still.svg)
+
+比較左側短暫的感覺活化與右側廣播過程。藍色移動標記進入示意工作空間；青綠色標記分流至記憶和行動模組，再回饋感覺處理。持續亮起的外框呈現 Dehaene 與 Naccache（2001）提出、Mashour 等人（2020）回顧的遞迴放大與廣泛資訊可用性。單一工作空間方塊代表分散式網路，而不是位於大腦中央的單一區域。圖中時間與活化狀態均非神經實測資料，也不是定量的點燃模型。局部處理仍可能影響行為；未亮起的模組只表示圖中的全域路徑未被招募。這項對照是理論假說，而非已證實可判定主觀體驗的測試。
+
+在 MkDocs 網站使用 **播放／暫停**（控制項取得焦點後按 Enter 或 Space）；減少動態效果偏好會保留靜態圖。窄螢幕可聚焦圖示區域後使用方向鍵或水平滑動。GitHub 讀者可開啟上方靜態預覽。原創圖示採用 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 2001 年的論文是綜述，而非單一實驗。它匯集了遮罩與非遮罩呈現的證據。在這些研究中，有些刺激被處理到足以改變之後的行為（例如引發促發效應），卻從未被報告；另一些刺激一旦越過閾值，就會產生參與者能報告的突然變化。論文以這種對比主張，意識存取是全有或全無的轉變。論文也對腦活動的時間與位置作出預測，後續實驗即是為了檢驗這些預測而設計的。

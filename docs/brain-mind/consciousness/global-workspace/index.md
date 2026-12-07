@@ -44,6 +44,18 @@ The 2001 framework is verbal rather than mathematical, so its core process is be
 
 A computational version of the idea appeared in Dehaene, Kerszberg and Changeux (1998). In their model of the Stroop task, workspace activity rose during the acquisition of a new task, during effortful execution, and after errors. This is the best-known simulation of the framework.
 
+### Teaching animation: Local processing and global broadcast
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Local processing and global broadcast">
+<img data-source-asset-urls src="../../../assets/concept-animations/gnw-local-broadcast-still.svg" data-motion-src="../../../assets/concept-animations/gnw-local-broadcast-motion.svg" data-still-src="../../../assets/concept-animations/gnw-local-broadcast-still.svg" width="640" alt="Two schematic circuits receive sensory activation; the left stays local and fades, while on the right activation reaches a workspace, branches to memory and action, and returns to sensory processing.">
+</div>
+
+[Static preview](../../../assets/concept-animations/gnw-local-broadcast-still.svg)
+
+Compare the transient sensory activation on the left with the broadcast on the right. The moving blue marker reaches a schematic workspace; teal markers spread to memory and action and return toward sensory processing. The sustained outlines illustrate the recurrent amplification and broad availability proposed by Dehaene and Naccache (2001) and reviewed by Mashour et al. (2020). The single workspace box represents a distributed network, not a central brain region. Neither the timing nor the activation states are measured neural data, and the diagram is not a quantitative ignition model. Local processing can still influence behaviour; the unhighlighted modules only indicate that the depicted global route was not recruited. The contrast is a theoretical hypothesis, not a demonstrated test for subjective experience.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The 2001 paper is a review rather than a single experiment. It brings together evidence from masked and unmasked presentations. In these studies, some stimuli are processed well enough to change later behaviour, such as priming, without ever being reported. Other stimuli, once they cross the threshold, produce a sudden change that participants can report. The paper uses this contrast to argue for an all-or-none transition into conscious access. It also makes predictions about the timing and location of brain activity, which later experiments were designed to test.

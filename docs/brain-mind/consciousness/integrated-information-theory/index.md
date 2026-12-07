@@ -49,6 +49,18 @@ The full theory can be read as a procedure:
 4. Consider every partition, find the minimum information partition, and measure Φ across it.
 5. Call a subset a complex if its Φ is positive and no larger subset that contains it has higher Φ. Only complexes count as conscious.
 
+### Teaching animation: A directional causal cut changes possible effects
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="A directional causal cut changes possible effects">
+<img data-source-asset-urls src="../../../assets/concept-animations/iit-directional-cut-still.svg" data-motion-src="../../../assets/concept-animations/iit-directional-cut-motion.svg" data-still-src="../../../assets/concept-animations/iit-directional-cut-still.svg" width="640" alt="Two binary elements start in state 10; the intact network has a single next state 01, while cutting A to B and replacing that input with fair noise splits the probability equally between 00 and 01.">
+</div>
+
+[Static preview](../../../assets/concept-animations/iit-directional-cut-still.svg)
+
+This original toy example isolates a causal intervention motivated by the partition operation in IIT 3.0 (Oizumi et al., 2014). Two binary elements update synchronously: A copies B and B copies A. Starting at state (A, B) = (1, 0), the intact next state is (0, 1) with probability 1. On the right, the A-to-B input is replaced with an independent fair binary noise variable; the B-to-A link remains intact. Therefore A's next value stays 0 while B's becomes 0 or 1 with equal probability. The distribution changes from (0, 1, 0, 0) to (0.5, 0.5, 0, 0), ordered as 00, 01, 10, 11. The fading arrow illustrates applying the cut, not a continuously changing probability rule. These probabilities follow the artificial rules, not neural measurements. This is only a next-state distribution comparison for a selected directional cut, not a full IIT effect repertoire, search over partitions, cause-effect structure, or computation of integrated information (Φ).
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The 2004 article is theoretical. It reports no new experiments. It argues that the theory accounts for several neurobiological observations: why consciousness is linked to certain neural systems, such as the thalamocortical system, and not to others, such as the cerebellum; why consciousness is reduced in dreamless sleep and during generalised seizures; and why neural interactions that support consciousness need time to work. Later work applies the theory to measurement. Casali et al. (2013) introduced a theory-derived index based on the complexity of the brain's response to a stimulus, and reported that the index measures the level of consciousness in awake, sleeping, anaesthetised and brain-damaged subjects.
