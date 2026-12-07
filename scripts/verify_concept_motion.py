@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "kell-shared-task-gradients": "brain-mind/auditory-system/kell-2018/index",
+    "hickok-dual-stream": "brain-mind/language-in-brain/hickok-poeppel-2007/index",
     "mirror-mark-visibility": "brain-mind/animal-cognition/mirror-self-recognition/index",
     "tom-problem-solution": "brain-mind/psychology/chimpanzee-theory-of-mind/index",
     "crow-water-displacement": "brain-mind/animal-cognition/tool-use-crows/index",
@@ -668,6 +670,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'kell-shared-task-gradients': '0 0 640 360',
+ 'hickok-dual-stream': '0 0 640 360',
  'mirror-mark-visibility': '0 0 640 360',
  'tom-problem-solution': '0 0 640 360',
  'crow-water-displacement': '0 0 640 360',

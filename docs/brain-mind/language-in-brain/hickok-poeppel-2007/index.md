@@ -36,6 +36,18 @@ The steps of the proposed model are:
 
 Step 4 is what makes the model testable. Changing the task should change which stream responds.
 
+### One speech signal, two functional routes
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Speech flows to a phonological representation, then along the ventral route to meaning and the dorsal route to articulation." style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/hickok-dual-stream-still.svg" data-motion-src="../../../assets/concept-animations/hickok-dual-stream-motion.svg" data-still-src="../../../assets/concept-animations/hickok-dual-stream-still.svg" alt="Speech flows to a phonological representation, then along the ventral route to meaning and the dorsal route to articulation." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original AI Wiki teaching animation, CC BY-SA 4.0.* The blue marker represents incoming speech; after phonological analysis the two coloured markers travel to different functional targets. In Hickok and Poeppel (2007, in References), the ventral stream supports comprehension and is largely bilateral, whereas the dorsal stream maps speech to articulatory networks and is strongly left-dominant. The word cat and its pronunciation are illustrative. The nodes are functional abstractions, not anatomical coordinates; the split is not a mutually exclusive task switch, and the equal animation durations do not imply equal neural latencies. Feedback and interactions are omitted.
+
+On MkDocs, use Play/Pause (Enter or Space on the focused control). Reduced-motion readers can retain the still; focus the diagram region and use the left/right arrow keys or swipe horizontally on narrow screens. [GitHub-readable static preview](../../../assets/concept-animations/hickok-dual-stream-still.svg).
+
 ## Results
 
 The paper reports no new numbers. Its claim is that the two streams organise the existing evidence, including lesion and imaging findings, into one framework.

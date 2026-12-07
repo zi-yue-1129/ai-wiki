@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "hickok-dual-stream": {
+      "origins": [
+        {
+          "origin_blob": "386a55af4e27ffaf14be18b203c315f223c8e47c",
+          "origin_commit": "680f0e82b0b89d64963d2d9a625a443296ddd3d7",
+          "path": "docs/assets/concept-animations/hickok-dual-stream-motion.svg"
+        },
+        {
+          "origin_blob": "9e405a12993181a4620e2e031c88d3a1f0d14040",
+          "origin_commit": "680f0e82b0b89d64963d2d9a625a443296ddd3d7",
+          "path": "docs/assets/concept-animations/hickok-dual-stream-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "kell-shared-task-gradients": {
+      "origins": [
+        {
+          "origin_blob": "36bb2cc23f13ea0a3d4cc5f05665154db528bdaa",
+          "origin_commit": "680f0e82b0b89d64963d2d9a625a443296ddd3d7",
+          "path": "docs/assets/concept-animations/kell-shared-task-gradients-motion.svg"
+        },
+        {
+          "origin_blob": "36e2f67b150e353cab4c6d69ced848e975935f41",
+          "origin_commit": "680f0e82b0b89d64963d2d9a625a443296ddd3d7",
+          "path": "docs/assets/concept-animations/kell-shared-task-gradients-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "mirror-mark-visibility": {
       "origins": [
         {
