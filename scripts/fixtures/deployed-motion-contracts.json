@@ -11778,6 +11778,36 @@
         }
       ],
       "viewBox": "0 0 640 360"
+    },
+    "bold-hrf-superposition": {
+      "origins": [
+        {
+          "origin_blob": "2377591e62b60cd315b040a8f069d9edbf6fc187",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/bold-hrf-superposition-motion.svg"
+        },
+        {
+          "origin_blob": "0f5a68c9eb4ff8920cf681f141517e8edc422d34",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/bold-hrf-superposition-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "snn-count-vs-latency": {
+      "origins": [
+        {
+          "origin_blob": "3cfe220182779c3668501b819e1db6714064e7e5",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/snn-count-vs-latency-motion.svg"
+        },
+        {
+          "origin_blob": "74ad9265fb463975b9baf0f73731ae6c99637f18",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/snn-count-vs-latency-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

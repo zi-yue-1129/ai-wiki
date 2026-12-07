@@ -36,6 +36,18 @@ The steps of the method, as later used in functional MRI, are:
 
 Step 3 is where interpretation matters. The delay and shape of the blood response mean the signal is an indirect, slow measure of neural activity.
 
+### Visual intuition: overlapping haemodynamic responses
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bold-hrf-superposition-still.svg" data-motion-src="../../../assets/concept-animations/bold-hrf-superposition-motion.svg" data-still-src="../../../assets/concept-animations/bold-hrf-superposition-still.svg" alt="Two brief events at times 1 and 3 produce shifted response curves that overlap; a running time cursor reveals the sum, which reaches 1.50 at time 5." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* Under a linear time-invariant approximation, the predicted response is the convolution of the neural input with a haemodynamic response kernel (Boynton et al., 1996). Here the two unit events occur at times 1 and 3. The illustrative kernel at successive integer lags 0–6 is (0, 0.25, 0.75, 1, 0.75, 0.25, 0), with straight lines interpolating between samples and zero outside this range. At time 5 each shifted kernel contributes 0.75, giving the sum 1.50. Two distinct input events can therefore yield a single broad peak. The amplitudes and time units are schematic, not measured BOLD signals or a canonical physiological HRF; the example omits noise, undershoot, sampling and possible nonlinear vascular effects.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/bold-hrf-superposition-still.svg) shows the completed example without motion.
+
 ## Results
 
 The 1990 paper reports that magnetic resonance contrast changes with blood oxygenation, with the effect shown in images under controlled conditions. The results are qualitative in the summary used for this page. Check the full text before quoting figures.
@@ -64,6 +76,8 @@ The 1990 paper reports that magnetic resonance contrast changes with blood oxyge
 - Ogawa, S., Lee, T.-M., Kay, A. R. & Tank, D. W. (1990). Brain magnetic resonance imaging with contrast dependent on blood oxygenation. *Proceedings of the National Academy of Sciences*. https://doi.org/10.1073/pnas.87.24.9868 — Shows that magnetic resonance contrast depends on blood oxygenation, the basis of BOLD fMRI.
 - Logothetis, N. K., Pauls, J., Augath, M., Trinath, T. & Oeltermann, A. (2001). Neurophysiological investigation of the basis of the fMRI signal. *Nature*. https://doi.org/10.1038/35084005 — Relates the BOLD signal to electrical activity and spiking.
 - Fedorenko, E., Hsieh, P.-J., Nieto-Castañón, A., Whitfield-Gabrieli, S. & Kanwisher, N. (2010). New method for fMRI investigations of language: defining ROIs functionally in individual subjects. *Journal of Neurophysiology*. https://doi.org/10.1152/jn.00032.2010 — An individual-level fMRI localiser that uses the BOLD signal.
+
+- Boynton, G. M., Engel, S. A., Glover, G. H. & Heeger, D. J. (1996). Linear systems analysis of functional magnetic resonance imaging in human V1. *Journal of Neuroscience*, 16(13), 4207–4221. https://doi.org/10.1523/JNEUROSCI.16-13-04207.1996 — Tests the linear transform approximation in human V1 and estimates the temporal impulse response from fMRI data.
 
 ### Articles and primary research
 

@@ -35,6 +35,18 @@ Ogawa 等人（1990）顯示，磁共振對比取決於血氧含量。去氧血�
 
 第 3 步是詮釋的關鍵。血液反應的延遲與形狀，使這個訊號成為神經活動間接而緩慢的測量。
 
+### 視覺直覺：血流動力學反應的疊加
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bold-hrf-superposition-still.svg" data-motion-src="../../../assets/concept-animations/bold-hrf-superposition-motion.svg" data-still-src="../../../assets/concept-animations/bold-hrf-superposition-still.svg" alt="時間 1 與 3 的兩次短暫事件產生時間平移後的重疊反應曲線；時間游標逐步揭露總和，在時間 5 達到 1.50。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在線性時不變系統的近似下，預測反應為神經輸入與血流動力學反應核的卷積（Boynton 等人，1996）。此處兩個單位事件分別出現在時間 1 與 3，示意反應核在整數延遲 0 至 6 的取值為 (0, 0.25, 0.75, 1, 0.75, 0.25, 0)，取樣點之間以直線插值，範圍之外為零。在時間 5，兩個平移後的反應核各貢獻 0.75，總和為 1.50。因此兩個不同輸入事件可能形成單一寬廣的反應峰值。振幅及時間單位均為示意，不是 BOLD 實測訊號或標準生理 HRF；此例省略雜訊、後續負向反應、取樣與可能的非線性血管效應。
+
+在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/bold-hrf-superposition-still.svg) 不需播放動畫即可查看完整算例。
+
 ## 結果
 
 1990 年的論文報告，磁共振對比隨血氧含量而改變，該效應在受控條件下於影像中呈現。在本頁所用的摘要中，這些結果是定性的。引用具體數字前，請查閱全文。
@@ -63,6 +75,8 @@ Ogawa 等人（1990）顯示，磁共振對比取決於血氧含量。去氧血�
 - Ogawa, S., Lee, T.-M., Kay, A. R. & Tank, D. W.（1990）。Brain magnetic resonance imaging with contrast dependent on blood oxygenation. *Proceedings of the National Academy of Sciences*。https://doi.org/10.1073/pnas.87.24.9868 — 顯示磁共振對比取決於血氧含量，是 BOLD 功能性磁振造影的基礎。
 - Logothetis, N. K., Pauls, J., Augath, M., Trinath, T. & Oeltermann, A.（2001）。Neurophysiological investigation of the basis of the fMRI signal. *Nature*。https://doi.org/10.1038/35084005 — 把 BOLD 訊號與電活動及脈衝相關聯。
 - Fedorenko, E., Hsieh, P.-J., Nieto-Castañón, A., Whitfield-Gabrieli, S. & Kanwisher, N.（2010）。New method for fMRI investigations of language: defining ROIs functionally in individual subjects. *Journal of Neurophysiology*。https://doi.org/10.1152/jn.00032.2010 — 使用 BOLD 訊號的個人層級功能性磁振造影定位方法。
+
+- Boynton, G. M., Engel, S. A., Glover, G. H. & Heeger, D. J.（1996）。Linear systems analysis of functional magnetic resonance imaging in human V1. *Journal of Neuroscience*, 16(13), 4207–4221. https://doi.org/10.1523/JNEUROSCI.16-13-04207.1996 — 在人類 V1 檢驗線性轉換近似，並由功能性磁振造影資料估計時間脈衝反應。
 
 ### 文章與原始研究
 
