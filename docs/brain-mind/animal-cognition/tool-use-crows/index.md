@@ -34,9 +34,31 @@ The steps were:
 1. Present a captive crow with food that cannot be reached directly.
 2. Provide a straight piece of wire or other material that can be shaped into a tool.
 3. Record whether the crow bends the material into a hook and uses it to retrieve the food.
-4. In later studies, test whether the crow chooses objects that would raise the water level, which requires understanding of displacement rather than trial and error.
+4. In later studies, test whether the crow chooses objects that would raise the water level, which probes sensitivity to displacement but does not by itself rule out associative learning.
 
 Step 3 is the central contrast. A shaped hook that works on the first try is hard to explain as a chance result.
+
+### Visual intuition: a tool unlocks another tool
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="A five-centimetre short tool reaches a long tool four centimetres away; the acquired eighteen-centimetre tool can reach food fifteen centimetres deep." style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/crow-metatool-reach-still.svg" data-motion-src="../../../assets/concept-animations/crow-metatool-reach-motion.svg" data-still-src="../../../assets/concept-animations/crow-metatool-reach-still.svg" alt="A five-centimetre short tool reaches a long tool four centimetres away; the acquired eighteen-centimetre tool can reach food fifteen centimetres deep." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original AI Wiki teaching animation, CC BY-SA 4.0.* Taylor et al. (2007, in References) tested a short 5 cm tool, a long 18 cm tool placed 4 cm inside a toolbox, and food in a 15 cm deep hole. The blue bar first reaches the long tool; the green marker represents acquiring it, after which the green reach bar extends beyond the food depth and the reward moves toward the access point. The faded short bar in the lower row is a counterfactual comparison, not an additional required action. The reach diagram is a one-dimensional abstraction of the apparatus dimensions, not a recording of a bird's movements or a model of its internal reasoning; it omits grip, obstacles and transport.
+
+### Visual intuition: equal displacement, different rise
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Identical sinking blocks enter two vessels with equal depth into the page and cross-sectional areas A and 2A; the reward rises twice as far in the narrow vessel." style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/crow-water-displacement-still.svg" data-motion-src="../../../assets/concept-animations/crow-water-displacement-motion.svg" data-still-src="../../../assets/concept-animations/crow-water-displacement-still.svg" alt="Identical sinking blocks enter two vessels with equal depth into the page and cross-sectional areas A and 2A; the reward rises twice as far in the narrow vessel." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original AI Wiki teaching animation, CC BY-SA 4.0.* In an ideal straight-sided vessel, the water-level rise equals the submerged volume divided by the horizontal cross-sectional area. Both blocks displace the same volume, so the narrow vessel rises by twice the height of the wide vessel. The blue dashed line marks the initial water level; the orange line marks a schematic reach threshold, and the orange dot is the reward. Jelbert et al. (2014, in References) reported preferences for sinking and solid objects and for high initial water levels, but the birds did not succeed on their tube-width discrimination task. The animated geometry is a synthetic illustration of the physical contrast, not the original apparatus, trial data or evidence that birds calculated displacement. The motion is schematic, neglecting splashing and fluid dynamics.
+
+On MkDocs, use Play/Pause (Enter or Space on the focused control). Reduced-motion readers can retain the still; on narrow screens focus the diagram region and use the left/right arrow keys, or swipe horizontally. GitHub-readable previews: [metatool reach](../../../assets/concept-animations/crow-metatool-reach-still.svg), [water displacement](../../../assets/concept-animations/crow-water-displacement-still.svg).
 
 ## Results
 

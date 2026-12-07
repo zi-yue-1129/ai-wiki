@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "crow-water-displacement": {
+      "origins": [
+        {
+          "origin_blob": "2e5951dbabeaa4c11086003d09035518a9f901fd",
+          "origin_commit": "29ea7543ac53f5d113c92edc533845a21c5f809e",
+          "path": "docs/assets/concept-animations/crow-water-displacement-motion.svg"
+        },
+        {
+          "origin_blob": "76693d2c01413d0110a0d1dc31e65ec33417a9d1",
+          "origin_commit": "29ea7543ac53f5d113c92edc533845a21c5f809e",
+          "path": "docs/assets/concept-animations/crow-water-displacement-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "crow-metatool-reach": {
+      "origins": [
+        {
+          "origin_blob": "001966ec397c0630792bfe2506f4f608c1ac4a1e",
+          "origin_commit": "29ea7543ac53f5d113c92edc533845a21c5f809e",
+          "path": "docs/assets/concept-animations/crow-metatool-reach-motion.svg"
+        },
+        {
+          "origin_blob": "583e2324f0eccadb245b81e4b927ddba76070a61",
+          "origin_commit": "29ea7543ac53f5d113c92edc533845a21c5f809e",
+          "path": "docs/assets/concept-animations/crow-metatool-reach-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "auditory-rate-scale": {
       "origins": [
         {

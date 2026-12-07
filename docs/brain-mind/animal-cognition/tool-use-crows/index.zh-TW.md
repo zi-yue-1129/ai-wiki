@@ -33,9 +33,31 @@ Weir、Chappell 與 Kacelnik（2002）報告，一隻受圈養的新喀里多尼
 1. 給受圈養的烏鴉一份無法直接取得的食物。
 2. 提供一段可以塑形成工具的直鐵絲或其他材料。
 3. 記錄烏鴉是否把材料彎成鉤子，並用它取得食物。
-4. 在後來的研究中，測試烏鴉是否會選擇能使水位升高的物件，這需要理解排水的道理，而非嘗試錯誤。
+4. 在後來的研究中，測試烏鴉是否會選擇能使水位升高的物件，此操作檢驗對排水現象的敏感度，但單靠此結果無法排除聯結學習。
 
 第 3 步是核心對照。第一次嘗試就成功的鉤子，很難解釋為偶然的結果。
+
+### 視覺直覺：使用工具取得另一項工具
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="長五公分的短工具能碰到四公分深處的長工具；取得十八公分長的工具後，便能碰到十五公分深處的食物。" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/crow-metatool-reach-still.svg" data-motion-src="../../../assets/concept-animations/crow-metatool-reach-motion.svg" data-still-src="../../../assets/concept-animations/crow-metatool-reach-still.svg" alt="長五公分的短工具能碰到四公分深處的長工具；取得十八公分長的工具後，便能碰到十五公分深處的食物。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*AI Wiki 原創教學動畫，CC BY-SA 4.0。* Taylor 等人（2007，見參考文獻）的實驗使用長 5 公分的短工具、放置在工具箱內 4 公分深處的 18 公分長工具，以及位於 15 公分深孔洞中的食物。藍色長條先觸及長工具；綠色標記代表取得長工具，此後綠色觸及範圍延伸至食物深度之外，獎勵再移向入口。下方淡色短長條是反事實比較，不是必要的額外操作。圖以一維方式抽象化實驗裝置的尺寸，不是鳥類動作的紀錄或其內在推理模型，並省略了抓握、障礙物和搬運。
+
+### 視覺直覺：排水體積相同，水位升幅不同
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="相同的下沉方塊進入垂直紙面深度相同、水平截面積分別為 A 與 2A 的兩個容器；窄容器內的浮動獎勵上升幅度為寬容器的兩倍。" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/crow-water-displacement-still.svg" data-motion-src="../../../assets/concept-animations/crow-water-displacement-motion.svg" data-still-src="../../../assets/concept-animations/crow-water-displacement-still.svg" alt="相同的下沉方塊進入垂直紙面深度相同、水平截面積分別為 A 與 2A 的兩個容器；窄容器內的浮動獎勵上升幅度為寬容器的兩倍。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*AI Wiki 原創教學動畫，CC BY-SA 4.0。* 在理想直壁容器中，水位升幅等於物體浸沒體積除以容器水平截面積。兩個方塊排開相同體積的水，因此窄容器的水位升幅是寬容器的兩倍。藍色虛線為初始水位，橘色虛線為示意的觸及門檻，橘色圓點代表獎勵。Jelbert 等人（2014，見參考文獻）發現烏鴉偏好下沉物件、實心物件與較高初始水位，但未能成功完成容器寬度辨別任務。動畫的幾何形狀是物理對照的人工示意，並非原始實驗裝置、試驗數據，也不是鳥類實際計算排水量的證據。運動過程省略濺水與流體動力學。
+
+在 MkDocs 上使用播放／暫停（聚焦按鈕後按 Enter 或空白鍵）。偏好減少動態效果的讀者可保留靜態畫面；窄螢幕可聚焦圖表區域後按左右方向鍵，或以手勢水平捲動。GitHub 可讀的靜態預覽：[工具觸及範圍](../../../assets/concept-animations/crow-metatool-reach-still.svg)、[排水與水位](../../../assets/concept-animations/crow-water-displacement-still.svg)。
 
 ## 結果
 

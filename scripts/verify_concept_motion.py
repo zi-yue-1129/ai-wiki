@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "crow-water-displacement": "brain-mind/animal-cognition/tool-use-crows/index",
+    "crow-metatool-reach": "brain-mind/animal-cognition/tool-use-crows/index",
     "auditory-rate-scale": "brain-mind/auditory-system/chi-2005/index",
     "shape-texture-conflict": "brain-mind/visual-perception/geirhos-2019/index",
     "language-onset-surprise": "brain-mind/language-in-brain/goldstein-2022/index",
@@ -664,6 +666,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'crow-water-displacement': '0 0 640 360',
+ 'crow-metatool-reach': '0 0 640 360',
  'auditory-rate-scale': '0 0 640 360',
  'shape-texture-conflict': '0 0 640 360',
  'language-onset-surprise': '0 0 640 360',
