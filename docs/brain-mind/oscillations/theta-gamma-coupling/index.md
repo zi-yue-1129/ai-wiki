@@ -49,6 +49,18 @@ Measuring coupling is a procedure. Tort et al. (2010) describe one common versio
 4. Measure how far the resulting amplitude distribution departs from uniform, using a Kullback–Leibler-based index. A flat distribution means no coupling. A distribution with a clear peak means the amplitude depends on phase.
 5. Compare the value with surrogate data, produced by a control analysis, to check that the coupling is greater than chance.
 
+### Visual intuition: bin means, normalisation and modulation index
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/theta-gamma-bin-modulation-index-still.svg" data-motion-src="../../../assets/concept-animations/theta-gamma-bin-modulation-index-motion.svg" data-still-src="../../../assets/concept-animations/theta-gamma-bin-modulation-index-still.svg" alt="Two synthetic cycles contribute four phase-bin amplitude observations each. Bin means are 1, 2, 6 and 3; normalization by 12 gives a modulation index of about 0.135." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+On MkDocs, use Play/Pause (Enter or Space when focused); focus the region for horizontal arrow-key scrolling or swipe on narrow screens. Reduced motion retains the still preview. [GitHub static preview](../../../assets/concept-animations/theta-gamma-bin-modulation-index-still.svg). Original teaching animation, CC BY-SA 4.0.
+
+Following the modulation index (MI) procedure of Tort et al. (2010), divide the slow phase into four equal-width bins and assign each fast-band amplitude observation to its corresponding phase bin. This toy example takes one observation per bin in each of two cycles, giving means of 1, 2, 6 and 3. Divide by the sum of the means (12) to obtain the distribution-like vector P = (1/12, 2/12, 6/12, 3/12). Divide the KL divergence from P to the four-bin uniform distribution by ln(4): MI is about 0.135, while uniform mean amplitudes give MI = 0. The growing bars reveal computed means, not changing neural amplitudes. The eight samples are invented, not recordings; four bins are a teaching simplification (the original method commonly uses 18). A nonzero MI alone does not establish significant coupling, causation or specific memory content; surrogate and analysis controls remain necessary.
+
 ## Results
 
 - **Model (Lisman & Idiart, 1995).** The model stores memories in oscillatory subcycles, with separate items in successive gamma subcycles within slow cycles, as the title states. The numerical settings of the simulation are not quoted on this page. This is a model result, not a recording.

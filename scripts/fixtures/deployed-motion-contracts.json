@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "coherence-phase-locking-vectors": {
+      "origins": [
+        {
+          "origin_blob": "1f956075777e960b07e49c0a49410fe2f2bb4c55",
+          "origin_commit": "8b94e9f0859a097d3886f9bc6992742c5730c6b2",
+          "path": "docs/assets/concept-animations/coherence-phase-locking-vectors-motion.svg"
+        },
+        {
+          "origin_blob": "a2b8e889d029cf9734bfe6462b893ff184bbc775",
+          "origin_commit": "8b94e9f0859a097d3886f9bc6992742c5730c6b2",
+          "path": "docs/assets/concept-animations/coherence-phase-locking-vectors-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "theta-gamma-bin-modulation-index": {
+      "origins": [
+        {
+          "origin_blob": "07332bc784f4c9955270d5a3ccf4f90b582d7176",
+          "origin_commit": "8b94e9f0859a097d3886f9bc6992742c5730c6b2",
+          "path": "docs/assets/concept-animations/theta-gamma-bin-modulation-index-motion.svg"
+        },
+        {
+          "origin_blob": "3b0929088f2aafb7210918d6b65d22e4d6602147",
+          "origin_commit": "8b94e9f0859a097d3886f9bc6992742c5730c6b2",
+          "path": "docs/assets/concept-animations/theta-gamma-bin-modulation-index-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "bpl-part-relations": {
       "origins": [
         {

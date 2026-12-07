@@ -48,6 +48,18 @@ Lisman 與 Idiart（1995）主張，每個項目被指派到一個不同的快�
 4. 使用以 Kullback–Leibler 為基礎的指標，衡量所得的振幅分布偏離均勻分布的程度。分布平坦代表沒有耦合；分布有明顯的峰值則代表振幅取決於相位。
 5. 將數值與經控制分析產生的替代資料（surrogate data）比較，以確認耦合強於隨機水準。
 
+### 動態示意：分箱平均、正規化與調變指標
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/theta-gamma-bin-modulation-index-still.svg" data-motion-src="../../../assets/concept-animations/theta-gamma-bin-modulation-index-motion.svg" data-still-src="../../../assets/concept-animations/theta-gamma-bin-modulation-index-still.svg" alt="兩個人工週期各提供四個相位區間的振幅，分箱平均為 1、2、6、3，以總和 12 正規化後，調變指標約為 0.135。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+在 MkDocs 網站使用播放／暫停（聚焦控制項後按 Enter 或空白鍵）；聚焦圖形區域後可用方向鍵水平捲動，窄螢幕亦可左右滑動。減少動態效果設定下保留靜態預覽。[GitHub 靜態預覽](../../../assets/concept-animations/theta-gamma-bin-modulation-index-still.svg)。原創教學動畫，CC BY-SA 4.0。
+
+依 Tort 等人（2010）的調變指標（modulation index, MI）方法，先將慢波相位分為四個等寬區間，並把快波振幅依相位歸入區間。此示例在兩個週期中各取每個區間一筆振幅樣本，得到區間平均 1、2、6、3。以平均值總和 12 正規化後，得到分布樣式 P = (1/12, 2/12, 6/12, 3/12)。將 P 相對於四個區間均勻分布的 KL 散度除以 ln(4)，得到 MI 約為 0.135；均勻平均振幅的 MI 為 0。長條依序增長只是揭露已計算的平均值，不代表振幅本身在該時刻改變。這八個樣本為人工算例，並非神經記錄；四個區間僅為教學簡化，原方法常使用 18 個區間。非零 MI 也不等於統計顯著耦合、因果關係或特定記憶內容編碼，仍需適當的替代資料與分析控制。
+
 ## 結果
 
 - **模型（Lisman & Idiart, 1995）。** 模型把記憶儲存在振盪子週期中，即慢週期內連續的 gamma 子週期各自承載不同項目，正如標題所述。本頁不引用模擬的數值設定。這是模型的結果，而非記錄的結果。
