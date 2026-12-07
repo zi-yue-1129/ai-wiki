@@ -15,7 +15,7 @@ aliases:
 
 # Violation of Expectation (Baillargeon, Spelke & Wasserman 1985)
 
-Baillargeon, Spelke and Wasserman (1985) used looking time to show that five-month-old infants expect objects to continue to exist when they are hidden. Infants looked longer at a display in which an object seemed to pass through a solid barrier than at a possible event, which suggests that they register the impossibility. The paradigm let researchers ask what infants know without requiring them to reach, speak or point, and it became a standard method in developmental psychology.
+Baillargeon, Spelke and Wasserman (1985) used looking time to show that five-month-old infants expect objects to continue to exist when they are hidden. Infants looked longer when a rotating screen appeared to pass through the space occupied by a hidden box than when it stopped at the box, suggesting sensitivity to the violation of solidity. The paradigm let researchers ask what infants know without requiring them to reach, speak or point, and it became a standard method in developmental psychology.
 
 This page is part of [Developmental Cognition and How Children Learn](../index.md). The parent page gives the overview; this page covers the method and its evidence.
 
@@ -31,7 +31,7 @@ The steps were:
 
 1. Show an infant a physical event, such as a screen moving to hide an object.
 2. Measure how long the infant looks as the event is repeated, until looking time falls.
-3. Show a test event that is either possible, with the object behind the barrier, or impossible, with the object apparently passing through the barrier.
+3. Show a possible test event in which the rotating screen stops at the hidden box, or an impossible event in which the screen appears to pass through the box.
 4. Compare looking times between the two test events.
 
 Step 3 is the key contrast. The test events differ in screen rotation (about 120 versus 180 degrees). A separate control with the box outside the screen's path tested whether the longer rotation itself attracted attention. Looking time is indirect evidence, rather than a direct measurement of expectation.
