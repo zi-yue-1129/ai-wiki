@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "lif-temporal-summation": {
+      "origins": [
+        {
+          "origin_blob": "2b35e8904d27282aadeb4490cfabc907b8f0046f",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-temporal-summation-motion.svg"
+        },
+        {
+          "origin_blob": "0af21b2274bbbab2932fe4f645ac81499033990a",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-temporal-summation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "lif-constant-drive": {
+      "origins": [
+        {
+          "origin_blob": "a8db4d59c56d0afab9c93673062df3bcabafd523",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-constant-drive-motion.svg"
+        },
+        {
+          "origin_blob": "6adb824f42a252ae3243b32b1760b61f5182bc41",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-constant-drive-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "neuroai-heldout-readout": {
       "origins": [
         {
