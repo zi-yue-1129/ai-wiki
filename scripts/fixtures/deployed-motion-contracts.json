@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "ledoux-auditory-threat-routes": {
+      "origins": [
+        {
+          "origin_blob": "ee9230bb6cf283c4d33839d147ea073a139dbc47",
+          "origin_commit": "f278873eeefe6e94af9b9552ba0673adf7554ffb",
+          "path": "docs/assets/concept-animations/ledoux-auditory-threat-routes-motion.svg"
+        },
+        {
+          "origin_blob": "6dc197a74cb5f42e6a2354ed9f682b88a7f4246d",
+          "origin_commit": "f278873eeefe6e94af9b9552ba0673adf7554ffb",
+          "path": "docs/assets/concept-animations/ledoux-auditory-threat-routes-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ledoux-cue-conditioning": {
+      "origins": [
+        {
+          "origin_blob": "eeede0a14fc3a006c142fe4da43813cf469e0c4c",
+          "origin_commit": "f278873eeefe6e94af9b9552ba0673adf7554ffb",
+          "path": "docs/assets/concept-animations/ledoux-cue-conditioning-motion.svg"
+        },
+        {
+          "origin_blob": "f26706fe66fd2ac90de55fefbecbb213091a5bfc",
+          "origin_commit": "f278873eeefe6e94af9b9552ba0673adf7554ffb",
+          "path": "docs/assets/concept-animations/ledoux-cue-conditioning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "hickok-dual-stream": {
       "origins": [
         {

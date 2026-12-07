@@ -35,6 +35,26 @@ LeDoux（2000）回顧了大腦中偵測威脅並產生恐懼反應的迴路，�
 
 第 2 步是這個解釋的核心。恐懼學習具有可塑性，並依賴杏仁核輸入的改變。
 
+### 視覺直覺：聽覺路徑匯流
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="可水平捲動的教學動畫">
+<img data-source-asset-urls src="../../../assets/concept-animations/ledoux-auditory-threat-routes-still.svg" data-motion-src="../../../assets/concept-animations/ledoux-auditory-threat-routes-motion.svg" data-still-src="../../../assets/concept-animations/ledoux-auditory-threat-routes-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="藍色與青綠色訊號從聽覺視丘分別直接及經聽覺皮質傳入外側杏仁核；橘色標記由 LA 經 CE 傳往防禦反應。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* LeDoux（2000，圖 3）描述聽覺視丘與聽覺皮質傳入外側杏仁核（LA）的路徑，以及中央杏仁核（CE）經下游結構參與防禦反應的輸出。藍色路徑不經皮質，青綠色路徑經聽覺皮質；移動圓點呈現兩條路徑與匯流關係，橘色代表下游路徑。本圖將多個視丘與皮質核區簡化為方塊，省略部分杏仁核內部及輸出迴路。到達順序與圓點速度皆為示意，並非實測神經延遲；兩路徑可平行運作，訊號到達 LA 也不足以證明主觀恐懼感受。
+
+MkDocs 網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵），小螢幕可聚焦圖區後水平捲動或滑動。偏好減少動態效果的讀者可保留靜態圖。 [GitHub 靜態預覽](../../../assets/concept-animations/ledoux-auditory-threat-routes-still.svg).
+
+### 視覺直覺：制約習得與反應表現
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="可水平捲動的教學動畫">
+<img data-source-asset-urls src="../../../assets/concept-animations/ledoux-cue-conditioning-still.svg" data-motion-src="../../../assets/concept-animations/ledoux-cue-conditioning-motion.svg" data-still-src="../../../assets/concept-animations/ledoux-cue-conditioning-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="三個時間區段分別呈現制約前僅有音調、音調與厭惡事件配對，以及制約後僅有音調便出現防禦反應；游標逐步揭露訊號。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在此算例中，相對中性的音調（制約刺激，CS）起初不引發已習得的防禦反應。習得階段將音調與厭惡的非制約刺激（US）配對；後續測試時，單獨音調即可引發制約防禦反應（LeDoux，2000，圖 1 與第 160 頁）。藍色及橘色長條表示刺激，青綠色表示示意防禦反應。各欄為獨立試驗類型，不代表一次配對必然足夠。長條長度、起始時間及二元表示皆為示意，並非實測資料、突觸學習規則或行為預測。沒有青綠色長條僅代表未出現圖中指定的反應，不代表完全沒有神經活動或定向反應。
+
+MkDocs 網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵），小螢幕可聚焦圖區後水平捲動或滑動。偏好減少動態效果的讀者可保留靜態圖。 [GitHub 靜態預覽](../../../assets/concept-animations/ledoux-cue-conditioning-still.svg).
+
 ## 結果
 
 綜述指出，杏仁核是制約恐懼所必需的，而且它接收的感覺輸入，能在皮質處理完成之前就攜帶威脅訊號。這些發現在本頁以定性方式總結。引用具體結果前，請查閱全文。
