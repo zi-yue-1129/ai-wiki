@@ -1,6 +1,7 @@
 ---
 status: draft
 last_reviewed: 2026-10-28
+translation_reviewed: 2026-12-07
 related:
   - theory/paradigms/evolutionary
   - theory/optimization
@@ -42,6 +43,42 @@ v_i &\leftarrow \omega\,v_i + c_1r_1(p_i-x_i)
 \]
 
 其中 \(\omega\) 是慣性權重，\(c_1\) 與 \(c_2\) 分別權衡朝個體最佳與鄰域最佳移動的拉力。每次移動後，若新位置更好，就更新 \(p_i\) 與 \(g\)。此方法一般不保證收斂；實務上，群體會停留在搜尋到的最佳區域附近。慣性項由 Shi 與 Eberhart（1998）後來加入；1995 年的原始形式沒有這一項。
+
+### 邊界處理：位置與速度是分開的選擇
+
+上方的更新可能使粒子離開有界搜尋空間。只限制速度大小，並不能保證位置仍在盒狀邊界內。[^bounds] 對座標界限 $l_j\leq x_j\leq u_j$，應先區分提議位置 $y$ 與實際要評估的位置。其中一種位置修復方式是逐座標截斷：
+
+$$
+\begin{aligned}
+y_j&=x_j+v_j^{\mathrm{new}},\\
+x_j^{\mathrm{new}}&=\min(u_j,\max(l_j,y_j)).
+\end{aligned}
+$$
+
+這個公式沒有規定下一次迭代要保留什麼速度。保留原速度、將越界分量歸零，或改變其符號，都會產生不同的後續動態。邊界處理可能影響搜尋偏差與效能，因此必須納入演算法的規格。[^bounds]
+
+考慮以下**人工一維範例**：區間為 $[0,1]$，目前位置 $x=0.9$，提議速度 $v^{\mathrm{new}}=0.4$。未修正的位置為 $y=1.3$。三種明確定義的處理方式如下：
+
+| 此例的處理方式 | 新位置 | 保留的速度 |
+|---|---|---|
+| 截斷位置，保留速度 | 1 | 0.4 |
+| 截斷位置，速度歸零 | 1 | 0 |
+| 反射位置，速度反向 | 0.7 | −0.4 |
+
+反射那一列使用 $x^{\mathrm{new}}=2u-y$，並在穿越上界一次後將速度反向。若越界幅度很大，可能穿越多個邊界；此時反射一次並不足夠，必須重複處理，或使用能處理所有穿越的等價規則。表格定義的是這些教學範例的處理方式，並非通用命名慣例，也不表示推薦某個預設方法。
+
+若盒狀限制的實作會修復每個提議位置，評估順序為：
+
+1. 依目前群體狀態計算提議速度與位置。
+2. 套用指定的位置修復與速度規則。
+3. 在修復後的可行位置評估目標函數。
+4. 將該評估與個體最佳、鄰域最佳紀錄比較，並把每個位置與對應分數一起儲存。
+
+例如，最小化 $f(x)=x^2$，初始個體最佳位置 $p=0.9$ 的分數為 $0.81$。截斷至 1 時分數為 1，因此保留原個體最佳；反射至 $0.7$ 時分數為 $0.49$，則更新個體最佳為 $0.7$。若記錄尚未評估的提議，或把修復後的位置與提議位置的分數配在一起，就會破壞這份記憶。
+
+此處所有數值都是精確的人工算例，並非基準測試結果。僅做盒狀邊界修復，並不能滿足額外限制，例如將多個座標耦合的非線性不等式。
+
+[^bounds]: Bonyadi 與 Michalewicz（2017）第 3.1.1 節說明為何僅限制速度無法限制位置；見[作者提供的全文](https://cs.adelaide.edu.au/~zbyszek/PapersRB/PSOreview.pdf)。參考文獻中的 Helwig、Branke 與 Mostaghim（2013）報告邊界處理對偏差與效能的影響；其大學典藏提供摘要與書目資料。
 
 ## 動態圖解：個體最佳與全域最佳記憶
 
@@ -101,6 +138,8 @@ v_i &\leftarrow \omega\,v_i + c_1r_1(p_i-x_i)
 - Clerc, M. & Kennedy, J. (2002). *The particle swarm: explosion, stability, and convergence in a multidimensional complex space*. IEEE Transactions on Evolutionary Computation, 6, 58–73. https://doi.org/10.1109/4235.985692 — 分析粒子動態，並為速度更新引入收縮係數。
 - Poli, R. (2008). *Analysis of the publications on the applications of particle swarm optimisation*. Journal of Artificial Evolution and Applications. https://doi.org/10.1155/2008/685175 — 綜述已發表的 PSO 應用。
 - Bonyadi, M. R. & Michalewicz, Z. (2017). *Particle swarm optimization for single objective continuous space problems: a review*. Evolutionary Computation, 25, 1–54. https://doi.org/10.1162/evco_r_00180 — 綜述針對單目標連續問題的 PSO 變體。
+
+- Helwig, S., Branke, J. & Mostaghim, S. (2013). *Experimental analysis of bound handling techniques in particle swarm optimization*. IEEE Transactions on Evolutionary Computation, 17(2), 259–271. https://wrap.warwick.ac.uk/id/eprint/49962/ — 比較邊界處理方式對搜尋偏差與效能的影響；大學典藏紀錄提供摘要與出版資料。
 
 ## 延伸學習
 
