@@ -38,8 +38,10 @@ Step 2 is the core of the account. Fear learning is plastic, and it depends on c
 
 ### Visual intuition: Auditory routes converge
 
-<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scrollable teaching animation">
-<img data-source-asset-urls src="../../../assets/concept-animations/ledoux-auditory-threat-routes-still.svg" data-motion-src="../../../assets/concept-animations/ledoux-auditory-threat-routes-motion.svg" data-still-src="../../../assets/concept-animations/ledoux-auditory-threat-routes-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Blue and teal signals travel from auditory thalamus directly and via auditory cortex to the lateral amygdala. An orange marker proceeds from LA through CE to defensive responses.">
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scrollable teaching animation" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/ledoux-auditory-threat-routes-still.svg" data-motion-src="../../../assets/concept-animations/ledoux-auditory-threat-routes-motion.svg" data-still-src="../../../assets/concept-animations/ledoux-auditory-threat-routes-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block;" alt="Blue and teal signals travel from auditory thalamus directly and via auditory cortex to the lateral amygdala. An orange marker proceeds from LA through CE to defensive responses.">
+</div>
 </div>
 
 *Original teaching animation, CC BY-SA 4.0.* LeDoux (2000, Figure 3) describes auditory thalamic and cortical inputs to the lateral amygdala (LA), with central amygdala (CE) output involved in defensive responses through downstream structures. The blue route omits cortical processing; the teal route includes auditory cortex. Moving dots make the distinct paths and their convergence visible; orange indicates the downstream route. The display groups several thalamic and cortical nuclei and omits intermediate amygdala and output circuitry. The arrival order and dot speed are illustrative, not measured latencies; the routes can operate in parallel, and a signal arriving at LA is not sufficient evidence for a subjective feeling of fear.
@@ -48,8 +50,10 @@ On MkDocs, use Play/Pause (Tab, then Enter or Space); focus the diagram to scrol
 
 ### Visual intuition: Acquisition versus expression
 
-<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scrollable teaching animation">
-<img data-source-asset-urls src="../../../assets/concept-animations/ledoux-cue-conditioning-still.svg" data-motion-src="../../../assets/concept-animations/ledoux-cue-conditioning-motion.svg" data-still-src="../../../assets/concept-animations/ledoux-cue-conditioning-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three time strips show a tone alone before conditioning, a tone paired with an aversive event, and a tone alone after conditioning with a defensive response. A cursor reveals each strip.">
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scrollable teaching animation" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/ledoux-cue-conditioning-still.svg" data-motion-src="../../../assets/concept-animations/ledoux-cue-conditioning-motion.svg" data-still-src="../../../assets/concept-animations/ledoux-cue-conditioning-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block;" alt="Three time strips show a tone alone before conditioning, a tone paired with an aversive event, and a tone alone after conditioning with a defensive response. A cursor reveals each strip.">
+</div>
 </div>
 
 *Original teaching animation, CC BY-SA 4.0.* In the example, a relatively neutral tone (conditioned stimulus, CS) initially produces no learned defensive response. During acquisition the tone is paired with an aversive unconditioned stimulus (US); in a later test, the tone by itself can elicit a conditioned defensive response (LeDoux, 2000, Figure 1 and p. 160). Blue and orange bars mark stimuli; teal marks an illustrative defense response. Each column is a separate trial type, not a claim that one pairing always suffices. The lengths, onset times and binary bars are schematic, not measurements, a synaptic learning rule, or a prediction of behavior. Absence of a teal bar means absence of the illustrated response, not absence of all neural or orienting activity.
