@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "coala-memory-actions": {
+      "origins": [
+        {
+          "origin_blob": "12abf0e6fd7874a42aad5c440aaa596f11174ba8",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/coala-memory-actions-motion.svg"
+        },
+        {
+          "origin_blob": "8a163ae78322ccf6b66d5252fc4bceab49ccac67",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/coala-memory-actions-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "actr-production-cycle": {
+      "origins": [
+        {
+          "origin_blob": "69d9759b25150a6cef675009c6d6b0ae141fc694",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/actr-production-cycle-motion.svg"
+        },
+        {
+          "origin_blob": "f150d412389407b35d3cfa3eb1b9842075b50b86",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/actr-production-cycle-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "voe-drawbridge-solidity": {
       "origins": [
         {
