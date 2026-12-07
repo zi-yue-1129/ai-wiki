@@ -36,6 +36,18 @@ The steps were:
 
 Step 4 gives the model its explanatory power. A state is defined by its position, not by a label.
 
+### Teaching animation: Moving along valence and arousal axes
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Moving along valence and arousal axes">
+<img data-source-asset-urls src="../../../assets/concept-animations/affect-axis-movement-still.svg" data-motion-src="../../../assets/concept-animations/affect-axis-movement-motion.svg" data-still-src="../../../assets/concept-animations/affect-axis-movement-still.svg" width="640" alt="A point moves vertically from positive valence and low arousal to higher arousal, then horizontally toward negative valence with arousal fixed.">
+</div>
+
+[Static preview](../../../assets/concept-animations/affect-axis-movement-still.svg)
+
+Russell (1980) represents affective concepts in a two-dimensional space, with pleasantness along the horizontal axis and arousal along the vertical axis. Follow the teal marker: A to B increases arousal at fixed positive valence (from a relaxation-like to an excitement-like region); B to C decreases valence at fixed high arousal (toward distress). The circle and labels are schematic guides rather than measured coordinates. This deliberately constructed path isolates the meaning of each coordinate; the animation is not an observed emotional trajectory, a transition-probability model, evidence of statistically independent affect dimensions, or a diagnostic classification. In particular, the same coordinates need not uniquely identify an emotion.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The paper reports that the emotion words fall into a circular arrangement defined by valence and arousal, and that the arrangement accounts for much of the similarity structure in the judgements. The results are qualitative in the summary used for this page. Check the full paper before quoting figures.

@@ -35,6 +35,18 @@ Russell 研究人們如何判斷情緒詞彙之間的相似度。受試者評定
 
 第 4 步是這個模型解釋力的來源。狀態由它的位置定義，而非由標籤定義。
 
+### 教學動畫：效價與喚起度的軸向變化
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="教學動畫：效價與喚起度的軸向變化">
+<img data-source-asset-urls src="../../../assets/concept-animations/affect-axis-movement-still.svg" data-motion-src="../../../assets/concept-animations/affect-axis-movement-motion.svg" data-still-src="../../../assets/concept-animations/affect-axis-movement-still.svg" width="640" alt="示意點先從正效價、低喚起度向上移動，再維持喚起度向左移動至負效價。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/affect-axis-movement-still.svg)
+
+Russell（1980）用二維空間表示情感概念，橫軸為愉快程度（效價），縱軸為喚起度。觀察青綠色標記：A 到 B 維持正效價並提高喚起度（從類似放鬆的區域移向類似興奮的區域）；B 到 C 則維持高喚起度並降低效價（移向苦惱的區域）。圓形與詞彙只是示意參考，並非實測座標。這條人工設計的路徑用來分離兩個座標的意義；動畫不是實際觀察到的情緒軌跡、轉移機率模型、兩個情感向度在統計上獨立的證據，亦不是診斷分類。尤其是相同座標不必然能唯一辨識某種情緒。
+
+在 MkDocs 網站可使用 **播放／暫停**（聚焦後按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可聚焦圖表區域後水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 論文指出，情緒詞彙排列成由效價與喚起度界定的環狀結構，而且這個排列能解釋判斷中大部分的相似結構。在本頁所用的摘要中，這些結果是定性的。引用具體數字前，請查閱全文。

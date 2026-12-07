@@ -53,6 +53,18 @@ The article describes the representativeness judgement as a procedure:
 
 Step 4 is where the bias enters. When base rates should matter, the method ignores them.
 
+### Teaching animation: Sample size and tail probability
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Sample size and tail probability">
+<img data-source-asset-urls src="../../../assets/concept-animations/heuristics-sampling-variation-still.svg" data-motion-src="../../../assets/concept-animations/heuristics-sampling-variation-motion.svg" data-still-src="../../../assets/concept-animations/heuristics-sampling-variation-still.svg" width="640" alt="Two exact fair-coin sampling distributions with four and sixteen tosses; orange probability masses at proportions of at least 0.75 accumulate in the bars below.">
+</div>
+
+[Static preview](../../../assets/concept-animations/heuristics-sampling-variation-still.svg)
+
+Tversky and Kahneman (1974, p. 1125) discussed neglect of sample size using a hospital comparison. This separate mathematical example uses independent fair coin tosses instead: the number of heads K is binomial with n trials and probability 0.5, and the sample proportion is K/n. Each vertical bar is a probability mass, not a probability density. Both distributions have mean proportion 0.5, but their standard deviations are 0.25 (n = 4) and 0.125 (n = 16). The orange bars mark K/n ≥ 0.75; their masses are added one at a time in the lower bars, on the same 0–40% scale. For four tosses the sum is 5/16 = 31.25%; for sixteen it is 2517/65536 ≈ 3.84%. The smaller sample is more likely to reach this particular extreme proportion. These exact probabilities are for an illustrative coin model, not the original hospital data or participants' judgements, and do not specify a psychological mechanism.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 Judgements deviate in predictable directions from the normative answers. Examples from the 1974 article and its companion studies:

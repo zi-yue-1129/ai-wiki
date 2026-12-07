@@ -53,6 +53,18 @@ $$P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)}$$
 
 第 4 步正是偏誤產生之處。當基礎比率應該發揮作用時，此方法卻忽略了它。
 
+### 教學動畫：樣本數與尾端機率
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="教學動畫：樣本數與尾端機率">
+<img data-source-asset-urls src="../../../assets/concept-animations/heuristics-sampling-variation-still.svg" data-motion-src="../../../assets/concept-animations/heuristics-sampling-variation-motion.svg" data-still-src="../../../assets/concept-animations/heuristics-sampling-variation-still.svg" width="640" alt="四次與十六次公平硬幣投擲的精確抽樣分布；正面比例至少 0.75 的橘色機率質量依序累加到下方長條。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/heuristics-sampling-variation-still.svg)
+
+Tversky 與 Kahneman（1974，第 1125 頁）以兩所醫院的比較討論忽略樣本數的現象。這裡另用獨立公平硬幣投擲作為數學算例：正面次數 K 服從試驗數為 n、成功機率為 0.5 的二項分布，樣本比例為 K/n。每根直條代表機率質量，而非機率密度。兩個分布的平均比例皆為 0.5，標準差分別為 0.25（n = 4）與 0.125（n = 16）。橘色直條標出 K/n ≥ 0.75 的結果，其機率質量依序累加至下方長條，兩組共用 0–40% 尺度。四次投擲的尾端機率為 5/16 = 31.25%；十六次則為 2517/65536 ≈ 3.84%。在這個特定極端比例下，小樣本更容易達到該門檻。這些精確機率是硬幣模型的示意算例，不是原始醫院資料或受試者判斷，也未指定心理運作機制。
+
+在 MkDocs 網站可使用 **播放／暫停**（聚焦後按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可聚焦圖表區域後水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 判斷會朝可預測的方向偏離規範性答案。以下是 1974 年文章及其配套研究中的例子：
