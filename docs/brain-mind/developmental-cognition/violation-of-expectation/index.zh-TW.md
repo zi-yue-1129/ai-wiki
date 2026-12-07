@@ -33,7 +33,31 @@ Piaget 曾主張，物體恆存在嬰兒期後段（約第二年）才發展出�
 3. 呈現一個測試事件，它要不是可能的（物體在擋板後面），就是不可能的（物體看起來穿過了擋板）。
 4. 比較兩種測試事件的注視時間。
 
-第 3 步是關鍵的對照。可能與不可能的事件在視覺內容上是匹配的，因此注視時間的差異反映的是預期，而非外觀的新奇程度。
+第 3 步是關鍵的對照。兩個測試事件的擋板旋轉角度不同（約 120 度與 180 度）。另一個控制實驗將箱子放到擋板路徑之外，以檢驗較大的旋轉幅度本身是否吸引注意。注視時間是間接證據，而非對預期的直接測量。
+
+### 視覺直覺：旋轉擋板遇到被遮住的物體
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/voe-drawbridge-solidity-still.svg" data-motion-src="../../../assets/concept-animations/voe-drawbridge-solidity-motion.svg" data-still-src="../../../assets/concept-animations/voe-drawbridge-solidity-still.svg" alt="側視示意：可能事件的擋板在約 120 度時遇到箱子停止；不可能事件看似穿過同一固定箱子所在空間，旋轉至 180 度。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 兩個擋板一開始平放，朝箱子方向旋轉再返回。可能事件在約 120 度時反轉；不可能事件則像箱子不存在般繼續旋轉至 180 度。紫色虛線在擋板越過停止角度後標示箱子占據的空間；靜態預覽呈現中間角度的交疊，而非終點。這是推論幾何關係的側視示意，不是嬰兒實際看到的畫面，也不是實驗裝置的重製。原研究透過兩套光學展示裝置製造看似穿過箱子的效果，並沒有讓實心擋板真的穿過實心箱子。控制實驗將箱子移至擋板掃掠範圍外的側邊，因此兩種旋轉皆不違反固體不可相互穿透的原則（Baillargeon 等人，1985，第 3–4 節）。
+
+在 MkDocs 網站上，使用播放／暫停控制（聚焦控制項後按 Enter 或空白鍵）；聚焦圖形區域後可用方向鍵水平捲動，窄螢幕可左右滑動。[GitHub 靜態預覽](../../../assets/concept-animations/voe-drawbridge-solidity-still.svg)呈現關鍵狀態。
+
+### 視覺直覺：何時結束習慣化
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/voe-habituation-threshold-still.svg" data-motion-src="../../../assets/concept-animations/voe-habituation-threshold-motion.svg" data-still-src="../../../assets/concept-animations/voe-habituation-threshold-still.svg" alt="七次合成注視時間分別為 20、18、22、14、9、10、8 秒。前三次平均 20 秒，最後三次平均 9 秒，低於基準的一半。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 七筆人工設計的觀測值用來說明原論文第 4.1.4 節所述的習慣化判準。前三次試驗平均 20 秒，其一半為 10 秒。後續觀測逐次出現時，將連續三次試驗與基準比較：以第 6 次結束的視窗平均 11 秒，以第 7 次結束的視窗平均 9 秒，達到判準。原研究亦將習慣化階段上限設為 14 次試驗。這些數字為合成示例，不是嬰兒實測資料；長條出現代表一筆已完成的觀測，不代表單次試驗內的注視行為。習慣化是操作性的停止規則，本身並不能證明物體恆存。
+
+在 MkDocs 網站上，使用播放／暫停控制（聚焦控制項後按 Enter 或空白鍵）；聚焦圖形區域後可用方向鍵水平捲動，窄螢幕可左右滑動。[GitHub 靜態預覽](../../../assets/concept-animations/voe-habituation-threshold-still.svg)呈現關鍵狀態。
 
 ## 結果
 

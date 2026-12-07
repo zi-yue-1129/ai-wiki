@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "voe-drawbridge-solidity": {
+      "origins": [
+        {
+          "origin_blob": "c4a86843cfdb98369320e5c4da1076ea9a2a3bf8",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-drawbridge-solidity-motion.svg"
+        },
+        {
+          "origin_blob": "71d2accaeeca8948931379eb0499026228fd44dd",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-drawbridge-solidity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "voe-habituation-threshold": {
+      "origins": [
+        {
+          "origin_blob": "8b66c5975eb2eea6671cff61dbd251d6caba6273",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-habituation-threshold-motion.svg"
+        },
+        {
+          "origin_blob": "f4b82b155e3da29b193c5c37cb3ab3042dec1168",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-habituation-threshold-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "stat-learning-transition-counts": {
       "origins": [
         {
