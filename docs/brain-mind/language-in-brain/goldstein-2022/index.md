@@ -37,6 +37,18 @@ The steps were:
 
 Step 2 is the comparison that separates contextual embeddings from static ones. Electrodes that encode GPT-2 can be compared with those that encode GloVe, site by site.
 
+### Teaching animation: Prediction before onset, surprise after onset
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Prediction before onset, surprise after onset">
+<img data-source-asset-urls src="../../../assets/concept-animations/language-onset-surprise-still.svg" data-motion-src="../../../assets/concept-animations/language-onset-surprise-motion.svg" data-still-src="../../../assets/concept-animations/language-onset-surprise-still.svg" width="640" alt="A fixed next-word distribution assigns rain probability 0.8 and snow 0.2. After the onset marker, alternative outcome bars grow to 0.322 and 2.322 bits respectively.">
+</div>
+
+[Static preview](../../../assets/concept-animations/language-onset-surprise-still.svg)
+
+Goldstein et al. (2022) distinguish uncertainty before word onset from surprise about the word actually heard. In this constructed binary vocabulary, the distribution is fixed at rain = 0.8 and snow = 0.2 before either outcome is revealed. For a revealed word w, its surprisal is minus the base-2 logarithm of its pre-onset probability. If rain arrives, the result is 0.322 bits; if snow arrives instead, it is 2.322 bits. The two right-hand bars represent alternative outcomes, not two successive words; their growth reveals a calculated value rather than a time-varying probability. Distribution entropy before onset is the expected surprisal, not the surprisal of a particular outcome. The study related model-derived predictors to ECoG activity, not these numerical examples; the diagram's probabilities, timing and values are synthetic, and it does not identify a neural implementation.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 Human predictability and GPT-2 predictions correlated at r = 0.79. The match improved as the context grew, from r = 0.46 at two words to about 0.79 at roughly 100 words.
