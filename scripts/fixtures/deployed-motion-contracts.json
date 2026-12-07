@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "tom-belief-transfer": {
+      "origins": [
+        {
+          "origin_blob": "b5944822d14666c7b5d22a8fedb2fa4a8d5c64a2",
+          "origin_commit": "0c0d6e85394288a8ef18d67e43527ce9ddf5ad0f",
+          "path": "docs/assets/concept-animations/tom-belief-transfer-motion.svg"
+        },
+        {
+          "origin_blob": "a17e38dada4c49cb97f2fe704be02faded3bd741",
+          "origin_commit": "0c0d6e85394288a8ef18d67e43527ce9ddf5ad0f",
+          "path": "docs/assets/concept-animations/tom-belief-transfer-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "tom-strict-task-score": {
+      "origins": [
+        {
+          "origin_blob": "2f00d295614a5165ad901df1f3cca636ddd4ff31",
+          "origin_commit": "0c0d6e85394288a8ef18d67e43527ce9ddf5ad0f",
+          "path": "docs/assets/concept-animations/tom-strict-task-score-motion.svg"
+        },
+        {
+          "origin_blob": "a5028a349b077f34ed9dc2bcba9b681135bf54de",
+          "origin_commit": "0c0d6e85394288a8ef18d67e43527ce9ddf5ad0f",
+          "path": "docs/assets/concept-animations/tom-strict-task-score-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "heuristics-sampling-variation": {
       "origins": [
         {
