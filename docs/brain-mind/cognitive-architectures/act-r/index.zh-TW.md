@@ -72,6 +72,19 @@ P_i = \frac{e^{U_i/t}}{\sum_j e^{U_j/t}}
 
 摘要所指的處理循環如下：每個模組把一個區塊放入自己的緩衝區；產生式系統讀取各緩衝區的組合型態；選出單一條產生式，子符號數值協助決定選哪一條；被選中的產生式作出回應並改變緩衝區或模組的狀態，然後循環重新開始。論文給出的循環時間約為 50 毫秒。
 
+
+### 教學動畫：每個循環只觸發一條產生式
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="每個循環只觸發一條產生式">
+<img data-source-asset-urls src="../../../assets/concept-animations/actr-production-cycle-still.svg" data-motion-src="../../../assets/concept-animations/actr-production-cycle-motion.svg" data-still-src="../../../assets/concept-animations/actr-production-cycle-still.svg" width="640" alt="目標與視覺緩衝區共同匹配兩條候選產生式。只有規則 1 觸發，使目標由 Read 改為 Recall，並保留視覺區塊 A。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/actr-production-cycle-still.svg)
+
+藍色標記代表兩條適用規則共同考量的緩衝區內容；青綠色外框標示唯一選中的產生式。只有該規則更新目標緩衝區，視覺緩衝區維持不變。虛線箭頭表示更新後的緩衝區內容成為下一次產生式循環的輸入（Anderson 等人，2004）。規則選擇與區塊標籤均為人工設計，並非經擬合的 ACT-R 模型、實測時間，亦不代表各模組只能循序運作。
+
+在 MkDocs 網站可使用**播放／暫停**（按鈕聚焦時按 Enter 或 Space）。偏好減少動態效果時保留靜態圖；窄螢幕可聚焦圖區後水平捲動。GitHub 讀者可使用下方靜態預覽。兩份原創視覺資產採 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 2004 年摘要描述了「一些簡單與複雜的實證範例」，用來說明各模組單獨與協同運作時的功能。這些範例是架構運作的示例，摘要並未報告單一的基準測試數字，本頁也不給出數字。

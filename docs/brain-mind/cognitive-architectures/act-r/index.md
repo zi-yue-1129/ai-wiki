@@ -71,6 +71,19 @@ where \(t\) controls the noise in the utilities, with a typical value of about 0
 
 The processing cycle named in the abstract is as follows. Each module places a chunk in its buffer. The production system reads the pattern across the buffers. A single production is selected, with subsymbolic values helping to decide which one. The selected production responds and changes the buffers or modules, and the cycle repeats. The paper gives a cycle time of about 50 ms.
 
+
+### Teaching animation: One production per cycle
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="One production per cycle">
+<img data-source-asset-urls src="../../../assets/concept-animations/actr-production-cycle-still.svg" data-motion-src="../../../assets/concept-animations/actr-production-cycle-motion.svg" data-still-src="../../../assets/concept-animations/actr-production-cycle-still.svg" width="640" alt="Goal and visual buffers jointly match two candidate productions. Only Rule 1 fires, changing the goal from Read to Recall while the visual chunk A is retained.">
+</div>
+
+[Static preview](../../../assets/concept-animations/actr-production-cycle-still.svg)
+
+The blue markers represent the combined buffer pattern being considered by both applicable rules; the teal outline identifies the single selected production. Only that rule updates the goal buffer, leaving the visual buffer unchanged. The dashed arrow indicates that the resulting buffer pattern becomes the input to the next production cycle (Anderson et al., 2004). The choice of rule and chunk labels are invented for this illustration; this is not a fitted ACT-R model, measured timing, or a claim that modules operate serially.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused). Reduced-motion preferences keep the still image; focus the region to scroll horizontally on narrow screens. GitHub readers can use the static preview below. The original illustrations are licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The 2004 abstract describes "a number of simple and complex empirical examples" that illustrate how the modules function singly and in concert. These examples are illustrations of the architecture at work. The abstract does not report a single benchmark number, and this page gives none.
