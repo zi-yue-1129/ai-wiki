@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "mirror-mark-visibility": {
+      "origins": [
+        {
+          "origin_blob": "93590df0723a3deb42414cfaf003e639f57fa919",
+          "origin_commit": "e77af03f027dabc4e1e9295b043b9195ec8c3172",
+          "path": "docs/assets/concept-animations/mirror-mark-visibility-motion.svg"
+        },
+        {
+          "origin_blob": "29a9d25ca53c90d5d76125befb912ed150fe6971",
+          "origin_commit": "e77af03f027dabc4e1e9295b043b9195ec8c3172",
+          "path": "docs/assets/concept-animations/mirror-mark-visibility-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "tom-problem-solution": {
+      "origins": [
+        {
+          "origin_blob": "0da1f70b6b65c4bc485a460dbdeececf0d08deec",
+          "origin_commit": "e77af03f027dabc4e1e9295b043b9195ec8c3172",
+          "path": "docs/assets/concept-animations/tom-problem-solution-motion.svg"
+        },
+        {
+          "origin_blob": "e5e290533404e239b9ef9f9997ecc5da1597e1a8",
+          "origin_commit": "e77af03f027dabc4e1e9295b043b9195ec8c3172",
+          "path": "docs/assets/concept-animations/tom-problem-solution-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "crow-water-displacement": {
       "origins": [
         {
