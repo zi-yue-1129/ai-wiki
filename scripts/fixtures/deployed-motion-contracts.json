@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "doya-discount-horizon": {
+      "origins": [
+        {
+          "origin_blob": "df610b3e3c773bacdf8661ba1e6ee70efa4d4661",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/doya-discount-horizon-motion.svg"
+        },
+        {
+          "origin_blob": "84e784837c72c470cf98389a51918d1363c767f7",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/doya-discount-horizon-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "yu-dayan-mismatch-evidence": {
+      "origins": [
+        {
+          "origin_blob": "d54e3054d3f8eaf46854990fe2bc6aa75f9b7a46",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/yu-dayan-mismatch-evidence-motion.svg"
+        },
+        {
+          "origin_blob": "8e154b391f30d9809a0d612ec58b8301ee2ed0e9",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/yu-dayan-mismatch-evidence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gnw-local-broadcast": {
       "origins": [
         {

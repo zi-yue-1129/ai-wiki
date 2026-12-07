@@ -56,6 +56,18 @@ The standard algorithm, with $Q(s, a)$ the learned value of action $a$ in state 
 
 In Doya's mapping, $\delta_t$ corresponds to dopamine, $\gamma$ to serotonin, $\beta$ to noradrenaline and $\alpha$ to acetylcholine. The update and choice rules are standard. The mapping is the paper's contribution.
 
+### Teaching animation: Discounting a delayed reward
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Discounting a delayed reward">
+<img data-source-asset-urls src="../../../assets/concept-animations/doya-discount-horizon-still.svg" data-motion-src="../../../assets/concept-animations/doya-discount-horizon-motion.svg" data-still-src="../../../assets/concept-animations/doya-discount-horizon-still.svg" width="640" alt="Two curves discount a reward of two over three steps. At step three the smaller discount factor gives 0.25 below the immediate reward of one, while the larger factor gives 1.46 above it.">
+</div>
+
+[Static preview](../../../assets/concept-animations/doya-discount-horizon-still.svg)
+
+Follow the moving cursor as a delayed reward of 2 is discounted backward across three steps. The dashed blue curve uses a discount factor of 0.5, while the solid teal curve uses 0.9. Their present values are 2 × 0.5³ = 0.25 and 2 × 0.9³ = 1.458 (rounded to 1.46 in the figure). Compared with an immediate reward of 1, the preferred deterministic option reverses. The horizontal axis counts discount steps, not the time at which a reward is delivered; the connected segments guide the eye between discrete values. This illustrates the standard discount rule underlying Doya's (2002) proposed serotonin/time-scale mapping, not a measurement of serotonin or a reproduction of his neural model. All rewards and parameters are illustrative.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The paper is a theoretical proposal and does not report a new experimental dataset. It states the mapping as a hypothesis: serotonin for the discount factor γ, noradrenaline for the inverse temperature β and acetylcholine for the learning rate α. This page does not summarise further experimental results from the paper.

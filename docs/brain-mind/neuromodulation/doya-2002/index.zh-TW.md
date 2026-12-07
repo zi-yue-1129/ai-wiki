@@ -55,6 +55,18 @@ Doya 把每種神經調節物質連到演算法的一個組成部分：
 
 在 Doya 的對應中，$\delta_t$ 對應多巴胺，$\gamma$ 對應血清素，$\beta$ 對應正腎上腺素，$\alpha$ 對應乙醯膽鹼。更新與選擇規則是標準形式，而對應才是論文的貢獻。
 
+### 教學動畫：延遲獎勵的折扣
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="延遲獎勵的折扣">
+<img data-source-asset-urls src="../../../assets/concept-animations/doya-discount-horizon-still.svg" data-motion-src="../../../assets/concept-animations/doya-discount-horizon-motion.svg" data-still-src="../../../assets/concept-animations/doya-discount-horizon-still.svg" width="640" alt="兩條曲線將數值為 2 的獎勵折扣三步；較小折扣因子得到 0.25，低於即時獎勵 1，較大折扣因子得到 1.46，高於即時獎勵。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/doya-discount-horizon-still.svg)
+
+沿著移動游標觀察數值為 2 的延遲獎勵如何逐步向前折扣三次。藍色虛線採用折扣因子 0.5，青綠色實線採用 0.9；兩者的現值分別為 2 × 0.5³ = 0.25 與 2 × 0.9³ = 1.458（圖中四捨五入為 1.46）。若與即時獎勵 1 比較，偏好的確定性選項會反轉。橫軸是折扣步數，而不是獎勵實際出現的時刻；線段僅引導讀者連結離散數值。這是 Doya（2002）提出血清素與預測時間尺度對應假說所涉及的標準折扣規則示意，不是血清素測量或原始神經模型的重現。所有獎勵與參數均為教學假設。
+
+在 MkDocs 網站使用 **Play/Pause（播放／暫停）**（聚焦後按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可聚焦圖表區域並水平捲動。GitHub 讀者可開啟上方靜態預覽。原創插圖採用 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 論文是理論提議，沒有報告新的實驗資料集。它以假說的形式提出對應關係：血清素對應折扣因子 γ，正腎上腺素對應反溫度 β，乙醯膽鹼對應學習率 α。本頁不再摘述論文中的其他實驗結果。
