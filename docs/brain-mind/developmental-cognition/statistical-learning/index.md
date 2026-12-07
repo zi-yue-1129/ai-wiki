@@ -37,6 +37,30 @@ The steps were:
 
 Step 2 is what makes the statistics the only cue. The design removes stress and pauses, so any preference must come from the transition structure.
 
+### Visual intuition: From stream to transitions
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/stat-learning-transition-counts-still.svg" data-motion-src="../../../assets/concept-animations/stat-learning-transition-counts-motion.svg" data-still-src="../../../assets/concept-animations/stat-learning-transition-counts-still.svg" alt="A two-syllable window counts ba to di twice, di to ku once, ku to ba once and di to pa once. Normalising by outgoing observations gives 1, 0.5, 1 and 0.5." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* Slide a two-syllable window across the six-token stream `ba di ku ba di pa`. Each adjacent pair contributes one count; the blue bars grow as those observations arrive. After counting, divide each pair count by the number of observed outgoing transitions from its first syllable (the final syllable has no observed successor). The resulting estimates are ba→di = 2/2, di→ku = 1/2, ku→ba = 1/1 and di→pa = 1/2. The sample is deliberately tiny: low conditional probability can be a candidate boundary cue, not proof of a boundary. A probability of one from a single observation is not strong evidence of certainty. The bar growth is a visual reveal of discrete counts, not a fractional count. This stream is synthetic, not a stimulus or infant measurement from the paper.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/stat-learning-transition-counts-still.svg) shows the completed example.
+
+### Visual intuition: Same count, different probability
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/stat-learning-matched-frequency-still.svg" data-motion-src="../../../assets/concept-animations/stat-learning-matched-frequency-motion.svg" data-still-src="../../../assets/concept-animations/stat-learning-matched-frequency-still.svg" alt="Both A to B and C to D have two target observations, but their contexts have two and four outgoing observations respectively, so conditional probabilities are 1.00 and 0.50." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* Two contexts have the same target-pair count: A is followed twice by B; C is followed twice by D and twice by E. The blue tokens show the target successors and grey tokens show alternatives. When all observations have appeared, divide by the context-specific totals: 2/2 = 1.00 versus 2/4 = 0.50. The growing teal bars reveal these final ratios rather than a time-varying probability estimate. This illustrates why equal raw frequencies need not imply equal conditional probabilities. Aslin, Saffran and Newport (1998) tested this distinction with words and boundary-spanning part-words matched in frequency but differing in transitional probabilities. The toy symbols and counts here are not their experimental corpus or results, and the illustration does not establish the algorithm infants use internally.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/stat-learning-matched-frequency-still.svg) shows the completed example.
+
 ## Results
 
 The paper reports that after a few minutes of exposure, the eight-month-old infants listened differently to the familiar word-like sequences than to the boundary sequences. The summary used for this page gives this qualitatively. Check the full paper before quoting specific values.
@@ -64,6 +88,7 @@ The paper reports that after a few minutes of exposure, the eight-month-old infa
 ### Seminal papers
 
 - Saffran, J. R., Aslin, R. N. & Newport, E. L. (1996). Statistical learning by 8-month-old infants. *Science*. https://doi.org/10.1126/science.274.5294.1926 — Shows that infants detect word-like units from transition probabilities in a continuous syllable stream.
+- Aslin, R. N., Saffran, J. R. & Newport, E. L. (1998). Computation of conditional probability statistics by 8-month-old infants. *Psychological Science*, 9(4), 321–324. https://doi.org/10.1111/1467-9280.00063 — Controls the frequency of test words and part-words to isolate the contribution of transitional probability to segmentation.
 - Baillargeon, R., Spelke, E. S. & Wasserman, S. (1985). Object permanence in five-month-old infants. *Cognition*. https://doi.org/10.1016/0010-0277(85)90008-3 — Another looking-time study, of infant expectations about objects.
 
 ### Surveys and reviews

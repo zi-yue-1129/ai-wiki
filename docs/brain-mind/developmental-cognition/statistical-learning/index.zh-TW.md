@@ -36,6 +36,30 @@ Saffran、Aslin 與 Newport（1996）顯示，八個月大的嬰兒只聽幾分�
 
 第 2 步使統計成為唯一的線索。設計去除了重音與停頓，因此任何偏好都必然來自轉移結構。
 
+### 視覺直覺：從音節串流到轉移機率
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/stat-learning-transition-counts-still.svg" data-motion-src="../../../assets/concept-animations/stat-learning-transition-counts-motion.svg" data-still-src="../../../assets/concept-animations/stat-learning-transition-counts-still.svg" alt="雙音節視窗依序計數：ba 到 di 兩次、di 到 ku 一次、ku 到 ba 一次、di 到 pa 一次。依各自的後續觀察總數正規化，得到 1、0.5、1、0.5。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在六個音節的串流 `ba di ku ba di pa` 上滑動雙音節視窗。每一組相鄰音節貢獻一次計數，藍色長條隨觀察累積而增長。計數完成後，以各配對首音節的所有已觀察後續轉移次數為分母（最後一個音節沒有觀察到後續音節）。估計結果為 ba→di = 2/2、di→ku = 1/2、ku→ba = 1/1、di→pa = 1/2。此樣本刻意設得很小：較低的條件機率可作為候選詞界線索，但不能證明詞界；僅一次觀察得到的機率 1 也不代表高度確定。長條增長只是離散計數的視覺揭露，不表示分數次計數。這是合成串流，不是原論文的刺激或嬰兒實測資料。
+
+在 MkDocs 網站使用播放／暫停（控制項可按 Enter 或空白鍵）；聚焦圖形區域後可用方向鍵水平捲動，窄螢幕也可左右滑動。[GitHub 靜態預覽](../../../assets/concept-animations/stat-learning-transition-counts-still.svg)呈現完成後的算例。
+
+### 視覺直覺：相同次數，不同條件機率
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/stat-learning-matched-frequency-still.svg" data-motion-src="../../../assets/concept-animations/stat-learning-matched-frequency-motion.svg" data-still-src="../../../assets/concept-animations/stat-learning-matched-frequency-still.svg" alt="A 到 B 與 C 到 D 的目標觀察皆為兩次，但各自的後續觀察總數為二與四，因此條件機率分別為 1.00 與 0.50。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 兩個情境具有相同的目標配對次數：A 後接 B 兩次，C 後接 D 兩次、E 兩次。藍色方塊代表目標後續音節，灰色方塊代表其他後續音節。全部觀察揭露後，除以各情境的總數：2/2 = 1.00 與 2/4 = 0.50。青綠色長條的增長是最終比例的視覺揭露，而非隨時間變動的機率估計。此例說明相同的原始出現次數不一定具有相同的條件機率。Aslin、Saffran 與 Newport（1998）以出現次數相同、轉移機率不同的詞與跨界部分詞檢驗此區別。圖中的符號與計數均為示意，不是該研究的語料或實驗結果，也不能據此確定嬰兒內部使用的演算法。
+
+在 MkDocs 網站使用播放／暫停（控制項可按 Enter 或空白鍵）；聚焦圖形區域後可用方向鍵水平捲動，窄螢幕也可左右滑動。[GitHub 靜態預覽](../../../assets/concept-animations/stat-learning-matched-frequency-still.svg)呈現完成後的算例。
+
 ## 結果
 
 論文指出，經過幾分鐘的接觸後，八個月大的嬰兒對熟悉的類詞序列，與對跨界序列的聆聽方式不同。本頁所用的摘要中，這些結果是定性的。引用具體數值前，請查閱全文。
@@ -63,6 +87,7 @@ Saffran、Aslin 與 Newport（1996）顯示，八個月大的嬰兒只聽幾分�
 ### 開創性論文
 
 - Saffran, J. R., Aslin, R. N. & Newport, E. L.（1996）。Statistical learning by 8-month-old infants. *Science*。https://doi.org/10.1126/science.274.5294.1926 — 顯示嬰兒能從連續音節流的轉移機率中辨識出類詞單位。
+- Aslin, R. N.、Saffran, J. R. 與 Newport, E. L.（1998）。Computation of conditional probability statistics by 8-month-old infants. *Psychological Science*, 9(4), 321–324。https://doi.org/10.1111/1467-9280.00063 — 控制測試詞與跨界部分詞的出現次數，以區分轉移機率對語音切分的貢獻。
 - Baillargeon, R., Spelke, E. S. & Wasserman, S.（1985）。Object permanence in five-month-old infants. *Cognition*。https://doi.org/10.1016/0010-0277(85)90008-3 — 另一項注視時間研究，探討嬰兒對物體的預期。
 
 ### 綜述與教科書
