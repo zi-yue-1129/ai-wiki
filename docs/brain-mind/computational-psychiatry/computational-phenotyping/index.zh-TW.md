@@ -53,6 +53,31 @@ aliases:
 
 第 3 步是一般形式，並非來自單一論文的公式。經驗先驗（即從資料設定的先驗）是選擇群體層級先驗的一種方式（Gershman，2016）。
 
+
+### 教學動畫：部分共用（Partial pooling）
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="教學動畫：部分共用（Partial pooling）">
+<img data-source-asset-urls src="../../../assets/concept-animations/phenotyping-partial-pooling-still.svg" data-motion-src="../../../assets/concept-animations/phenotyping-partial-pooling-motion.svg" data-still-src="../../../assets/concept-animations/phenotyping-partial-pooling-still.svg" width="640" alt="兩個概似平均數同為二但標準誤不同；納入群體先驗後，平均數分別移至 0.4 與 1.6。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/phenotyping-partial-pooling-still.svg)
+
+考慮無界參數尺度上的共軛常態算例，並以平均數 0、變異數 1 的固定群體先驗為條件。兩個個體的概似平均數均為 2，標準誤分別為 2 與 0.5。灰色虛線為概似中心加減一個標準差。逐步納入先驗精確度（precision）時，彩色區間與中心移向條件後驗：最終平均數為 2/(1 + SE²)，即 0.4 與 1.6；標準差為 SE/sqrt(1 + SE²)，約為 0.894 與 0.447。動畫在已計算階段之間內插；最終彩色區間為後驗平均數兩側各一個標準差，並非 95% 區間。較不精確的概似受到較強的群體平均收縮。這是 Ahn 等人（2017）所述階層模型中部分共用原理的示意特例，並非實際擬合的 hBayesDM 模型；本例未估計群體超參數。
+
+在 MkDocs 網站使用 **播放／暫停**（焦點在按鈕上時按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可將焦點移至圖示區域並水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採用 **CC BY-SA 4.0** 授權。
+
+### 教學動畫：學習率與選擇敏感度
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="教學動畫：學習率與選擇敏感度">
+<img data-source-asset-urls src="../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-still.svg" data-motion-src="../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-motion.svg" data-still-src="../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-still.svg" width="640" alt="不同學習率產生不同價值估計，但互相補償的逆溫度使首次獎勵後的下一次選擇機率相同。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-still.svg)
+
+兩個動作初始價值均為零，以連續三次觀察到動作 A 與獎勵 1 為條件，B 的價值維持為零。藍色實線使用學習率 0.2 與逆溫度 5；青綠色虛線使用學習率 0.5 與逆溫度 2。第一次獎勵後，A 的價值分別為 0.2 與 0.5，但相對於 B 的 softmax logit 均為 1，因此下一次選擇 A 的機率皆約為 0.731。第二次獎勵後，價值為 0.36 與 0.75，logit 為 1.8 與 1.5，機率約為 0.858 與 0.818。曲線連接離散更新以便閱讀，逐步揭露不表示試驗間存在連續學習。這說明單一條件選擇機率的歧義，而非全域不可辨識性。更長且具資訊量的任務歷史可能有助於區分參數，但不保證能恢復參數。Wilson 與 Collins（2019）建議模擬並擬合合成資料以檢查參數恢復。兩例所有數值均為人工算例，非實測行為或臨床資料。
+
+在 MkDocs 網站使用 **播放／暫停**（焦點在按鈕上時按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可將焦點移至圖示區域並水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採用 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 Ahn 等人（2017）把 hBayesDM 介紹為一個能在決策任務上擬合這些模型的工具。本頁不引用該論文的基準數字，因為其所主張的是套件的可用性，而非可量測的效果。

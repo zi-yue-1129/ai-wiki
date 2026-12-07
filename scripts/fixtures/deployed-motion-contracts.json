@@ -458,336 +458,6 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
-    "doya-discount-horizon": {
-      "origins": [
-        {
-          "origin_blob": "df610b3e3c773bacdf8661ba1e6ee70efa4d4661",
-          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
-          "path": "docs/assets/concept-animations/doya-discount-horizon-motion.svg"
-        },
-        {
-          "origin_blob": "84e784837c72c470cf98389a51918d1363c767f7",
-          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
-          "path": "docs/assets/concept-animations/doya-discount-horizon-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "yu-dayan-mismatch-evidence": {
-      "origins": [
-        {
-          "origin_blob": "d54e3054d3f8eaf46854990fe2bc6aa75f9b7a46",
-          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
-          "path": "docs/assets/concept-animations/yu-dayan-mismatch-evidence-motion.svg"
-        },
-        {
-          "origin_blob": "8e154b391f30d9809a0d612ec58b8301ee2ed0e9",
-          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
-          "path": "docs/assets/concept-animations/yu-dayan-mismatch-evidence-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "gnw-local-broadcast": {
-      "origins": [
-        {
-          "origin_blob": "32d2df0c1eb6896f27840980de00c52118240430",
-          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
-          "path": "docs/assets/concept-animations/gnw-local-broadcast-motion.svg"
-        },
-        {
-          "origin_blob": "5ff6c3155c9c0b7b0e5bdda9f64cf51e1720fa6e",
-          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
-          "path": "docs/assets/concept-animations/gnw-local-broadcast-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "iit-directional-cut": {
-      "origins": [
-        {
-          "origin_blob": "e7a83807bae30288d2d18cd34fef37c93a97fba5",
-          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
-          "path": "docs/assets/concept-animations/iit-directional-cut-motion.svg"
-        },
-        {
-          "origin_blob": "3b718f05849bbac7e5ed8825660700af02b31cad",
-          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
-          "path": "docs/assets/concept-animations/iit-directional-cut-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "coala-memory-actions": {
-      "origins": [
-        {
-          "origin_blob": "12abf0e6fd7874a42aad5c440aaa596f11174ba8",
-          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
-          "path": "docs/assets/concept-animations/coala-memory-actions-motion.svg"
-        },
-        {
-          "origin_blob": "8a163ae78322ccf6b66d5252fc4bceab49ccac67",
-          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
-          "path": "docs/assets/concept-animations/coala-memory-actions-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "actr-production-cycle": {
-      "origins": [
-        {
-          "origin_blob": "69d9759b25150a6cef675009c6d6b0ae141fc694",
-          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
-          "path": "docs/assets/concept-animations/actr-production-cycle-motion.svg"
-        },
-        {
-          "origin_blob": "f150d412389407b35d3cfa3eb1b9842075b50b86",
-          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
-          "path": "docs/assets/concept-animations/actr-production-cycle-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "voe-drawbridge-solidity": {
-      "origins": [
-        {
-          "origin_blob": "c4a86843cfdb98369320e5c4da1076ea9a2a3bf8",
-          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
-          "path": "docs/assets/concept-animations/voe-drawbridge-solidity-motion.svg"
-        },
-        {
-          "origin_blob": "71d2accaeeca8948931379eb0499026228fd44dd",
-          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
-          "path": "docs/assets/concept-animations/voe-drawbridge-solidity-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "voe-habituation-threshold": {
-      "origins": [
-        {
-          "origin_blob": "8b66c5975eb2eea6671cff61dbd251d6caba6273",
-          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
-          "path": "docs/assets/concept-animations/voe-habituation-threshold-motion.svg"
-        },
-        {
-          "origin_blob": "f4b82b155e3da29b193c5c37cb3ab3042dec1168",
-          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
-          "path": "docs/assets/concept-animations/voe-habituation-threshold-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "stat-learning-transition-counts": {
-      "origins": [
-        {
-          "origin_blob": "1e00454326cf20c2bc299705263a7790d085cb9a",
-          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
-          "path": "docs/assets/concept-animations/stat-learning-transition-counts-motion.svg"
-        },
-        {
-          "origin_blob": "32625442a6bbf2aa6b4cf5f84f7aee68cb5269f8",
-          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
-          "path": "docs/assets/concept-animations/stat-learning-transition-counts-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "stat-learning-matched-frequency": {
-      "origins": [
-        {
-          "origin_blob": "3428c42fb755a52e2346e0c592053f7bf03f5091",
-          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
-          "path": "docs/assets/concept-animations/stat-learning-matched-frequency-motion.svg"
-        },
-        {
-          "origin_blob": "6f8f0d35cef4f46aa9bfb2f382bb61fd3215ce8c",
-          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
-          "path": "docs/assets/concept-animations/stat-learning-matched-frequency-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "speech-lm-rerank": {
-      "origins": [
-        {
-          "origin_blob": "340f99181add0c2cd39bf9a1f6cd9a1bb39e1469",
-          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
-          "path": "docs/assets/concept-animations/speech-lm-rerank-motion.svg"
-        },
-        {
-          "origin_blob": "ef8abf237904323897062800623bbf4084d54d4a",
-          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
-          "path": "docs/assets/concept-animations/speech-lm-rerank-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "fmri-dual-constraints": {
-      "origins": [
-        {
-          "origin_blob": "a597740fb0005afb367f1ab27a2e3f9da1b2d990",
-          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
-          "path": "docs/assets/concept-animations/fmri-dual-constraints-motion.svg"
-        },
-        {
-          "origin_blob": "3253bbc26ef060da0636368344509834d8b46818",
-          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
-          "path": "docs/assets/concept-animations/fmri-dual-constraints-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "bci-binned-velocity": {
-      "origins": [
-        {
-          "origin_blob": "c445a1d720cf9dd6272c9bc92e436fa856ae7ab7",
-          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
-          "path": "docs/assets/concept-animations/bci-binned-velocity-motion.svg"
-        },
-        {
-          "origin_blob": "b73d41280669b9e6f365093b56f7304a262dce8b",
-          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
-          "path": "docs/assets/concept-animations/bci-binned-velocity-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "fmri-predictor-residual": {
-      "origins": [
-        {
-          "origin_blob": "c39b7a8a17fa5a28398215abe378d1a1db03b9ad",
-          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
-          "path": "docs/assets/concept-animations/fmri-predictor-residual-motion.svg"
-        },
-        {
-          "origin_blob": "4108710b8e6c9d5e1af146742df0234d7d8d0fff",
-          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
-          "path": "docs/assets/concept-animations/fmri-predictor-residual-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "stdp-all-pairs-trace": {
-      "origins": [
-        {
-          "origin_blob": "15bdd5623e9e2c9ebbd3bfe15b6bb9c7ed8d4ba4",
-          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
-          "path": "docs/assets/concept-animations/stdp-all-pairs-trace-motion.svg"
-        },
-        {
-          "origin_blob": "01955dbd5ed1848e927b6426a9244f87985411f3",
-          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
-          "path": "docs/assets/concept-animations/stdp-all-pairs-trace-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "eprop-shared-learning-signal": {
-      "origins": [
-        {
-          "origin_blob": "6c82627686f9d9958e9c3fbaba016b99231a70bb",
-          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
-          "path": "docs/assets/concept-animations/eprop-shared-learning-signal-motion.svg"
-        },
-        {
-          "origin_blob": "eb82669ba6a9337a6358255dd8a4f96037e1d910",
-          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
-          "path": "docs/assets/concept-animations/eprop-shared-learning-signal-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "snn-surrogate-window": {
-      "origins": [
-        {
-          "origin_blob": "9e6627bf47dc565f52a08bc385bdfceaf7c5990d",
-          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
-          "path": "docs/assets/concept-animations/snn-surrogate-window-motion.svg"
-        },
-        {
-          "origin_blob": "9f3134f96d9242dff1461bc906a07c7e3d08c704",
-          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
-          "path": "docs/assets/concept-animations/snn-surrogate-window-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "snn-surrogate-temporal-credit": {
-      "origins": [
-        {
-          "origin_blob": "ae0857990b63e8745832148b75f514681fd68ee3",
-          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
-          "path": "docs/assets/concept-animations/snn-surrogate-temporal-credit-motion.svg"
-        },
-        {
-          "origin_blob": "3c7a94bfa7d331c30c8fa9c7d40c96d0b51d5db6",
-          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
-          "path": "docs/assets/concept-animations/snn-surrogate-temporal-credit-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "lif-temporal-summation": {
-      "origins": [
-        {
-          "origin_blob": "2b35e8904d27282aadeb4490cfabc907b8f0046f",
-          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
-          "path": "docs/assets/concept-animations/lif-temporal-summation-motion.svg"
-        },
-        {
-          "origin_blob": "0af21b2274bbbab2932fe4f645ac81499033990a",
-          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
-          "path": "docs/assets/concept-animations/lif-temporal-summation-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "lif-constant-drive": {
-      "origins": [
-        {
-          "origin_blob": "a8db4d59c56d0afab9c93673062df3bcabafd523",
-          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
-          "path": "docs/assets/concept-animations/lif-constant-drive-motion.svg"
-        },
-        {
-          "origin_blob": "6adb824f42a252ae3243b32b1760b61f5182bc41",
-          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
-          "path": "docs/assets/concept-animations/lif-constant-drive-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "neuroai-heldout-readout": {
-      "origins": [
-        {
-          "origin_blob": "04ced5e459baaf05ce56bdc292a35b45da17aab6",
-          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
-          "path": "docs/assets/concept-animations/neuroai-heldout-readout-motion.svg"
-        },
-        {
-          "origin_blob": "b58626af1ea02b2b02481ed3538558413f6b871c",
-          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
-          "path": "docs/assets/concept-animations/neuroai-heldout-readout-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "neuroai-rdm-geometry": {
-      "origins": [
-        {
-          "origin_blob": "079bee0b5e661fd53349e922eb521e61da881785",
-          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
-          "path": "docs/assets/concept-animations/neuroai-rdm-geometry-motion.svg"
-        },
-        {
-          "origin_blob": "74b2d8c634b5a39841ec41e85f18a18d038ef9b5",
-          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
-          "path": "docs/assets/concept-animations/neuroai-rdm-geometry-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
     "3d-unet-context-tiling": {
       "origins": [
         {
@@ -1142,6 +812,21 @@
           "blob": "37ef8fdd65cd6e23c6acc5df0d93cc1b8c62a976"
         }
       ]
+    },
+    "actr-production-cycle": {
+      "origins": [
+        {
+          "origin_blob": "69d9759b25150a6cef675009c6d6b0ae141fc694",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/actr-production-cycle-motion.svg"
+        },
+        {
+          "origin_blob": "f150d412389407b35d3cfa3eb1b9842075b50b86",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/actr-production-cycle-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     },
     "adafactor-factored-moments": {
       "origins": [
@@ -1748,6 +1433,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "bci-binned-velocity": {
+      "origins": [
+        {
+          "origin_blob": "c445a1d720cf9dd6272c9bc92e436fa856ae7ab7",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/bci-binned-velocity-motion.svg"
+        },
+        {
+          "origin_blob": "b73d41280669b9e6f365093b56f7304a262dce8b",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/bci-binned-velocity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "bernoulli-kl-direction": {
       "origins": [
         {
@@ -1804,6 +1504,21 @@
           "origin_blob": "0d323d51ec7d0705d367473093d47d658fb18c32",
           "origin_commit": "740965999012f3cd02c0b99ab0433fe165d23b4e",
           "path": "docs/assets/concept-animations/bo-gp-conditioning-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "bold-hrf-superposition": {
+      "origins": [
+        {
+          "origin_blob": "2377591e62b60cd315b040a8f069d9edbf6fc187",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/bold-hrf-superposition-motion.svg"
+        },
+        {
+          "origin_blob": "0f5a68c9eb4ff8920cf681f141517e8edc422d34",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/bold-hrf-superposition-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"
@@ -2111,6 +1826,21 @@
           "origin_blob": "6a19b6424899af780dcf966f4f7b726b827f7517",
           "origin_commit": "d2c84dd00777ae7d0eea3ea38a13012146a4b1a5",
           "path": "docs/assets/concept-animations/cmaes-distribution-adaptation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "coala-memory-actions": {
+      "origins": [
+        {
+          "origin_blob": "12abf0e6fd7874a42aad5c440aaa596f11174ba8",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/coala-memory-actions-motion.svg"
+        },
+        {
+          "origin_blob": "8a163ae78322ccf6b66d5252fc4bceab49ccac67",
+          "origin_commit": "8ad596cf7fbc4a11c96323c06000a99447dc9f95",
+          "path": "docs/assets/concept-animations/coala-memory-actions-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"
@@ -3581,6 +3311,21 @@
         }
       ]
     },
+    "doya-discount-horizon": {
+      "origins": [
+        {
+          "origin_blob": "df610b3e3c773bacdf8661ba1e6ee70efa4d4661",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/doya-discount-horizon-motion.svg"
+        },
+        {
+          "origin_blob": "84e784837c72c470cf98389a51918d1363c767f7",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/doya-discount-horizon-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "dpll-backtrack": {
       "origins": [
         {
@@ -4032,6 +3777,21 @@
           "blob": "79d9439059b8034ced8838b3128dd34801344045"
         }
       ]
+    },
+    "eprop-shared-learning-signal": {
+      "origins": [
+        {
+          "origin_blob": "6c82627686f9d9958e9c3fbaba016b99231a70bb",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/eprop-shared-learning-signal-motion.svg"
+        },
+        {
+          "origin_blob": "eb82669ba6a9337a6358255dd8a4f96037e1d910",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/eprop-shared-learning-signal-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     },
     "ewc-correlated-curvature": {
       "origins": [
@@ -4573,6 +4333,36 @@
           "blob": "fefd6c650ef9093ade3dcfd7f57e9c409586363a"
         }
       ]
+    },
+    "fmri-dual-constraints": {
+      "origins": [
+        {
+          "origin_blob": "a597740fb0005afb367f1ab27a2e3f9da1b2d990",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/fmri-dual-constraints-motion.svg"
+        },
+        {
+          "origin_blob": "3253bbc26ef060da0636368344509834d8b46818",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/fmri-dual-constraints-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "fmri-predictor-residual": {
+      "origins": [
+        {
+          "origin_blob": "c39b7a8a17fa5a28398215abe378d1a1db03b9ad",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/fmri-predictor-residual-motion.svg"
+        },
+        {
+          "origin_blob": "4108710b8e6c9d5e1af146742df0234d7d8d0fff",
+          "origin_commit": "124187bba7494a160029b41e646fac448efacee0",
+          "path": "docs/assets/concept-animations/fmri-predictor-residual-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     },
     "forest-bootstrap-vote": {
       "origins": [
@@ -5271,6 +5061,21 @@
         }
       ]
     },
+    "gnw-local-broadcast": {
+      "origins": [
+        {
+          "origin_blob": "32d2df0c1eb6896f27840980de00c52118240430",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/gnw-local-broadcast-motion.svg"
+        },
+        {
+          "origin_blob": "5ff6c3155c9c0b7b0e5bdda9f64cf51e1720fa6e",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/gnw-local-broadcast-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
@@ -5778,6 +5583,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "hh-voltage-clamp-gates": {
+      "origins": [
+        {
+          "origin_blob": "a50ea361977eefc94e4e8232fc3064319c86b37d",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/hh-voltage-clamp-gates-motion.svg"
+        },
+        {
+          "origin_blob": "3128f8deb28465ef48c4effff8608cbc3a6cca5f",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/hh-voltage-clamp-gates-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "hippocampal-btsp-speed": {
       "origins": [
         {
@@ -6178,6 +5998,21 @@
           "origin_blob": "aa327aae668a2402ba42e989bdd2d5412630cb41",
           "origin_commit": "15c481b6e404a995701352554969476d4bf66fc8",
           "path": "docs/assets/concept-animations/ida-bound-reexpansion-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "iit-directional-cut": {
+      "origins": [
+        {
+          "origin_blob": "e7a83807bae30288d2d18cd34fef37c93a97fba5",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/iit-directional-cut-motion.svg"
+        },
+        {
+          "origin_blob": "3b718f05849bbac7e5ed8825660700af02b31cad",
+          "origin_commit": "f258b5655b7b43b1c2a96bdd66fe384d2bfb4b30",
+          "path": "docs/assets/concept-animations/iit-directional-cut-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"
@@ -6675,6 +6510,36 @@
           "origin_blob": "9a6bac60c118f73a6cbd6cbf27364afd55cee97b",
           "origin_commit": "7b8fd624643589fcf0ccca7f08706f06e7cb5b39",
           "path": "docs/assets/concept-animations/lbfgs-two-loop-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "lif-constant-drive": {
+      "origins": [
+        {
+          "origin_blob": "a8db4d59c56d0afab9c93673062df3bcabafd523",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-constant-drive-motion.svg"
+        },
+        {
+          "origin_blob": "6adb824f42a252ae3243b32b1760b61f5182bc41",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-constant-drive-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "lif-temporal-summation": {
+      "origins": [
+        {
+          "origin_blob": "2b35e8904d27282aadeb4490cfabc907b8f0046f",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-temporal-summation-motion.svg"
+        },
+        {
+          "origin_blob": "0af21b2274bbbab2932fe4f645ac81499033990a",
+          "origin_commit": "b19cebd77de21cad9cf9a84c0d2bd972d91d4133",
+          "path": "docs/assets/concept-animations/lif-temporal-summation-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"
@@ -7831,6 +7696,36 @@
       ],
       "viewBox": "0 0 800 420"
     },
+    "neuroai-heldout-readout": {
+      "origins": [
+        {
+          "origin_blob": "04ced5e459baaf05ce56bdc292a35b45da17aab6",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-heldout-readout-motion.svg"
+        },
+        {
+          "origin_blob": "b58626af1ea02b2b02481ed3538558413f6b871c",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-heldout-readout-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "neuroai-rdm-geometry": {
+      "origins": [
+        {
+          "origin_blob": "079bee0b5e661fd53349e922eb521e61da881785",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-rdm-geometry-motion.svg"
+        },
+        {
+          "origin_blob": "74b2d8c634b5a39841ec41e85f18a18d038ef9b5",
+          "origin_commit": "d132d7d052583b3ba6550ce0e221f89e9b4b6767",
+          "path": "docs/assets/concept-animations/neuroai-rdm-geometry-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "newton-armijo-backtracking": {
       "origins": [
         {
@@ -8438,6 +8333,36 @@
           "blob": "84bb9d0434faaddd16618ee3ae9ceaa79f650da1"
         }
       ]
+    },
+    "phenotyping-alpha-beta-tradeoff": {
+      "origins": [
+        {
+          "origin_blob": "feeea6ecb39836ce0579978ab8e2050ad4ba3486",
+          "origin_commit": "7dc128d6aa14acb5bedbbc41d94b1b1a962f7537",
+          "path": "docs/assets/concept-animations/phenotyping-alpha-beta-tradeoff-motion.svg"
+        },
+        {
+          "origin_blob": "6fc8db2200c4e96b6fafcdbd18f1494a241564b6",
+          "origin_commit": "7dc128d6aa14acb5bedbbc41d94b1b1a962f7537",
+          "path": "docs/assets/concept-animations/phenotyping-alpha-beta-tradeoff-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "phenotyping-partial-pooling": {
+      "origins": [
+        {
+          "origin_blob": "6e9f512a1b8ec8bfbd3948e7dc7f1cca30f761d0",
+          "origin_commit": "7dc128d6aa14acb5bedbbc41d94b1b1a962f7537",
+          "path": "docs/assets/concept-animations/phenotyping-partial-pooling-motion.svg"
+        },
+        {
+          "origin_blob": "de8059b1e1796c8ad650bc29f94fca61644c05f2",
+          "origin_commit": "7dc128d6aa14acb5bedbbc41d94b1b1a962f7537",
+          "path": "docs/assets/concept-animations/phenotyping-partial-pooling-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     },
     "place-cell-firing": {
       "viewBox": "0 0 640 360",
@@ -10892,6 +10817,51 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "snn-count-vs-latency": {
+      "origins": [
+        {
+          "origin_blob": "3cfe220182779c3668501b819e1db6714064e7e5",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/snn-count-vs-latency-motion.svg"
+        },
+        {
+          "origin_blob": "74ad9265fb463975b9baf0f73731ae6c99637f18",
+          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
+          "path": "docs/assets/concept-animations/snn-count-vs-latency-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "snn-surrogate-temporal-credit": {
+      "origins": [
+        {
+          "origin_blob": "ae0857990b63e8745832148b75f514681fd68ee3",
+          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
+          "path": "docs/assets/concept-animations/snn-surrogate-temporal-credit-motion.svg"
+        },
+        {
+          "origin_blob": "3c7a94bfa7d331c30c8fa9c7d40c96d0b51d5db6",
+          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
+          "path": "docs/assets/concept-animations/snn-surrogate-temporal-credit-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "snn-surrogate-window": {
+      "origins": [
+        {
+          "origin_blob": "9e6627bf47dc565f52a08bc385bdfceaf7c5990d",
+          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
+          "path": "docs/assets/concept-animations/snn-surrogate-window-motion.svg"
+        },
+        {
+          "origin_blob": "9f3134f96d9242dff1461bc906a07c7e3d08c704",
+          "origin_commit": "e8361b0d8af1b43b0ac3793f68c0d61a24056d35",
+          "path": "docs/assets/concept-animations/snn-surrogate-window-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "soap-eigenbasis-adam": {
       "viewBox": "0 0 640 360",
       "origins": [
@@ -10917,6 +10887,21 @@
           "blob": "d51841934eb43313cd3833eaf66ce82c98b5c589"
         }
       ]
+    },
+    "sparse-coding-l1-path": {
+      "origins": [
+        {
+          "origin_blob": "b8188046dbd8cec8e99d7daa66b645978bbdd1c8",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/sparse-coding-l1-path-motion.svg"
+        },
+        {
+          "origin_blob": "3fb83bf694d69d388bc342858da44b6baa4ff8be",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/sparse-coding-l1-path-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     },
     "sparse-index-intersection": {
       "origins": [
@@ -10948,6 +10933,21 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "speech-lm-rerank": {
+      "origins": [
+        {
+          "origin_blob": "340f99181add0c2cd39bf9a1f6cd9a1bb39e1469",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/speech-lm-rerank-motion.svg"
+        },
+        {
+          "origin_blob": "ef8abf237904323897062800623bbf4084d54d4a",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/speech-lm-rerank-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "spsa-two-evaluations": {
       "origins": [
         {
@@ -10959,6 +10959,51 @@
           "origin_blob": "4192851c0bb5c4a23b57328c543d22ebc905cb7f",
           "origin_commit": "d2c84dd00777ae7d0eea3ea38a13012146a4b1a5",
           "path": "docs/assets/concept-animations/spsa-two-evaluations-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "stat-learning-matched-frequency": {
+      "origins": [
+        {
+          "origin_blob": "3428c42fb755a52e2346e0c592053f7bf03f5091",
+          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
+          "path": "docs/assets/concept-animations/stat-learning-matched-frequency-motion.svg"
+        },
+        {
+          "origin_blob": "6f8f0d35cef4f46aa9bfb2f382bb61fd3215ce8c",
+          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
+          "path": "docs/assets/concept-animations/stat-learning-matched-frequency-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "stat-learning-transition-counts": {
+      "origins": [
+        {
+          "origin_blob": "1e00454326cf20c2bc299705263a7790d085cb9a",
+          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
+          "path": "docs/assets/concept-animations/stat-learning-transition-counts-motion.svg"
+        },
+        {
+          "origin_blob": "32625442a6bbf2aa6b4cf5f84f7aee68cb5269f8",
+          "origin_commit": "884cbea69fdd02061eaed36dd7b5c983e3adf575",
+          "path": "docs/assets/concept-animations/stat-learning-transition-counts-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "stdp-all-pairs-trace": {
+      "origins": [
+        {
+          "origin_blob": "15bdd5623e9e2c9ebbd3bfe15b6bb9c7ed8d4ba4",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/stdp-all-pairs-trace-motion.svg"
+        },
+        {
+          "origin_blob": "01955dbd5ed1848e927b6426a9244f87985411f3",
+          "origin_commit": "3452fcae8cda168c155c6d6cbae4b710566e6aa1",
+          "path": "docs/assets/concept-animations/stdp-all-pairs-trace-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"
@@ -11810,6 +11855,36 @@
         }
       ]
     },
+    "voe-drawbridge-solidity": {
+      "origins": [
+        {
+          "origin_blob": "c4a86843cfdb98369320e5c4da1076ea9a2a3bf8",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-drawbridge-solidity-motion.svg"
+        },
+        {
+          "origin_blob": "71d2accaeeca8948931379eb0499026228fd44dd",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-drawbridge-solidity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "voe-habituation-threshold": {
+      "origins": [
+        {
+          "origin_blob": "8b66c5975eb2eea6671cff61dbd251d6caba6273",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-habituation-threshold-motion.svg"
+        },
+        {
+          "origin_blob": "f4b82b155e3da29b193c5c37cb3ab3042dec1168",
+          "origin_commit": "458e9ff975b2a66c85bf9e2b068ceccab0039a09",
+          "path": "docs/assets/concept-animations/voe-habituation-threshold-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "vqvae-codebook-snap": {
       "viewBox": "0 0 640 360",
       "origins": [
@@ -11959,62 +12034,17 @@
         }
       ]
     },
-    "hh-voltage-clamp-gates": {
+    "yu-dayan-mismatch-evidence": {
       "origins": [
         {
-          "origin_blob": "a50ea361977eefc94e4e8232fc3064319c86b37d",
-          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
-          "path": "docs/assets/concept-animations/hh-voltage-clamp-gates-motion.svg"
+          "origin_blob": "d54e3054d3f8eaf46854990fe2bc6aa75f9b7a46",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/yu-dayan-mismatch-evidence-motion.svg"
         },
         {
-          "origin_blob": "3128f8deb28465ef48c4effff8608cbc3a6cca5f",
-          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
-          "path": "docs/assets/concept-animations/hh-voltage-clamp-gates-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "sparse-coding-l1-path": {
-      "origins": [
-        {
-          "origin_blob": "b8188046dbd8cec8e99d7daa66b645978bbdd1c8",
-          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
-          "path": "docs/assets/concept-animations/sparse-coding-l1-path-motion.svg"
-        },
-        {
-          "origin_blob": "3fb83bf694d69d388bc342858da44b6baa4ff8be",
-          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
-          "path": "docs/assets/concept-animations/sparse-coding-l1-path-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "bold-hrf-superposition": {
-      "origins": [
-        {
-          "origin_blob": "2377591e62b60cd315b040a8f069d9edbf6fc187",
-          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
-          "path": "docs/assets/concept-animations/bold-hrf-superposition-motion.svg"
-        },
-        {
-          "origin_blob": "0f5a68c9eb4ff8920cf681f141517e8edc422d34",
-          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
-          "path": "docs/assets/concept-animations/bold-hrf-superposition-still.svg"
-        }
-      ],
-      "viewBox": "0 0 640 360"
-    },
-    "snn-count-vs-latency": {
-      "origins": [
-        {
-          "origin_blob": "3cfe220182779c3668501b819e1db6714064e7e5",
-          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
-          "path": "docs/assets/concept-animations/snn-count-vs-latency-motion.svg"
-        },
-        {
-          "origin_blob": "74ad9265fb463975b9baf0f73731ae6c99637f18",
-          "origin_commit": "76e0a3e01ff0326f4926497893b47f703f7dac0a",
-          "path": "docs/assets/concept-animations/snn-count-vs-latency-still.svg"
+          "origin_blob": "8e154b391f30d9809a0d612ec58b8301ee2ed0e9",
+          "origin_commit": "b870c32ab25bd0b990e6fbf0024bcd1f67586f69",
+          "path": "docs/assets/concept-animations/yu-dayan-mismatch-evidence-still.svg"
         }
       ],
       "viewBox": "0 0 640 360"

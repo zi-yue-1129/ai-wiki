@@ -54,6 +54,31 @@ The procedure for fitting such a model hierarchically is:
 
 Step 3 is a general form, not a formula from one paper. Empirical priors, which are set from data, are one way to choose the group-level priors (Gershman, 2016).
 
+
+### Teaching animation: Partial pooling
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Partial pooling">
+<img data-source-asset-urls src="../../../assets/concept-animations/phenotyping-partial-pooling-still.svg" data-motion-src="../../../assets/concept-animations/phenotyping-partial-pooling-motion.svg" data-still-src="../../../assets/concept-animations/phenotyping-partial-pooling-still.svg" width="640" alt="Two likelihoods share mean two but differ in standard error; the group prior moves their means to 0.4 and 1.6.">
+</div>
+
+[Static preview](../../../assets/concept-animations/phenotyping-partial-pooling-still.svg)
+
+Consider a conjugate Gaussian example on an unbounded parameter scale, conditional on a fixed group prior with mean 0 and variance 1. Both individual likelihoods have mean 2, with standard errors 2 and 0.5. Grey dashed intervals show likelihood centres plus or minus one standard deviation. As prior precision is introduced, the coloured intervals and centres move toward the conditional posterior: the final means are 2/(1 + SE²), or 0.4 and 1.6, and the standard deviations are SE/sqrt(1 + SE²), approximately 0.894 and 0.447. The animation interpolates between calculated stages; final coloured intervals show one posterior standard deviation on either side of the mean, not 95% intervals. The less precise likelihood is pulled further toward the group mean. This illustrates partial pooling in the hierarchical models described by Ahn et al. (2017), not a fitted hBayesDM model; group hyperparameters are not estimated here.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
+### Teaching animation: Learning rate and choice sensitivity
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Learning rate and choice sensitivity">
+<img data-source-asset-urls src="../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-still.svg" data-motion-src="../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-motion.svg" data-still-src="../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-still.svg" width="640" alt="Different learning rates give distinct values but compensating inverse temperatures give the same next-choice probability after one reward.">
+</div>
+
+[Static preview](../../../assets/concept-animations/phenotyping-alpha-beta-tradeoff-still.svg)
+
+Start both action values at zero and condition on observing action A and reward 1 three times, with B remaining at zero. The solid blue curve uses learning rate 0.2 and inverse temperature 5; the dashed teal curve uses learning rate 0.5 and inverse temperature 2. After one reward their A values differ (0.2 and 0.5), but softmax logits relative to B both equal 1, giving a next-choice probability of approximately 0.731. After two rewards the values are 0.36 and 0.75, logits 1.8 and 1.5, and probabilities approximately 0.858 and 0.818. Curves connect discrete updates for readability; the reveal does not represent continuous learning between trials. This shows ambiguity of one conditional choice probability, not global non-identifiability. Longer informative histories may help distinguish parameters but do not guarantee recovery. Wilson and Collins (2019) recommend simulating and fitting synthetic data to check parameter recovery. All numbers in both examples are constructed, not observed behaviour or clinical measurements.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 Ahn et al. (2017) present hBayesDM as a tool for fitting these models across decision-making tasks. This page does not quote benchmark results from the paper, because the claims it makes concern the package's usability rather than a measured effect.
