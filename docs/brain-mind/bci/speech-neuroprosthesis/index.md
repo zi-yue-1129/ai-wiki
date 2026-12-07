@@ -51,6 +51,18 @@ Here $\mathbf{p}_t$ is the vector of phoneme probabilities for the time step, an
 
 The study used two language models of different sizes. The large-vocabulary model has 125,000 words and is a trigram model, which estimates each word from the two words before it. A smaller model with 50 words was also used.
 
+### Visual intuition: Context-dependent ranking
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/speech-lm-rerank-still.svg" data-motion-src="../../../assets/concept-animations/speech-lm-rerank-motion.svg" data-still-src="../../../assets/concept-animations/speech-lm-rerank-still.svg" alt="The neural score favours pet the cap (0.60 versus 0.40), but multiplying by the language priors produces joint scores 0.12 versus 0.32; pet the cat ranks first." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* The illustration holds two candidate word sequences fixed. Their neural compatibility scores are 0.40 (pet the cat) and 0.60 (pet the cap); the hypothetical language-model prior scores are 0.80 and 0.20, respectively. For this toy rule, multiply the two factors: 0.40 × 0.80 = 0.32 and 0.60 × 0.20 = 0.12. The teal bars grow only after the language scores appear, and the winner changes from the second candidate to the first. The products are unnormalised ranking scores. This is a two-candidate, unit-weight illustration, not calibrated likelihoods, recorded neural data or the study's actual decoding objective. Willett et al. (2023) combine the recurrent phoneme outputs with a trigram language model in Kaldi; their decoder also accounts for alignment, blank and silence tokens. A language prior may correct ambiguous evidence or introduce an error; fluency alone does not establish what the participant intended.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/speech-lm-rerank-still.svg) shows the completed example without motion.
+
 ## Results
 
 The abstract reports results with two vocabulary sizes. On a 50-word vocabulary, the participant achieved a 9.1% word error rate, which the authors describe as 2.7 times fewer errors than the previous state-of-the-art speech BCI. On a 125,000-word vocabulary, the word error rate was 23.8%, which the authors describe as the first successful demonstration, to their knowledge, of large-vocabulary decoding.

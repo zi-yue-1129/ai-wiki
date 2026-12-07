@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "speech-lm-rerank": {
+      "origins": [
+        {
+          "origin_blob": "340f99181add0c2cd39bf9a1f6cd9a1bb39e1469",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/speech-lm-rerank-motion.svg"
+        },
+        {
+          "origin_blob": "ef8abf237904323897062800623bbf4084d54d4a",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/speech-lm-rerank-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "fmri-dual-constraints": {
+      "origins": [
+        {
+          "origin_blob": "a597740fb0005afb367f1ab27a2e3f9da1b2d990",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/fmri-dual-constraints-motion.svg"
+        },
+        {
+          "origin_blob": "3253bbc26ef060da0636368344509834d8b46818",
+          "origin_commit": "d9551daea9ab3c4031db5f3e688cdc514c1a294e",
+          "path": "docs/assets/concept-animations/fmri-dual-constraints-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "bci-binned-velocity": {
       "origins": [
         {

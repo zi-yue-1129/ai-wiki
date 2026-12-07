@@ -51,6 +51,18 @@ $$\mathbf{h}_t = f(\mathbf{h}_{t-1}, \mathbf{x}_t), \qquad \mathbf{p}_t = \opera
 
 研究使用了兩種大小不同的語言模型。大詞彙模型含 125,000 個詞，是三元語法（trigram）模型，即每個詞依據前面兩個詞來估計。另外也使用了一個 50 詞的小型模型。
 
+### 視覺直覺：語言情境如何改變候選排序
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/speech-lm-rerank-still.svg" data-motion-src="../../../assets/concept-animations/speech-lm-rerank-motion.svg" data-still-src="../../../assets/concept-animations/speech-lm-rerank-still.svg" alt="神經分數原本偏向 pet the cap（0.60 對 0.40），乘上語言先驗後，聯合分數變成 0.12 對 0.32，因此 pet the cat 排名第一。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 示意固定兩個候選詞序列：pet the cat 與 pet the cap 的神經相容分數分別為 0.40、0.60，假設語言模型先驗分數分別為 0.80、0.20。此簡化規則將兩項分數相乘：0.40 × 0.80 = 0.32，0.60 × 0.20 = 0.12。語言分數出現後，綠色長條才逐漸呈現聯合分數，首選由第二個候選改為第一個。乘積是未正規化的排序分數。本例僅比較兩個候選、採單位權重，並非校準後的概似、神經實測資料或原研究的完整解碼目標。Willett 等人（2023）在 Kaldi 中結合循環網路的音素輸出與三元語法模型，其解碼也涉及對齊、空白及靜音符記。語言先驗可能修正模糊的證據，也可能引入錯誤；語句通順本身不能證明受試者原本的意圖。
+
+在 MkDocs 網站使用播放／暫停（控制項上按 Enter 或 Space）；聚焦圖形區域後可用方向鍵捲動，窄螢幕可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/speech-lm-rerank-still.svg)呈現完整算例。
+
 ## 結果
 
 摘要報告了兩種詞彙量的結果。在 50 詞的詞彙量下，受試者的詞錯誤率為 9.1%，作者稱之為比先前最先進的言語 BCI 少了 2.7 倍的錯誤。在 125,000 詞的詞彙量下，詞錯誤率為 23.8%，作者表示這是據其所知首次成功的大詞彙量解碼。
