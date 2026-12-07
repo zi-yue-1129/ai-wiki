@@ -54,6 +54,18 @@ The paper scales these rates to other temperatures with a temperature coefficien
 4. Compute the sodium, potassium and leak currents from the conductances.
 5. Update $V$ from the membrane equation, including any injected current $I$, and repeat.
 
+### Visual intuition: voltage-clamp gate kinetics
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/hh-voltage-clamp-gates-still.svg" data-motion-src="../../../assets/concept-animations/hh-voltage-clamp-gates-motion.svg" data-still-src="../../../assets/concept-animations/hh-voltage-clamp-gates-still.svg" alt="After a 25 mV depolarizing voltage step, m rises quickly, h decreases and n rises more slowly as the time cursor advances." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* MkDocs provides Play/Pause (Enter or Space); focus the diagram region and use the left/right arrow keys, or swipe horizontally on narrow screens. [GitHub static preview](../../../assets/concept-animations/hh-voltage-clamp-gates-still.svg).
+
+Holding voltage fixed isolates the gating equations from the membrane equation. Start at the resting steady state and impose a 25 mV depolarizing step at time zero (V = −25 mV in the original paper’s sign convention used above). The top trace plots positive depolarization, not that signed V. For each gate, its new equilibrium is alpha / (alpha + beta) and its time constant is 1 / (alpha + beta). The exact solution at fixed voltage is the new equilibrium plus the initial deviation multiplied by exp(−t / tau). At the removable singularity of alpha_m, V = −25, the limiting rate is 1 per ms. The blue solid m curve rises rapidly, the orange dashed h curve falls (sodium inactivation), and the teal dotted n curve rises more slowly (potassium activation). The curves use the squid-axon rate functions above at 6.3 °C, sampled every 0.1 ms over 8.8 ms; the moving cursor reveals the computed trajectory, not a recording. This is an ideal voltage-clamp calculation, not a freely evolving action potential. See Hodgkin & Huxley (1952) and Gerstner et al. (2014), section 2.2, in References for the gating and voltage-step interpretation; the latter also discusses a different fitted neuron preparation.
+
 ## Results
 
 The paper compares calculated action potentials with recorded ones from the squid axon. In its comparison, the calculated threshold is about 6 mV, against about 8 mV measured experimentally.

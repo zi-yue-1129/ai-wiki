@@ -54,6 +54,18 @@ $$\alpha_h = 0.07\, e^{V/20}, \qquad \beta_h = \frac{1}{e^{(V+30)/10}+1}$$
 4. 依電導計算鈉、鉀與漏電流。
 5. 依膜方程式（包括任何注入電流 $I$）更新 $V$，然後重複。
 
+### 視覺直覺：電壓箝制下的閘控動力學
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/hh-voltage-clamp-gates-still.svg" data-motion-src="../../../assets/concept-animations/hh-voltage-clamp-gates-motion.svg" data-still-src="../../../assets/concept-animations/hh-voltage-clamp-gates-still.svg" alt="去極化 25 mV 的電壓階躍後，時間游標逐步揭露 m 快速上升、h 下降及 n 較慢上升的過程。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* MkDocs 提供播放／暫停（Enter 或 Space）；將焦點移至圖表區域後可用左右方向鍵，或在窄螢幕上水平滑動。 [GitHub 靜態預覽](../../../assets/concept-animations/hh-voltage-clamp-gates-still.svg).
+
+固定電壓可將閘控方程式與膜電位方程式分離。從靜息穩態開始，在時間零施加 25 mV 的去極化階躍（依上文原論文的符號慣例，V = −25 mV）。上方曲線繪製正向的去極化量，而非帶符號的 V。各閘門的新平衡值為 alpha / (alpha + beta)，時間常數為 1 / (alpha + beta)。在固定電壓下，解析解為新平衡值加上初始偏差乘以 exp(−t / tau)。alpha_m 在 V = −25 的可去奇異點，其極限速率為每毫秒 1。藍色實線 m 快速上升，橘色虛線 h 下降（鈉通道失活），青綠色點線 n 較慢上升（鉀通道活化）。曲線依上文 6.3 °C 的烏賊軸突速率函數計算，每 0.1 ms 取樣一次，共 8.8 ms；移動游標揭露計算軌跡，而非實驗紀錄。這是理想電壓箝制算例，不是自由演進的動作電位。閘控及電壓階躍的解讀可參考文獻 Hodgkin 與 Huxley（1952）及 Gerstner 等人（2014）第 2.2 節；後者亦討論不同神經元標本的擬合參數。
+
 ## 結果
 
 計算出的動作電位，其形狀與時間過程與烏賊軸突的記錄脈衝相符。論文將計算結果與記錄比較：計算出的閾值約為 6 mV，而實驗測得約為 8 mV。

@@ -48,6 +48,18 @@ $$E = \frac{1}{2} \sum_{x,y} \Big( I(x, y) - \sum_i a_i\, \phi_i(x, y) \Big)^2 +
 2. 在基底固定時，調整係數 $a_i$ 使能量下降。論文給出係數的動力學，描述它們在此能量下隨時間的變化。
 3. 調整基底函數 $\phi_i$，使多個小塊上平均的能量下降。對許多小塊重複，直到基底穩定。
 
+### 視覺直覺：稀疏係數的正則化路徑
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/sparse-coding-l1-path-still.svg" data-motion-src="../../../assets/concept-animations/sparse-coding-l1-path-motion.svg" data-still-src="../../../assets/concept-animations/sparse-coding-l1-path-still.svg" alt="L1 懲罰從 0 增至 0.5 時，四個帶正負號的係數朝零縮減，其中絕對值較小的兩個係數變為零。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* MkDocs 提供播放／暫停（Enter 或 Space）；將焦點移至圖表區域後可用左右方向鍵，或在窄螢幕上水平滑動。 [GitHub 靜態預覽](../../../assets/concept-animations/sparse-coding-l1-path-still.svg).
+
+為單獨說明重建與稀疏性的權衡，使用固定的正交歸一字典，並以 L1 懲罰取代論文的對數懲罰。此特例中，每個未懲罰的係數 z 獨立轉換成 sign(z) max(|z| − lambda, 0)，即二分之一平方重建誤差加上 lambda 乘以 L1 範數的精確最小化解。起始係數為 z = (1, 0.6, −0.3, 0.1)。橘色標記將 lambda 從 0 掃描至 0.5；各帶正負號的實心長條代表對應最優係數，虛線輪廓代表未懲罰的值。lambda = 0.5 時，解為 (0.5, 0.1, 0, 0)：非零係數從四個減為兩個，而平方重建誤差從零增加至 0.60。路徑代表不同懲罰強度各自對應的最優解，而非學習演算法的迭代。數值為人工設計的算例，不是影像或神經實測。非正交或過完備字典中的係數最佳化彼此耦合，Olshausen–Field 原始對數懲罰也不一定具有相同的軟閾值規則。
+
 ## 結果
 
 以 16 × 16 像素的小塊與 192 個基底函數進行學習，絕大多數學得的函數都在其陣列內局部化良好。它們具有方向性，並調諧到不同的空間尺度；摘要將整組函數描述為一個完整的局部化、有方向、帶通感受野家族。論文報告，這些函數的平均空間頻率頻寬約為 1.1 個八度（octave），平均長寬比約為 1.3。作者也指出，學得的編碼對後續處理更有效率，因為其輸出在統計上更為獨立。

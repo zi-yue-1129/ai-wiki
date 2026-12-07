@@ -11688,6 +11688,36 @@
           "blob": "4928cb237538163fbf43b346c0b975cb5e0aa17d"
         }
       ]
+    },
+    "hh-voltage-clamp-gates": {
+      "origins": [
+        {
+          "origin_blob": "a50ea361977eefc94e4e8232fc3064319c86b37d",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/hh-voltage-clamp-gates-motion.svg"
+        },
+        {
+          "origin_blob": "3128f8deb28465ef48c4effff8608cbc3a6cca5f",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/hh-voltage-clamp-gates-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "sparse-coding-l1-path": {
+      "origins": [
+        {
+          "origin_blob": "b8188046dbd8cec8e99d7daa66b645978bbdd1c8",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/sparse-coding-l1-path-motion.svg"
+        },
+        {
+          "origin_blob": "3fb83bf694d69d388bc342858da44b6baa4ff8be",
+          "origin_commit": "f7e0125732e0468721156ef949e9b176cb565ba2",
+          "path": "docs/assets/concept-animations/sparse-coding-l1-path-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
