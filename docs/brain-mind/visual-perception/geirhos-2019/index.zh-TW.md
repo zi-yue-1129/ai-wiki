@@ -25,6 +25,18 @@ Geirhos 等人（2019）提出一個簡單的問題，並給出明確的答案�
 
 第 3 步是介入。保持架構不變，就能分離出訓練資料的效果。
 
+### 構造形狀與紋理的線索衝突
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="圓形輪廓保持不變，圓點紋理逐步被方形來源的條紋取代，最後形成兩種互相衝突的候選標籤。" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/shape-texture-conflict-still.svg" data-motion-src="../../../assets/concept-animations/shape-texture-conflict-motion.svg" data-still-src="../../../assets/concept-animations/shape-texture-conflict-still.svg" alt="圓形輪廓保持不變，圓點紋理逐步被方形來源的條紋取代，最後形成兩種互相衝突的候選標籤。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*AI Wiki 原創教學動畫，CC BY-SA 4.0。* 圓點圓形的外部輪廓保持固定，方形來源的條紋逐步填入圓內。結果是帶條紋的圓形：形狀線索指向圓形類別，而紋理線索指向方形類別。兩個輸出方塊代表替代的線索判斷，並非同時輸出的模型預測。逐步覆蓋是原創幾何類比，並非風格轉移演算法、實際 ImageNet 刺激、模型推論軌跡或實測分類表現。參考文獻中的 Geirhos 等人（2019）使用真正的紋理與形狀衝突影像，比較行為選擇與訓練資料的影響。
+
+在 MkDocs 使用播放／暫停（聚焦按鈕後按 Enter 或 Space）；偏好減少動態效果時可看靜態圖。窄螢幕可聚焦圖區並水平捲動。GitHub 可閱讀[靜態回退圖](../../../assets/concept-animations/shape-texture-conflict-still.svg)。
+
 ## 結果
 
 研究進行了九項心理物理實驗，共 97 位受試者，合計 48,560 次試驗。主要結果如下。

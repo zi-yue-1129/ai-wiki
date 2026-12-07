@@ -37,6 +37,18 @@ The steps were:
 
 Step 3 is the intervention. Keeping the architecture fixed isolates the effect of the training data.
 
+### Constructing a cue conflict
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="The circular outline stays unchanged as dotted texture is replaced by stripes from a square, producing two conflicting candidate labels." style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/shape-texture-conflict-still.svg" data-motion-src="../../../assets/concept-animations/shape-texture-conflict-motion.svg" data-still-src="../../../assets/concept-animations/shape-texture-conflict-still.svg" alt="The circular outline stays unchanged as dotted texture is replaced by stripes from a square, producing two conflicting candidate labels." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original AI Wiki teaching animation, CC BY-SA 4.0.* The outline of the dotted circle stays fixed while the striped pattern from the square is copied into it. The resulting striped circle supports the circle label by shape and the square label by texture. The two boxes represent alternative cue-based answers, not simultaneous predictions. The wipe is an original geometric analogy for stimulus construction, not the style-transfer algorithm, a real ImageNet stimulus, a network inference trajectory or measured classification performance. Geirhos et al. (2019), listed in References, used actual texture–shape conflict images to compare behavioural choices and the effects of training data.
+
+Use Play/Pause on MkDocs (Enter or Space on the focused button); reduced-motion users can read the still. Focus and scroll the illustration horizontally on narrow screens. The [static fallback](../../../assets/concept-animations/shape-texture-conflict-still.svg) is readable on GitHub.
+
 ## Results
 
 The study ran nine psychophysical experiments with 97 observers, totalling 48,560 trials. The main results are these.
