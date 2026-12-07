@@ -8364,6 +8364,36 @@
       ],
       "viewBox": "0 0 640 360"
     },
+    "psychosis-error-encoding": {
+      "origins": [
+        {
+          "origin_blob": "a811a794d2ae329da718fea2e9db8f1b042ef84a",
+          "origin_commit": "4f853f456c2945f36b36309359242e6d419c5ec3",
+          "path": "docs/assets/concept-animations/psychosis-error-encoding-motion.svg"
+        },
+        {
+          "origin_blob": "8795199bbfed8d4544665d39075aadf15ac1e69b",
+          "origin_commit": "4f853f456c2945f36b36309359242e6d419c5ec3",
+          "path": "docs/assets/concept-animations/psychosis-error-encoding-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "psychosis-prior-odds": {
+      "origins": [
+        {
+          "origin_blob": "cbd48db6551baba61c4e2c43866e7bf4cd9fd9b5",
+          "origin_commit": "4f853f456c2945f36b36309359242e6d419c5ec3",
+          "path": "docs/assets/concept-animations/psychosis-prior-odds-motion.svg"
+        },
+        {
+          "origin_blob": "b228520ae469c9f0b2475133db0be125b2f518e0",
+          "origin_commit": "4f853f456c2945f36b36309359242e6d419c5ec3",
+          "path": "docs/assets/concept-animations/psychosis-prior-odds-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "place-cell-firing": {
       "viewBox": "0 0 640 360",
       "origins": [
