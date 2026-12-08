@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "yamins-task-first-selection": {
+      "origins": [
+        {
+          "origin_blob": "e369e5cd9e55b14c9967ea418e80b199c96d0fea",
+          "origin_commit": "c3299f86c6fc77fc27d7c11b6f6f1d8c4c26186d",
+          "path": "docs/assets/concept-animations/yamins-task-first-selection-motion.svg"
+        },
+        {
+          "origin_blob": "16e48996f1d163eee11920126d1c6ad57007c090",
+          "origin_commit": "c3299f86c6fc77fc27d7c11b6f6f1d8c4c26186d",
+          "path": "docs/assets/concept-animations/yamins-task-first-selection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "yamins-layer-area-readout": {
+      "origins": [
+        {
+          "origin_blob": "c5dbb8ce454ac87f3a86f08b6252c50981994675",
+          "origin_commit": "c3299f86c6fc77fc27d7c11b6f6f1d8c4c26186d",
+          "path": "docs/assets/concept-animations/yamins-layer-area-readout-motion.svg"
+        },
+        {
+          "origin_blob": "e52abf46ae9c18c4f0422a7fafab6ba1e9982de3",
+          "origin_commit": "c3299f86c6fc77fc27d7c11b6f6f1d8c4c26186d",
+          "path": "docs/assets/concept-animations/yamins-layer-area-readout-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "coherence-phase-locking-vectors": {
       "origins": [
         {
