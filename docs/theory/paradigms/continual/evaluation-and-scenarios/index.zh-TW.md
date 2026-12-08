@@ -189,9 +189,9 @@ $$
 
 當模型有缺失的預測、未配對的紀錄或不同的評估可用性時，各自報告的準確率可能描述不同子集。在固定截止點，令 $S_A$、$S_B$ 為相同評估協定下各模型有有效分數的樣本識別碼集合，$z_{M,i}$ 為正誤。共同子集 $S=S_A\cap S_B$ 上的配對準確率差為
 
-$
+$$
 \Delta_{B-A}=\frac{1}{|S|}\sum_{i\in S}(z_{B,i}-z_{A,i}),\qquad |S|>0.
-$
+$$
 
 <div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可左右捲動的教學動畫">
   <img data-source-asset-urls src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" data-motion-src="../../../../assets/concept-animations/continual-paired-cohort-motion.svg" data-still-src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A 在 x1 至 x4 的正誤為 1、1、1、0；B 在 x3 至 x5 為 1、1、0。各自準確率為 75% 與 66.7%；共同樣本 x3、x4 上則為 50% 與 100%。">

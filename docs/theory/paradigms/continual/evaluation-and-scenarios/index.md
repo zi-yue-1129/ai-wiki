@@ -198,9 +198,9 @@ At a cutoff where all four labels have arrived, the last two predictions by pred
 
 When models have missing predictions, unmatched records, or different evaluation availability, their separately reported accuracies may describe different subsets. For a fixed cutoff, let $S_A$ and $S_B$ denote the IDs with valid scores for each model under the same evaluation protocol, and let $z_{M,i}$ denote correctness. On the shared subset $S=S_A\cap S_B$, the paired accuracy difference is
 
-$
+$$
 \Delta_{B-A}=\frac{1}{|S|}\sum_{i\in S}(z_{B,i}-z_{A,i}),\qquad |S|>0.
-$
+$$
 
 <div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
   <img data-source-asset-urls src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" data-motion-src="../../../../assets/concept-animations/continual-paired-cohort-motion.svg" data-still-src="../../../../assets/concept-animations/continual-paired-cohort-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Model A scores 1,1,1,0 on x1 to x4; B scores 1,1,0 on x3 to x5. Separate scores are 75% and 66.7%. Common IDs x3 and x4 give A 50% and B 100%.">
