@@ -85,6 +85,18 @@ P_i = \frac{e^{U_i/t}}{\sum_j e^{U_j/t}}
 
 在 MkDocs 網站可使用**播放／暫停**（按鈕聚焦時按 Enter 或 Space）。偏好減少動態效果時保留靜態圖；窄螢幕可聚焦圖區後水平捲動。GitHub 讀者可使用下方靜態預覽。兩份原創視覺資產採 **CC BY-SA 4.0** 授權。
 
+### 教學動畫：練習近期性與基礎活化值
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學動畫" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/actr-practice-recency-still.svg" data-motion-src="../../../assets/concept-animations/actr-practice-recency-motion.svg" data-still-src="../../../assets/concept-animations/actr-practice-recency-still.svg" alt="兩個記憶組塊各有三次練習，距今分別為 1、4、9 秒與 4、9、16 秒。累加平方根倒數後取對數，得到活化值 0.606 與 0.080。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+基礎活化學習方程式（Anderson 等人，2004，第 1042 頁）依照每次練習距今的時間給予權重。此處兩個組塊皆有三次練習，但在同一評估時刻，距今時間分別為 1、4、9 秒與 4、9、16 秒。衰減指數設為 0.5，彩色長條依序累加 1、1/2、1/3 與 1/2、1/3、1/4。各自加總後取自然對數，基礎活化值約為 0.606 與 0.080。即使練習次數相同，較近期的練習紀錄仍有較高活化值。長條的變化呈現計算步驟，而非生理時間的流逝。這是人工輸入與計算結果，並非受試者實測資料或擬合後的 ACT-R 模型；未納入情境活化及提取雜訊。
+
+在 MkDocs 網站可使用**播放／暫停**（聚焦控制項後按 Enter 或 Space）；減少動態效果的偏好設定會保留靜態圖。窄螢幕可聚焦區域並使用方向鍵捲動。[GitHub 靜態預覽](../../../assets/concept-animations/actr-practice-recency-still.svg)。原創教學圖採用 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 2004 年摘要描述了「一些簡單與複雜的實證範例」，用來說明各模組單獨與協同運作時的功能。這些範例是架構運作的示例，摘要並未報告單一的基準測試數字，本頁也不給出數字。

@@ -84,6 +84,18 @@ The blue markers represent the combined buffer pattern being considered by both 
 
 On the MkDocs site, use **Play/Pause** (Enter or Space when focused). Reduced-motion preferences keep the still image; focus the region to scroll horizontally on narrow screens. GitHub readers can use the static preview below. The original illustrations are licensed **CC BY-SA 4.0**.
 
+### Teaching animation: Practice recency and base-level activation
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/actr-practice-recency-still.svg" data-motion-src="../../../assets/concept-animations/actr-practice-recency-motion.svg" data-still-src="../../../assets/concept-animations/actr-practice-recency-still.svg" alt="Two chunks have three practice events at ages 1, 4, 9 and 4, 9, 16 seconds. The accumulated inverse-square-root traces give log activations 0.606 and 0.080." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+The base-level learning equation (Anderson et al., 2004, p. 1042) weights each practice by its elapsed time. Here both chunks have three past practices, but their ages at the same evaluation instant are 1, 4, 9 and 4, 9, 16 seconds. With decay exponent 0.5, the coloured segments add contributions of 1, 1/2, 1/3 versus 1/2, 1/3, 1/4. Taking the natural logarithm of each sum gives base-level activations of approximately 0.606 and 0.080. The newer history has greater activation despite equal practice counts. The bars reveal the computation, not the passage of biological time. These are synthetic inputs and calculated values, not participant measurements or a fitted ACT-R model; contextual activation and retrieval noise are not included.
+
+On MkDocs, use **Play/Pause** (Enter or Space on the control); reduced-motion preferences retain the still image. Focus the region to scroll with arrow keys on narrow screens. [Static GitHub preview](../../../assets/concept-animations/actr-practice-recency-still.svg). Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The 2004 abstract describes "a number of simple and complex empirical examples" that illustrate how the modules function singly and in concert. These examples are illustrations of the architecture at work. The abstract does not report a single benchmark number, and this page gives none.

@@ -48,6 +48,18 @@ Goldstein 等人（2022）區分詞彙起始前的不確定性與實際聽到詞
 
 在 MkDocs 網站使用 **播放／暫停**（聚焦後按 Enter 或 Space）；減少動態效果偏好會保留靜態圖。窄螢幕可聚焦圖形區域並水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採 **CC BY-SA 4.0** 授權。
 
+### 教學動畫：移除或打亂脈絡資訊
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學動畫" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/language-context-ablation-still.svg" data-motion-src="../../../assets/concept-animations/language-context-ablation-motion.svg" data-still-src="../../../assets/concept-animations/language-context-ablation-still.svg" alt="同一詞彙在兩個脈絡的向量分別為 (1, 3) 與 (3, 1)。平均後皆為 (2, 2)；打亂則交換兩個脈絡對應的原始向量。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+Goldstein 等人（2022，圖 6b）以同一詞彙的多次出現，對照脈絡化嵌入與兩種控制條件。此處的簡化算例中，脈絡 A、B 的向量為 (1, 3) 與 (3, 1)。平均後兩次出現皆使用 (2, 2)，移除各次出現的特有變異；打亂則保留原本的向量集合，但改變向量與脈絡的配對。原研究中兩種操作皆降低神經編碼表現。長條變化僅示意端點間的轉換，並非打亂操作中的中間嵌入值。兩維向量與兩次出現皆為人工算例；原研究分析至少出現五次的詞彙，使用實際 GPT-2 嵌入及 ECoG 紀錄。編碼表現下降並不能證明大腦與語言模型採用相同的運作機制。
+
+在 MkDocs 網站可使用**播放／暫停**（聚焦控制項後按 Enter 或 Space）；減少動態效果的偏好設定會保留靜態圖。窄螢幕可聚焦區域並使用方向鍵捲動。[GitHub 靜態預覽](../../../assets/concept-animations/language-context-ablation-still.svg)。原創教學圖採用 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 人類的可預測性與 GPT-2 的預測相關為 r = 0.79。吻合隨語境增加而提高，從兩個詞時的 r = 0.46，到約 100 個詞時的約 0.79。
