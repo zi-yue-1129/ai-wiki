@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "heuristics-prior-cue": "brain-mind/cognitive-science/heuristics-and-biases/index",
+    "heuristics-repeat-regression": "brain-mind/cognitive-science/heuristics-and-biases/index",
     "bci-separate-grasp-state": "brain-mind/bci/neural-reach-and-grasp/index",
     "bold-temporal-sampling": "brain-mind/neuroimaging-methods/bold-fmri/index",
     "yamins-task-first-selection": "brain-mind/visual-perception/yamins-2014/index",
@@ -680,6 +682,8 @@ TOPICS = {
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
 CANONICAL_VIEWBOXES = {
+ 'heuristics-prior-cue': '0 0 640 360',
+ 'heuristics-repeat-regression': '0 0 640 360',
  'bci-separate-grasp-state': '0 0 640 360',
  'bold-temporal-sampling': '0 0 640 360',
  'yamins-task-first-selection': '0 0 640 360',

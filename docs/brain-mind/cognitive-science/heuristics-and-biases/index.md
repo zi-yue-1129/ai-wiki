@@ -65,6 +65,30 @@ Tversky and Kahneman (1974, p. 1125) discussed neglect of sample size using a ho
 
 On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
 
+### Teaching animation: Same evidence, different priors
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/heuristics-prior-cue-still.svg" data-motion-src="../../../assets/concept-animations/heuristics-prior-cue-motion.svg" data-still-src="../../../assets/concept-animations/heuristics-prior-cue-still.svg" alt="Two groups of 100 have 70 or 30 engineers. The same cue matches 80% of engineers and 40% of lawyers, leaving 56 of 68 versus 24 of 52 engineers among the matches." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* The engineer–lawyer comparison in Tversky and Kahneman (1974, pp. 1124–1125) varied the prior composition while keeping the description fixed. In this synthetic example, E denotes an engineer and L a lawyer. Start with 70 E and 30 L in one population, and 30 E and 70 L in the other. Assume the same cue has conditional probabilities 0.8 for E and 0.4 for L. Shrinking the prior bars by those fractions leaves 56 E and 12 L in the first group, versus 24 E and 28 L in the second. Normalizing the retained mass gives 56/68 ≈ 82.4% and 24/52 ≈ 46.2% for E. The cue likelihood ratio is two in both groups; ignoring the priors would miss the difference. The bars interpolate between exact calculated states, not a sequence of individual judgments. The population compositions mirror the study design, but the cue probabilities and calculated posteriors are illustrative, not experimental judgments or measured likelihoods.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); reduced-motion preferences keep the still image. Focus the diagram region to scroll with arrow keys or swipe horizontally on narrow screens. The [static GitHub preview](../../../assets/concept-animations/heuristics-prior-cue-still.svg) shows the completed example.
+
+### Teaching animation: Regression toward the mean without treatment
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/heuristics-repeat-regression-still.svg" data-motion-src="../../../assets/concept-animations/heuristics-repeat-regression-motion.svg" data-still-src="../../../assets/concept-animations/heuristics-repeat-regression-still.svg" alt="Selecting first scores of 70 or 30 yields three equally probable repeat scores, 30, 50 and 70, in each group. Both conditional repeat means are 50." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* Tversky and Kahneman (1974, p. 1127) discuss how regression toward the mean can distort judgments about feedback. Consider a fixed true score of 50, with independent measurement errors of −20, 0 or +20, each equally probable on every measurement. Select one group whose first observed score is 70 and another whose first score is 30. The blue branches reveal all three equally likely repeat outcomes (30, 50 and 70) for each selected group. The orange dashed segment connects the selected first score to the conditional expected repeat score of 50. There is no treatment or change in ability, yet the expected difference is −20 for the high group and +20 for the low group. The lines show possible outcomes and their conditional expectation, not trajectories within a measurement or a guarantee that each individual moves toward the mean. These are synthetic scores, not data from the original study; with persistent differences in ability or correlated errors the amount of regression may differ.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); reduced-motion preferences keep the still image. Focus the diagram region to scroll with arrow keys or swipe horizontally on narrow screens. The [static GitHub preview](../../../assets/concept-animations/heuristics-repeat-regression-still.svg) shows the completed example.
+
 ## Results
 
 Judgements deviate in predictable directions from the normative answers. Examples from the 1974 article and its companion studies:

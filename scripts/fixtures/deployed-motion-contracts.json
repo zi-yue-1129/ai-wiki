@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "heuristics-prior-cue": {
+      "origins": [
+        {
+          "origin_blob": "86c31e5549621e65b21f006faff0d60c7a98e2d3",
+          "origin_commit": "a55721d7eeade09f76be31d831f8cad8cebf28fe",
+          "path": "docs/assets/concept-animations/heuristics-prior-cue-motion.svg"
+        },
+        {
+          "origin_blob": "46aa450fe9b5daa1570bf041f01bf108efeee3ee",
+          "origin_commit": "a55721d7eeade09f76be31d831f8cad8cebf28fe",
+          "path": "docs/assets/concept-animations/heuristics-prior-cue-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "heuristics-repeat-regression": {
+      "origins": [
+        {
+          "origin_blob": "33a839fcbf0ec5b1ef17b074f3c6084d97abfca3",
+          "origin_commit": "a55721d7eeade09f76be31d831f8cad8cebf28fe",
+          "path": "docs/assets/concept-animations/heuristics-repeat-regression-motion.svg"
+        },
+        {
+          "origin_blob": "81ca6932d66874576305e9364a0487b370e1ea5a",
+          "origin_commit": "a55721d7eeade09f76be31d831f8cad8cebf28fe",
+          "path": "docs/assets/concept-animations/heuristics-repeat-regression-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "bci-separate-grasp-state": {
       "origins": [
         {
