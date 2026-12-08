@@ -61,6 +61,18 @@ $$\mathbf{v}_t = W\,\mathbf{x}_t + \mathbf{b}$$
 
 在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/bci-binned-velocity-still.svg) 不需播放動畫即可查看完整算例。
 
+### 分開解碼伸手與抓握指令
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bci-separate-grasp-state-still.svg" data-motion-src="../../../assets/concept-animations/bci-separate-grasp-state-motion.svg" data-still-src="../../../assets/concept-animations/bci-separate-grasp-state-still.svg" alt="示意夾爪在張開時移向物體，停止位移後閉合；兩條獨立時間軸標示速度與手部狀態指令的轉換。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* Hochberg 等人（2012，Methods，Hand velocity and grasp filters）以卡爾曼濾波器解碼末端速度，並對前 300 毫秒累積的閾值穿越計數使用線性判別分析，另行解碼手部狀態。此示意動畫區分兩種輸出：張開的夾爪移向物體，速度指令歸零，接著抓握指令使夾爪閉合而末端位置不變。原研究平行解碼這兩種輸出；圖中順序只是一項示意任務，並不代表解碼器必須依序執行。原研究也在解碼出抓握時重設卡爾曼先驗，並在 DEKA 機械臂抓握期間暫停三維速度指令。動畫的時序、幾何及位置皆為示意，而非受試者實測資料，亦不是機械臂動力學或分類器模擬。
+
+在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；減少動態效果偏好會保留靜態圖。將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/bci-separate-grasp-state-still.svg) 不需播放動畫即可查看完整算例。
+
 ## 結果
 
 依論文摘要，兩位長期四肢癱瘓的受試者能控制機械手臂，在寬廣的三維空間中運動。其中一位的植入已有數年，他用這支手臂從瓶中喝水。機械手臂的伸手與抓取，比健康受試者的動作慢，也比較不精準。

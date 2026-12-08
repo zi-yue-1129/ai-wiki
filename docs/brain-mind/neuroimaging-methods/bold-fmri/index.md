@@ -48,6 +48,18 @@ Step 3 is where interpretation matters. The delay and shape of the blood respons
 
 On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/bold-hrf-superposition-still.svg) shows the completed example without motion.
 
+### Temporal sampling versus haemodynamic smoothing
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bold-temporal-sampling-still.svg" data-motion-src="../../../assets/concept-animations/bold-temporal-sampling-motion.svg" data-still-src="../../../assets/concept-animations/bold-temporal-sampling-still.svg" alt="The same response curve peaks at time 3 with amplitude 1.0. A moving time cursor reveals dense samples at each integer time and sparse samples at 0, 2, 4 and 6, whose maximum is 0.6." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* The linear-transform approximation tested by Boynton et al. (1996) concerns the formation of the haemodynamic response. Sampling that response is a different operation. Here both panels use the same piecewise-linear toy curve with values (0, 0.2, 0.6, 1, 0.6, 0.2, 0) at times 0 through 6. Dense samples include time 3 and yield a sampled maximum of 1; sparse samples at 0, 2, 4 and 6 yield 0.6. The orange cursor reveals each sample as it is acquired. Changing the sampling interval can alter the observed maximum without changing the underlying response. The example assumes instantaneous noiseless samples and a fixed sampling phase, not measured BOLD data, a physiological HRF or a complete MRI acquisition model. Faster acquisition alone does not reverse haemodynamic smoothing.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); reduced-motion preferences keep the still image. Focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/bold-temporal-sampling-still.svg) shows the completed example without motion.
+
 ## Results
 
 The 1990 paper reports that magnetic resonance contrast changes with blood oxygenation, with the effect shown in images under controlled conditions. The results are qualitative in the summary used for this page. Check the full text before quoting figures.

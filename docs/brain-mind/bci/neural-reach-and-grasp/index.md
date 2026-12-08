@@ -61,6 +61,18 @@ Step 4 is what makes the system closed loop: the participant's view of the arm i
 
 On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/bci-binned-velocity-still.svg) shows the completed example without motion.
 
+### Separate reach and grasp commands
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bci-separate-grasp-state-still.svg" data-motion-src="../../../assets/concept-animations/bci-separate-grasp-state-motion.svg" data-still-src="../../../assets/concept-animations/bci-separate-grasp-state-still.svg" alt="A schematic hand moves to an object while open, stops, then closes its jaws while the separate velocity and hand-state timelines indicate the command transitions." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* Hochberg et al. (2012, Methods, Hand velocity and grasp filters) decoded endpoint velocity with a Kalman filter and hand state separately using linear discriminant analysis of threshold-crossing counts accumulated over the previous 300 ms. The toy animation separates these outputs: the open hand moves towards the object, the velocity command becomes zero, and the grasp command subsequently closes the jaws without moving the endpoint. The two outputs were decoded in parallel in the study; the depicted sequence is one illustrative task, not a required serial decoder architecture. The study also reset the Kalman prior after a decoded grasp and suspended three-dimensional velocity commands during DEKA grasps. All timing, geometry and positions in this animation are schematic, not participant measurements, and the drawing is not a robot dynamics or classifier simulation.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); reduced-motion preferences keep the still image. Focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/bci-separate-grasp-state-still.svg) shows the completed example without motion.
+
 ## Results
 
 According to the paper's abstract, two people with long-standing tetraplegia controlled the robotic arm through a wide three-dimensional space. One of them, implanted several years earlier, used the arm to drink from a bottle. The reaching and grasping were slower and less accurate than an able-bodied person's movements.

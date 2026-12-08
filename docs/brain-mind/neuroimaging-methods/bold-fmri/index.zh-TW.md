@@ -47,6 +47,18 @@ Ogawa 等人（1990）顯示，磁共振對比取決於血氧含量。去氧血�
 
 在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/bold-hrf-superposition-still.svg) 不需播放動畫即可查看完整算例。
 
+### 時間取樣與血流動力學平滑的差異
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bold-temporal-sampling-still.svg" data-motion-src="../../../assets/concept-animations/bold-temporal-sampling-motion.svg" data-still-src="../../../assets/concept-animations/bold-temporal-sampling-still.svg" alt="相同反應曲線在時間 3 達到振幅 1.0；移動游標依序揭露各整數時間的密集取樣，以及時間 0、2、4、6 的稀疏取樣，其最大值為 0.6。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* Boynton 等人（1996）檢驗的線性轉換近似描述血流動力學反應的形成；對該反應取樣則是另一項操作。兩圖使用完全相同的分段線性示意曲線，時間 0 至 6 的值依序為 (0, 0.2, 0.6, 1, 0.6, 0.2, 0)。密集取樣涵蓋時間 3，樣本最大值為 1；時間 0、2、4、6 的稀疏取樣，樣本最大值為 0.6。橘色游標逐步揭露各取樣點。改變取樣間隔可能改變觀測到的最大值，而底層反應保持不變。此例假設無雜訊的瞬時取樣與固定取樣相位，不是 BOLD 實測資料、生理 HRF 或完整磁振造影擷取模型。僅提高擷取速率並不能逆轉血流動力學的平滑效應。
+
+在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；減少動態效果偏好會保留靜態圖。將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/bold-temporal-sampling-still.svg) 不需播放動畫即可查看完整算例。
+
 ## 結果
 
 1990 年的論文報告，磁共振對比隨血氧含量而改變，該效應在受控條件下於影像中呈現。在本頁所用的摘要中，這些結果是定性的。引用具體數字前，請查閱全文。
