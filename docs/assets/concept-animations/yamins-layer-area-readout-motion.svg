@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="title desc">
+<title id="title">Layer by area evaluation</title><desc id="desc">A frozen model produces intermediate and final features. Both layers are evaluated against V4 and IT responses; the illustrative scores favor the middle layer for V4 and the final layer for IT.</desc>
+<rect width="640" height="360" rx="12" fill="#f8fafc"/>
+<g font-family="Arial,sans-serif" fill="#24364b" font-size="17">
+<text x="24" y="32" font-weight="bold">Frozen model</text><text x="331" y="32" font-weight="bold">Held-out prediction</text>
+<g stroke="#94a3b8" stroke-width="2" fill="none"><path d="M79 138H110M193 138H224"/><path d="M103 133L110 138L103 143M217 133L224 138L217 143"/></g>
+<rect x="22" y="104" width="57" height="68" rx="6" fill="#e1e8f0" stroke="#94a3b8"/><path d="M30 156L43 135L53 146L63 120L71 156Z" fill="#94a3b8"/><text x="50" y="193" text-anchor="middle" font-size="14">Image</text>
+<rect x="110" y="104" width="83" height="68" rx="6" fill="#dce9f6" stroke="#2864a0"/><rect x="224" y="104" width="83" height="68" rx="6" fill="#dcefe9" stroke="#087e78"/>
+<g stroke="#2864a0" stroke-width="3"><path d="M125 119H178M125 132H167M125 145H181M125 158H159"/></g>
+<g fill="#087e78"><rect x="239" y="118" width="10" height="39" rx="2"/><rect x="254" y="131" width="10" height="26" rx="2"/><rect x="269" y="123" width="10" height="34" rx="2"/><rect x="284" y="141" width="10" height="16" rx="2"/></g>
+<text x="151" y="94" text-anchor="middle" font-size="14">Middle</text><text x="265" y="94" text-anchor="middle" font-size="14">Final</text>
+<path d="M151 172V235H330M265 172V229M265 241V286H330" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M322 230L330 235L322 240M322 281L330 286L322 291" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<circle cx="151" cy="172" r="5" fill="#2864a0"><animateMotion path="M0 0V63H179" dur="10s" keyPoints="0;0;1;1;0" keyTimes="0;.08;.35;.96;1" calcMode="linear" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.34;.36;1" dur="10s" repeatCount="indefinite"/></circle>
+<circle cx="265" cy="172" r="5" fill="#087e78"><animateMotion path="M0 0V114H65" dur="10s" keyPoints="0;0;1;1;0" keyTimes="0;.4;.67;.96;1" calcMode="linear" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.39;.4;.66;.68;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="439" y="191" text-anchor="middle" font-weight="bold">V4</text><text x="560" y="191" text-anchor="middle" font-weight="bold">IT</text>
+<text x="377" y="238" text-anchor="end" font-size="14">Mid</text><text x="377" y="289" text-anchor="end" font-size="14">Final</text>
+<g fill="#e1e8f0"><rect x="390" y="211" width="98" height="38" rx="5"/><rect x="511" y="211" width="98" height="38" rx="5"/><rect x="390" y="262" width="98" height="38" rx="5"/><rect x="511" y="262" width="98" height="38" rx="5"/></g>
+<g fill="#2864a0"><rect x="390" y="211" width="63.7" height="38" rx="5" opacity=".65"/><rect x="511" y="211" width="24.5" height="38" rx="5" opacity=".35"/><g fill="#24364b" text-anchor="middle" font-weight="bold"><text x="439" y="236">.65</text><text x="560" y="236">.25</text></g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.35;.41;.96;1" dur="10s" repeatCount="indefinite"/></g>
+<g fill="#087e78"><rect x="390" y="262" width="44.1" height="38" rx="5" opacity=".4"/><rect x="511" y="262" width="70.56" height="38" rx="5" opacity=".65"/><g fill="#24364b" text-anchor="middle" font-weight="bold"><text x="439" y="287">.45</text><text x="560" y="287">.72</text></g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.67;.73;.96;1" dur="10s" repeatCount="indefinite"/></g>
+<g fill="none" stroke="#ad6522" stroke-width="2.5"><rect x="387" y="208" width="104" height="44" rx="7"/><rect x="508" y="259" width="104" height="44" rx="7"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.73;.78;.96;1" dur="10s" repeatCount="indefinite"/></g>
+<text x="500" y="334" font-size="14" text-anchor="middle">Illustrative scores</text>
+</g></svg>
