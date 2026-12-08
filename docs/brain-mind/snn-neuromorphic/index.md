@@ -39,6 +39,18 @@ Biological neurons communicate with brief, discrete **spikes**. Spiking neural n
 | Population / rank-order coding | Which neurons spike, in what order |
 | Delta / event coding | Changes in the input |
 
+### Visual intuition: spike count versus first-spike latency
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../assets/concept-animations/snn-count-vs-latency-still.svg" data-motion-src="../../assets/concept-animations/snn-count-vs-latency-motion.svg" data-still-src="../../assets/concept-animations/snn-count-vs-latency-still.svg" alt="Two spike trains are revealed over an equal time window. Their count bars end at three each, while the first spikes arrive at times 1 and 3 after stimulus onset." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* Both trains have three spikes in the same eight-unit observation window: A at times 1, 4, 7 and B at 3, 5, 7. Their window-averaged rates are identical (3/8 spikes per time unit); however, their first-spike latencies relative to stimulus onset differ (1 versus 3). The count bars update only when a spike occurs, while the orange marker retains the first arrival time. This demonstrates the information lost by a fixed-window count readout, not a claim that all rate codes discard temporal information or that latency is always a better code. The stimulus onset is assumed known; a silent neuron would require a no-spike convention. These are artificial spike trains, not recordings or trained-network outputs. See Gerstner et al. (2014), [Section 7.6](https://neuronaldynamics.epfl.ch/online/Ch7.S6.html), for rate and temporal coding distinctions.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../assets/concept-animations/snn-count-vs-latency-still.svg) shows the completed example without motion.
+
 ## Training SNNs
 
 The spike is a step function, so its derivative is zero almost everywhere — backprop doesn't directly apply.

@@ -38,6 +38,26 @@ aliases:
 
 **經驗回放作為 AI 的類比。** 深度強化學習直接採用了重播。Lin（1992）把經驗回放提出為加速強化學習的數種方式之一；Mnih 等人（2015）則在深度 Q 網路中保留最近經驗的記憶，並隨機抽樣用於更新。隨機抽樣能打破連續步驟之間的相關性。大腦與演算法共享同一原理，但兩者的對應只是啟發式的，尚未獲得證實。Mattar 與 Daw（2018）提出一個規範性模型，依效用排序重播，效用指更新所帶來的、因後續選擇更好而增加的獎勵，這讓兩者之間有了可檢驗的連結。[方法頁](experience-replay/index.zh-TW.md)說明演算法，[經驗回放的理論頁](../../theory/paradigms/reinforcement-learning/experience-replay/index.zh-TW.md)則涵蓋其各種變體。
 
+### 睡眠節律的巢狀耦合
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../assets/concept-animations/sleep-rhythm-nesting-still.svg" data-motion-src="../../assets/concept-animations/sleep-rhythm-nesting-motion.svg" data-still-src="../../assets/concept-animations/sleep-rhythm-nesting-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="紡錘波出現在慢振盪的示意上狀態，漣波事件與選定的紡錘波谷值對齊。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。圖中皆為示意，非實測資料。 [GitHub 可讀靜態預覽](../../assets/concept-animations/sleep-rhythm-nesting-still.svg).*
+
+由左至右閱讀三條訊號。陰影代表慢振盪的上狀態（up-state），紡錘波出現在其中，虛線則將選定的紡錘波谷值與漣波事件對齊。Staresina 等人（2015）在癲癇患者自然睡眠期間的顱內記錄中發現階層式相位—振幅耦合。圖中的理想化訊號未重現實測頻率、持續時間或電極極性慣例。巢狀耦合是統計上的偏好，不表示每個上狀態必有紡錘波，或每個谷值必有漣波；單憑耦合也無法證明記憶轉移。
+
+### 事件數量不等於相位集中程度
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../assets/concept-animations/sleep-phase-concentration-still.svg" data-motion-src="../../assets/concept-animations/sleep-phase-concentration-motion.svg" data-still-src="../../assets/concept-animations/sleep-phase-concentration-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩組各八個事件依序累積至四個相位類別。分散組計數為 2、2、2、2；谷值集中組為 0、1、6、1。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。圖中皆為示意，非實測資料。 [GitHub 可讀靜態預覽](../../assets/concept-animations/sleep-phase-concentration-still.svg).*
+
+在獨立的人工算例中，為每個漣波起始時間指定紡錘波相位，設定峰值為 0 度、谷值為 180 度。每加入一個事件，上方序列與下方對應相位的計數各增加一點。兩組皆有八個事件，分散組在四個示意相位各有兩個；集中組則在 180 度有六個，90 與 270 度各一個。相同事件總數可能掩蓋不同相位偏好。真實分析需要一致的相位慣例、適切的替代資料或圓形統計檢定，以及控制相位取樣不均、波形形狀與事件相依性。本算例並非重現 Staresina 等人（2015）的相位—振幅耦合量測。
+
 ## 主要方法
 
 兩個方法頁描述生物機制，一個方法頁描述演算法。以下簡要比較各頁。
@@ -79,6 +99,8 @@ aliases:
 - Mattar, M. G. & Daw, N. D. (2018). Prioritized memory access explains planning and hippocampal replay. *Nature Neuroscience* 21, 1609–1617. https://doi.org/10.1038/s41593-018-0232-z — 提出重播依效用排序的假說（效用指更新所帶來的額外獎勵），並重現向前與逆向重播。
 - Lin, L.-J. (1992). Self-improving reactive agents based on reinforcement learning, planning and teaching. *Machine Learning* 8, 293–321. https://doi.org/10.1007/BF00992699 — 把經驗回放列為加速強化學習的三種延伸之一，並在模擬測試平台中評估。
 - Mnih, V. 等人（2015）。Human-level control through deep reinforcement learning. *Nature* 518, 529–533. https://doi.org/10.1038/nature14236 — 深度 Q 網路，從重播記憶中隨機抽樣近期經驗進行學習。
+
+- Staresina, B. P. et al. (2015). Hierarchical nesting of slow oscillations, spindles and ripples in the human hippocampus during sleep. *Nature Neuroscience* 18, 1679–1686. https://doi.org/10.1038/nn.4119 — 以人類顱內記錄分析慢振盪、紡錘波與漣波的相位—振幅耦合。
 
 ### 綜述與教科書
 

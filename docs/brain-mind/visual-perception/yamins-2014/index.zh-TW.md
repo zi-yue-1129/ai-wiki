@@ -24,16 +24,40 @@ Yamins 等人（2014）探問：在物體辨識上表現良好的神經網路，
 
 ## 方法
 
-作者定義了一大族階層式卷積網路，它們在深度、濾波器大小與連接方式上各不相同。他們在物體辨識任務上訓練每個網路並為其效能評分，接著測試每個模型對神經反應的預測能力。
+作者探索一族架構與參數各異的階層式線性—非線性模型。模型族分析包括隨機取樣、依分類效能最佳化，以及直接依 IT 神經反應預測能力最佳化三組。效能最佳化途徑依任務效能而非神經反應挑選候選模型（Yamins 等人，2014，圖 1）。
 
 步驟如下：
 
 1. 定義一族階層式網路，改變深度、濾波器大小與連接方式。
-2. 在物體辨識任務上訓練每個網路，並為其效能評分。
+2. 以模型特徵上的分類器評估分類效能；效能最佳化途徑依該分數搜尋模型參數。
 3. 挑出辨識效能高的網路；被選中的模型在數項辨識測試上達到人類水準。
 4. 把模型各層對應到記錄下來的 IT 與 V4 對自然影像的反應，並測量模型對每個記錄位點的預測能力。摘要未說明對應的方法，因此本頁不予指定。
 
-關鍵在於：挑選網路的步驟從不使用神經資料，只有最後的迴歸才用到。
+在任務最佳化途徑中，挑選模型參數時不使用神經資料，神經資料用於擬合及評估神經讀出模型。另設的神經預測能力最佳化組是明確的例外。
+
+### 視覺直覺：先依任務效能挑選，再評估神經預測力
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學動畫" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/yamins-task-first-selection-still.svg" data-motion-src="../../../assets/concept-animations/yamins-task-first-selection-motion.svg" data-still-src="../../../assets/concept-animations/yamins-task-first-selection-still.svg" alt="四個模型的任務分數為 0.55、0.70、0.80、0.90。先選定 D，再揭露 IT 預測分數 0.20、0.62、0.40、0.72。B 的任務分數低於 C，但 IT 預測分數較高。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 先比較四個任務分數，選定分數為 0.90 的 D，之後才在散佈圖揭露 IT 預測分數。每個點代表固定的候選模型，不是訓練軌跡。A 至 D 的任務分數依序為 0.55、0.70、0.80、0.90，IT 分數依序為 0.20、0.62、0.40、0.72。B 的任務效能較低，卻比 C 更能預測神經反應。模型族內的正向趨勢不代表排名必然一致，也不代表運算機制相同。這是僅依任務效能挑選途徑的人工算例，不是[原始論文](https://doi.org/10.1073/pnas.1403112111)圖 1 的重製或實測結果。
+
+在 MkDocs 網站使用播放／暫停（聚焦按鈕後按 Enter 或 Space）；窄螢幕可滑動，或聚焦圖區後使用方向鍵水平捲動。尊重減少動態效果的偏好，初始使用靜態圖。[GitHub 靜態預覽](../../../assets/concept-animations/yamins-task-first-selection-still.svg)。
+
+### 視覺直覺：各層分別對兩個皮質區域進行預測
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學動畫" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/yamins-layer-area-readout-still.svg" data-motion-src="../../../assets/concept-animations/yamins-layer-area-readout-motion.svg" data-still-src="../../../assets/concept-animations/yamins-layer-area-readout-still.svg" alt="固定模型提供中間層與最終層特徵。中間層預測 V4、IT 的示意分數分別為 0.65、0.25，最終層則為 0.45、0.72。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 固定模型後，分別以中間層及最終層特徵在訓練觀測上擬合神經讀出模型，再使用保留的觀測資料評估每一層與皮質區域的配對。移動標記表示讀出模型的輸入，每一列在評估後揭露。人工分數為：中間層預測 V4 與 IT 分別為 0.65、0.25，最終層則為 0.45、0.72。應在每個欄位內比較不同層，而非假定同一層對所有區域皆最佳。框線代表各欄的最大值，不是因果連線或解剖位置相同。Yamins 等人（2014）發現中間特徵能預測 V4、頂層特徵能預測 IT；此二乘二分數矩陣僅為示意，並非論文擬合的讀出模型、記錄資料或報告的可解釋變異數值，也省略讀出模型擬合及雜訊校正細節。
+
+在 MkDocs 網站使用播放／暫停（聚焦按鈕後按 Enter 或 Space）；窄螢幕可滑動，或聚焦圖區後使用方向鍵水平捲動。尊重減少動態效果的偏好，初始使用靜態圖。[GitHub 靜態預覽](../../../assets/concept-animations/yamins-layer-area-readout-still.svg)。
 
 ## 結果
 

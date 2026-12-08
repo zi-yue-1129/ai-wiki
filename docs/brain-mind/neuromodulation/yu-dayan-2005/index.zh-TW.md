@@ -45,6 +45,18 @@ Yu 與 Dayan 提出，兩種神經調節物質分別回答關於不確定性的�
 
 論文建立了線索效度與情境改變的機率模型。本頁不重現其方程式。一般而言，代理人對線索是否有效、情境是否已改變保有一個信念，每次新觀察都會更新這個信念。預期不確定性高時，對有雜訊線索的信念會變寬，因此一次結果只會小幅移動它。非預期不確定性高時則表示改變很可能發生，因此新結果會被賦予更大的權重。
 
+### 教學動畫：已知雜訊與情境改變
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="已知雜訊與情境改變">
+<img data-source-asset-urls src="../../../assets/concept-animations/yu-dayan-mismatch-evidence-still.svg" data-motion-src="../../../assets/concept-animations/yu-dayan-mismatch-evidence-motion.svg" data-still-src="../../../assets/concept-animations/yu-dayan-mismatch-evidence-still.svg" width="640" alt="對可靠線索與含雜訊線索觀察相同不一致結果，將先驗質量乘上似然後正規化，情境改變的後驗機率分別為 47.1% 與 18.2%。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/yu-dayan-mismatch-evidence-still.svg)
+
+兩側都觀察到相同的不一致結果，且情境改變的先驗機率皆為 0.1。假設改變後出現不一致結果的機率均為 0.8；在穩定情境下，左側可靠線索的不一致機率為 0.1，右側含雜訊線索則為 0.4。將各假說的先驗機率乘上對應似然，得到穩定與改變的未正規化質量 (0.09, 0.08) 與 (0.36, 0.08)。各自除以總和後，情境改變的後驗機率分別為 0.08/0.17 ≈ 47.1% 與 0.08/0.44 ≈ 18.2%。線索本來就有較大雜訊時，相同的不一致結果較不足以支持情境改變。長條在計算階段之間的連續變化僅為視覺插值，不代表後驗機率的連續時間軌跡。此雙假說貝氏算例說明 Yu 與 Dayan（2005）提出的區分，不是原論文完整情境模型或神經調節物質的實測資料。機率皆為教學假設。
+
+在 MkDocs 網站使用 **Play/Pause（播放／暫停）**（聚焦後按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可聚焦圖表區域並水平捲動。GitHub 讀者可開啟上方靜態預覽。原創插圖採用 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 論文沒有提出新的大型資料集。它把自己的模型與既有實驗比較，主要是線索任務與迷宮學習。

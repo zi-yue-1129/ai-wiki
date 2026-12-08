@@ -37,6 +37,18 @@ The steps were:
 
 Step 4 is the key comparison. It separates the property that tracks the brain from the many properties a model may have.
 
+### Teaching animation: Fit on training stimuli, predict on held-out stimuli
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Fit on training stimuli, predict on held-out stimuli">
+<img data-source-asset-urls src="../../../assets/concept-animations/language-heldout-encoding-still.svg" data-motion-src="../../../assets/concept-animations/language-heldout-encoding-motion.svg" data-still-src="../../../assets/concept-animations/language-heldout-encoding-still.svg" width="640" alt="Four training pairs define a linear mapping y equals x plus one. The mapping is frozen before three held-out predictions appear; only then are their observations revealed and Pearson r equals 0.50 displayed.">
+</div>
+
+[Static preview](../../../assets/concept-animations/language-heldout-encoding-still.svg)
+
+Schrimpf et al. (2021), Methods section 6, fit a linear readout on 80% of stimuli and evaluated Pearson correlation on the remaining 20%, repeated across five folds. In this smaller synthetic example, four training feature-response pairs (0, 1), (1, 2), (2, 3), (3, 4) fit the line y = x + 1. Freeze the line before predicting responses to held-out features 4, 5, 6. Predictions are 5, 6, 7; only after prediction are the test observations 5, 7, 6 revealed. Their Pearson correlation with the predictions is 0.50. The orange marks show residuals, not correlation contributions. Test observations are never used to fit the line. The actual study used many features and stimuli, aggregated correlations and divided by an estimated noise ceiling. This single-fold example is not an experimental brain score, not a ceiling-normalized score and not an explained-variance fraction. The plotted values and the drawing timing are illustrative.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The most powerful models predicted nearly 100% of the explainable variance in neural responses to sentences, across datasets and across both imaging modalities. Brain fit and behavioural fit correlated strongly with next-word prediction accuracy. They did not track performance on other language tasks, which the authors take as evidence for predictive processing.

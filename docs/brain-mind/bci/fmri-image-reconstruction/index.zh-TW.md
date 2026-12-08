@@ -45,6 +45,18 @@ fMRI 量測神經活動之後的血氧變化，是非侵入式腦部影像最常
 3. 分別為每位受試者，擬合從 fMRI 特徵到這些表徵的迴歸。
 4. 對新的 fMRI 型態預測表徵，並以之為條件，讓潛在擴散模型生成影像。
 
+### 視覺直覺：視覺配置與語意資訊的互補性
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/fmri-dual-constraints-still.svg" data-motion-src="../../../assets/concept-animations/fmri-dual-constraints-motion.svg" data-still-src="../../../assets/concept-animations/fmri-dual-constraints-still.svg" alt="四個候選影像分別組合圓形或三角形與左側或右側的位置。右側條件保留 B、D，三角形條件符合 C、D，只有 D 同時符合兩者。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 四個抽象候選影像用來隔離兩類證據：配置（L：物體在右側）與類別（C：三角形）。只考慮配置會保留 B、D，只考慮類別則符合 C、D；兩個條件同時成立的只有 D。條件逐一揭露時，不相符的候選逐漸淡化，但保留其識別標籤。此有限集合練習是類比，不是擴散取樣器、重建結果、fMRI 實測訊號，也不代表兩種表徵彼此獨立。Takagi 與 Nishimoto（2023，第 3.3 與 4.1 節）的實際方法從早期視覺皮質預測影像潛在表徵，解碼成粗略影像，重新編碼並加入雜訊，再以高階腹側視覺皮質預測的文字嵌入進行去雜訊。預訓練生成器可能補上兩項神經預測都無法確定的合理細節；結合兩者並不保證重建唯一或準確。
+
+在 MkDocs 網站使用播放／暫停（控制項上按 Enter 或 Space）；聚焦圖形區域後可用方向鍵捲動，窄螢幕可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/fmri-dual-constraints-still.svg)呈現完整算例。
+
 ## 結果
 
 論文報告，重建影像在內容與整體版面上接近所看的影像，並與早期的重建方法比較，後者產生的影像較模糊或較不具體。評估使用保留的測試影像，因此重建並非由訓練集中記憶而來。論文中的量化分數應以原論文為準。

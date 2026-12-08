@@ -39,6 +39,18 @@ aliases:
 4. **評估。** 對每一層，以線性編碼模型預測對測試聲音的 fMRI 反應，並比較各區域的變異解釋量。
 
 
+### 任務專屬損失與共享梯度貢獻
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="字詞與音樂類型損失的梯度分別經五層專屬分支反向傳播，匯入七層共享網路。示意聯合損失中，同一共享參數的梯度正二與負一相加為正一。" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/kell-shared-task-gradients-still.svg" data-motion-src="../../../assets/concept-animations/kell-shared-task-gradients-motion.svg" data-still-src="../../../assets/concept-animations/kell-shared-task-gradients-still.svg" alt="字詞與音樂類型損失的梯度分別經五層專屬分支反向傳播，匯入七層共享網路。示意聯合損失中，同一共享參數的梯度正二與負一相加為正一。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創 AI Wiki 教學動畫，CC BY-SA 4.0。* Kell 等人（2018，圖 1E，見參考文獻）選擇七層共享處理層，其後每個任務分支各有五層專屬層。移動標記呈現字詞與音樂類型損失等權相加（兩項係數均為 1）的示意反向傳播。假設某個共享可訓練純量參數的字詞梯度貢獻為 +2、音樂類型貢獻為 −1，則聯合梯度為 +1。每個任務專屬參數只接收其自身任務損失的梯度。數值為教學假設而非實測梯度；圖中省略無參數層的內部運算，亦非原論文小批次排程、最佳化器或神經活動的重現。
+
+在 MkDocs 網站使用播放／暫停（控制項聚焦時按 Enter 或空白鍵）；偏好減少動態效果的讀者可保留靜態圖。窄螢幕可聚焦圖表區域並用左右方向鍵或觸控滑動。[GitHub 靜態預覽](../../../assets/concept-animations/kell-shared-task-gradients-still.svg)。
+
 ## 結果
 
 - **行為。** 在字詞辨識上，網路在各種背景與訊噪比下的準確率，與 18 位聽者相符（r² = 0.92）。一個簡單的耳蝸圖失真量測解釋的變異少得多（r² = 0.37）。

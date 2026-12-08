@@ -55,6 +55,30 @@ $$
 
 以 Tab 聚焦圖表區，再按左右方向鍵捲動；播放控制保持可見。結果保留到整段示範重新開始，不將返回起點畫成另一個回饋修正。
 
+### 動態示例: 精確度與控制努力的權衡
+
+<img data-source-asset-urls src="../../../assets/concept-animations/ofc-effort-tradeoff-still.svg" data-motion-src="../../../assets/concept-animations/ofc-effort-tradeoff-motion.svg" data-still-src="../../../assets/concept-animations/ofc-effort-tradeoff-still.svg" alt="兩條長條將同樣的單位初始誤差分為修正量與殘餘誤差；控制努力的懲罰較高時，殘餘誤差也較大。">
+
+*原創教學示意（CC BY-SA 4.0）。* GitHub 顯示最終靜態圖；MkDocs 提供 10 秒連續動畫，可播放／暫停並支援鍵盤及減少動態效果偏好。以 Tab 聚焦圖表區，再按左右方向鍵捲動。[直接開啟動畫 SVG](../../../assets/concept-animations/ofc-effort-tradeoff-motion.svg)。
+
+考慮人工設定的確定性單步系統，初始狀態為 `x = 1`，下一狀態為 `x_next = x + u`，成本為 `J(u) = (x + u)^2 + r u^2`，其中 `r > 0`。令一階導數為零可得 `u* = −x / (1 + r)`；二階導數為正，因此這是唯一最小值。當 r = 0.25 時，最優控制量為 −0.8，殘餘狀態為 0.2；當 r = 4 時，最優控制量為 −0.2，殘餘狀態為 0.8。藍色比例表示修正量的大小，淺色表示剩餘誤差。數字標籤是最終最優解，長條增長只是逐步揭露其大小，並非連續的控制指令或最佳化軌跡。此例隔離最優控制中的努力成本，與下方 Todorov 和 Jordan（2002）所討論的框架相關。數值是人工解析算例，而非隨機 LQG 模擬或實測動作軌跡。
+
+### 動態示例：反向求增益、正向傳播狀態
+
+<img data-source-asset-urls src="../../../assets/concept-animations/ofc-finite-horizon-gain-still.svg" data-motion-src="../../../assets/concept-animations/ofc-finite-horizon-gain-motion.svg" data-still-src="../../../assets/concept-animations/ofc-finite-horizon-gain-still.svg" alt="由終端條件先求得時間一步的回饋增益二分之一，再求時間零的三分之一；正向傳播使狀態由三變成二再變成一。">
+
+*原創教學示意（CC BY-SA 4.0）。* GitHub 顯示最終靜態圖；MkDocs 提供 10 秒動畫，沿用播放／暫停、鍵盤操作與減少動態效果支援。以 Tab 聚焦圖表區，再按左右方向鍵捲動。[直接開啟動畫 SVG](../../../assets/concept-animations/ofc-finite-horizon-gain-motion.svg)。
+
+以確定性兩步算例隔離有限時域線性二次控制的時間相依增益。令 `x_next = x + u`，並最小化 `J = u0^2 + u1^2 + x2^2`。終端價值函數為 `V2(x) = x^2`。將價值函數寫成 `Vt(x) = Pt x^2`，最小化 `u^2 + P_next (x + u)^2` 可得 `Kt = P_next / (1 + P_next)` 與 `Pt = Kt`。因此反向計算先得到 `K1 = 1/2`，再得到 `K0 = 1/3`。橘色底線表示各次計算完成的進度，並非增益大小。正向傳播從 x0 = 3 開始，以 `ut = −Kt xt` 得到 u0 = −1、u1 = −1，狀態依序為 3、2、1。綠色線段逐步揭露離散狀態轉移，不代表連續時間受控系統。兩步的控制指令相同，不代表回饋增益相同。這是下方 Todorov 與 Jordan（2002）最優控制框架的人工解析算例，不是實測動作或隨機 LQG 模擬。
+
+### 動態示例：訊號相依雜訊與終點變異數
+
+<img data-source-asset-urls src="../../../assets/concept-animations/ofc-signal-noise-variance-still.svg" data-motion-src="../../../assets/concept-animations/ofc-signal-noise-variance-motion.svg" data-still-src="../../../assets/concept-animations/ofc-signal-noise-variance-still.svg" alt="總控制量同為二的兩組指令具有不同累積變異數：單次脈衝為四，兩次單位脈衝為二。">
+
+*原創教學示意（CC BY-SA 4.0）。* GitHub 顯示最終靜態圖；MkDocs 提供 10 秒動畫，沿用播放／暫停、鍵盤操作與減少動態效果支援。以 Tab 聚焦圖表區，再按左右方向鍵捲動。[直接開啟動畫 SVG](../../../assets/concept-animations/ofc-signal-noise-variance-motion.svg)。
+
+下方 Harris 與 Wolpert（1998）以控制訊號相依雜訊解釋動作規劃。為隔離此概念，考慮兩個開迴路純量指令，令 `x_next = x + u + u ε`，初始狀態為零，兩步雜訊彼此獨立、均值為零且變異數為一。最終位移的期望值等於指令總和，變異數則等於指令平方和。(2, 0) 與 (1, 1) 兩組指令的期望終點皆為 2，但變異數分別為 4 與 2。藍色與青綠色區段依序揭露第一步與第二步的變異數貢獻，插值僅用來呈現計算，不代表真實雜訊軌跡。分散指令能降低此固定時域、加法狀態及獨立乘性雜訊算例的變異數；雜訊相關性、狀態動力學、回饋及其他成本皆可能改變結果。這些數值是人工示意，並非實測數據或生物實驗重現。
+
 ## 結果
 
 預測的模式是：在冗餘、與任務無關的方向上允許變異，而會影響任務結果的偏差則被修正。本頁不引用 2002 年論文實驗中的數字。此理論的主要證據，是此預測模式與觀察到的動作變異之間的吻合；然而這種吻合本身，並不能證明大腦確實執行這個精確演算法。

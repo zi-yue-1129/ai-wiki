@@ -35,6 +35,18 @@ Logothetis 等人（2001）在猴子的皮質中記錄電活動，同時對同�
 
 第 3 步是關鍵的比較。答案取決於局部場電位與脈衝可能分歧這一事實，因此兩種測量會給出不同的預測。
 
+### 視覺直覺：比較 BOLD 預測訊號
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/fmri-predictor-residual-still.svg" data-motion-src="../../../assets/concept-animations/fmri-predictor-residual-motion.svg" data-still-src="../../../assets/concept-animations/fmri-predictor-residual-still.svg" alt="兩條固定的示意預測曲線與相同的合成 BOLD 觀測值比較，逐次累積殘差平方，最終總和分別為 0.12 與 2.16。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* Logothetis 等人（2001）透過線性系統分析，比較不同神經測量對血流動力學反應的預測能力。此算例只呈現固定預測模型之後的評估步驟。五個等間隔取樣時間的合成 BOLD 觀測值為 (0, 1, 2, 1, 0)，以局部場電位為基礎的示意預測為 (0, 0.8, 1.8, 1.2, 0)，以脈衝為基礎的示意預測為 (0, 1.6, 0.8, 0.4, 0)。垂直殘差線連接各預測值與同一觀測值，依訊號單位計算的殘差平方在下方以共同尺度累積，最終誤差平方和分別為 0.12 與 2.16。這些數值是人工選定的合成預測，不是論文中的實測訊號或結果。實際公平比較應使用相同觀測值及獨立評估資料；此例既不擬合反應核，也不證明局部場電位在所有條件下均具有優勢。原論文指出神經血管脈衝反應會隨記錄位點及動物而異。
+
+在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../../assets/concept-animations/fmri-predictor-residual-still.svg) 不需播放動畫即可查看完整算例。
+
 ## 結果
 
 摘要指出，BOLD 訊號比脈衝更緊密地追蹤局部場電位，這顯示功能性磁振造影反應反映的是位點周圍的輸入與局部處理。在本頁所用的摘要中，這些結果是定性的。引用具體數值前，請查閱全文。

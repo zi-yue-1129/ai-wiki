@@ -33,6 +33,18 @@ translation_reviewed: 2026-10-28
 | 群體／順序編碼 | 哪些神經元、以什麼順序放電 |
 | 差分／事件編碼 | 輸入的變化 |
 
+### 視覺直覺：脈衝計數與首脈衝延遲
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../assets/concept-animations/snn-count-vs-latency-still.svg" data-motion-src="../../assets/concept-animations/snn-count-vs-latency-motion.svg" data-still-src="../../assets/concept-animations/snn-count-vs-latency-still.svg" alt="兩組脈衝序列在等長時間窗中逐步揭露。兩者最後皆有三次脈衝，但刺激開始後的首次放電時間分別為 1 與 3。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 兩組序列在同樣長度為 8 個時間單位的觀察窗內各有三次脈衝：A 在時間 1、4、7，B 在 3、5、7。因此時間窗平均放電率相同（每時間單位 3/8 次脈衝），但相對於刺激開始的首脈衝延遲不同（1 與 3）。計數長條僅在脈衝發生時更新，橘色標記則保留首次到達時間。此例說明固定時間窗計數讀出所丟失的資訊，並不表示所有頻率編碼皆捨棄時間資訊，也不代表延遲編碼總是較好。此處假設已知刺激起始時間；未放電的神經元需要另外定義無脈衝的表示方式。這是人工設計的脈衝序列，不是神經記錄或已訓練網路的輸出。頻率與時間編碼的區別可參考 Gerstner 等人（2014）[第 7.6 節](https://neuronaldynamics.epfl.ch/online/Ch7.S6.html)。
+
+在 MkDocs 使用播放／暫停控制（Enter 或空白鍵）；將焦點移至圖示區域後可用方向鍵捲動，窄螢幕也可水平滑動。[GitHub 靜態預覽](../../assets/concept-animations/snn-count-vs-latency-still.svg) 不需播放動畫即可查看完整算例。
+
 ## 訓練 SNN
 
 脈衝是階梯函數，導數幾乎處處為零——反向傳播無法直接使用。

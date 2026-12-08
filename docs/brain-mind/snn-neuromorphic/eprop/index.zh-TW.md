@@ -61,6 +61,16 @@ aliases:
 
 *原創教學動畫與 GitHub 回退圖：CC BY-SA 4.0。*
 
+## 動態解讀：同一學習訊號分配至兩個突觸
+
+<div class="snn-motion-scroll" tabindex="0" role="region" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto"><div style="width:640px;min-width:640px"><img src="../../../assets/concept-animations/eprop-shared-learning-signal-still.svg" data-motion-src="../../../assets/concept-animations/eprop-shared-learning-signal-motion.svg" data-still-src="../../../assets/concept-animations/eprop-shared-learning-signal-still.svg" data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩個局部資格跡在同一時間具有不同數值，共用的神經元學習訊號分流至兩個突觸，產生不同的正向權重更新" width="640" height="360"></div></div>
+
+[GitHub 與減少動態效果模式使用的靜態預覽](../../../assets/concept-animations/eprop-shared-learning-signal-still.svg). MkDocs 網站提供**播放動畫／暫停動畫**。以 Tab 聚焦圖區，再用左右方向鍵捲動；播放按鈕可用 Enter 或空白鍵操作。
+
+學習訊號由突觸後神經元 j 索引，資格跡則同時由 j 與突觸前輸入 i 索引。為隔離此差異，考慮兩個輸入突觸 A、B，以及示意純量遞迴 e(t) = 0.5 e(t−1) + x(t)，初始 e(−1) = 0。A 只在時間步 0 收到單位輸入；B 只在時間步 2 收到單位輸入。時間步 2 時，兩者資格跡分別為 0.25 與 1。若共用的損失導數型學習訊號 L = −0.8，梯度貢獻分別為 −0.20 與 −0.80；學習率取 0.1 時，權重更新量為 +0.02 與 +0.08。移動標記沿離散時間樣本前進（連線僅為視覺指引）；橘色標記將相同訊號傳至兩個突觸，抵達時才揭露更新量。學習訊號本身並不等於每個突觸的梯度。這是教學算例，並非實測資料或完整 e-prop 遞迴；實際資格跡與神經元動力學、替代導數有關，實用 e-prop 會近似理想學習訊號。參見下方 Bellec 等人（2020）的式 1 與突觸可塑性規則。
+
+*原創教學動畫與 GitHub 回退圖：CC BY-SA 4.0。*
+
 ## 結果
 
 作者報告，在他們測試的任務上，線上規則的表現接近沿時間反向傳播，這些任務包括論文中描述的脈衝網路任務。比較的對象是同一網路上的 BPTT，因此衡量的是近似所付出的準確度代價。

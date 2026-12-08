@@ -49,6 +49,26 @@ In modern notation, the temporal-difference error is
 
 where \(r_t\) is the reward at time t, \(V\) is the learned value of a state, and \(\gamma\) is a discount factor. Learning then nudges the value estimates in the direction of \(\delta_t\). The temporal-difference form, in which predictions about successive states are compared, is due to Sutton (1988), and the mapping onto dopamine was proposed by Montague, Dayan & Sejnowski (1996).
 
+### Prediction error transfers from reward to cue
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/rpe-cue-transfer-still.svg" data-motion-src="../../../assets/concept-animations/rpe-cue-transfer-motion.svg" data-still-src="../../../assets/concept-animations/rpe-cue-transfer-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Before learning, the cue error is zero and the reward error is one; as the cue value grows the cue error increases and the reward error decreases.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values are schematic, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/rpe-cue-transfer-still.svg).*
+
+In a toy two-transition episode, let the state before the unexpected cue have value zero, the cue state have value q, the terminal state have value zero, and the discount factor be one. No reward occurs at cue onset; the outcome is a unit reward. The TD errors at cue and outcome are q and 1 − q respectively. The upper row fixes the unlearned case q = 0; the lower row interpolates q from zero to one, so the two bar heights trade off. At q = 1, delivery has zero error, while omission at the expected outcome time would have error −1. The interpolation compares value estimates across learning, not physical time within a trial or a specified TD training trajectory. The qualitative shift and omission response are discussed by Schultz, Dayan and Montague (1997); the bars are not recorded firing rates and do not imply a literal conservation of neural activity.
+
+### Zero mean error does not imply zero error on each trial
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/rpe-probability-errors-still.svg" data-motion-src="../../../assets/concept-animations/rpe-probability-errors-motion.svg" data-still-src="../../../assets/concept-animations/rpe-probability-errors-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Four outcomes 1, 1, 0, 1 reveal signed errors +0.25, +0.25, minus 0.75, +0.25 and a cumulative error returning to zero.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values are schematic, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/rpe-probability-errors-still.svg).*
+
+Suppose a fixed cue predicts a unit reward with probability 0.75 and zero otherwise. At the terminal outcome, with the prediction held at 0.75, reward delivery gives error +0.25 and omission gives −0.75. The expected error is 0.75 × 0.25 + 0.25 × (−0.75) = 0, but its variance is 0.75 × 0.25 = 0.1875. The constructed four-trial sequence (1, 1, 0, 1) adds these errors in order; the cumulative sums are 0.25, 0.50, −0.25 and 0. Its final sample mean is exactly zero by construction, not a guarantee for a random four-trial sample. This animation holds the prediction fixed rather than applying an online update. Fiorillo, Tobler and Schultz (2003) examined dopamine responses to cues indicating different reward probabilities and distinguished phasic prediction-related activity from a more sustained uncertainty-related response. The arithmetic example is not a quantitative model of neuronal firing or a reconstruction of their data.
+
 ## Results
 
 The recordings were made in monkeys performing reward tasks. The main patterns reported by Schultz, Dayan and Montague (1997) are:
@@ -88,6 +108,8 @@ These three patterns match the prediction-error signal in the equation above. Th
 - Schultz, W., Dayan, P. & Montague, P. R. (1997). A Neural Substrate of Prediction and Reward. *Science*. https://doi.org/10.1126/science.275.5306.1593 — Shows that dopamine neurons signal reward prediction errors, linking reinforcement learning to the brain.
 - Montague, P. R., Dayan, P. & Sejnowski, T. J. (1996). A framework for mesencephalic dopamine systems based on predictive Hebbian learning. *Journal of Neuroscience*. https://doi.org/10.1523/JNEUROSCI.16-05-01936.1996 — Proposes the predictive Hebbian framework that maps temporal-difference learning onto dopamine signals.
 - Sutton, R. S. (1988). Learning to predict by the methods of temporal differences. *Machine Learning*. https://doi.org/10.1007/BF00115009 — Introduces temporal-difference learning, the algorithm whose error the dopamine signal is compared with.
+
+- Fiorillo, C. D., Tobler, P. N. & Schultz, W. (2003). Discrete coding of reward probability and uncertainty by dopamine neurons. *Science* 299, 1898–1902. https://doi.org/10.1126/science.1077349 — Examines phasic responses across reward probabilities and a sustained response related to uncertainty.
 
 ### Surveys and reviews
 

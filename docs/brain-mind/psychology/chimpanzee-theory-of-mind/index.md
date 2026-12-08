@@ -25,6 +25,18 @@ If the chimpanzee reliably picks the photograph that solves the actor's problem,
 3. Record which photograph the chimpanzee chooses.
 4. Infer goal attribution from a consistent choice of the correct photograph.
 
+### Visual intuition: the problem determines the solution
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="The same stick and key choices are compared for an out-of-reach reward and a locked gate; the stick extends reach, whereas the key releases the lock." style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/tom-problem-solution-still.svg" data-motion-src="../../../assets/concept-animations/tom-problem-solution-motion.svg" data-still-src="../../../assets/concept-animations/tom-problem-solution-still.svg" alt="The same stick and key choices are compared for an out-of-reach reward and a locked gate; the stick extends reach, whereas the key releases the lock." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original AI Wiki teaching animation, CC BY-SA 4.0.* Premack and Woodruff (1978, in References) included inaccessible food and a trapped actor among their filmed problems. The two rows here use a shared schematic candidate set to expose the constraint-dependent mapping: the stick extends the actor's reach; the key releases the lock so the gate can open. The green outlines identify compatible options. The right column visualizes hypothetical outcomes for teaching, not what the chimpanzee did during the test (it selected a photograph), and the growing stick is a reveal of available reach, not physical elongation. These are simplified scenes and candidate choices, not reproduced stimuli or measured responses. Correct selection is compatible with goal attribution but does not by itself exclude learned scene–object associations or establish false-belief understanding.
+
+On MkDocs, use Play/Pause (Enter or Space on the focused control). Reduced-motion readers can retain the still; on narrow screens focus the diagram region and use the left/right arrow keys, or swipe horizontally. [GitHub-readable static preview](../../../assets/concept-animations/tom-problem-solution-still.svg).
+
 ## Results
 
 The abstract reports that the chimpanzee made a consistent choice of the correct photographs. It gives no trial counts or statistics, so the numbers have to be checked in the full paper.

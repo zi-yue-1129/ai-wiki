@@ -39,6 +39,16 @@ aliases:
 
 概括來說，代理人儲存每個轉移，從緩衝區抽取一個小批次，並依抽樣到的轉移更新其價值估計。精確的更新規則，見[經驗回放的理論頁](../../../theory/paradigms/reinforcement-learning/experience-replay/index.zh-TW.md)與[深度 Q 網路頁](../../../theory/paradigms/reinforcement-learning/deep-q-networks/index.zh-TW.md)。
 
+### 為什麼回放順序會改變學習
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/replay-backup-order-still.svg" data-motion-src="../../../assets/concept-animations/replay-backup-order-motion.svg" data-still-src="../../../assets/concept-animations/replay-backup-order-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="上下兩列分別順向與反向執行相同的三次單步備份。掃描一次後，順向價值為 0、0、1，反向價值為 0.81、0.90、1。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站上可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。所有數值均為人工算例，非實測資料。 [GitHub 可讀靜態預覽](../../../assets/concept-animations/replay-backup-order-still.svg).*
+
+考慮確定性路徑 A → B → C → 終止狀態，離開 C 時獎勵為 1，其餘為 0。所有非終止狀態的初始價值為 0，終止狀態價值固定為 0。在此單一行動算例中，每次單步 Bellman 備份以即時獎勵加上最新後繼狀態價值的 0.9 倍取代目前價值（學習率為 1）。外框標記剛完成更新的狀態。順向回放依序更新 A、B、C，第一次掃描只有 C 變為 1；反向回放依序更新 C、B、A，C 變為 1、B 變為 0.9、A 變為 0.81。兩組均恰好使用每個相同轉移一次，只有更新順序不同。此優勢依賴原地更新的自舉機制、初始值及路徑獎勵；若使用固定目標同時執行批次更新，資訊就不會在一次更新中跨越多個狀態。這是 Mattar 與 Daw（2018）所討論反向重播的簡化價值學習類比，並非實驗結果或深度回放緩衝區的普遍保證。
+
 ## 結果
 
 - Lin（1992）以動態、非確定性的環境對三種延伸進行實證評估。經驗回放是其中之一。

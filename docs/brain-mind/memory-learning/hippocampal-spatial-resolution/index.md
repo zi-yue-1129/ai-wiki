@@ -47,11 +47,62 @@ Repeated traversal enlarges place fields, and the expansion is asymmetric, exten
 
 These findings are often read as tracking novelty and familiarity rather than importance. Grid expansion on first exposure is a signal of novelty, which is different from the value of a goal.
 
+
+#### Why a field can expand backward
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-field-expansion-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="An initial firing profile is compared with a later profile whose rising edge extends backward, opposite the direction of traversal. The dashed line marks the initial profile.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-field-expansion-still.svg).*
+
+Read position from left to right, with profile height representing relative firing rate. Across repeated traversals the green profile extends toward earlier positions while its peak and right edge are held fixed for illustration; the added area also shifts the centre of mass backward. Mehta et al. (1997), cited below, observed asymmetric expansion and backward shifts, not this particular polygon or timing. The result is indirect evidence for asymmetric sequence learning rather than a direct measurement of the synaptic rule. Reversing the animation is not a model of biological reversal; the loop resets the example.
+
+#### Grid spacing during familiarisation
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-grid-novelty-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-grid-novelty-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-grid-novelty-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A fixed familiar lattice is compared with an initially expanded lattice whose spacing contracts toward the dashed familiar reference.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-grid-novelty-still.svg).*
+
+The green dots mark schematic firing-field centres, not field boundaries. The green segment marks one neighbour spacing: it starts at 1.5 times the blue reference spacing and contracts to the same length. The marker sizes change only because the drawing is scaled; the example fixes lattice orientation, phase and regularity to isolate spacing. Barry et al. (2012), cited below, reported expansion and reduced regularity in novel environments, followed by a return toward familiar scale. The ratio, smooth trajectory and ten-second loop are illustrative, not fitted to their recordings; the reset does not model a new biological exposure.
+
+#### A plateau can change recently active synapses
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-window-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Six input events surround a plateau at time zero; a moving time cursor passes them, then four inner weight bars rise unequally while distant inputs remain at baseline.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-btsp-window-still.svg).*
+
+Behavioural time-scale synaptic plasticity (BTSP) can potentiate inputs active seconds before or after a dendritic plateau potential, rather than requiring near-simultaneous pre- and postsynaptic spikes. Bittner et al. (2017), cited below, reported a seconds-long asymmetric plasticity rule and single-trial place-field formation. Read the upper timeline first, then compare the lower bars to the dashed baseline. Each tick denotes a different illustrative input; equal starting weights are assumed. In this example the inputs at −2, −1, +1 and +2 s strengthen, whereas those at −4 and +4 s stay at baseline. The unequal changes on either side illustrate asymmetry. The shaded interval is not a measured hard cutoff; bar heights and animation interpolation are not fitted synaptic kinetics. BTSP can also produce depression depending on existing synaptic strength and timing; this example isolates potentiation and does not specify a full learning rule.
+
+#### From temporal eligibility to spatial extent
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-speed-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two tracks show motion toward a common plateau location at different constant speeds; the green travelled segments grow simultaneously to one and two metres.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-btsp-speed-still.svg).*
+
+For a fixed two-second pre-plateau interval, motion at 0.5 m/s covers 1 m, whereas motion at 1 m/s covers 2 m. The green segments represent spatial positions traversed during that illustrative interval, not an actual firing-rate profile or the measured width of a place field. Bittner et al. (2017) found that the spatial extent of newly formed fields was related to running speed during induction. A seconds-long temporal plasticity window can therefore translate into different spatial extents, even without changing its duration. The two tracks are independent hypothetical inductions, not two speeds on a subsequent lap of the same already learned field; the post-plateau portion is omitted to isolate this geometric relationship.
+
 ### Goals and rewards over-represent space
 
 Place fields accumulate near a hidden platform in a water maze (Hollup et al., 2001). The entorhinal map shifts toward learned goals (Boccara et al., 2019), and remembered reward locations restructure entorhinal maps so that positional decoding improves near the reward (Butler et al., 2019). Over-representation of the reward zone in CA1 depends on entorhinal input, and inhibiting layer 3 of the entorhinal cortex largely removes it (Grienberger & Magee, 2022). Reorganisation toward a new goal is seen in CA1 but not CA3 (Dupret et al., 2010).
 
 Goal coding also takes a vector form. Cells are tuned to goal direction and distance in bats (Sarel et al., 2017), and place-cell vector fields converge on the goal (Ormond & O'Keefe, 2022). The latter study found that only a small fraction of place cells had goal-directed fields during foraging, which means the goal signal depends on the task.
+
+#### A changing vector to a fixed goal
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-goal-vector-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-goal-vector-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-goal-vector-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A blue observer follows a bent dashed path while a green arrow continually points to the fixed orange goal; its length and angle change.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-goal-vector-still.svg).*
+
+The green arrow is the straight-line displacement from the observer to the fixed goal, not the remaining route length. As the observer first moves right and then up, both the displacement magnitude and direction change. The grey diagonal is the initial displacement; the bent dashed line is the travelled route. Sarel et al. (2017), cited below, found goal-direction and goal-distance tuning in bat hippocampal neurons. This planar, world-coordinate geometry illustrates the distinction between distance and direction, not the neural reference frame, tuning curves, an actual flight path or a claim that the cells implement vector subtraction.
 
 ### Contradicting evidence
 
@@ -62,6 +113,17 @@ Terrain shape is another driver that does not depend on where the animal went. F
 ### Measurement
 
 Estimating field density is itself a source of bias. Naive spatial-information estimates are biased upward when samples are few, so the bias is worst where sampling is lowest (Sheintuch et al., 2022). The authors of a study that reported accumulation at preferred locations acknowledged that oversampling could explain part of the effect (Mamad et al., 2017). Any comparison of density across regions or conditions therefore needs an occupancy-matched or surrogate-normalised control.
+
+
+#### Spike counts versus occupancy-normalised rates
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-occupancy-rate-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Zone A has four spikes in two seconds. Zone B accumulates up to twelve spikes in six seconds, but both rates remain two hertz.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg).*
+
+For a spatial bin with nonzero dwell time, estimate its firing rate as spike count divided by occupancy time. Zone A has 4 spikes in 2 seconds; Zone B accumulates 12 spikes over 6 seconds. Raw counts differ threefold, but the estimated rate is 2 Hz in both. Each bar is scaled to its own column maximum (6 seconds, 12 spikes, 2 Hz); the animation advances in integer-second examples, not a recorded spike train. An unvisited bin has an undefined rate, not a measured zero. Occupancy normalisation alone does not remove finite-sample uncertainty or prove that field density is unbiased; the sampling controls discussed above are still needed.
 
 ## Evidence summary
 

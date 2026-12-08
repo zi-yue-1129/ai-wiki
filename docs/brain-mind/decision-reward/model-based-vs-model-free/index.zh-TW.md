@@ -42,6 +42,16 @@ $$
 
 Revalue 與 Feedback 是離散事件：獎勵、規劃價值與規劃選擇在 Revalue 同時改變；快取價值與選擇只在 Feedback 改變。長條共用每單位獎勵 36 像素的尺度。循環結束會重設整個示例，移動時間軸不是實測反應時間。 [GitHub static preview](../../../assets/concept-animations/mbmf-revaluation-still.svg).
 
+### 固定獎勵下的轉移重估
+
+<div class="concept-motion-scroll" tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的轉移重估教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mbmf-transition-revaluation-still.svg" data-motion-src="../../../assets/concept-animations/mbmf-transition-revaluation-motion.svg" data-still-src="../../../assets/concept-animations/mbmf-transition-revaluation-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="行動 A 通往獎勵 8 的機率由 0.75 降至 0.25；規劃價值由 6 降至 2，快取價值維持 6，行動 B 維持 4。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）；GitHub 與減少動態效果設定使用[GitHub 靜態預覽](../../../assets/concept-animations/mbmf-transition-revaluation-still.svg)。*
+
+與獎勵重估不同，這裡的獎勵本身維持不變。在此人工設計的單步任務中，行動 A 以機率 p 得到終止獎勵 8，否則得到 0；B 的終止獎勵固定為 4。有模型控制器取得更新後的轉移模型：p 由 0.75 降至 0.25，因此 A 的期望報酬 8p 由 6 降為 2。B 維持 4。貪婪規劃選擇由 A 改為 B，p = 0.5 時兩者並列。無模型控制器在學習更新之前仍保留快取報酬 (6, 4)，本圖未呈現後續更新。箭頭粗細代表轉移機率（為易讀性保留非零的基本線寬），規劃長條與其同步變化。並列時的暫停及模型間的插值只是視覺解說，不是實際學習動力學。此例隔離取得轉移模型的效果，並非主張真實代理人會自動得知轉移變化。所有數值都是教學示意，並非行為實測資料。
+
 ## 核心概念
 
 - **無模型價值（model-free value）**：從行動之後得到的獎勵學來的行動好壞估計。更新時使用獎勵預測誤差，即實際獲得的獎勵與預期獎勵之差。
@@ -64,6 +74,16 @@ Daw、Niv 與 Dayan（2005）的出發點是：大腦似乎有不止一個選擇
 4. 由不確定性較低的控制器來控制選擇。
 
 論文中的精確形式，對不確定性與仲裁的描述比這裡的大綱更為詳細；本頁所用的摘要沒有寫出其方程式。
+
+### 隨證據累積比較不確定性
+
+<div class="concept-motion-scroll" tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的不確定性仲裁教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mbmf-uncertainty-arbitration-still.svg" data-motion-src="../../../assets/concept-animations/mbmf-uncertainty-arbitration-motion.svg" data-still-src="../../../assets/concept-animations/mbmf-uncertainty-arbitration-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="有模型控制器的觀測數由 0、1、3 增至 7，後驗變異數由 1 降至 0.5、0.25、0.125；無模型的變異數固定為 0.25，因此經過並列後改由有模型控制器優先。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。MkDocs 可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）；GitHub 與減少動態效果設定使用[GitHub 靜態預覽](../../../assets/concept-animations/mbmf-uncertainty-arbitration-still.svg)。*
+
+這是獨立的**純量高斯教學算例**，不是 Daw、Niv 與 Dayan（2005）的仲裁方程式。假設兩種控制器對與選擇相關的純量具有同等校準的估計，且意見不同時以後驗變異數較小者為優先。常態先驗的變異數為 1，各次獨立常態觀測的已知雜訊變異數亦為 1，則 n 次觀測後的後驗精度為 1 + n，後驗變異數為 1/(1+n)。無模型控制器的變異數固定為 0.25（在同一簡化假設下已觀測三次）；僅讓有模型控制器取得新觀測。當 n = 0、1、3、7 時，其變異數分別為 1、0.5、0.25、0.125。藍色長條依序揭露這四個狀態，橘色虛線固定在 0.25。規則一開始偏好無模型控制器，n = 3 時無法僅以變異數決定，之後偏好有模型控制器。控制器優先權並非行動選擇。這些數值由假設的高斯模型推導，並非實測資料；動畫也未模擬完整轉移樹的不確定性、環境變動、運算成本或神經活動。
 
 ## 結果
 

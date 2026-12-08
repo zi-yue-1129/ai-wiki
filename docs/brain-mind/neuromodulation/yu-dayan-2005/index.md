@@ -46,6 +46,18 @@ Both signals reduce the weight given to top-down expectations relative to bottom
 
 The paper builds a probabilistic model of cue validity and context change. This page does not reproduce its equations. In general terms, the agent keeps a belief about whether a cue is valid and whether the context has changed, and each new observation updates that belief. High expected uncertainty widens the belief about a noisy cue, so one outcome moves it only a little. High unexpected uncertainty signals a probable change, so new outcomes count for more.
 
+### Teaching animation: Noise versus context change
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Noise versus context change">
+<img data-source-asset-urls src="../../../assets/concept-animations/yu-dayan-mismatch-evidence-still.svg" data-motion-src="../../../assets/concept-animations/yu-dayan-mismatch-evidence-motion.svg" data-still-src="../../../assets/concept-animations/yu-dayan-mismatch-evidence-still.svg" width="640" alt="The same mismatch is evaluated for reliable and noisy cues. Prior masses are multiplied by mismatch likelihoods then normalised; posterior change probabilities are 47.1 and 18.2 percent.">
+</div>
+
+[Static preview](../../../assets/concept-animations/yu-dayan-mismatch-evidence-still.svg)
+
+Both panels observe the same mismatch and start with prior change probability 0.1. Assume the probability of a mismatch after a change is 0.8 in either panel. Under a stable context the mismatch probability is 0.1 on the left and 0.4 on the right. Multiply each prior mass by its corresponding likelihood: the stable and changed masses become (0.09, 0.08) and (0.36, 0.08). Normalise each pair by its sum to obtain posterior change probabilities 0.08/0.17 ≈ 47.1% and 0.08/0.44 ≈ 18.2%. A mismatch is less convincing evidence of a change when the cue is already noisy. The animation interpolates bar geometry between calculation stages, not a continuous posterior time course. This two-hypothesis Bayesian example illustrates the distinction proposed by Yu and Dayan (2005); it is neither their full contextual model nor measured neuromodulator data. The probabilities are chosen solely for teaching.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 The paper does not present a new large dataset. It compares its model with existing experiments, mainly cueing tasks and maze learning.

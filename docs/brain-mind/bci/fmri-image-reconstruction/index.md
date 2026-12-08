@@ -46,6 +46,18 @@ Train a mapping from the fMRI activity recorded while a person viewed images to 
 3. Fit a regression from the fMRI features to these representations, separately for each participant.
 4. For a new fMRI pattern, predict the representations and condition the latent diffusion model on them to generate an image.
 
+### Visual intuition: Complementary visual and semantic information
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/fmri-dual-constraints-still.svg" data-motion-src="../../../assets/concept-animations/fmri-dual-constraints-motion.svg" data-still-src="../../../assets/concept-animations/fmri-dual-constraints-still.svg" alt="Four candidates combine a circle or triangle with a left or right location. The right-side constraint keeps B and D, the triangle constraint matches C and D; only D matches both." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* The four abstract candidates isolate two kinds of evidence: layout (L: object on the right) and class (C: triangle). Layout alone leaves B and D, while class alone matches C and D. Applying both constraints leaves D. As each constraint is revealed, inconsistent candidates fade, but their labels remain visible. This finite-set exercise is an analogy, not a diffusion sampler, reconstruction result, measured fMRI signal or claim that these representations are independent. In the actual method, Takagi and Nishimoto (2023, sections 3.3 and 4.1) predict an image latent from early visual cortex, decode it to a coarse image, re-encode and add noise, then denoise with a text embedding predicted from higher ventral visual cortex. A pretrained generator can supply plausible detail not determined by either neural prediction; combining both does not guarantee a unique or accurate reconstruction.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/fmri-dual-constraints-still.svg) shows the completed example without motion.
+
 ## Results
 
 The paper reports reconstructions that resemble the viewed images in content and general layout, and it compares them with earlier reconstruction methods, which produced blurrier or less specific images. The evaluation uses held-out images, so the reconstructions are not recalled from the training set. The paper's quantitative scores should be read from the paper.

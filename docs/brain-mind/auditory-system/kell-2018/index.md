@@ -38,6 +38,18 @@ The network is trained on a task that listeners perform, not on recordings from 
 4. **Evaluation.** For each layer, a linear encoding model predicts fMRI responses to the test sounds, and the variance explained is compared across regions.
 
 
+### Separate losses, shared gradient contributions
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Word and genre loss gradients travel backwards through separate five-layer branches and meet at the seven-layer shared trunk. In a toy joint loss, plus two and minus one sum to plus one for one shared parameter." style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/kell-shared-task-gradients-still.svg" data-motion-src="../../../assets/concept-animations/kell-shared-task-gradients-motion.svg" data-still-src="../../../assets/concept-animations/kell-shared-task-gradients-still.svg" alt="Word and genre loss gradients travel backwards through separate five-layer branches and meet at the seven-layer shared trunk. In a toy joint loss, plus two and minus one sum to plus one for one shared parameter." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original AI Wiki teaching animation, CC BY-SA 4.0.* Kell et al. (2018, Figure 1E, in References) selected seven shared processing layers followed by five task-specific layers per branch. The moving markers illustrate backpropagation in a toy sum of the equally weighted word and genre losses. For a single shared trainable scalar parameter, suppose the word contribution is +2 and the genre contribution is −1; the joint gradient is +1. Each branch-specific parameter receives only its own task's loss gradient. The numbers are fabricated for instruction, not measured gradients; the diagram omits parameter-free layers' internal operations and is not a reconstruction of the paper's minibatch schedule, optimizer or neural activity.
+
+On MkDocs, use Play/Pause (Enter or Space on the focused control). Reduced-motion readers can retain the still; focus the diagram region and use the left/right arrow keys or swipe horizontally on narrow screens. [GitHub-readable static preview](../../../assets/concept-animations/kell-shared-task-gradients-still.svg).
+
 ## Results
 
 - **Behaviour.** On word recognition, the network's accuracy across background types and signal-to-noise ratios matched that of 18 listeners (r² = 0.92). A simple measure of distortion in the cochleagram explained much less (r² = 0.37).

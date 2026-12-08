@@ -48,6 +48,18 @@ The learning procedure alternates between two steps:
 2. With the current basis fixed, adjust the coefficients $a_i$ so that the energy decreases. The paper gives the coefficients dynamics in which they change over time under this energy.
 3. Adjust the basis functions $\phi_i$ so that the energy, averaged over many patches, decreases. Repeat over many patches until the basis stabilises.
 
+### Visual intuition: sparse coefficient path
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/sparse-coding-l1-path-still.svg" data-motion-src="../../../assets/concept-animations/sparse-coding-l1-path-motion.svg" data-still-src="../../../assets/concept-animations/sparse-coding-l1-path-still.svg" alt="Four signed coefficients shrink toward zero as the L1 penalty increases from zero to 0.5; the two smaller coefficients become exactly zero." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* MkDocs provides Play/Pause (Enter or Space); focus the diagram region and use the left/right arrow keys, or swipe horizontally on narrow screens. [GitHub static preview](../../../assets/concept-animations/sparse-coding-l1-path-still.svg).
+
+To isolate the reconstruction–sparsity trade-off, use an orthonormal fixed dictionary and replace the paper’s logarithmic penalty with an L1 penalty. In this special case, each unpenalized coefficient z is transformed independently to sign(z) max(|z| − lambda, 0), the exact minimizer of half the squared reconstruction error plus lambda times the L1 norm. Start with z = (1, 0.6, −0.3, 0.1). The orange marker sweeps lambda from 0 to 0.5; each filled signed bar is the corresponding optimal coefficient and its dashed outline shows the unpenalized value. At lambda = 0.5 the solution is (0.5, 0.1, 0, 0): two nonzero coefficients instead of four, and the squared reconstruction error is 0.60 instead of zero. The path represents distinct optima at changing penalties, not iterations of a learning algorithm. These are constructed values, not image or neural measurements. A nonorthogonal or overcomplete dictionary couples the coefficient optimization, and the original Olshausen–Field logarithmic penalty need not give the same soft-threshold rule.
+
 ## Results
 
 With 16 × 16 pixel patches and a set of 192 basis functions, the vast majority of learned functions are well localised within their array. They are oriented and tuned to different spatial scales, and the abstract describes the whole set as a complete family of localised, oriented, bandpass receptive fields. The paper reports that the functions have an average spatial-frequency bandwidth of about 1.1 octaves and an average length-to-width aspect ratio of about 1.3. The authors also note that the learned code is more efficient for later processing because its outputs are more statistically independent.

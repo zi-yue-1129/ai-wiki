@@ -43,6 +43,16 @@ With $\alpha=0.7$, the update changes its estimate to 1.5, below $Q_B=2$. All nu
 
 Revalue and Feedback mark discrete events: reward, planned values and planned choice change together at Revalue; only Feedback changes the cached value and cached choice. Bar lengths share 36 pixels per reward unit. The loop resets the whole example; the moving timeline is not an empirical reaction-time measurement. [GitHub static preview](../../../assets/concept-animations/mbmf-revaluation-still.svg).
 
+### Transition revaluation with fixed rewards
+
+<div class="concept-motion-scroll" tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Scrollable transition revaluation illustration">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mbmf-transition-revaluation-still.svg" data-motion-src="../../../assets/concept-animations/mbmf-transition-revaluation-motion.svg" data-still-src="../../../assets/concept-animations/mbmf-transition-revaluation-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="The probability of the +8 outcome after action A falls from 0.75 to 0.25; planned A falls from 6 to 2 while cached A stays at 6 and B stays at 4.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on MkDocs (Tab then Enter or Space); GitHub and reduced motion use the [static preview](../../../assets/concept-animations/mbmf-transition-revaluation-still.svg).*
+
+Unlike reward revaluation, the rewards themselves stay fixed here. In this constructed one-step task, action A terminates with reward 8 with probability p, otherwise 0. B always terminates with reward 4. The model-based controller is supplied a changed transition model: p falls from 0.75 to 0.25, so its expected return for A, 8p, falls from 6 to 2. B remains 4. The greedy planned choice changes from A to B, with a tie at p = 0.5. The model-free controller retains cached returns (6, 4) until a learning update; no such update is depicted. Arrow thickness represents the changing transition probabilities (with a nonzero baseline for readability); the planned bar changes synchronously. The pause at the tie and interpolation between models are visual devices, not actual learning dynamics. This isolates transition-model access rather than asserting that a real agent automatically knows about a transition change. All values are illustrative, not behavioural measurements.
+
 ## Key concepts
 
 - **Model-free value**: an estimate of how good an action is, learned from the reward that followed it. Updates use the reward prediction error, the difference between reward received and reward expected.
@@ -65,6 +75,16 @@ In outline, the arbitration works as follows:
 4. Let the controller with lower uncertainty control the choice.
 
 The paper's exact formulation of the uncertainty and the arbitration is more detailed than this outline, and the abstract summary used here does not state its equations.
+
+### Comparing uncertainty as evidence accumulates
+
+<div class="concept-motion-scroll" tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Scrollable uncertainty arbitration illustration">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mbmf-uncertainty-arbitration-still.svg" data-motion-src="../../../assets/concept-animations/mbmf-uncertainty-arbitration-motion.svg" data-still-src="../../../assets/concept-animations/mbmf-uncertainty-arbitration-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Model-based posterior variance decreases from 1 to 0.5 to 0.25 to 0.125 as observation counts reach 0, 1, 3 and 7; the fixed model-free variance is 0.25, so the lower-variance controller switches after a tie.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on MkDocs (Tab then Enter or Space); GitHub and reduced motion use the [static preview](../../../assets/concept-animations/mbmf-uncertainty-arbitration-still.svg).*
+
+This is a separate **toy scalar Gaussian example**, not the arbitration equations of Daw, Niv and Dayan (2005). Suppose two controllers have equally calibrated estimates of a scalar quantity relevant to their choice, and use a simple rule that prefers the estimate with smaller posterior variance when they disagree. For a normal prior of variance 1 and independent normal observations with known noise variance 1, the posterior precision after n observations is 1 + n, so the variance is 1/(1+n). Keep the model-free controller's variance fixed at 0.25 (three observations under the same toy assumptions); provide new observations only to the model-based controller. At n = 0, 1, 3 and 7 its variance is 1, 0.5, 0.25 and 0.125. The blue bars reveal those four snapshots; the dashed orange reference remains 0.25. The rule favours model-free first, leaves the tie unresolved at n = 3, then favours model-based. A controller preference is not an action choice. The numbers are derived from the assumed Gaussian model, not data, and the animation does not model the full uncertainty of a transition tree, changes in the environment, computation cost or neural activity.
 
 ## Results
 

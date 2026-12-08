@@ -37,6 +37,26 @@ Learning a route, a task or a list of items changes the brain within minutes, bu
 
 **Experience replay as the AI analogue.** Deep reinforcement learning adopted replay directly. Lin (1992) presented experience replay as one of several ways to speed up reinforcement learning, and Mnih et al. (2015) kept a memory of recent experience in the deep Q-network and sampled it at random for updates. Random sampling breaks the correlation between consecutive steps. The brain and the algorithm share a principle, but the match is suggestive rather than proven. Mattar and Daw (2018) offer a normative account in which replay is ranked by utility, the extra reward an update would earn through better later choices, which gives a testable link between the two. The [method page](experience-replay/index.md) explains the algorithm, and the [theory page on experience replay](../../theory/paradigms/reinforcement-learning/experience-replay/index.md) covers its variants.
 
+### Nested sleep rhythms
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../assets/concept-animations/sleep-rhythm-nesting-still.svg" data-motion-src="../../assets/concept-animations/sleep-rhythm-nesting-motion.svg" data-still-src="../../assets/concept-animations/sleep-rhythm-nesting-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Spindles occur within schematic slow-oscillation up-states, with ripple bursts aligned to selected spindle troughs.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. On the website, use Play/Pause (Tab, then Enter or Space). All values and traces are schematic, not measured data. [GitHub-readable still preview](../../assets/concept-animations/sleep-rhythm-nesting-still.svg).*
+
+Read the three traces from left to right. The shaded windows represent slow-oscillation up-states; spindle bursts fall within them, and dashed guides connect selected spindle troughs to ripple bursts. Staresina et al. (2015) found hierarchical phase-amplitude coupling in intracranial recordings during natural sleep in epilepsy patients. The idealized traces do not reproduce measured frequencies, durations, or electrode polarity conventions. Nesting is a statistical preference, not a requirement that every up-state contains a spindle or every trough a ripple; it does not by itself prove memory transfer.
+
+### Event count is not phase concentration
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../assets/concept-animations/sleep-phase-concentration-still.svg" data-motion-src="../../assets/concept-animations/sleep-phase-concentration-motion.svg" data-still-src="../../assets/concept-animations/sleep-phase-concentration-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two sets of eight events accumulate in four phase categories. Distributed counts are 2, 2, 2, 2; trough-centered counts are 0, 1, 6, 1.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. On the website, use Play/Pause (Tab, then Enter or Space). All values and traces are schematic, not measured data. [GitHub-readable still preview](../../assets/concept-animations/sleep-phase-concentration-still.svg).*
+
+In this separate toy example, assign each ripple onset a spindle phase, with 0 degrees at the peak and 180 degrees at the trough. Each event adds a dot to the upper sequence and one to its phase count below. Both sets contain eight events: the distributed set has two at each illustrated phase; the trough-centered set has six at 180 degrees and one each at 90 and 270 degrees. Equal event totals can conceal different phase preferences. Real analyses require a consistent phase convention, appropriate surrogate or circular statistical tests, and control for nonuniform phase exposure, waveform shape and event dependence. This is not a reproduction of the phase-amplitude coupling measure in Staresina et al. (2015).
+
 ## Key methods
 
 Two method pages describe the biology, and one describes the algorithm. Each is compared briefly here.
@@ -78,6 +98,8 @@ On the AI side, replay is part of the standard toolkit of [reinforcement learnin
 - Mattar, M. G. & Daw, N. D. (2018). Prioritized memory access explains planning and hippocampal replay. *Nature Neuroscience* 21, 1609–1617. https://doi.org/10.1038/s41593-018-0232-z — Proposes that replay is ordered by utility, the extra reward an update would earn, and reproduces forward and reverse replay.
 - Lin, L.-J. (1992). Self-improving reactive agents based on reinforcement learning, planning and teaching. *Machine Learning* 8, 293–321. https://doi.org/10.1007/BF00992699 — Presents experience replay as one of three extensions for speeding up reinforcement learning, evaluated in a simulated testbed.
 - Mnih, V. et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518, 529–533. https://doi.org/10.1038/nature14236 — The deep Q-network, which learns from a replay memory of recent experience sampled at random.
+
+- Staresina, B. P. et al. (2015). Hierarchical nesting of slow oscillations, spindles and ripples in the human hippocampus during sleep. *Nature Neuroscience* 18, 1679–1686. https://doi.org/10.1038/nn.4119 — Uses human intracranial recordings to examine phase-amplitude coupling of slow oscillations, spindles and ripples.
 
 ### Surveys and textbooks
 

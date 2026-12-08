@@ -40,6 +40,46 @@ The experimental protocol can be written as numbered steps, using the conditions
 
 No equation is needed to describe the basic result, but later work expresses LTP as a change in synaptic weight $w$ that depends on the timing and frequency of pre- and postsynaptic activity. The 1973 paper is descriptive: it measures responses and their change, not a formal model.
 
+### Induction versus measurement
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ltp-test-conditioning-still.svg" data-motion-src="../../../assets/concept-animations/ltp-test-conditioning-motion.svg" data-still-src="../../../assets/concept-animations/ltp-test-conditioning-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="A time cursor traverses identical isolated test pulses, a dense conditioning train and later identical test pulses. The recorded normalized response changes from 1.0 to 1.5 after the train.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Schematic values, not measured results. [GitHub-readable still](../../../assets/concept-animations/ltp-test-conditioning-still.svg).*
+
+The blue pulses are sparse probes of the response; the orange train is the conditioning intervention. In this constructed illustration, a response normalized to its pre-conditioning baseline is 1.0 before the train and 1.5 at the later test times, although the probe intensity is unchanged. The moving cursor reveals the response trace as time advances. The dashed diagonal merely connects the two measurement periods; it is not a measured trajectory during induction. The horizontal axis compresses time and the drawn pulse count is schematic, not the experimental frequency. This distinguishes a lasting change measured after stimulation from the immediate response during a train. Bliss and Lømo (1973, in References) recorded population responses, so a change cannot automatically be attributed to a single synapse.
+
+### NMDA receptor coincidence gate
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ltp-nmda-gate-still.svg" data-motion-src="../../../assets/concept-animations/ltp-nmda-gate-motion.svg" data-still-src="../../../assets/concept-animations/ltp-nmda-gate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two schematic ligand-bound NMDA receptors are compared. At resting voltage magnesium obstructs the pore; depolarization relieves the block and a calcium marker crosses the channel.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Schematic values, not measured results. [GitHub-readable still](../../../assets/concept-animations/ltp-nmda-gate-still.svg).*
+
+A well-studied form of LTP requires NMDA receptor activation. The blue circles schematically denote ligand binding (glutamate and a co-agonist); at resting voltage extracellular magnesium substantially blocks the pore. Postsynaptic depolarization reduces the voltage-dependent block and permits calcium influx when the receptor is activated. The moving green marker represents calcium flux in the depolarized case, not a measured ion trajectory or conductance. Calcium-dependent signaling can induce longer-lasting changes in synaptic transmission, but this schematic gate is not a binary physiological rule: voltage, calcium dynamics, receptor subtype and stimulation history matter. Depolarization alone does not supply ligand, and calcium entry alone does not guarantee LTP. Not all forms of LTP are NMDA-dependent. See Bliss and Collingridge (1993) and Malenka and Bear (2004) in References.
+
+### Input specificity and associative potentiation
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ltp-input-specificity-still.svg" data-motion-src="../../../assets/concept-animations/ltp-input-specificity-motion.svg" data-still-src="../../../assets/concept-animations/ltp-input-specificity-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Strong input A alone increases A's later response while silent B remains unchanged; pairing weak B with strong A increases both later responses.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Schematic values, not measured results. [GitHub-readable still](../../../assets/concept-animations/ltp-input-specificity-still.svg).*
+
+Two independent inputs converge on the same postsynaptic population. In the upper trial, strong conditioning of A leaves inactive B at baseline; in the lower trial, weak B is active together with strong A, which can provide sufficient postsynaptic depolarization to induce associative potentiation of B. The blue and orange moving marks represent induction activity, not individual recorded spikes. Later test responses are shown relative to their own baselines: 1.0 for unchanged B and 1.5 for the potentiated pathways in this constructed example. The two rows are separate illustrative trials, not successive treatments. Weak B alone is assumed insufficient for induction; the result is conditional on the form of LTP and stimulation conditions, not a universal learning rule. See Bliss and Collingridge (1993, in References).
+
+### Synaptic transmission versus population excitability
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/ltp-population-recruitment-still.svg" data-motion-src="../../../assets/concept-animations/ltp-population-recruitment-motion.svg" data-still-src="../../../assets/concept-animations/ltp-population-recruitment-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three panels compare baseline, increased synaptic drive, and reduced firing thresholds. Both changes recruit four of five illustrative cells instead of two.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Schematic values, not measured results. [GitHub-readable still](../../../assets/concept-animations/ltp-population-recruitment-still.svg).*
+
+Bliss and Lømo (1973, in References) distinguished changes in transmission efficiency from changes in granule-cell population excitability. This toy threshold model illustrates why a larger population spike alone does not uniquely establish stronger synaptic transmission. With a fixed input, an illustrative EPSP drive of 3 recruits two of five cells with thresholds 2, 3, 4, 5 and 6 (a cell fires when drive is at least its threshold). Increasing drive to 5 recruits four cells without moving thresholds. Alternatively, keeping drive at 3 but decreasing every threshold by 2 also recruits four cells. The dashed vertical marker is the drive level; green dots and filled squares denote recruited cells. The moving drive or thresholds and the discrete counts are schematic, not recorded voltages, firing thresholds or spike amplitudes. Real population spikes depend on synchrony and other factors in addition to recruitment; the count is not a quantitative model of extracellular voltage.
+
 ## Results
 
 In 15 of the 18 rabbits, the population response to single perforant-path volleys was potentiated for periods ranging from 30 minutes to 10 hours after one or more conditioning trains. Both kinds of train produced long-term potentiation. The conditioning trains at 10 to 20 per second produced a large potentiation of the population spike, while the 100 per second train suppressed the spike during stimulation. Three parameters were analysed: the EPSP amplitude, the spike amplitude and the spike latency. A reduction in latency was the commonest sign of potentiation, seen in 57% of all experiments. The authors concluded that two independent mechanisms contribute to the lasting potentiation: an increase in the efficiency of transmission at the synapses, and an increase in the excitability of the granule cell population.

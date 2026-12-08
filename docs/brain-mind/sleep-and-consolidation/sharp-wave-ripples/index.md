@@ -43,6 +43,26 @@ Ripple detection follows a common procedure:
 
 Thresholds and band limits vary between labs, so results from different studies are not always directly comparable.
 
+### Slow sharp wave and fast ripple
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/swr-signal-components-still.svg" data-motion-src="../../../assets/concept-animations/swr-signal-components-motion.svg" data-still-src="../../../assets/concept-animations/swr-signal-components-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Three synchronized traces reveal a schematic broadband signal, a slow negative deflection, and a tapered 200 Hz ripple on the same 100 ms axis.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). All waveforms, magnitudes and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/swr-signal-components-still.svg).*
+
+The upper trace is constructed by adding the two lower traces relative to their respective baselines. Downward deflection represents negative voltage here; actual sharp-wave polarity depends on recording location. A 200 Hz sinusoid has a five-millisecond period, and the illustrative burst occupies 25–75 ms with a tapered amplitude. Buzsáki et al. (1992) reported transient CA1 oscillations near 200 Hz. The lower curves are the known components used to construct the signal, not outputs of a tested bandpass filter. Actual filtering can distort transients, and oscillatory power alone does not establish replay (Liu et al., 2022).
+
+### Amplitude and minimum-duration gates
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/swr-duration-gate-still.svg" data-motion-src="../../../assets/concept-animations/swr-duration-gate-motion.svg" data-still-src="../../../assets/concept-animations/swr-duration-gate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two equal-height envelope peaks remain above the threshold for 10 and 40 ms. The first is rejected and the second retained by a 25 ms minimum-duration rule.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). All waveforms, magnitudes and timing are schematic, not measured data. [GitHub-readable still](../../../assets/concept-animations/swr-duration-gate-still.svg).*
+
+The detector follows the envelope from left to right. The first interval above threshold lasts from 20 to 30 ms (10 ms), and the second from 60 to 100 ms (40 ms). Both have the same peak amplitude, but only the second meets this illustrative 25 ms minimum duration; the labels appear when each interval ends. This is one stage of candidate selection, not a definitive physiological classification. The envelope is synthetic and independent of the previous signal example. Liu et al. (2022) explain that frequency, amplitude and duration choices influence detection rates and that artifacts can mimic ripples. Report detection parameters and check the broadband signal and recording context before interpreting retained events.
+
 ## Results
 
 - Buzsáki et al. (1992) reported transient CA1 network oscillations, near 200 Hz, during behavioural immobility, consummatory behaviour and slow-wave sleep.
@@ -88,3 +108,4 @@ Thresholds and band limits vary between labs, so results from different studies 
 ### Surveys and textbooks
 
 - Buzsáki, G. (2015). Hippocampal sharp wave-ripple: A cognitive biomarker for episodic memory and planning. *Hippocampus* 25, 1073–1188. https://doi.org/10.1002/hipo.22488 — Long review of sharp-wave ripples, their circuit origin, and their roles in replay, memory consolidation and planning.
+- Liu, A. A., Henin, S., Abbaspoor, S. et al. (2022). A consensus statement on detection of hippocampal sharp wave ripples and differentiation from other fast oscillations. *Nature Communications* 13, 6000. https://doi.org/10.1038/s41467-022-33536-x — Discusses recording and detection criteria, false positives, and how parameter choices affect reported ripple rates.

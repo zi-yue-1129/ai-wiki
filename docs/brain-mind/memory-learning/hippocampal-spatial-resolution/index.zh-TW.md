@@ -43,11 +43,62 @@ aliases:
 
 這些發現常被解讀為追蹤新穎性與熟悉度，而非重要性。格狀擴張在初次接觸時就會發生，這是新穎性的訊號，與目標的價值是不同的訊號。
 
+
+#### 位置場為何能向後擴張
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-field-expansion-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-field-expansion-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="比較初始與後續放電率輪廓，後續輪廓向行進方向的反方向延伸，虛線標示初始輪廓。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。圖中數值及時間皆為示意，非實測資料。 [GitHub 可閱讀的靜態圖](../../../assets/concept-animations/hippocampal-field-expansion-still.svg).*
+
+由左向右讀取位置，輪廓高度代表相對放電率。重複穿越時，綠色輪廓向較早經過的位置延伸；為便於示意，固定峰值位置與右側邊界，新增面積也使質心向後移動。下列參考文獻中的 Mehta 等人（1997）觀察到不對稱擴張及向後位移，但不是圖中的多邊形或時間尺度。結果為不對稱序列學習的間接證據，並非直接量測突觸更新規則。循環重新開始僅代表重播算例，不代表生理上的逆轉。
+
+#### 熟悉環境時的格狀間距
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-grid-novelty-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-grid-novelty-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-grid-novelty-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="固定的熟悉環境格狀排列與初始擴張的格狀排列並列；後者的間距逐漸收縮至虛線標示的熟悉尺度。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-grid-novelty-still.svg)。*
+
+綠點代表示意放電場中心，而非放電場邊界。綠色線段標示相鄰場的間距，起初為藍色參考間距的 1.5 倍，之後收縮至相同長度。標記大小的變化僅來自圖形縮放；算例固定格狀排列的方向、相位與規則性，以單獨呈現間距。下方參考文獻 Barry 等人（2012）報告新環境中的格狀尺度擴張及規則性下降，之後逐漸回到熟悉尺度。比例、平滑軌跡及十秒循環均為示意，並未擬合實際紀錄；重播不代表新的生理暴露。
+
+#### 平台電位如何改變近期活化的突觸
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-window-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-window-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="六個輸入事件分布於零秒的平台電位前後；時間游標掃過事件後，中央四個權重長條不等幅增長，遠端輸入保持基準值。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-btsp-window-still.svg)。*
+
+行為時間尺度突觸可塑性（behavioral time-scale synaptic plasticity, BTSP）可以增強在樹突平台電位前後數秒活化的輸入，不必要求突觸前、後神經元幾乎同時放電。下方參考文獻 Bittner 等人（2017）報告數秒尺度的不對稱可塑性規則，以及單次試驗形成位置場的現象。先閱讀上方時間軸，再將下方長條與虛線基準比較。各刻度代表不同的示意輸入，假設初始權重相同。本例中 −2、−1、+1、+2 秒的輸入增強，−4、+4 秒則保持基準值；前後不等幅的改變用於呈現不對稱性。陰影區間不是實測的硬性截止門檻，長條高度與動畫插值也不是擬合的突觸動力學。BTSP 亦可能依既有突觸強度與時序造成抑制性權重改變；本例僅示範增強，並非完整學習規則。
+
+#### 從時間尺度轉換至空間範圍
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-btsp-speed-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-btsp-speed-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="兩條軌道呈現不同定速移動至共同平台電位位置；綠色已經過的線段同步增長至一公尺及兩公尺。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-btsp-speed-still.svg)。*
+
+假設平台電位前的時間區間固定為兩秒，以每秒 0.5 公尺移動會經過 1 公尺，以每秒 1 公尺移動則會經過 2 公尺。綠色線段代表該示意區間內經過的空間位置，而非真實放電率輪廓或實測位置場寬度。Bittner 等人（2017）發現，新形成位置場的空間範圍與誘發期間的移動速度有關。因此，即使數秒尺度的可塑性時間窗長度不變，也可能對應不同空間範圍。兩條軌道代表獨立的假設誘發過程，而非同一已習得位置場在後續一圈中的速度變化；本例省略平台電位後的區間，以單獨呈現幾何關係。
+
 ### 目標與獎勵使空間過度表徵
 
 在水迷宮中，位置場會在隱藏平台附近累積（Hollup 等人，2001）。內嗅地圖會向已學會的目標偏移（Boccara 等人，2019）；記住的獎勵位置會重組內嗅地圖，使獎勵附近的位置解碼更準確（Butler 等人，2019）。CA1 中獎勵區的過度表徵依賴內嗅皮質的輸入，抑制內嗅皮質第 3 層時，這種過度表徵大部分會消失（Grienberger 與 Magee，2022）。朝向新目標的重組出現在 CA1，而非 CA3（Dupret 等人，2010）。
 
 目標編碼也有向量形式。蝙蝠海馬迴中的細胞會調諧於目標的方向與距離（Sarel 等人，2017）；位置細胞的向量場會收斂到目標上（Ormond 與 O'Keefe，2022）。後者發現，覓食時只有一小部分位置細胞具有朝向目標的場，這表示目標訊號取決於任務。
+
+#### 固定目標與變動的位移向量
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-goal-vector-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-goal-vector-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-goal-vector-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="藍色觀察者沿折線虛線移動，綠色箭頭持續指向固定的橘色目標，其長度與角度隨位置改變。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦後按 Enter 或空白鍵）。數值與時間皆為示意，並非實測資料。[GitHub 靜態預覽](../../../assets/concept-animations/hippocampal-goal-vector-still.svg)。*
+
+綠色箭頭是從觀察者到固定目標的直線位移，而非剩餘路徑長度。觀察者先向右再向上移動時，位移大小與方向皆會改變。灰色斜虛線代表初始位移，折線虛線則為行進路徑。下方參考文獻 Sarel 等人（2017）在蝙蝠海馬迴神經元發現目標方向及距離的調諧。此平面世界座標算例用於區分距離與方向，不代表實際神經編碼的參考座標系、調諧曲線、飛行軌跡，亦不主張細胞直接執行向量相減。
 
 ### 相反的證據
 
@@ -58,6 +109,17 @@ aliases:
 ### 測量
 
 估計場的密度本身就是偏差的來源。樣本數有限時，粗略的空間資訊估計會被高估，而取樣最少的地方偏差最大（Sheintuch 等人，2022）。一項報告偏好位置上場累積的研究，其作者也承認，過度取樣可能解釋部分效應（Mamad 等人，2017）。因此，比較不同區域或條件下的密度時，需要佔用量匹配或代理資料正規化的對照。
+
+
+#### 放電計數與佔用時間正規化放電率
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="可水平捲動的教學動畫">
+  <img data-source-asset-urls src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" data-motion-src="../../../assets/concept-animations/hippocampal-occupancy-rate-motion.svg" data-still-src="../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="區域 A 在兩秒內放電四次，區域 B 在六秒內累積十二次放電，但兩者的放電率皆為 2 Hz。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。網站可使用播放／暫停（Tab 聚焦，再按 Enter 或空白鍵）。圖中數值及時間皆為示意，非實測資料。 [GitHub 可閱讀的靜態圖](../../../assets/concept-animations/hippocampal-occupancy-rate-still.svg).*
+
+對停留時間非零的空間區間，以放電次數除以佔用時間估計放電率。區域 A 在 2 秒內放電 4 次；區域 B 在 6 秒內累積 12 次。原始計數相差三倍，但兩者的估計放電率皆為 2 Hz。各欄長條以各自的最大值（6 秒、12 次放電、2 Hz）縮放；動畫依整數秒算例推進，不是真實放電序列。從未造訪的區間沒有定義良好的放電率，而非實測為零。佔用時間正規化本身並不能消除有限樣本的不確定性，也不能證明位置場密度沒有偏差，因此仍需前述取樣對照。
 
 ## 證據摘要
 

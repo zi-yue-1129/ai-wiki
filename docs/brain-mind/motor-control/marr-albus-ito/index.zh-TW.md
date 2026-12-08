@@ -47,6 +47,22 @@ Ito（2008）提出一個假說：小腦編碼內部模型，而這些模型可�
 
 其中 \(\eta\) 是學習率。這是監督式學習中感知器（perceptron）式的 delta 規則。這是為本頁撰寫的簡化形式，並非直接引自原論文；精確的生物學規則目前仍有爭議。
 
+### 動畫算例：依活動選擇性更新突觸
+
+<img data-source-asset-urls src="../../../assets/concept-animations/cerebellar-selective-update-still.svg" data-motion-src="../../../assets/concept-animations/cerebellar-selective-update-motion.svg" data-still-src="../../../assets/concept-animations/cerebellar-selective-update-still.svg" alt="兩個活動中的輸入權重分別從 0.6、0.4 降為 0.4、0.2；未活動的輸入保留 0.5。">
+
+*原創教學示意圖（CC BY-SA 4.0）。* GitHub 顯示完成狀態的靜態預覽；MkDocs 提供 10 秒連續動畫，沿用播放／暫停、鍵盤操作及減少動態效果偏好。使用 Tab 聚焦圖形檢視區，再以左右方向鍵捲動。[直接檢視動態 SVG](../../../assets/concept-animations/cerebellar-selective-update-motion.svg)。
+
+依上述簡化的 delta 規則，令輸入活動為 `x = (1, 0, 1)`、初始權重為 `w = (0.6, 0.5, 0.4)`，正的教導誤差定義為 `e = y − target = 1 − 0.6 = 0.4`。學習率為 0.5 時，同步更新量為 `(−0.2, 0, −0.2)`，加權和由 1.0 降為 0.6。未活動的突觸因為活動值為零，所以共同的誤差訊號不會改變該權重。長條縮短是單次代數更新的視覺插值，而非多次訓練。下方所引 Albus（1971）提出依賴攀爬纖維的突觸改變並強調弱化；此 delta 規則的數值僅為教學示意，並非原始生物學規則或神經實測資料。Marr 與 Albus 的原始理論並未假設相同的可塑性方向。
+
+### 動畫算例：CMAC 的共用特徵遷移
+
+<img data-source-asset-urls src="../../../assets/concept-animations/cmac-shared-feature-transfer-still.svg" data-motion-src="../../../assets/concept-animations/cmac-shared-feature-transfer-motion.svg" data-still-src="../../../assets/concept-animations/cmac-shared-feature-transfer-still.svg" alt="訓練 A 啟用前兩個記憶項目；B 共用一個項目而讀得 0.5，C 沒有共用項目而讀得零。">
+
+*原創教學示意圖（CC BY-SA 4.0）。* GitHub 顯示完成狀態的靜態預覽；MkDocs 提供 10 秒連續動畫，沿用播放／暫停、鍵盤操作及減少動態效果偏好。使用 Tab 聚焦圖形檢視區，再以左右方向鍵捲動。[直接檢視動態 SVG](../../../assets/concept-animations/cmac-shared-feature-transfer-motion.svg)。
+
+下方所引 Albus（1975）的 CMAC 工程模型以一組記憶項目作為位址，將其內容加總。示意的四項查表權重初始皆為零，A 啟用第 1、2 項，B 啟用第 2、3 項，C 啟用第 3、4 項。只將 A 訓練至目標 1，將單位殘差平均分配至兩個活動項目，權重成為 (0.5, 0.5, 0, 0)。不再更新查表權重，讀取即可得到 A = 1、B = 0.5、C = 0。輸出長條逐步揭露單次更新後的讀取結果，而非額外訓練。共用特徵造成局部泛化，也可能在目標互相衝突時造成干擾。這組人工位址與單次更新並非完整 CMAC 量化器、機器人實測數值或小腦生理模型。
+
 ## 結果
 
 Marr（1969）與 Albus（1971）的論文都是關於小腦功能的理論提案。這些理論所要求的突觸改變是否在小腦中存在，需要實驗檢驗，本頁不詳細回顧這些實驗。

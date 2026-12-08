@@ -37,6 +37,30 @@ The steps were:
 
 Step 2 is the comparison that separates contextual embeddings from static ones. Electrodes that encode GPT-2 can be compared with those that encode GloVe, site by site.
 
+### Teaching animation: Prediction before onset, surprise after onset
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Prediction before onset, surprise after onset">
+<img data-source-asset-urls src="../../../assets/concept-animations/language-onset-surprise-still.svg" data-motion-src="../../../assets/concept-animations/language-onset-surprise-motion.svg" data-still-src="../../../assets/concept-animations/language-onset-surprise-still.svg" width="640" alt="A fixed next-word distribution assigns rain probability 0.8 and snow 0.2. After the onset marker, alternative outcome bars grow to 0.322 and 2.322 bits respectively.">
+</div>
+
+[Static preview](../../../assets/concept-animations/language-onset-surprise-still.svg)
+
+Goldstein et al. (2022) distinguish uncertainty before word onset from surprise about the word actually heard. In this constructed binary vocabulary, the distribution is fixed at rain = 0.8 and snow = 0.2 before either outcome is revealed. For a revealed word w, its surprisal is minus the base-2 logarithm of its pre-onset probability. If rain arrives, the result is 0.322 bits; if snow arrives instead, it is 2.322 bits. The two right-hand bars represent alternative outcomes, not two successive words; their growth reveals a calculated value rather than a time-varying probability. Distribution entropy before onset is the expected surprisal, not the surprisal of a particular outcome. The study related model-derived predictors to ECoG activity, not these numerical examples; the diagram's probabilities, timing and values are synthetic, and it does not identify a neural implementation.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
+### Teaching animation: Removing or shuffling contextual information
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/language-context-ablation-still.svg" data-motion-src="../../../assets/concept-animations/language-context-ablation-motion.svg" data-still-src="../../../assets/concept-animations/language-context-ablation-still.svg" alt="Two occurrences of the same word have vectors (1, 3) and (3, 1). Averaging makes both (2, 2); shuffling exchanges the original vectors across contexts." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+Goldstein et al. (2022, Fig. 6b) compared contextual embeddings with two controls for repeated occurrences of the same word. In this toy example, contexts A and B have vectors (1, 3) and (3, 1). Averaging assigns the same vector (2, 2) to both occurrences and removes occurrence-specific variation. Shuffling preserves the original collection of vectors but changes which context receives which vector. Both manipulations reduced neural encoding performance in the study. The changing bar lengths only illustrate the transition between endpoints, not intermediate computed embeddings in the shuffle. The two-dimensional values and two occurrences are invented; the paper's analysis used words with at least five occurrences, actual GPT-2 embeddings and ECoG recordings. A drop in encoding performance does not establish identical mechanisms in the brain and the language model.
+
+On MkDocs, use **Play/Pause** (Enter or Space on the control); reduced-motion preferences retain the still image. Focus the region to scroll with arrow keys on narrow screens. [Static GitHub preview](../../../assets/concept-animations/language-context-ablation-still.svg). Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 Human predictability and GPT-2 predictions correlated at r = 0.79. The match improved as the context grew, from r = 0.46 at two words to about 0.79 at roughly 100 words.

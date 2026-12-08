@@ -24,6 +24,18 @@ Premack 與 Woodruff 問：黑猩猩能否把目標歸因給人類演員？黑�
 3. 記錄黑猩猩選了哪張照片。
 4. 若牠穩定地選中正確照片，便推論牠把目標歸因給演員。
 
+### 視覺直覺：依問題選擇解法
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="比較同一組木棒與鑰匙選項：木棒延伸觸及範圍以碰到遠處物件，鑰匙解除門鎖。" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/tom-problem-solution-still.svg" data-motion-src="../../../assets/concept-animations/tom-problem-solution-motion.svg" data-still-src="../../../assets/concept-animations/tom-problem-solution-still.svg" alt="比較同一組木棒與鑰匙選項：木棒延伸觸及範圍以碰到遠處物件，鑰匙解除門鎖。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*AI Wiki 原創教學動畫，CC BY-SA 4.0。* Premack 與 Woodruff（1978，見參考文獻）的影片問題包含無法直接取得食物與演員受困。此處兩列使用相同的示意候選物件，呈現依限制而變的對應：木棒延伸演員的觸及範圍；鑰匙解除門鎖，使門得以開啟。綠框標示相容的選項。右欄呈現假想的解法結果，並非黑猩猩在測驗中的動作（牠是選擇照片）；木棒逐步顯示表示可用觸及範圍，並非木棒真的伸長。情境與候選選項皆經簡化，不是重製的刺激或實測反應。正確選擇與目標歸因相容，但單靠這項結果無法排除習得的場景與物件聯結，也無法確立錯誤信念理解。
+
+在 MkDocs 中使用播放／暫停（控制項取得焦點時按 Enter 或空白鍵）；偏好減少動態效果的讀者可保留靜態圖。窄螢幕可聚焦圖形區域後用左右方向鍵，或水平滑動。GitHub 可讀的[靜態預覽](../../../assets/concept-animations/tom-problem-solution-still.svg)。
+
 ## 結果
 
 摘要報告黑猩猩穩定地選中正確照片。摘要沒有給出試驗次數或統計數字，因此數字需要查閱全文核對。

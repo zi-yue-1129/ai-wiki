@@ -50,6 +50,32 @@ The membrane voltage \(V\) follows
 
 where \(\tau_m\) is the membrane time constant, \(R\) the membrane resistance, \(I(t)\) the input current, and \(V_{rest}\), \(V_{th}\) and \(V_{reset}\) the resting, threshold and reset voltages. In simulation, the equation is integrated in small time steps, and a spike is recorded whenever the threshold is crossed.
 
+### Visual intuition: temporal summation
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/lif-temporal-summation-still.svg" data-motion-src="../../../assets/concept-animations/lif-temporal-summation-motion.svg" data-still-src="../../../assets/concept-animations/lif-temporal-summation-still.svg" alt="Two equal input pulses at different intervals; the close pair reaches threshold and resets, while the far pair remains below threshold." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* MkDocs provides Play/Pause (Enter or Space); focus the diagram region and use the left/right arrow keys, or swipe horizontally on narrow screens. [GitHub static preview](../../../assets/concept-animations/lif-temporal-summation-still.svg).
+
+The parent overview's LIF animation introduces the spike/reset mechanism. This comparison isolates **timing** with the same two input events. Let the normalized resting and reset voltages be 0, the threshold 1, and the horizontal axis time in membrane time constants (t / tau). Each idealized input event adds 0.65; between events the voltage decays exponentially, multiplying by exp(−interval / tau). A close pair at times 0.5 and 1 leaves 0.65 exp(−0.5) + 0.65 ≈ 1.044 before the threshold rule; a far pair at 0.5 and 2.5 leaves 0.65 exp(−2) + 0.65 ≈ 0.738. Only the close pair fires. The displayed jump is capped at threshold and immediately reset to zero; the gray ticks show the input schedule, and the orange triangles show output spikes, not action-potential shapes.
+
+### Visual intuition: constant input and repeated firing
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/lif-constant-drive-still.svg" data-motion-src="../../../assets/concept-animations/lif-constant-drive-motion.svg" data-still-src="../../../assets/concept-animations/lif-constant-drive-still.svg" alt="Under constant drive 0.8 the voltage approaches a subthreshold level; under drive 2 it crosses threshold four times and resets." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* MkDocs provides Play/Pause (Enter or Space); focus the diagram region and use the left/right arrow keys, or swipe horizontally on narrow screens. [GitHub static preview](../../../assets/concept-animations/lif-constant-drive-still.svg).
+
+With normalized constant drive d (the steady-state voltage that would be reached without spiking), a segment starting at reset follows v = d(1 − exp(−t / tau)). Drive 0.8 approaches 0.8 without firing. Drive 2 reaches threshold after tau ln(2), then resets and repeats. Within three membrane time constants there are four spikes at approximately 0.693, 1.386, 2.079 and 2.773 in normalized time. With no absolute refractory period, the steady firing rate in the suprathreshold case is 1 / (tau ln(2)). A nonzero refractory period would extend each interval.
+
+Both plots are constructed analytic examples using normalized units, **not experimental recordings or fitted parameters**. See Gerstner et al. (2014), Chapter 1.3, in the references for passive membrane dynamics, short input pulses and constant-current threshold crossing. The moving cursor reveals precomputed voltage trajectories in time; the animation clock is not the physical time scale.
+
 ## Results
 
 The model's firing behaviour is well established. With constant input, it fires at a rate that increases with input strength above threshold, which captures the basic firing-rate behaviour of neurons. Its spike times are a useful, if simplified, description of how neurons encode input in timing. The benefit is computational: LIF networks can be simulated at large scale, which is why they underlie most spiking-network studies.

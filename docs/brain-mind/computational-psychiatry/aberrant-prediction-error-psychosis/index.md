@@ -47,6 +47,30 @@ The method is an experimental design rather than a single equation. The procedur
 3. Model the trial-by-trial prediction errors, and use them as regressors in the fMRI analysis.
 4. Compare the prediction-error responses between groups, and test whether the response relates to the degree of delusional belief across participants.
 
+### Teaching animation: Prediction error versus its encoding
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Prediction error versus its encoding">
+<img data-source-asset-urls src="../../../assets/concept-animations/psychosis-error-encoding-still.svg" data-motion-src="../../../assets/concept-animations/psychosis-error-encoding-motion.svg" data-still-src="../../../assets/concept-animations/psychosis-error-encoding-still.svg" width="640" alt="Four signed prediction errors appear above their gain-and-offset encoded signals; zero errors can map to nonzero signals.">
+</div>
+
+[Static preview](../../../assets/concept-animations/psychosis-error-encoding-still.svg)
+
+The error used in a learning model and a measured signal associated with that error are not interchangeable. For four constructed trials, let the signed errors be 0, 0.6, 0 and −0.6. The lower row applies the illustrative encoding 0.5 × error + 0.3, producing 0.3, 0.6, 0.3 and 0. A positive offset gives nonzero responses even when the model predicts no error; the smaller gain compresses differences. The bars grow only to reveal discrete values, not to depict a continuous neural process. This is a toy measurement mapping, not the fMRI analysis or a fitted patient/control model of Corlett et al. (2007). In actual imaging, baseline, haemodynamics, nuisance regressors and estimation uncertainty matter. The mapping alone establishes neither a clinical mechanism nor causality.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
+### Teaching animation: Prior odds and sensory evidence
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="Teaching animation: Prior odds and sensory evidence">
+<img data-source-asset-urls src="../../../assets/concept-animations/psychosis-prior-odds-still.svg" data-motion-src="../../../assets/concept-animations/psychosis-prior-odds-motion.svg" data-still-src="../../../assets/concept-animations/psychosis-prior-odds-still.svg" width="640" alt="The same sensory likelihood ratio shifts two prior log odds left by two units; the stronger prior retains posterior odds above one.">
+</div>
+
+[Static preview](../../../assets/concept-animations/psychosis-prior-odds-still.svg)
+
+Powers et al. (2017) paired a visual cue with a tone and examined reports of a tone on cue-present, tone-absent trials; their computational model included perceptual prior weighting. To isolate the role of prior odds, consider two hypothetical observers, with prior odds for a tone of 1:1 and 8:1. Both receive evidence with likelihood ratio 1/4 favouring no tone. Bayes' rule multiplies prior odds by this ratio, so log-base-2 odds decrease by two units in each row. Open circles mark priors; filled circles move to posterior odds 1:4 and 2:1 (probabilities 0.2 and 2/3). The orange line marks equal odds, not an empirically fitted report threshold. Motion interpolates the displayed log-odds update; it does not model perception over time. This simplified binary inference example varies prior odds rather than reproducing the study's hierarchical model or its prior-weighting parameter. All numbers are invented for teaching, not patient data, and this is not a diagnostic test.
+
+On the MkDocs site, use **Play/Pause** (Enter or Space when focused); reduced-motion preferences keep the still image. Focus the diagram region to scroll horizontally on narrow screens. GitHub readers can open the static preview above. Original illustration licensed **CC BY-SA 4.0**.
+
 ## Results
 
 Corlett et al. (2007) studied 12 healthy participants and 12 individuals with delusional beliefs. Their abstract reports that frontal cortex responses in the patient group were suggestive of disrupted prediction-error processing, narrowed in the main text to the right prefrontal cortex. Across all participants, the extent of the disruption was significantly related to an individual's propensity to form delusions, and in the patient group the disruption was linked to delusion severity. The authors read this as support for a theory in which aberrant prediction-error signalling, disrupted attention and associative learning contribute to delusional belief.

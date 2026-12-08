@@ -43,7 +43,21 @@ Optimise deep convolutional networks for object recognition, then test how well 
 1. Train a family of hierarchical convolutional networks to categorise objects in images.
 2. Select the models by their performance on the object-recognition task.
 3. Record responses from neurons in V4 and IT of macaque monkeys to a set of images.
-4. Map the model's features to the neural responses, and score how well the mapping predicts responses to natural images. The abstract does not specify the mapping method.
+4. Fit a linear weighting of model units to each neural recording site using sample images, then assess predictions on images excluded from that fit (Yamins et al., 2014, Neural Predictivity Metric).
+
+### Held-out neural response prediction
+
+<img data-source-asset-urls src="../../../assets/concept-animations/neuroai-heldout-readout-still.svg" data-motion-src="../../../assets/concept-animations/neuroai-heldout-readout-motion.svg" data-still-src="../../../assets/concept-animations/neuroai-heldout-readout-still.svg" alt="A line is drawn through three training points, then its frozen extrapolation predicts eight for a held-out image before the observed response of seven is revealed">
+
+*Original teaching animation (CC BY-SA 4.0).* A scalar feature and neural response form three training pairs (1, 2), (2, 4), and (3, 6). A linear fit gives a slope of 2 and intercept of 0. Freeze the feature extractor and readout; for a held-out feature value of 4 the prediction is 8. Only then reveal the illustrative measured response of 7, giving absolute error 1. The line drawing shows the fitted relation, not an optimizer trajectory. Yamins et al. (2014, Neural Predictivity Metric) fitted a linear weighting of model units on sample images and evaluated it on novel images, using explained variance normalized by neural response variability. The scalar values and absolute error here are schematic, not their reported neural predictivity metric or data. Use Play/Pause on MkDocs or the [GitHub-readable static preview](../../../assets/concept-animations/neuroai-heldout-readout-still.svg).
+
+### Representational dissimilarity matrices
+
+<img data-source-asset-urls src="../../../assets/concept-animations/neuroai-rdm-geometry-still.svg" data-motion-src="../../../assets/concept-animations/neuroai-rdm-geometry-motion.svg" data-still-src="../../../assets/concept-animations/neuroai-rdm-geometry-still.svg" alt="Two stimulus triangles in different coordinate systems reveal their three pairwise edges and corresponding symmetric squared-distance matrix entries, ending with identical matrices">
+
+*Original teaching animation (CC BY-SA 4.0).* Three stimulus features A, B and C occupy positions (0, 0), (2, 0), and (0, 1). The second pattern space is an axis-swapped (reflected) and translated version of the first. Squared Euclidean dissimilarities AB, AC and BC are 4, 1 and 5 in both spaces; each edge reveals both symmetric matrix entries. Diagonal zeros are known initially. Identical dissimilarity matrices do not imply identical unit coordinates or mechanisms. Representational similarity analysis (RSA) compares matched stimulus pairs rather than requiring one-to-one correspondence of units (Kriegeskorte, Mur & Bandettini, 2008); Yamins et al. (2014, Fig. 4) compared population dissimilarity matrices using rank correlation. This noiseless geometric example uses squared Euclidean distances for clarity, not the study's measured responses or full analysis. Use Play/Pause on MkDocs or the [GitHub-readable static preview](../../../assets/concept-animations/neuroai-rdm-geometry-still.svg).
+
+Focus each figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.
 
 ## Results
 
@@ -80,7 +94,9 @@ The paper reports that object-recognition performance across the tested models t
 - Krizhevsky, A., Sutskever, I. & Hinton, G. E. (2012). ImageNet Classification with Deep Convolutional Neural Networks. *Advances in Neural Information Processing Systems 25*. https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html — The convolutional network that made deep models practical for large-scale object recognition.
 - Cadieu, C. F., et al. (2014). Deep Neural Networks Rival the Representation of Primate IT Cortex for Core Visual Object Recognition. *PLoS Computational Biology*. https://doi.org/10.1371/journal.pcbi.1003963 — Reports that deep networks trained for object recognition match the representation of IT cortex, a finding made in parallel with the Yamins et al. study.
 
+- Kriegeskorte, N., Mur, M. & Bandettini, P. (2008). Representational similarity analysis – connecting the branches of systems neuroscience. *Frontiers in Systems Neuroscience*. https://doi.org/10.3389/neuro.06.004.2008 — Defines stimulus-indexed dissimilarity matrices and compares their geometry across brain and model representations.
+
 ### Surveys and reviews
 
-- Kriegeskorte, N. (2008). Matching categorical object representations in inferior temporal cortex of man and monkey. *Neuron*. https://doi.org/10.1016/j.neuron.2008.10.043 — Introduces representational similarity analysis, the method used to compare model and brain representations.
+- Kriegeskorte, N., et al. (2008). Matching categorical object representations in inferior temporal cortex of man and monkey. *Neuron*. https://doi.org/10.1016/j.neuron.2008.10.043 — Compares response-pattern dissimilarities in human and macaque IT, finding shared categorical organization and within-category exemplar similarities.
 - Schrimpf, M., et al. (2021). The neural architecture of language: Integrative modeling converges on predictive processing. *PNAS*. https://doi.org/10.1073/pnas.2105646118 — Shows that next-word-prediction language models predict brain responses in the language network, and that better prediction goes with better brain fit.

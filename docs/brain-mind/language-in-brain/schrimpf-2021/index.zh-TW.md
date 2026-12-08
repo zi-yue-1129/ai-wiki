@@ -36,6 +36,18 @@ Schrimpf 等人（2021）探問：語言模型的哪些計算特徵，能解釋�
 
 第 4 步是關鍵的比較。它把追蹤大腦的性質，與模型可能具有的許多其他性質區分開來。
 
+### 教學動畫：以訓練刺激擬合，再預測保留刺激
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="教學動畫：以訓練刺激擬合，再預測保留刺激">
+<img data-source-asset-urls src="../../../assets/concept-animations/language-heldout-encoding-still.svg" data-motion-src="../../../assets/concept-animations/language-heldout-encoding-motion.svg" data-still-src="../../../assets/concept-animations/language-heldout-encoding-still.svg" width="640" alt="四組訓練資料擬合 y = x + 1 的線性映射。凍結映射後，依序產生三筆保留刺激的預測，再揭露其觀測值並顯示 Pearson r = 0.50。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/language-heldout-encoding-still.svg)
+
+Schrimpf 等人（2021）在 Methods 第 6 節使用 80% 刺激擬合線性讀出器，再以其餘 20% 刺激評估 Pearson 相關係數，並重複五折。在此較小的人工算例中，四組訓練特徵與反應配對 (0, 1)、(1, 2)、(2, 3)、(3, 4) 擬合直線 y = x + 1。凍結直線後才預測保留刺激的特徵 4、5、6，得到預測值 5、6、7；預測完畢後才揭露測試觀測值 5、7、6。兩組數值的 Pearson 相關係數為 0.50。橘色標記是殘差，不是對相關係數的貢獻。測試觀測值從未用於擬合直線。原研究使用多維特徵與大量刺激，彙整相關係數後再除以估計的雜訊上限。本例只有一折，不是實測的大腦分數、經雜訊上限正規化的分數或解釋變異比例。圖中數值與繪製時間皆為示意。
+
+在 MkDocs 網站使用 **播放／暫停**（聚焦後按 Enter 或 Space）；減少動態效果偏好會保留靜態圖。窄螢幕可聚焦圖形區域並水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 效能最強的模型，能預測跨資料集與兩種影像模態下，句子神經反應中幾乎 100% 的可解釋變異。大腦擬合與行為擬合都與下一詞預測準確度強烈相關；它們並未追蹤其他語言任務的表現，作者將此視為支持預測處理的證據。

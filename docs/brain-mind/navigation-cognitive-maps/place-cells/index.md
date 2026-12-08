@@ -54,7 +54,19 @@ where \(x\) is the animal's position, \(r_{\max}\) is the peak rate, and \(\sigm
 
 *Original teaching animation (CC BY-SA 4.0).* The orange marker follows a continuous loop; the blue, teal and purple bars show the instantaneous **normalized** Gaussian tuning of three independent model place cells, with $r_i(x)/r_{\max}=\exp(-\lVert x-c_i\rVert^2/(2\sigma^2))$ and $\sigma=49$ arbitrary diagram units. These curves illustrate location tuning, **not observed spikes, firing-rate recordings, remapping, or a navigation experiment**. On MkDocs, use Play/Pause; the [GitHub-readable static preview](../../../assets/concept-animations/place-cell-firing-still.svg) remains available when motion is disabled.
 
-Focus the figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.
+### Rate and global remapping
+
+<img data-source-asset-urls src="../../../assets/concept-animations/place-cell-remapping-still.svg" data-motion-src="../../../assets/concept-animations/place-cell-remapping-motion.svg" data-still-src="../../../assets/concept-animations/place-cell-remapping-still.svg" alt="Three panels sample two place-field curves at the same moving position: the reference, unchanged centers with different peak rates, and changed centers with different peak rates">
+
+*Original teaching animation (CC BY-SA 4.0).* The orange cursor samples identical positions in all three contexts. The blue filled dot and teal ring show two cells' normalized activities. The reference field centers are 1 and 3, with peak rates of 1 each. In the rate-remapping example the centers stay fixed but the peaks become 0.5 and 0.75. In the global-remapping example the centers exchange positions and the peaks become 0.75 and 0.5 (for A and B, respectively). At position 1 the activity pair is (1, 0), (0.5, 0), and (0, 0.5), respectively. Leutgeb et al. (2005) distinguished changes in firing rates with preserved field locations from a reorganization of locations and rates. The curves here are deliberately triangular, with half-width 2 in arbitrary position units, not fitted neural data. Exchanging two fields is only a schematic example of spatial reorganization, not a claim that global remapping is a simple swap or that this two-cell toy establishes statistical independence. The cursor sweeps fixed response curves; it does not simulate the temporal dynamics of a context switch. Use Play/Pause on MkDocs or the [GitHub-readable static preview](../../../assets/concept-animations/place-cell-remapping-still.svg).
+
+### Decoding position from population activity
+
+<img data-source-asset-urls src="../../../assets/concept-animations/place-cell-population-decoding-still.svg" data-motion-src="../../../assets/concept-animations/place-cell-population-decoding-motion.svg" data-still-src="../../../assets/concept-animations/place-cell-population-decoding-still.svg" alt="The orange position cursor samples two complementary linear tuning curves, updates two firing-rate bars and moves an activity-weighted position estimate along the lower axis">
+
+*Original teaching animation (CC BY-SA 4.0).* Encoding maps a position to activities; decoding estimates the position from those activities. For a one-dimensional track from 0 to 4, take field centers at 0 and 4 and complementary rates $r_A=1-x/4$ and $r_B=x/4$. The scaled population-vector decoder is the activity-weighted mean of the centers: $\hat{x}=(0r_A+4r_B)/(r_A+r_B)$. At position 1 the rates are 0.75 and 0.25, so the decoded position is 1. At position 3 they are 0.25 and 0.75, giving 3. Zhang et al. (1998) discuss reconstruction from place-cell populations, including scaled positional vectors. The orange output marker follows the weighted mean computed by this toy model, not a separate measured trajectory. Exact recovery here follows from the chosen complementary curves and noiseless rates; real decoding need not be exact, and the formula is undefined if total activity is zero. Values are illustrative, not recorded spikes or experimental errors. Use Play/Pause on MkDocs or the [GitHub-readable static preview](../../../assets/concept-animations/place-cell-population-decoding-still.svg).
+
+Focus each figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.
 
 ## Results
 
@@ -93,6 +105,9 @@ Later work added two points that matter for the map idea. Place cells are part o
 - O'Keefe, J. & Dostrovsky, J. (1971). The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat. *Brain Research*. https://doi.org/10.1016/0006-8993(71)90358-1 — Preliminary evidence from unit activity in a freely moving rat, with the proposal, in its title, that the hippocampus is a spatial map.
 - Tolman, E. C. (1948). Cognitive maps in rats and men. *Psychological Review*. https://doi.org/10.1037/h0061626 — Introduces the term "cognitive map" in a paper on rats and people, the idea that place-cell research later took up.
 - Stachenfeld, K. L., Botvinick, M. M. & Gershman, S. J. (2017). The hippocampus as a predictive map. *Nature Neuroscience*. https://doi.org/10.1038/nn.4650 — Proposes, drawing on reinforcement learning, that hippocampal place cells carry a predictive map rather than a purely spatial one.
+
+- Leutgeb, S. et al. (2005). Independent codes for spatial and episodic memory in hippocampal neuronal ensembles. *Science*, 309(5734), 619–623. https://doi.org/10.1126/science.1114037 — Contrasts rate changes at stable field locations with reorganization of both spatial firing locations and rates.
+- Zhang, K., Ginzburg, I., McNaughton, B. L. & Sejnowski, T. J. (1998). Interpreting neuronal population activity by reconstruction: unified framework with application to hippocampal place cells. *Journal of Neurophysiology*, 79(2), 1017–1044. https://doi.org/10.1152/jn.1998.79.2.1017 — Compares population-vector and other reconstruction methods for hippocampal place-cell recordings.
 
 ### Surveys and textbooks
 

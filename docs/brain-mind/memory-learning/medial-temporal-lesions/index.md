@@ -48,6 +48,26 @@ Other abilities were relatively spared. Patients could hold a short sequence of 
 
 Later work strengthened this result. Vargha-Khadem et al. (1997) describe three children with early bilateral hippocampal damage who had global anterograde amnesia for episodes of everyday life, but who attended mainstream schools and reached average or low-average levels of language, literacy and factual knowledge. This supports the view that episodic and semantic components of memory are partly separable, and that only the episodic component fully depends on the hippocampus.
 
+### Active rehearsal versus distraction
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mtl-rehearsal-distraction-still.svg" data-motion-src="../../../assets/concept-animations/mtl-rehearsal-distraction-motion.svg" data-still-src="../../../assets/concept-animations/mtl-rehearsal-distraction-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two schematic trials present the same digits. During the delay, rehearsal maintains the digits while an unrelated arithmetic task diverts attention in the other trial. Later recall succeeds in the first example and fails in the second.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Schematic examples, not patient measurements. [GitHub-readable still](../../../assets/concept-animations/mtl-rehearsal-distraction-still.svg).*
+
+Scoville and Milner (1957) and Squire (2009, in References) describe relatively preserved immediate memory in H.M. when attention could sustain rehearsal, but loss of the material when attention shifted. The moving cursor advances from presentation to the delay and then the recall test. The two independent trials illustrate active rehearsal of 3, 8, 1 versus a distracting arithmetic task. Question marks indicate unsuccessful recall, not missing sensory input. The numbers, distraction task and timing are invented teaching examples, not a reconstruction of an actual test. Sustained rehearsal is not equivalent to durable declarative encoding, and distraction does not necessarily cause amnesia in healthy individuals.
+
+### Skill acquisition without recollection of practice
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/mtl-skill-recollection-still.svg" data-motion-src="../../../assets/concept-animations/mtl-skill-recollection-motion.svg" data-still-src="../../../assets/concept-animations/mtl-skill-recollection-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Across three schematic practice days a progressively more accurate tracing path is drawn inside a narrow corridor, while recollection of previous sessions remains absent.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Schematic examples, not patient measurements. [GitHub-readable still](../../../assets/concept-animations/mtl-skill-recollection-still.svg).*
+
+In later mirror-drawing studies, H.M. improved a visuomotor skill across three days despite not recalling previous practice sessions (Squire, 2009, in References, discussing Milner's work). The animation draws representative segments of a narrow tracing corridor, with fewer deviations in later sessions; the lower labels represent recollection of the preceding practice. The original task used a double-outline star viewed through a mirror. The simplified segments here are original illustrations, not recorded trajectories, numerical error scores, or a claim of perfect performance. Improvement in a specific procedural task is evidence of a dissociation from conscious recollection, not evidence that all nondeclarative learning is intact or that the medial temporal lobe has no role in any skill.
+
 ## Limitations
 
 The sample is small, and the lesions were surgical and could not be controlled precisely. The patients differed in age, in their illnesses and in the exact extent of the removal, so the conclusions rest on a comparison rather than on a controlled experiment. The tests were those available at the time, and they may not capture all forms of memory.

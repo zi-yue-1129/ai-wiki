@@ -46,6 +46,30 @@ Corlett 等人（2007）以聯想的角度來構想這個解釋。當結果與�
 3. 為逐試驗的預測誤差建立模型，並把它們作為 fMRI 分析中的迴歸變數。
 4. 比較各組的預測誤差反應，並檢驗該反應是否與所有參與者的妄想信念程度相關。
 
+### 教學動畫：預測誤差與訊號編碼
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="教學動畫：預測誤差與訊號編碼">
+<img data-source-asset-urls src="../../../assets/concept-animations/psychosis-error-encoding-still.svg" data-motion-src="../../../assets/concept-animations/psychosis-error-encoding-motion.svg" data-still-src="../../../assets/concept-animations/psychosis-error-encoding-still.svg" width="640" alt="上方依序顯示四個帶正負號的預測誤差，下方顯示經增益及偏移轉換後的訊號；零誤差也可能對應非零訊號。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/psychosis-error-encoding-still.svg)
+
+學習模型中的誤差與量測到的誤差相關訊號並不等同。以四次人工設計的試驗為例，帶正負號的誤差分別為 0、0.6、0 與 −0.6。下方以示意編碼「0.5 × 誤差 + 0.3」轉換，得到 0.3、0.6、0.3 與 0。正偏移讓模型預期零誤差時仍出現非零反應，較小的增益則壓縮差異。長條增長只用於逐步揭露離散數值，並非連續神經歷程。這是簡化的量測映射，不是 Corlett 等人（2007）的 fMRI 分析或病患組／對照組擬合模型。實際神經影像分析還須考慮基準、血流動力學、干擾迴歸變數及估計不確定性；此映射本身無法證明臨床機制或因果關係。
+
+在 MkDocs 網站使用 **播放／暫停**（焦點位於按鈕時可按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可將焦點移到圖表區域以水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採 **CC BY-SA 4.0** 授權。
+
+### 教學動畫：先驗勝算與感官證據
+
+<div class="concept-motion-scroll" tabindex="0" role="region" aria-label="教學動畫：先驗勝算與感官證據">
+<img data-source-asset-urls src="../../../assets/concept-animations/psychosis-prior-odds-still.svg" data-motion-src="../../../assets/concept-animations/psychosis-prior-odds-motion.svg" data-still-src="../../../assets/concept-animations/psychosis-prior-odds-still.svg" width="640" alt="同一感官概似比讓兩組先驗對數勝算向左移動兩單位，較強先驗的後驗勝算仍大於一。">
+</div>
+
+[靜態預覽](../../../assets/concept-animations/psychosis-prior-odds-still.svg)
+
+Powers 等人（2017）將視覺線索與音調配對，探討只有線索而未呈現音調時的音調回報；其計算模型包含知覺先驗權重。為隔離先驗勝算的影響，假設兩位觀察者的音調先驗勝算分別為 1:1 與 8:1，兩者接收相同且支持沒有音調的證據，概似比為 1/4。依貝氏法則，將先驗勝算乘上概似比，因此兩列的以 2 為底對數勝算均減少兩單位。空心圓代表先驗，實心圓移至後驗勝算 1:4 與 2:1（機率 0.2 與 2/3）。橘線表示等勝算，而非由實驗擬合的回報閾值。動畫內插呈現對數勝算的更新，不是知覺的時間動力學。本簡化二元推論改變的是先驗勝算，不重現原研究的階層模型或先驗權重參數。所有數值都是教學示意，並非病患資料，亦不是診斷測驗。
+
+在 MkDocs 網站使用 **播放／暫停**（焦點位於按鈕時可按 Enter 或空白鍵）；偏好減少動態效果時保留靜態圖。窄螢幕可將焦點移到圖表區域以水平捲動。GitHub 讀者可開啟上方靜態預覽。原創圖示採 **CC BY-SA 4.0** 授權。
+
 ## 結果
 
 Corlett 等人（2007）研究了 12 名健康參與者與 12 名有妄想信念的人。其摘要報告，病患組的額葉皮質反應顯示預測誤差處理可能受到干擾，正文將其縮小到右側前額葉皮質。在所有參與者中，這種干擾的程度與每個人形成妄想的傾向有顯著關聯，而在病患組中，干擾與妄想嚴重程度相關。作者把此結果解讀為支持一種理論，即異常的預測誤差訊號、受干擾的注意力與聯想學習共同促成妄想信念。

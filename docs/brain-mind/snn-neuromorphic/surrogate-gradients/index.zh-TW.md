@@ -37,6 +37,26 @@ aliases:
 
 第 2 步是替代導數發揮作用的地方。只有反向傳播改變，因此網路仍以它被訓練產生的同一種離散脈衝進行計算。
 
+## 動態解讀：硬脈衝與替代導數
+
+<div class="snn-motion-scroll" tabindex="0" role="region" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto"><div style="width:640px;min-width:640px"><img src="../../../assets/concept-animations/snn-surrogate-window-still.svg" data-motion-src="../../../assets/concept-animations/snn-surrogate-window-motion.svg" data-still-src="../../../assets/concept-animations/snn-surrogate-window-still.svg" data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="共同膜電位游標掃過前向硬脈衝與反向三角形替代導數，後者在閾值附近最大" width="640" height="360"></div></div>
+
+[GitHub 與減少動態效果模式的靜態預覽](../../../assets/concept-animations/snn-surrogate-window-still.svg). 在 MkDocs 網站使用**播放動畫／暫停動畫**；以 Tab 聚焦圖區，使用左右方向鍵水平捲動，按 Enter 或空白鍵操作播放按鈕。
+
+令 z 為相對於閾值的膜電位，H(z) 在 z ≥ 0 時為 1，其餘為 0。藍色標記從 0 離散跳至 1，青綠色標記則沿著示意三角形替代導數 g(z) = max(0, 1 − |z|) 移動。此函數連續但為分段線性，在 [−1, 1] 之外為零。z = 0.5 時，前向脈衝為 1，替代導數為 0.5；z = 1.5 時，脈衝仍為 1，導數卻為零。移動游標改變的是輸入，而不是權重或訓練迭代。這是具有有限支撐範圍的其中一種替代導數，其他形狀不一定如此。前向與反向分離的研究依據見下方 Neftci 等人（2019）。
+
+*原創教學動畫與 GitHub 回退圖：CC BY-SA 4.0。*
+
+## 動態解讀：經由漏電狀態傳遞時間信用
+
+<div class="snn-motion-scroll" tabindex="0" role="region" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto"><div style="width:640px;min-width:640px"><img src="../../../assets/concept-animations/snn-surrogate-temporal-credit-still.svg" data-motion-src="../../../assets/concept-animations/snn-surrogate-temporal-credit-motion.svg" data-still-src="../../../assets/concept-animations/snn-surrogate-temporal-credit-still.svg" data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto;display:block" alt="兩個前向膜電位狀態產生最終脈衝，反向損失導數再經過替代導數與漏電係數傳至兩個權重" width="640" height="360"></div></div>
+
+[GitHub 與減少動態效果模式的靜態預覽](../../../assets/concept-animations/snn-surrogate-temporal-credit-still.svg). 在 MkDocs 網站使用**播放動畫／暫停動畫**；以 Tab 聚焦圖區，使用左右方向鍵水平捲動，按 Enter 或空白鍵操作播放按鈕。
+
+在兩個時間步的純量示意模型中，兩次輸入皆為 1，使用獨立純量權重 w1 = 0.4、w2 = 0.9。狀態為 u1 = w1、u2 = 0.5 u1 + w2 = 1.1，閾值為 1。第一個狀態未達閾值，中間沒有重設，這個簡化遞迴的計算圖也不含重設項。最終脈衝 s2 = H(u2 − 1) = 1。目標為 0，損失 L = 0.5(s2 − 0)²，上游導數為 1。沿用三角形替代導數 g(0.1) = 0.9，因此 u2 與 u1 的反向膜電位導數分別約為 0.9 與 0.45（0.5 為漏電狀態轉移的導數）。由於兩次輸入皆為 1，w2 與 w1 的近似權重導數分別為 0.90 與 0.45。梯度下降會減去乘上學習率的數值。前向脈衝不會被替換成分數活化值。這是人工計算示意，不是訓練完成的 SNN、包含重設導數的完整 BPTT 遞迴或模型實測資料；刻意使用兩個獨立權重以隔離時間信用傳遞。
+
+*原創教學動畫與 GitHub 回退圖：CC BY-SA 4.0。*
+
 ## 結果
 
 論文把替代梯度呈現為訓練脈衝網路的一種靈活且有效的途徑，證據是它能應用於多種架構與任務，而非單一基準結果。本頁所用的摘要中，這些結果是定性的。引用具體準確率前，請查閱論文與後續的基準測試。

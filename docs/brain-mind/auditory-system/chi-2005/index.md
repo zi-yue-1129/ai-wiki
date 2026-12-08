@@ -37,6 +37,18 @@ The model has two parts. A cochlea-like front end produces a spectrogram of the 
 
 The paper's filter bandwidths are similar to those of Dau's model, but the two differ in how the temporal modulations from different spectral channels are combined. Dau's model is separable, while this model is not.
 
+### Reading temporal rate and spectral scale
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Moving vertical cursors scan one and three temporal modulation cycles over equal durations; horizontal cursors scan one and three spectral cycles over equal log-frequency spans." style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/auditory-rate-scale-still.svg" data-motion-src="../../../assets/concept-animations/auditory-rate-scale-motion.svg" data-still-src="../../../assets/concept-animations/auditory-rate-scale-still.svg" alt="Moving vertical cursors scan one and three temporal modulation cycles over equal durations; horizontal cursors scan one and three spectral cycles over equal log-frequency spans." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original AI Wiki teaching animation, CC BY-SA 4.0.* Darker blue means stronger illustrative spectrogram intensity. On the left, vertical cursors sweep through equal time intervals: one versus three intensity cycles, independent of frequency. On the right, horizontal cursors traverse equal log-frequency spans: one versus three cycles, independent of time. If the spans are T seconds and F octaves, the corresponding rates are 1/T and 3/T Hz, and scales are 1/F and 3/F cycles per octave. The patterns are synthetic piecewise-linear periodic intensity gradients, not acoustic waveforms, measured cochleagrams, computed filter outputs or a numerical reproduction of Chi et al. (2005). Real spectrotemporal filters can combine both dimensions and direction of modulation. The return sweep simply resets the demonstration.
+
+Use Play/Pause on MkDocs (Enter or Space on the focused button); reduced-motion users can read the still. Focus and scroll the illustration horizontally on narrow screens. The [static fallback](../../../assets/concept-animations/auditory-rate-scale-still.svg) is readable on GitHub.
+
 ## Results
 
 The paper's evidence concerns the representation itself, measured by reconstruction and by intelligibility tests.

@@ -66,7 +66,24 @@ with learning rate \(\alpha\). The reward weights \(R\) are estimated separately
 
 *Original teaching animation (CC BY-SA 4.0).* A **deterministic, episodic, fixed-policy** chain visits $S_0\rightarrow S_1\rightarrow S_2\rightarrow S_3\rightarrow S_4$ exactly once, then terminates. With $\gamma=0.7$, $M(S_0,S_j)=\gamma^j$ for $j=0,\ldots,4$; this counts the terminal state once, **without** an infinite continuation of visits to an absorbing state. The orange marker traverses states while teal bars accumulate the corresponding discounted visits. The purple reward marker first gives $R(S_4)=1$, hence $V(S_0)=0.7^4=0.2401$; then reward is reassigned to $S_2$, giving $V(S_0)=0.7^2=0.49$ **without changing $M$**. This holds only while the transition dynamics and policy remain fixed. All numbers are schematic, not fitted animal behavior or empirical neural data. On MkDocs, use Play/Pause; see the [GitHub static preview](../../../assets/concept-animations/successor-occupancy-still.svg).
 
-Focus the figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.A discounted visit is added only on arrival at each state. Marker movement between states illustrates a transition, not a fractional visit. The completed row M stays fixed until the whole demonstration restarts; bottom labels show each completed visit weight.
+Focus the figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible. A discounted visit is added only on arrival at each state. Marker movement between states illustrates a transition, not a fractional visit. The completed row M stays fixed until the whole demonstration restarts; bottom labels show each completed visit weight.
+
+
+### Animated vector TD backup
+
+<img data-source-asset-urls src="../../../assets/concept-animations/successor-td-row-backup-still.svg" data-motion-src="../../../assets/concept-animations/successor-td-row-backup-motion.svg" data-still-src="../../../assets/concept-animations/successor-td-row-backup-still.svg" alt="Three aligned occupancy vectors show the old row, the bootstrapped target and a half-step update after A moves to B.">
+
+*Original teaching animation (CC BY-SA 4.0).* In a deterministic episodic chain A → B → C, count the terminal C once. Set the estimated row for A to (1, 0, 0), the already learned row for B to (0, 1, 0.5), the discount to 0.5 and learning rate to 0.5. After observing A → B, the one-hot current-state term plus the discounted B row gives target (1, 0.5, 0.25). The vector TD error is (0, 0.5, 0.25), so the updated A row is (1, 0.25, 0.125). The orange row shows the target; the teal row moves halfway toward it. The interpolation visualizes one discrete update, not additional learning steps. B's row is held fixed for this update. All values are illustrative, not neural measurements. On MkDocs, use Play/Pause; see the [GitHub static preview](../../../assets/concept-animations/successor-td-row-backup-still.svg).
+
+Focus the figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.
+
+### Animated repeated occupancy in a cycle
+
+<img data-source-asset-urls src="../../../assets/concept-animations/successor-cycle-occupancy-still.svg" data-motion-src="../../../assets/concept-animations/successor-cycle-occupancy-motion.svg" data-still-src="../../../assets/concept-animations/successor-cycle-occupancy-still.svg" alt="A marker alternates between A and B, revealing six discounted visits and accumulating a separate sum for each state.">
+
+*Original teaching animation (CC BY-SA 4.0).* In a continuing deterministic cycle A → B → A, start at A with discount 0.5. Each arrival adds its weight, including the initial visit at time zero. Through time five the A sum is 1 + 1/4 + 1/16 = 1.3125 and the B sum is 1/2 + 1/8 + 1/32 = 0.65625. These are truncated sums, not probabilities: over an infinite horizon the geometric series give 4/3 and 2/3 respectively. The orange marker moves between arrivals for illustration; no fractional visits are added during that movement. The sequence restarts solely to replay the figure, not because the continuing process terminates. All numbers are analytic teaching examples, not empirical observations. On MkDocs, use Play/Pause; see the [GitHub static preview](../../../assets/concept-animations/successor-cycle-occupancy-still.svg).
+
+Focus the figure viewport with Tab, then use Left/Right to scroll; playback controls remain visible.
 
 ## Results
 

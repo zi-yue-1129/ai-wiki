@@ -41,8 +41,20 @@ Fries（2005）主張神經元之間的溝通是經由神經元的相干性進�
 
 1. 記錄兩個訊號，例如兩個位點或兩個電極上的局部場電位。
 2. 把兩個訊號濾波到感興趣的頻段，並在每個時間點取出各自的相位。
-3. 由相位差計算相干性：一個經過正規化的量，當相位差在時間或重複試驗中保持一致時，數值較大。
+3. 估計目標頻段的頻譜相干性：以兩訊號的交叉頻譜大小平方除以各自功率頻譜的乘積。若要單獨衡量相位差的集中程度，可另外計算相位鎖定值（PLV）；兩種指標不應混為一談。
 4. 比較不同條件下的相干性，例如受注意與未受注意的刺激，以檢驗耦合是否隨任務改變。
+
+### 動態示意：相位差的集中程度與相位鎖定值
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="水平捲動教學圖" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/coherence-phase-locking-vectors-still.svg" data-motion-src="../../../assets/concept-animations/coherence-phase-locking-vectors-motion.svg" data-still-src="../../../assets/concept-animations/coherence-phase-locking-vectors-still.svg" alt="四次固定 180 度相位差的單位向量首尾相接後長度為四，四個均勻分布的相位差則形成閉合方形，合向量為零。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+在 MkDocs 網站使用播放／暫停（聚焦控制項後按 Enter 或空白鍵）；聚焦圖形區域後可用方向鍵水平捲動，窄螢幕亦可左右滑動。減少動態效果設定下保留靜態預覽。[GitHub 靜態預覽](../../../assets/concept-animations/coherence-phase-locking-vectors-still.svg)。原創教學動畫，CC BY-SA 4.0。
+
+比較兩組人工設計的四次試驗，皆在同一頻率與同一試驗時間點取樣。將每次相位差表示為單位複數向量，再將向量首尾相接。左側四次相位差皆為 180 度，合向量長度為四；右側依序為 0、90、180、270 度，合向量長度為零。相位鎖定值（phase-locking value, PLV）為合向量長度除以試驗數，因此分別為 1 與 0（Lachaux 等人，1999）。固定反相仍可具有最大 PLV；PLV 不衡量相位差的平均方向、振幅、頻譜相干性或因果影響。圖中的路徑是向量加總而非神經訊號的空間軌跡，連續線段只是逐步揭露運算；相位差為示意值而非實測資料。小樣本中的 PLV 可能偏高，實際分析需適當的統計控制。
 
 ## 結果
 
@@ -82,6 +94,8 @@ Bosman et al.（2012）在猴子的視覺皮質上檢驗了注意的面向，測
 - Fries, P.（2005）。A mechanism for cognitive dynamics: neuronal communication through neuronal coherence. *Trends in Cognitive Sciences*, 9(10), 474–480。https://doi.org/10.1016/j.tics.2005.08.011 — 最初的提議，把神經元群之間的相干性命名為溝通的機制。
 - Womelsdorf, T., Schoffelen, J.-M., Oostenveld, R., Singer, W., et al.（2007）。Modulation of neuronal interactions through neuronal synchronization. *Science*, 316(5831), 1609–1612。https://doi.org/10.1126/science.1139597 — 神經記錄，檢驗神經元群之間的互動是否取決於其節律的同步。
 - Bosman, C., Schoffelen, J.-M., Brunet, N., Oostenveld, R., et al.（2012）。Attentional stimulus selection through selective synchronization between monkey visual areas. *Neuron*, 75(5), 875–888。https://doi.org/10.1016/j.neuron.2012.06.037 — 猴子的記錄，檢驗視覺區域之間的選擇性同步作為注意刺激選擇的機制。
+
+- Lachaux, J.-P.、Rodriguez, E.、Martinerie, J. 與 Varela, F. J.（1999）。Measuring phase synchrony in brain signals. *Human Brain Mapping*, 8(4), 194–208。https://pmc.ncbi.nlm.nih.gov/articles/PMC6873296/ — 定義跨試驗的相位鎖定值，區分相位同步與傳統頻譜相干性，並討論替代資料檢定。
 
 ### 綜述與教科書
 

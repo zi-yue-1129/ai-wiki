@@ -49,6 +49,32 @@ aliases:
 
 其中 \(\tau_m\) 為膜時間常數，\(R\) 為膜電阻，\(I(t)\) 為輸入電流，\(V_{rest}\)、\(V_{th}\) 與 \(V_{reset}\) 分別為靜息、閾值與重設電位。模擬時，此方程以小的時間步長積分，每當跨越閾值就記錄一次脈衝。
 
+### 動態示意：時間加總
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/lif-temporal-summation-still.svg" data-motion-src="../../../assets/concept-animations/lif-temporal-summation-motion.svg" data-still-src="../../../assets/concept-animations/lif-temporal-summation-still.svg" alt="兩個相同大小的輸入脈衝具有不同間隔；間隔短的一組達到閾值並重設，間隔長的一組則低於閾值。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創動態教學圖，CC BY-SA 4.0。* MkDocs 提供播放／暫停（Enter 或空白鍵）；可聚焦外框後用左右方向鍵捲動，或在窄螢幕左右滑動。 [GitHub 靜態預覽](../../../assets/concept-animations/lif-temporal-summation-still.svg).
+
+母主題的 LIF 動畫已介紹放電與重設機制，本圖則以相同的兩次輸入事件隔離**時序**的影響。設定正規化靜息與重設電位為 0、閾值為 1，橫軸為以膜時間常數表示的時間（t / tau）。每個理想化輸入事件增加 0.65；事件之間的電位以指數衰減，乘上 exp(−間隔 / tau)。間隔短的一組在時間 0.5 與 1 輸入，第二次輸入後、套用閾值規則前的電位為 0.65 exp(−0.5) + 0.65 ≈ 1.044；間隔長的一組在 0.5 與 2.5 輸入，對應電位為 0.65 exp(−2) + 0.65 ≈ 0.738。只有前者放電。圖中跨閾值的跳躍畫至閾值後立即重設為零；灰色短線表示預定的輸入時間，橘色三角形表示輸出脈衝事件，而非動作電位波形。
+
+### 動態示意：恆定輸入與重複放電
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="可水平捲動的教學動畫" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/lif-constant-drive-still.svg" data-motion-src="../../../assets/concept-animations/lif-constant-drive-motion.svg" data-still-src="../../../assets/concept-animations/lif-constant-drive-still.svg" alt="恆定驅動量 0.8 時電位趨近低於閾值的穩態；驅動量 2 時電位四次跨越閾值並重設。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創動態教學圖，CC BY-SA 4.0。* MkDocs 提供播放／暫停（Enter 或空白鍵）；可聚焦外框後用左右方向鍵捲動，或在窄螢幕左右滑動。 [GitHub 靜態預覽](../../../assets/concept-animations/lif-constant-drive-still.svg).
+
+若正規化恆定驅動量為 d（不放電時會趨近的穩態電位），自重設開始的電位軌跡為 v = d(1 − exp(−t / tau))。驅動量 0.8 時電位趨近 0.8 而不放電；驅動量 2 時經過 tau ln(2) 達到閾值，接著重設並重複。在三個膜時間常數內，共於正規化時間約 0.693、1.386、2.079、2.773 放電四次。不考慮絕對不應期時，此超閾值條件的穩態放電率為 1 / (tau ln(2))；若存在非零不應期，則每次放電間隔會延長。
+
+兩張圖均為使用正規化單位的人工解析算例，**並非生理實測或擬合參數**。參見參考文獻中 Gerstner et al.（2014）第 1.3 節的被動膜動力學、短脈衝與恆定電流跨閾值機制。移動游標依時間揭露預先計算的電位軌跡，動畫播放時間並非物理時間尺度。
+
 ## 結果
 
 此模型的放電行為已有充分建立。在恆定輸入下，它的放電率隨高於閾值的輸入強度而上升，這捕捉了神經元的基本放電率行為。它的脈衝時間，是神經元如何以時間編碼輸入的一個有用（雖然簡化的）描述。其優點在於計算：LIF 網路可以大規模模擬，這也是多數脈衝網路研究的基礎。

@@ -48,6 +48,22 @@ Here \(x_i\) is the activity of parallel fibre \(i\), \(w_i\) is its synaptic we
 
 with learning rate \(\eta\). This is the perceptron-style delta rule from supervised learning. It is a simplified form written for this page, not a formula quoted from the papers, and the detailed biological rule is still debated.
 
+### Worked motion: Activity-gated synaptic update
+
+<img data-source-asset-urls src="../../../assets/concept-animations/cerebellar-selective-update-still.svg" data-motion-src="../../../assets/concept-animations/cerebellar-selective-update-motion.svg" data-still-src="../../../assets/concept-animations/cerebellar-selective-update-still.svg" alt="Two active inputs have weights decreasing from 0.6 and 0.4 to 0.4 and 0.2; the inactive input retains weight 0.5.">
+
+*Original instructional illustration (CC BY-SA 4.0).* GitHub shows the completed static preview; MkDocs offers a 10-second continuous animation with Play/Pause, keyboard operation and reduced-motion support. Focus the figure viewport with Tab, then scroll with Left/Right. [View the animated SVG directly](../../../assets/concept-animations/cerebellar-selective-update-motion.svg).
+
+For the simplified delta rule above, let input activities be `x = (1, 0, 1)`, initial weights `w = (0.6, 0.5, 0.4)`, and the positive teaching error be `e = y − target = 1 − 0.6 = 0.4`. With learning rate 0.5, the simultaneous changes are `(−0.2, 0, −0.2)`. The new weighted sum is 0.6 instead of 1.0. The inactive synapse does not change because its activity multiplies the common error signal by zero. The shrinking bars interpolate a single algebraic update, not successive training trials. Albus (1971), cited below, proposed climbing-fibre-dependent synaptic changes and emphasized weakening; the numerical delta-rule example is schematic, not the original biological rule or neural recordings. Marr's original proposal and Albus's proposal do not assume identical signs of plasticity.
+
+### Worked motion: Shared-feature transfer in CMAC
+
+<img data-source-asset-urls src="../../../assets/concept-animations/cmac-shared-feature-transfer-still.svg" data-motion-src="../../../assets/concept-animations/cmac-shared-feature-transfer-motion.svg" data-still-src="../../../assets/concept-animations/cmac-shared-feature-transfer-still.svg" alt="Training A activates the first two memory entries; B shares one entry and reads 0.5, while C shares neither and reads zero.">
+
+*Original instructional illustration (CC BY-SA 4.0).* GitHub shows the completed static preview; MkDocs offers a 10-second continuous animation with Play/Pause, keyboard operation and reduced-motion support. Focus the figure viewport with Tab, then scroll with Left/Right. [View the animated SVG directly](../../../assets/concept-animations/cmac-shared-feature-transfer-motion.svg).
+
+The CMAC engineering model of Albus (1975), cited below, addresses sets of memory entries and sums their contents. For a schematic four-entry table initialized to zero, A activates entries 1 and 2, B activates 2 and 3, and C activates 3 and 4. Training only A to target 1 distributes the unit residual equally between its two active entries, giving weights (0.5, 0.5, 0, 0). Reading the unchanged table gives A = 1, B = 0.5 and C = 0. The output bars progressively reveal those reads after the single update; they do not depict additional training. The overlap causes local generalization (and can also cause interference for conflicting targets). This artificial addressing and one-step update are not a full CMAC quantizer, a robot measurement or a model of cerebellar physiology.
+
 ## Results
 
 Marr's 1969 paper and Albus's 1971 paper are theoretical proposals about cerebellar function. Whether the synaptic changes they require are found in the cerebellum is a question for experiments, which this page does not review in detail.

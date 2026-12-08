@@ -35,6 +35,18 @@ Hickok 與 Poeppel（2007）提出，皮質中的語音處理沿兩條路徑進�
 
 第 4 步使模型可以被檢驗：改變任務，應該會改變哪條路徑有反應。
 
+### 同一語音訊號的兩條功能路徑
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="語音訊號形成音韻表徵後，沿腹側路徑對應意義，沿背側路徑對應發音。" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/hickok-dual-stream-still.svg" data-motion-src="../../../assets/concept-animations/hickok-dual-stream-motion.svg" data-still-src="../../../assets/concept-animations/hickok-dual-stream-still.svg" alt="語音訊號形成音韻表徵後，沿腹側路徑對應意義，沿背側路徑對應發音。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*原創 AI Wiki 教學動畫，CC BY-SA 4.0。* 藍色標記代表輸入語音；音韻分析後，兩種顏色的標記移向不同的功能目標。Hickok 與 Poeppel（2007，見參考文獻）的腹側路徑支持理解，大致分布於雙側半球；背側路徑將語音對應到發音網路，且明顯以左半球為主。cat 及其發音僅為示意。方塊是功能抽象而非解剖座標，分流並非互斥的任務開關，相同的動畫時間也不代表神經處理延遲相同。圖中省略回饋及交互作用。
+
+在 MkDocs 網站使用播放／暫停（控制項聚焦時按 Enter 或空白鍵）；偏好減少動態效果的讀者可保留靜態圖。窄螢幕可聚焦圖表區域並用左右方向鍵或觸控滑動。[GitHub 靜態預覽](../../../assets/concept-animations/hickok-dual-stream-still.svg)。
+
 ## 結果
 
 本文沒有報告新的數字。其主張是，兩條路徑能把既有證據（包括損傷與影像發現）組織進同一個框架。

@@ -36,6 +36,18 @@ aliases:
 
 論文中的濾波器頻寬與 Dau 模型相近，但兩者組合來自不同頻道之時間調變的方式不同：Dau 模型是可分離的，本模型則不可分離。
 
+### 辨識時間速率與頻譜尺度
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="垂直游標掃過相同時間內的一個與三個調變週期；水平游標沿相同對數頻率範圍掃過一個與三個頻譜週期。" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/auditory-rate-scale-still.svg" data-motion-src="../../../assets/concept-animations/auditory-rate-scale-motion.svg" data-still-src="../../../assets/concept-animations/auditory-rate-scale-still.svg" alt="垂直游標掃過相同時間內的一個與三個調變週期；水平游標沿相同對數頻率範圍掃過一個與三個頻譜週期。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*AI Wiki 原創教學動畫，CC BY-SA 4.0。* 較深的藍色表示較強的示意頻譜圖強度。左側垂直游標掃過相同時間區間，對比與頻率無關的一個和三個強度週期；右側水平游標沿相同對數頻率範圍移動，對比與時間無關的一個和三個週期。若時間區間為 T 秒，頻率跨度為 F 個八度，對應時間速率為 1/T 與 3/T Hz，頻譜尺度為每八度 1/F 與 3/F 個週期。圖樣是人工建立的分段線性週期強度漸層，並非聲波、實測耳蝸頻譜圖、計算所得的濾波器輸出，也不是 Chi 等人（2005）的數值重現。實際頻譜時間濾波器可以同時結合兩個向度與調變方向。游標返回僅用於重設展示。
+
+在 MkDocs 使用播放／暫停（聚焦按鈕後按 Enter 或 Space）；偏好減少動態效果時可看靜態圖。窄螢幕可聚焦圖區並水平捲動。GitHub 可閱讀[靜態回退圖](../../../assets/concept-animations/auditory-rate-scale-still.svg)。
+
 ## 結果
 
 論文的證據著重於表示本身，以重建與可懂度測試衡量。

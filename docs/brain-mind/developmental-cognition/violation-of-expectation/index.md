@@ -15,7 +15,7 @@ aliases:
 
 # Violation of Expectation (Baillargeon, Spelke & Wasserman 1985)
 
-Baillargeon, Spelke and Wasserman (1985) used looking time to show that five-month-old infants expect objects to continue to exist when they are hidden. Infants looked longer at a display in which an object seemed to pass through a solid barrier than at a possible event, which suggests that they register the impossibility. The paradigm let researchers ask what infants know without requiring them to reach, speak or point, and it became a standard method in developmental psychology.
+Baillargeon, Spelke and Wasserman (1985) used looking time to show that five-month-old infants expect objects to continue to exist when they are hidden. Infants looked longer when a rotating screen appeared to pass through the space occupied by a hidden box than when it stopped at the box, suggesting sensitivity to the violation of solidity. The paradigm let researchers ask what infants know without requiring them to reach, speak or point, and it became a standard method in developmental psychology.
 
 This page is part of [Developmental Cognition and How Children Learn](../index.md). The parent page gives the overview; this page covers the method and its evidence.
 
@@ -31,10 +31,34 @@ The steps were:
 
 1. Show an infant a physical event, such as a screen moving to hide an object.
 2. Measure how long the infant looks as the event is repeated, until looking time falls.
-3. Show a test event that is either possible, with the object behind the barrier, or impossible, with the object apparently passing through the barrier.
+3. Show a possible test event in which the rotating screen stops at the hidden box, or an impossible event in which the screen appears to pass through the box.
 4. Compare looking times between the two test events.
 
-Step 3 is the key contrast. The possible and impossible events are matched for visual content, so a difference in looking reflects expectation rather than novelty of appearance.
+Step 3 is the key contrast. The test events differ in screen rotation (about 120 versus 180 degrees). A separate control with the box outside the screen's path tested whether the longer rotation itself attracted attention. Looking time is indirect evidence, rather than a direct measurement of expectation.
+
+### Visual intuition: A screen meets a hidden obstacle
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/voe-drawbridge-solidity-still.svg" data-motion-src="../../../assets/concept-animations/voe-drawbridge-solidity-motion.svg" data-still-src="../../../assets/concept-animations/voe-drawbridge-solidity-still.svg" alt="Side view: a rotating screen stops at the box near 120 degrees in the possible event; in the impossible event it appears to pass through the same fixed box and reaches 180 degrees." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* Both screens begin flat, rotate toward the box and return. The possible event reverses at about 120 degrees; the impossible event continues to 180 degrees as if the box were absent. The purple dashed outline highlights the box's occupied space after the screen passes the stopping angle; the static preview captures the overlap at an intermediate angle, not the endpoint. This is a schematic side view of the inferred geometry, not the infant's actual view or a reproduction of the apparatus. The original experiment used two optical displays to stage the apparent passage; it did not physically pass a solid screen through a solid box. The control experiment moved the box to the side, outside the sweep, so neither rotation violated solidity (Baillargeon et al., 1985, sections 3–4).
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/voe-drawbridge-solidity-still.svg) shows the key state.
+
+### Visual intuition: When to end habituation
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/voe-habituation-threshold-still.svg" data-motion-src="../../../assets/concept-animations/voe-habituation-threshold-motion.svg" data-still-src="../../../assets/concept-animations/voe-habituation-threshold-still.svg" alt="Seven synthetic looking times are 20, 18, 22, 14, 9, 10 and 8 seconds. The first three average 20; the final three average 9, below half of 20." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+*Original animated teaching visual, CC BY-SA 4.0.* The seven invented observations illustrate the habituation criterion described in section 4.1.4 of the original paper. The first three trials average 20 seconds; half of that baseline is 10 seconds. As subsequent trials arrive, compare three consecutive trials with the baseline. The window ending at trial 6 averages 11 seconds; the window ending at trial 7 averages 9 seconds and meets the criterion. The study also capped the habituation phase at 14 trials. These are synthetic values, not infant data; bar appearance represents the arrival of a completed observation, not looking behavior within a trial. Habituation is an operational stopping rule, not evidence on its own for object permanence.
+
+On MkDocs, use Play/Pause (Enter or Space on the control); focus the diagram region to scroll with arrow keys or swipe horizontally on a narrow screen. The [static GitHub preview](../../../assets/concept-animations/voe-habituation-threshold-still.svg) shows the key state.
 
 ## Results
 

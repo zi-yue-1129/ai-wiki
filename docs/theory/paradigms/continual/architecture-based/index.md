@@ -10,7 +10,7 @@ tags:
 
 # Architecture-based Continual Learning
 
-Architecture-based methods change the network itself as tasks arrive. They can add new capacity for new tasks, dedicate parts of a fixed network to each task, or grow the network only when needed. Because old parameters are frozen or protected, forgetting is avoided by design rather than by penalty or replay.
+Architecture-based methods change the network itself as tasks arrive. They can add new capacity for new tasks, dedicate parts of a fixed network to each task, or grow the network only when needed. Protecting old parameters and restoring compatible task-specific paths and state can prevent later updates from changing previously retained functions.
 
 ## Overview
 
@@ -18,13 +18,13 @@ There are two broad options. Fixed-capacity methods assign subsets of parameters
 
 ## Main methods
 
-- **Progressive networks**: add a new column for each task and connect it to the frozen earlier columns through lateral connections, which allows transfer without forgetting.
-- **PackNet**: iteratively prunes a single network and freezes the important weights for each task, so that many tasks share one architecture.
-- **Dynamically expandable networks**: add neurons only when the current capacity is not enough, which keeps the network compact.
+- **[Progressive networks](progressive-networks.md)**: add a trainable column per task with lateral feature transfer from frozen earlier columns.
+- **[PackNet](packnet.md)**: iteratively prunes and retrains a shared network, freezes retained weights, and restores task-specific masks for inference.
+- **[Dynamically expandable networks](dynamically-expandable-networks.md)**: selectively retrain existing features, expand when the loss threshold is exceeded, and duplicate units with excessive weight drift.
 
 ## Connections
 
-Expanding networks reuse the representation transfer of [fine-tuning](../../transfer/fine-tuning-and-adaptation/index.md), and they are related to the modular ideas in [meta-learning](../../meta-learning/index.md). Unlike [regularisation-based](../regularisation-based/index.md) methods, they do not trade plasticity for stability.
+Expanding networks reuse the representation transfer of [fine-tuning](../../transfer/fine-tuning-and-adaptation/index.md), and they are related to the modular ideas in [meta-learning](../../meta-learning/index.md). Unlike [regularisation-based](../regularisation-based/index.md) methods, parameter isolation directly restricts which weights may change, but capacity and plasticity still trade off.
 
 ## Applications
 

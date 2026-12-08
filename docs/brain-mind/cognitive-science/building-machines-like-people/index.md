@@ -52,6 +52,30 @@ $$P(\theta \mid D) \propto P(D \mid \theta)\, P(\theta)$$
 
 Here $D$ is the observed image, $\theta$ is a candidate program, $P(\theta)$ is the prior that encodes which programs are plausible, and $P(D \mid \theta)$ is how likely the program is to produce the image. The equation is the general form of Bayes' rule, the standard way to update beliefs. It is not a formula printed in the article.
 
+### Teaching animation: Reuse parts, change relations
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bpl-part-relations-still.svg" data-motion-src="../../../assets/concept-animations/bpl-part-relations-motion.svg" data-still-src="../../../assets/concept-animations/bpl-part-relations-still.svg" alt="A vertical stroke and a curved stroke are reused; the curve attaches at the start of the vertical stroke in one template and the end in the other." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+On MkDocs, use Play/Pause (Enter or Space when focused); focus the region to scroll horizontally with arrow keys or swipe on narrow screens. Reduced motion retains the still preview. [GitHub static preview](../../../assets/concept-animations/bpl-part-relations-still.svg). Original teaching animation, CC BY-SA 4.0.
+
+A toy library contains a vertical stroke A and a curved stroke B. Keeping their identities fixed, attach the start of B either to the start of A or to the end of A. The teal stroke moves into each attachment point; the resulting templates differ in their spatial relation, not in their set of parts. The library icon is scaled for display. This isolates the compositional principle from the richer probabilistic hierarchy described by Lake et al. (2015) and Lake et al. (2017). The shapes are original schematic examples, not Omniglot characters, observed pen trajectories or fitted BPL programs.
+
+### Teaching animation: Bayesian program scoring
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Scroll the teaching diagram horizontally" style="width:100%;overflow-x:auto">
+<div style="width:640px">
+<img data-source-asset-urls="true" src="../../../assets/concept-animations/bpl-program-scoring-still.svg" data-motion-src="../../../assets/concept-animations/bpl-program-scoring-motion.svg" data-still-src="../../../assets/concept-animations/bpl-program-scoring-still.svg" alt="Two programs have priors 0.80 and 0.20 and likelihoods 0.20 and 0.80. Both unnormalised weights equal 0.16 and both posterior probabilities equal 0.50." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block">
+</div>
+</div>
+
+On MkDocs, use Play/Pause (Enter or Space when focused); focus the region to scroll horizontally with arrow keys or swipe on narrow screens. Reduced motion retains the still preview. [GitHub static preview](../../../assets/concept-animations/bpl-program-scoring-still.svg). Original teaching animation, CC BY-SA 4.0.
+
+Consider a discrete toy hypothesis space containing exactly two candidate programs A and B and one fixed observation D. The prior favours A (0.80 versus 0.20), while the likelihood of D favours B (0.20 versus 0.80). Multiplication gives unnormalised weights of 0.16 each. Dividing both by their sum, 0.32, gives posterior probabilities of 0.50 each. The orange bars reveal the final normalized probabilities, not an iterative inference trajectory. This example demonstrates the Bayesian criterion discussed by Lake et al. (2015); the numbers are invented, not fitted model values, and the two-program enumeration is not the full BPL inference algorithm. The two examples are independent: the candidate labels here need not correspond to the two templates above.
+
 ## Results
 
 The target article reports no new benchmark. Its support comes from its review of cognitive science experiments and from the BPL work. The 2015 *Science* paper summarised in the article reports that the BPL model classifies, parses and recreates handwritten characters. It also reports that the model learns better than current deep learning algorithms on this task, and that the characters it generates pass Turing-like tests against human output. The text read for this page gives no accuracy figures for the one-shot comparison, so none are quoted here.

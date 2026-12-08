@@ -42,7 +42,21 @@ aliases:
 1. 訓練一族階層式卷積網路，使其能對影像中的物件進行分類。
 2. 依其在物件辨識任務上的表現挑選模型。
 3. 記錄獼猴 V4 與 IT 神經元對一組影像的反應。
-4. 把模型特徵對應到神經反應，並以自然影像評估此對應預測反應的準確度。摘要未說明對應的方法。
+4. 對每個神經記錄位置，以樣本影像擬合模型單元的線性加權，再以未參與擬合的影像評估預測（Yamins 等人，2014，Neural Predictivity Metric）。
+
+### 保留影像的神經反應預測
+
+<img data-source-asset-urls src="../../../assets/concept-animations/neuroai-heldout-readout-still.svg" data-motion-src="../../../assets/concept-animations/neuroai-heldout-readout-motion.svg" data-still-src="../../../assets/concept-animations/neuroai-heldout-readout-still.svg" alt="直線通過三個訓練點，接著凍結的外推關係預測保留影像的反應為八，最後才揭露觀測反應為七">
+
+*原創教學動畫（CC BY-SA 4.0）。* 純量特徵與神經反應構成三組訓練配對（1, 2）、（2, 4）、（3, 6）。線性擬合得到斜率 2、截距 0。凍結特徵擷取器與讀出映射，對保留影像的特徵值 4 預測反應 8；此後才揭露示意觀測值 7，得到絕對誤差 1。線段的繪製呈現擬合關係，而非最佳化軌跡。Yamins 等人（2014，Neural Predictivity Metric）在樣本影像上擬合模型單元的線性加權，再以未參與擬合的新影像驗證，並使用依神經反應變異校正的解釋變異量。此處純量數值與絕對誤差皆為示意，不是論文實測資料或其神經預測力指標。 在 MkDocs 使用播放／暫停，或查看[GitHub 可讀的靜態預覽](../../../assets/concept-animations/neuroai-heldout-readout-still.svg)。
+
+### 表徵相異度矩陣
+
+<img data-source-asset-urls src="../../../assets/concept-animations/neuroai-rdm-geometry-still.svg" data-motion-src="../../../assets/concept-animations/neuroai-rdm-geometry-motion.svg" data-still-src="../../../assets/concept-animations/neuroai-rdm-geometry-still.svg" alt="兩組不同座標系統中的刺激三角形逐步繪製三條配對邊，並揭露對稱的平方距離矩陣項目，最後得到相同矩陣">
+
+*原創教學動畫（CC BY-SA 4.0）。* 三個刺激特徵 A、B、C 的位置分別為（0, 0）、（2, 0）、（0, 1）。第二組表徵空間是第一組交換座標軸（鏡射）與平移後的結果。兩個空間的 AB、AC、BC 平方歐氏相異度皆為 4、1、5；每條邊對應兩個對稱矩陣項目，對角線預先為零。相同相異度矩陣不代表單元座標或計算機制相同。表徵相似度分析（RSA）比較對應刺激配對，不必建立單元的一對一對應（Kriegeskorte、Mur 與 Bandettini，2008）；Yamins 等人（2014，圖 4）使用秩相關比較群體相異度矩陣。此無雜訊幾何算例為便於說明而採用平方歐氏距離，並非論文的實測反應或完整分析。 在 MkDocs 使用播放／暫停，或查看[GitHub 可讀的靜態預覽](../../../assets/concept-animations/neuroai-rdm-geometry-still.svg)。
+
+以 Tab 聚焦圖形視窗，再使用左右方向鍵捲動；播放控制仍可使用。
 
 ## 結果
 
@@ -79,7 +93,9 @@ aliases:
 - Krizhevsky, A., Sutskever, I. & Hinton, G. E.（2012）。ImageNet Classification with Deep Convolutional Neural Networks. *Advances in Neural Information Processing Systems 25*。https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html — 使深度模型在大規模物件辨識中變得實用的卷積網路。
 - Cadieu, C. F., 等人（2014）。Deep Neural Networks Rival the Representation of Primate IT Cortex for Core Visual Object Recognition. *PLoS Computational Biology*。https://doi.org/10.1371/journal.pcbi.1003963 — 報告針對物件辨識訓練的深度網路，其表徵與靈長類 IT 皮質相當，是與 Yamins 等人研究同時期的發現。
 
+- Kriegeskorte, N., Mur, M. & Bandettini, P.（2008）。Representational similarity analysis – connecting the branches of systems neuroscience. *Frontiers in Systems Neuroscience*。https://doi.org/10.3389/neuro.06.004.2008 — 定義以刺激為索引的相異度矩陣，並比較大腦與模型表徵的幾何結構。
+
 ### 綜述與回顧
 
-- Kriegeskorte, N.（2008）。Matching categorical object representations in inferior temporal cortex of man and monkey. *Neuron*。https://doi.org/10.1016/j.neuron.2008.10.043 — 提出表徵相似度分析，這是本研究所用來比較模型與大腦表徵的方法。
+- Kriegeskorte, N., 等人（2008）。Matching categorical object representations in inferior temporal cortex of man and monkey. *Neuron*。https://doi.org/10.1016/j.neuron.2008.10.043 — 比較人類與獼猴 IT 的反應模式相異度，發現共通的類別組織及類別內個別樣本相似性。
 - Schrimpf, M., 等人（2021）。The neural architecture of language: Integrative modeling converges on predictive processing. *PNAS*。https://doi.org/10.1073/pnas.2105646118 — 顯示預測下一個詞的語言模型能預測語言網路的大腦反應，而預測得越好，與大腦的吻合度也越高。

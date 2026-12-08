@@ -36,6 +36,16 @@ The steps of the proposed account are:
 
 Step 3 is what distinguishes attention from the bottom-up signal. The bias can be set by location, by a feature such as colour, or by a learned target.
 
+### Attention changes the mixture
+
+<div tabindex="0" role="region" style="max-width:100%;overflow-x:auto;" aria-label="Horizontally scrollable teaching animation">
+  <img data-source-asset-urls src="../../../assets/concept-animations/attention-biased-mixture-still.svg" data-motion-src="../../../assets/concept-animations/attention-biased-mixture-motion.svg" data-still-src="../../../assets/concept-animations/attention-biased-mixture-still.svg" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;" alt="Two fixed responses of 80 and 20 are mixed with changing attention weights; a synchronized marker moves between 35 and 65 on the response scale.">
+</div>
+
+*Original teaching animation, CC BY-SA 4.0. Use Play/Pause on the website (Tab to focus, then Enter or Space). Values are schematic, not measured data. [GitHub-readable still preview](../../../assets/concept-animations/attention-biased-mixture-still.svg).*
+
+The two fixed numbers, 80 and 20, represent the responses to A and B when presented alone. For the toy mixture, weight A by w and B by (1 − w), giving 80w + 20(1 − w). Equal weighting yields 50; shifting A's weight to 0.75 yields 65, and shifting it to 0.25 yields 35. Watch the blue share expand or contract while the green response marker moves. The inputs never change. This illustrates the qualitative biased-competition account of Desimone and Duncan (1995), not a fitted neural response or a claim that the biological circuit implements a linear weighted average.
+
 ## Results
 
 The review reports that, when two stimuli are in a receptive field, the response to the pair is reduced relative to the attended stimulus alone, and that attention moves the response toward the attended stimulus. The effect is found across several visual areas. The paper summarises these findings qualitatively. Check the full text before quoting specific values.
