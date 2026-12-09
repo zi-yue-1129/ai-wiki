@@ -52,6 +52,18 @@ A network with $d$ neurons can represent many more than $d$ features if features
 - **Path patching and circuit discovery** (Conmy et al., 2023): search automatically for the edges of a circuit whose ablation changes the behaviour most, rather than inspecting components by hand.
 - **Feature analysis**: decompose activations into features, usually with sparse autoencoders, and test whether the features are causally used.
 
+### Visual walkthrough: Activation patching with partial recovery
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/circuit-activation-patching-still.svg" width="640" data-motion-src="../../assets/concept-animations/circuit-activation-patching-motion.svg" data-still-src="../../assets/concept-animations/circuit-activation-patching-still.svg" alt="Copy the clean activation h into a corrupted run while keeping r corrupted; the output recovers from minus one to three, below the clean value five.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In a toy computation $y=2h+r$, a clean run has $(h,r)=(2,1)$ and $y=5$, while the corrupted run has $(0,-1)$ and $y=-1$. The teal signal follows the patch: copy only the clean activation $h=2$ into a fresh corrupted run and recompute the output, keeping $r=-1$. The result is $y=3$, recovering four of the six lost score units. The third row initially repeats the corrupted state and then changes when the patch arrives. This intervention shows a causal contribution of $h$ under this particular corruption and output metric, not that $h$ is the sole cause or that a real circuit has been identified. In a real network, downstream activations are recomputed and effects may depend on the patch site, corruption and metric.
+
+On the MkDocs site, use **Play/Pause**, or view the [GitHub-readable static preview](../../assets/concept-animations/circuit-activation-patching-still.svg). Scroll horizontally on narrow screens. Values are illustrative, **not measured model outputs**.
+
 ## Connections
 
 Neuroscience faces the same kind of question, how a distributed system computes, but neuroscientists cannot inspect every unit or set every weight. Jonas and Kording (2017) argue that standard neuroscience methods would struggle even on a microprocessor whose design is known, which is a caution for both fields. Interpretability is also a source of analogies for neuroscience, such as the idea of a unit tuned to a concept, discussed in [computational neuroscience](../../brain-mind/computational-neuroscience/index.md). For background on the transformer architecture, see [transformers](../../theory/models/transformer/index.md).
