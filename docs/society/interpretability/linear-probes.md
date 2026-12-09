@@ -38,6 +38,18 @@ $$
 
 and only $W$ and $b$ are learned. Training minimises the cross-entropy between $\hat{y}$ and the true labels.
 
+### Visual walkthrough: training only the readout
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/linear-probe-frozen-boundary-still.svg" width="640" data-motion-src="../../assets/concept-animations/linear-probe-frozen-boundary-motion.svg" data-still-src="../../assets/concept-animations/linear-probe-frozen-boundary-still.svg" alt="Four frozen activation points stay fixed while a linear probe rotates its decision boundary over six gradient updates; training cross-entropy falls from 0.813 to 0.157.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The gray squares and teal circles are two classes with frozen activations at coordinates $(-1,-1),(-1,1)$ and $(1,-1),(1,1)$. For a binary logistic readout, initialise $w=(0,1)$ and hold the bias at zero (its full-batch gradient is zero by symmetry). Six full-batch gradient-descent updates on mean binary cross-entropy with learning rate 1 rotate the boundary $w^\top h=0$. The orange marker on the loss curve advances with the discrete updates; the fixed points never move. Training accuracy rises from 2/4 to 4/4 and loss falls from 0.813 to 0.157. These are computed values for a synthetic four-point training set, not held-out accuracy or evidence that the original model uses the decoded feature.
+
+On the MkDocs site, use **Play/Pause**; pausing shows the complete still. A [GitHub-readable static preview](../../assets/concept-animations/linear-probe-frozen-boundary-still.svg) is also available. Scroll horizontally on narrow screens. All values are illustrative, **not measured model outputs**.
+
 ## Results
 
 Alain and Bengio report that the linear separability of features increases monotonically with depth. They observe this for ResNet-50 and Inception v3, and also for a small convolutional network trained on MNIST. The conclusion is about how class information develops across layers, not about the network's final accuracy. Later work shows the other side of the same measurement: Li et al. (2023) find that a linear probe does not recover a board state from a sequence model trained on Othello moves, while a nonlinear probe does.

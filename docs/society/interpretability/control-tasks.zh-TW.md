@@ -28,7 +28,7 @@ aliases:
 
 ## 核心想法
 
-為每個詞彙類型指定一個隨機的輸出標籤，以此建立控制任務。能編碼語言性質的表徵，在真實任務上應得高分，在控制任務上應得低分。若探測器在兩者上都得高分，表示它是在記憶，而非讀取表徵。選擇性即為兩個分數之間的差距。
+為每個詞彙類型指定一個隨機的輸出標籤，以此建立控制任務。能編碼語言性質的表徵，在真實任務上應得高分，在控制任務上應得低分。若探測器在兩者上都得高分，表示其具有記住控制標籤的能力；不能僅憑真實任務高分就推論表徵的語言資訊易於讀取。選擇性即為兩個分數之間的差距。
 
 ## 方程式
 
@@ -39,6 +39,18 @@ $$
 $$
 
 探測器應以選擇性而非原始準確率來比較，因為選擇性把結果放在探測器容量的脈絡中。
+
+### 視覺導覽：準確率與選擇性
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/probe-control-selectivity-still.svg" width="640" data-motion-src="../../assets/concept-animations/probe-control-selectivity-motion.svg" data-still-src="../../assets/concept-animations/probe-control-selectivity-still.svg" alt="兩個探測器的真實任務皆答對十題中的九題，但控制任務分別答對三題與八題，選擇性分別為 60 與 10 個百分點。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 動畫逐一揭示評估樣本的預測是否正確，以勾號表示正確、叉號表示錯誤。兩個探測器在真實任務皆答對 9/10；A 在控制任務答對 3/10，B 答對 8/10，因此選擇性分別為 60 與 10 個百分點。控制標籤對**每個詞彙類型只隨機指定一次**，並在各次出現及資料切分間保持固定，而非每個 token 都重新抽樣。此處是假設的預測結果，用於說明計分而非探測器訓練；控制任務高分也不表示表徵中必然缺乏語言資訊。比較時應使用相對應的評估切分，並同時解讀兩項準確率與差距。
+
+在 MkDocs 網站使用 **播放／暫停**，暫停時顯示完整靜態結果。也可查看 [GitHub 靜態預覽](../../assets/concept-animations/probe-control-selectivity-still.svg)。手機可水平捲動圖示；圖中數值為示意，**不是模型實測結果**。
 
 ## 結果
 

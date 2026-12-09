@@ -39,6 +39,18 @@ $$
 
 其中只學習 $W$ 與 $b$。訓練最小化 $\hat{y}$ 與真實標籤之間的交叉熵。
 
+### 視覺導覽：只訓練讀出層
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/linear-probe-frozen-boundary-still.svg" width="640" data-motion-src="../../assets/concept-animations/linear-probe-frozen-boundary-motion.svg" data-still-src="../../assets/concept-animations/linear-probe-frozen-boundary-still.svg" alt="四個凍結的表徵點維持不動，線性探測器經六次梯度更新旋轉決策邊界，訓練交叉熵從 0.813 降至 0.157。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 灰色方塊與藍綠色圓點表示兩類凍結表徵，其座標分別為 $(-1,-1),(-1,1)$ 與 $(1,-1),(1,1)$。二元 logistic 讀出層的初始權重為 $w=(0,1)$，偏差固定為零（由對稱性可知其全批次梯度為零）。以學習率 1 對平均二元交叉熵執行六次全批次梯度下降，使決策邊界 $w^\top h=0$ 旋轉。損失曲線上的橘色標記隨離散更新前進，表徵點始終不動。訓練準確率由 2/4 升至 4/4，損失由 0.813 降至 0.157。這些數值由四個合成訓練樣本計算而得，不是保留測試集上的準確率，也不是原模型使用該解碼特徵的證據。
+
+在 MkDocs 網站使用 **播放／暫停**，暫停時顯示完整靜態結果。也可查看 [GitHub 靜態預覽](../../assets/concept-animations/linear-probe-frozen-boundary-still.svg)。手機可水平捲動圖示；圖中數值為示意，**不是模型實測結果**。
+
 ## 結果
 
 Alain 與 Bengio 報告，特徵的線性可分性隨深度單調增加。他們在 ResNet-50 與 Inception v3 上觀察到這一點，在一個於 MNIST 上訓練的小型卷積網路上也是如此。結論是關於類別資訊如何跨層發展，而不是關於網路的最終準確率。後續研究顯示同一測量的另一面：Li 等人（2023）發現，對於以 Othello 棋步訓練的序列模型，線性探測器無法恢復棋盤狀態，而非線性探測器可以。
