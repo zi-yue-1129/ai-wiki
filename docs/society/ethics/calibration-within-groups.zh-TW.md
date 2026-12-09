@@ -37,6 +37,14 @@ aliases:
 \Pr[Y=1 \mid S=s, A=a] = s \quad \text{對所有分數 } s \text{ 與所有群體 } a \text{ 成立}
 \]
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/group-calibration-pooled-cancellation-still.svg" data-motion-src="../../assets/concept-animations/group-calibration-pooled-cancellation-motion.svg" data-still-src="../../assets/concept-animations/group-calibration-pooled-cancellation-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="八筆分數皆為 0.5 的樣本共有四筆正類結果，依群體拆分後 A 群有四筆中的三筆為正類，B 群有四筆中的一筆為正類。"></div></div>
+
+按 Tab 將焦點移至圖區，再使用左右方向鍵捲動。MkDocs 提供播放／暫停及減少動態效果的回退預覽。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 八筆合成樣本的分數均為 0.5，實心圓代表觀察到正類結果，空心圓代表負類結果。合併後的結果發生比例為 4/8 = 0.5。同一批樣本移入各自的群體面板後，上方合併列重新顯示作為比較基準，並非新增資料。A 群的結果發生比例是 3/4 = 0.75，B 群則為 1/4 = 0.25。合併後的帶符號誤差互相抵銷，但各群的帶符號誤差（觀察比例減去預測分數）分別為 +0.25 與 −0.25。這是單一分數水準的反例，不是母體校準估計或完整的不可能性定理。數值為教學示意，非模型實測。 [GitHub 可讀的靜態概覽](../../assets/concept-animations/group-calibration-pooled-cancellation-still.svg).
+
 ## 結果
 
 Kleinberg 等人（2017）證明：若風險指派同時滿足三項條件，則該情境必須允許完美預測，或兩個群體的基礎比率必須相同。因此，當基礎比率不同時，群體內校準無法與兩項平衡條件同時成立，除非是這些特殊情況。

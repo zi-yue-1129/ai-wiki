@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "equalised-odds-conditional-rates": {
+      "origins": [
+        {
+          "origin_blob": "3c0e73f357322c579d37aef91d2a70cf2a393860",
+          "origin_commit": "28c7708f879d510d70f76a37cb70036c46b43a0d",
+          "path": "docs/assets/concept-animations/equalised-odds-conditional-rates-motion.svg"
+        },
+        {
+          "origin_blob": "7a5d49eba02f60bc6ea694a36527932b86c806d0",
+          "origin_commit": "28c7708f879d510d70f76a37cb70036c46b43a0d",
+          "path": "docs/assets/concept-animations/equalised-odds-conditional-rates-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "group-calibration-pooled-cancellation": {
+      "origins": [
+        {
+          "origin_blob": "937b67d82918aae7660af85e8776ca6cbede8b7d",
+          "origin_commit": "28c7708f879d510d70f76a37cb70036c46b43a0d",
+          "path": "docs/assets/concept-animations/group-calibration-pooled-cancellation-motion.svg"
+        },
+        {
+          "origin_blob": "65656026479a0be061692121e619ca16e436a364",
+          "origin_commit": "28c7708f879d510d70f76a37cb70036c46b43a0d",
+          "path": "docs/assets/concept-animations/group-calibration-pooled-cancellation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

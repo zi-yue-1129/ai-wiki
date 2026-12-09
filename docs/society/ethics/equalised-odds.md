@@ -39,6 +39,14 @@ With protected attribute \(A\), true outcome \(Y\), and prediction \(\hat{Y}\), 
 
 Equal opportunity is the weaker requirement that only the true-positive rate, for \(y=1\), be equal.
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/equalised-odds-conditional-rates-still.svg" data-motion-src="../../assets/concept-animations/equalised-odds-conditional-rates-motion.svg" data-still-src="../../assets/concept-animations/equalised-odds-conditional-rates-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="Group A has four positive and four negative labels; group B has eight positive and four negative labels. Selected markers reveal rates 75% and 25% in both groups, but totals are 4/8 and 7/12."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* In this synthetic example, the animation reveals positive decisions among true positives first, then among true negatives. Group A has four positive and four negative labels; three and one are selected, respectively. Group B has eight positive and four negative labels; six and one are selected. Both groups have TPR = 75% and FPR = 25%, so equalised odds holds in these sample counts. Yet the overall positive-decision rates are 4/8 = 50% and 7/12 ≈ 58.3%: different base rates can yield different marginal decisions even with identical conditional rates. The progressive highlighting is a counting walkthrough, not a changing classifier or a threshold optimiser. These counts are illustrative, not model measurements. [GitHub-readable static overview](../../assets/concept-animations/equalised-odds-conditional-rates-still.svg).
+
 ## Results
 
 Hardt et al. (2016) use a credit-default case study with a sample of 301,536 TransUnion TransRisk scores from 2003, a fixed 82/18 cost ratio and a 620 cutoff. They report the fraction of maximum profit that each rule attains at an 82% non-default threshold:
