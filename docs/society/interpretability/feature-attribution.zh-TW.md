@@ -45,6 +45,18 @@ aliases:
 
 **擾動與賽局理論方法**把模型當作黑箱。它們改變輸入、觀察輸出，並擬合或平均其效應。LIME 在單一輸入周圍擬合一個簡單的代理模型，SHAP 則對特徵的各種聯盟，平均每個特徵的邊際貢獻。
 
+### 動態圖解：改變歸因的參考輸入
+
+固定模型分數與輸入：人工線性函數 F(A,B)=2A+B 在 (3,2) 的輸出為 8。當參考輸入 (r,0) 的 r 從 0 移到 2，積分梯度（見參考文獻 Sundararajan 等人，2017）得到兩個特徵的貢獻 2(3−r) 與 2，參考分數則為 2r。堆疊長條的總分維持 8，只有參考分數與特徵 A 的貢獻重新分配。r=0 時三個部分為 0、6、2；r=2 時為 4、2、2。因此兩個歸因值的總和從 8 變成 4，符合相對於所選參考輸入的完備性。每單位分數對應 70 個 SVG 像素。此精確的解析示例**不是模型實測資料**，也不表示所有歸因方法都具有相同的參考語意，或歸因值等同於真實世界的因果效應。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/attribution-reference-shift-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/attribution-reference-shift-motion.svg" data-still-src="../../assets/concept-animations/attribution-reference-shift-still.svg" alt="固定分數八分解為逐漸增加的參考分數、逐漸縮小的特徵 A 貢獻與固定的特徵 B 貢獻。">
+</div>
+</div>
+
+*原創連續教學動畫，CC BY-SA 4.0。* MkDocs 可播放／暫停；使用 Tab 聚焦圖區，再按左右方向鍵水平捲動。動畫單向掃描、停留後重設；重設不代表逆向計算。[GitHub 靜態預覽](../../assets/concept-animations/attribution-reference-shift-still.svg)亦適用於減少動態效果。
+
 ## 主要方法
 
 - **[顯著性圖](saliency-maps.md)（Simonyan 等人，2014）。** 輸出對輸入的梯度。它快速且只需反向傳播，但對梯度的局部行為敏感，且不滿足可加性。

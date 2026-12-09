@@ -9679,6 +9679,37 @@
       ],
       "viewBox": "0 0 720 400"
     }
+,
+    "structural-probe-tree-geometry": {
+      "origins": [
+        {
+          "origin_blob": "8c86dc8a5d197fcce0ca8dca3b6d3c9d7a2c1b37",
+          "origin_commit": "9123aceb1a772866d28515b5d936e71100215bac",
+          "path": "docs/assets/concept-animations/structural-probe-tree-geometry-motion.svg"
+        },
+        {
+          "origin_blob": "800ee0d6ddb5b97cc1c0f7ea3d6fe21414e72f8c",
+          "origin_commit": "9123aceb1a772866d28515b5d936e71100215bac",
+          "path": "docs/assets/concept-animations/structural-probe-tree-geometry-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "attribution-reference-shift": {
+      "origins": [
+        {
+          "origin_blob": "5662b2f981b41fd2a828f69e7708a675770398f7",
+          "origin_commit": "9123aceb1a772866d28515b5d936e71100215bac",
+          "path": "docs/assets/concept-animations/attribution-reference-shift-motion.svg"
+        },
+        {
+          "origin_blob": "63d227df24f3bc450587661ae244b9f4122b975f",
+          "origin_commit": "9123aceb1a772866d28515b5d936e71100215bac",
+          "path": "docs/assets/concept-animations/attribution-reference-shift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    }
   },
   "extra": {
     "fp8-rounding-grid-motion.svg": {
