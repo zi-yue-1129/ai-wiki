@@ -37,6 +37,14 @@ aliases:
 
 **訓練中（DP-SGD）。** Abadi 等人（2016）把這個概念用於隨機梯度下降：限制每個樣本梯度的大小，並在每次更新前對合併後的梯度加入雜訊。隱私會計器再追蹤所有訓練步驟的總隱私成本。
 
+### 動畫解讀
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/dp-sgd-clipped-noisy-sum-still.svg" data-motion-src="../../assets/concept-animations/dp-sgd-clipped-noisy-sum-motion.svg" data-still-src="../../assets/concept-animations/dp-sgd-clipped-noisy-sum-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="過長的逐樣本梯度縮至裁剪圓內；裁剪後的梯度相加形成向上的向量，再加入虛線表示的雜訊位移，形成新的斜向向量。"></div></div>
+
+按 Tab 將焦點移至圖形區域，再使用左右方向鍵捲動。MkDocs 提供播放／暫停與減少動態效果的回退顯示。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 合成梯度為 (3, 0)、(0, 1)、(−1, 0)。使用範數上限 C = 1 逐樣本進行 L2 裁剪，只會將第一個向量縮至 (1, 0)。裁剪後的總和為 (0, 1)，加入示意雜訊 (0.5, −0.5) 後得到 (0.5, 0.5)。若固定批次大小為三，更新前會將此含雜訊總和除以三。DP-SGD 對總和加入各座標標準差為 σC 的高斯雜訊；動畫使用單一指定的位移，並非真正抽樣或 ε 的估計。隱私保證還需要考量抽樣機制、相鄰資料集定義、雜訊倍率、步數與隱私會計（見下方 Abadi 等人，2016）。 [GitHub 可讀靜態圖](../../assets/concept-animations/dp-sgd-clipped-noisy-sum-still.svg).
+
 ## 結果
 
 Dwork 等人（2006）提供形式化的保證與校準雜訊的方法，而非實證的基準測試。Abadi 等人（2016）報告，具非凸目標函數的深度神經網路可以在適度的隱私預算下訓練。準確度的實際取捨取決於任務、資料集與隱私預算，因此比較時應以具體的論文為準。

@@ -36,6 +36,14 @@ With protected attribute \(A\) and prediction \(\hat{Y}\), demographic parity ho
 \Pr[\hat{Y}=1 \mid A=a] = \Pr[\hat{Y}=1 \mid A=b] \quad \text{for all groups } a, b.
 \]
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/demographic-parity-threshold-sweep-still.svg" data-motion-src="../../assets/concept-animations/demographic-parity-threshold-sweep-motion.svg" data-still-src="../../assets/concept-animations/demographic-parity-threshold-sweep-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="Two groups of four scores; a moving shared threshold shades positive decisions to its right. At threshold 0.5 both groups have two positive decisions."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* In this synthetic example, group A has scores (0.2, 0.4, 0.65, 0.8) and group B has (0.1, 0.35, 0.55, 0.7). A decision is positive if its score is at least the threshold. The dashed threshold sweeps left, increasing the positive region: at 0.75 the rates are 1/4 and 0/4; at 0.5 they are 2/4 and 2/4; at 0.25 they are 3/4 and 3/4. Equal rates at particular thresholds do not establish equality of error rates or accuracy; no ground-truth labels are used. The values are illustrative, not model measurements. [GitHub-readable static overview](../../assets/concept-animations/demographic-parity-threshold-sweep-still.svg).
+
 ## Results
 
 - **Disparate impact and leakage.** Feldman et al. (2015) adopt a generalised four-fifths rule, under which a data set has disparate impact when the ratio of positive-decision rates is at most τ = 0.8. They show that a data set admits disparate impact if and only if the protected attribute can be predicted from the non-protected features with balanced error rate at most 1/2 − β/8, where β is the fraction of the protected group that is selected. They also give a repair that moves non-protected values toward a median distribution within each group, with a parameter λ controlling how much repair is applied.

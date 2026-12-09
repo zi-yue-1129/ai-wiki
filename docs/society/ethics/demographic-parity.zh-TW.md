@@ -37,6 +37,14 @@ aliases:
 \Pr[\hat{Y}=1 \mid A=a] = \Pr[\hat{Y}=1 \mid A=b] \quad \text{對所有群體 } a, b \text{ 成立}
 \]
 
+### 動畫解讀
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/demographic-parity-threshold-sweep-still.svg" data-motion-src="../../assets/concept-animations/demographic-parity-threshold-sweep-motion.svg" data-still-src="../../assets/concept-animations/demographic-parity-threshold-sweep-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="兩群各有四個分數；共同閾值移動，右側陰影代表正向決策。在閾值 0.5 時兩群各有兩個正向決策。"></div></div>
+
+按 Tab 將焦點移至圖形區域，再使用左右方向鍵捲動。MkDocs 提供播放／暫停與減少動態效果的回退顯示。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 此合成範例中，A 群分數為 (0.2, 0.4, 0.65, 0.8)，B 群為 (0.1, 0.35, 0.55, 0.7)。分數大於或等於閾值即為正向決策。虛線閾值向左移動，正向區域隨之擴大：在 0.75 時，兩群比率為 1/4、0/4；在 0.5 時為 2/4、2/4；在 0.25 時為 3/4、3/4。特定閾值下的比率相等，不代表錯誤率或準確率相等；此例沒有使用真實標籤。數值僅供教學示意，並非模型實測值。 [GitHub 可讀靜態圖](../../assets/concept-animations/demographic-parity-threshold-sweep-still.svg).
+
 ## 結果
 
 - **差別影響與資訊洩漏。** Feldman 等人（2015）採用推廣的四分之五規則：當正向決定比率的比值至多為 τ = 0.8 時，資料集具有差別影響。他們證明，資料集具有差別影響，若且唯若可以從非受保護的特徵預測出受保護屬性，且平衡錯誤率至多為 1/2 − β/8，其中 β 是受保護群體被選中的比例。他們也提出一種修復方法，將非受保護的數值朝各群體內的中位數分布移動，並以參數 λ 控制修復的程度。

@@ -34,6 +34,14 @@ Add random noise to the output, scaled to how much one record could change the a
 
 **In training (DP-SGD).** Abadi et al. (2016) adapted this idea to stochastic gradient descent: each example's gradient is limited in size, and noise is added to the combined gradient before each update. A privacy accountant then tracks the total privacy cost across all training steps.
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/dp-sgd-clipped-noisy-sum-still.svg" data-motion-src="../../assets/concept-animations/dp-sgd-clipped-noisy-sum-motion.svg" data-still-src="../../assets/concept-animations/dp-sgd-clipped-noisy-sum-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="The long per-example gradient shrinks to the clipping circle; clipped gradients sum to an upward vector, then a dashed noise displacement produces a new diagonal vector."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* The synthetic gradients are (3, 0), (0, 1), and (−1, 0). Per-example L2 clipping with norm bound C = 1 scales only the first vector, to (1, 0). The clipped sum is (0, 1); adding an illustrative noise draw (0.5, −0.5) gives (0.5, 0.5). A fixed batch of three would divide this noisy sum by three before the update. In DP-SGD the noise added to the sum is sampled from a Gaussian with standard deviation σC per coordinate; the animation shows one chosen displacement, not an actual random draw or an estimate of ε. A privacy guarantee also requires the sampling mechanism, adjacency definition, noise multiplier, number of steps and privacy accounting (Abadi et al., 2016, below). [GitHub-readable static overview](../../assets/concept-animations/dp-sgd-clipped-noisy-sum-still.svg).
+
 ## Results
 
 Dwork et al. (2006) give a formal guarantee and a method for calibrating noise, rather than an empirical benchmark. Abadi et al. (2016) report that deep neural networks with non-convex objectives can be trained under a modest privacy budget. The exact accuracy trade-off depends on the task, the dataset and the privacy budget, so comparisons should be made against the specific paper.
