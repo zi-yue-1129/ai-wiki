@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "probe-control-selectivity": {
+      "origins": [
+        {
+          "origin_blob": "24243a839867b2a1e1258f94554a2b919aad89cc",
+          "origin_commit": "3918080c7ef84ad03a0d26d255739fbd26eade82",
+          "path": "docs/assets/concept-animations/probe-control-selectivity-motion.svg"
+        },
+        {
+          "origin_blob": "7b25db8f2d371f2cb75dd049f6cc8338aaf0bc01",
+          "origin_commit": "3918080c7ef84ad03a0d26d255739fbd26eade82",
+          "path": "docs/assets/concept-animations/probe-control-selectivity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "linear-probe-frozen-boundary": {
+      "origins": [
+        {
+          "origin_blob": "84a13c2f2d77c987dba3b5a04c1c6f556d41a441",
+          "origin_commit": "3918080c7ef84ad03a0d26d255739fbd26eade82",
+          "path": "docs/assets/concept-animations/linear-probe-frozen-boundary-motion.svg"
+        },
+        {
+          "origin_blob": "d9781f947ae6c9816223af702f0d736a8443237d",
+          "origin_commit": "3918080c7ef84ad03a0d26d255739fbd26eade82",
+          "path": "docs/assets/concept-animations/linear-probe-frozen-boundary-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
