@@ -36,6 +36,14 @@ For score \(S\) and protected attribute \(A\), calibration within groups holds w
 \Pr[Y=1 \mid S=s, A=a] = s \quad \text{for all scores } s \text{ and all groups } a.
 \]
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/group-calibration-pooled-cancellation-still.svg" data-motion-src="../../assets/concept-animations/group-calibration-pooled-cancellation-motion.svg" data-still-src="../../assets/concept-animations/group-calibration-pooled-cancellation-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="Eight examples with score 0.5 and four positive outcomes split into group A with three of four positive and group B with one of four positive."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* All eight synthetic examples have score 0.5. Filled circles indicate an observed positive outcome; open circles indicate a negative outcome. The pooled outcome frequency is 4/8 = 0.5. The same examples move into their group panels; the pooled row is then restored as a reference, not additional data. Group A has outcome frequency 3/4 = 0.75 and group B has 1/4 = 0.25. The pooled signed errors cancel, but the group-specific signed errors (observed frequency minus score) are +0.25 and −0.25. This is a counterexample at a single score level, not an estimate of population calibration or a complete impossibility theorem. The values are illustrative, not model measurements. [GitHub-readable static overview](../../assets/concept-animations/group-calibration-pooled-cancellation-still.svg).
+
 ## Results
 
 Kleinberg et al. (2017) prove that if a risk assignment satisfies all three conditions, then the instance must allow perfect prediction or the two groups must have the same base rate. Calibration within groups therefore cannot hold together with both balance conditions when base rates differ, except in these special cases.

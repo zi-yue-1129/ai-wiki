@@ -40,6 +40,14 @@ aliases:
 
 機會均等是較弱的要求，它只要求 \(y=1\) 時的真陽性率相等。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/equalised-odds-conditional-rates-still.svg" data-motion-src="../../assets/concept-animations/equalised-odds-conditional-rates-motion.svg" data-still-src="../../assets/concept-animations/equalised-odds-conditional-rates-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="A 群有四筆正類與四筆負類標籤，B 群有八筆正類與四筆負類標籤；逐步顯示兩群真陽性率皆為 75%、假陽性率皆為 25%，但整體正向決策率分別是 4/8 與 7/12。"></div></div>
+
+按 Tab 將焦點移至圖區，再使用左右方向鍵捲動。MkDocs 提供播放／暫停及減少動態效果的回退預覽。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 這個合成範例先顯示真實正類中的正向決策，再顯示真實負類中的正向決策。A 群有四筆正類、四筆負類，分別有三筆與一筆獲得正向決策；B 群有八筆正類、四筆負類，分別有六筆與一筆獲得正向決策。兩群 TPR 皆為 75%、FPR 皆為 25%，因此在這組樣本計數中符合等化勝算。然而整體正向決策率分別為 4/8 = 50% 與 7/12 ≈ 58.3%：基礎比率不同，即使條件決策率相同，邊際決策率仍可能不同。逐步標示是在解說計數過程，而非改變分類器或最佳化決策門檻。數值為教學示意，非模型實測。 [GitHub 可讀的靜態概覽](../../assets/concept-animations/equalised-odds-conditional-rates-still.svg).
+
 ## 結果
 
 Hardt 等人（2016）使用信用違約的案例研究，樣本為 2003 年的 301,536 筆 TransUnion TransRisk 分數，成本比率固定為 82/18，門檻為 620。在 82% 不違約的門檻下，各規則達到最大利潤的比例如下：
