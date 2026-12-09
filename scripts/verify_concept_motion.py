@@ -16,7 +16,7 @@ ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
     'structural-probe-tree-geometry': 'society/interpretability/probing',
-    'attribution-reference-shift': 'society/interpretability/feature-attribution',
+    'attribution-reference-shift': 'society/interpretability/integrated-gradients',
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',

@@ -44,18 +44,6 @@ Attribution methods fall into two broad families.
 
 **Perturbation and game-theoretic methods** treat the model as a black box. They change the input, observe the output, and fit or average the effects. LIME fits a simple surrogate around one input, and SHAP averages each feature's marginal contribution over coalitions of features.
 
-### Visual walkthrough: changing the attribution reference
-
-Hold the model score and input fixed: the synthetic linear function F(A,B)=2A+B at (3,2) returns 8. For a reference (r,0), with r moving from 0 to 2, integrated gradients (see Sundararajan et al., 2017 in References) gives feature contributions 2(3−r) and 2. The reference score is 2r. The stacked bar preserves the total score of 8 while redistributing the decomposition between the reference and feature A. At r=0 the three parts are 0, 6, 2; at r=2 they are 4, 2, 2. The sum of the two attributions therefore changes from 8 to 4, as required by completeness relative to the selected reference. Each segment uses 70 SVG pixels per score unit. This exact analytic example is **not measured model data** and does not imply that all attribution methods share the same reference semantics or that an attribution is a real-world causal effect.
-
-<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
-<div style="width:640px;min-width:640px">
-<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/attribution-reference-shift-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/attribution-reference-shift-motion.svg" data-still-src="../../assets/concept-animations/attribution-reference-shift-still.svg" alt="A fixed score of eight is split into a growing reference component, a shrinking feature A component, and a constant feature B component.">
-</div>
-</div>
-
-*Original continuous instructional animation, CC BY-SA 4.0.* Use Play/Pause on MkDocs; focus the figure with Tab and scroll with the arrow keys. The sweep holds and resets rather than depicting a reverse computation. The [GitHub static preview](../../assets/concept-animations/attribution-reference-shift-still.svg) also serves as the reduced-motion fallback.
-
 ## Key methods
 
 - **[Saliency maps](saliency-maps.md) (Simonyan et al., 2014).** The gradient of the output with respect to the input. It is fast and needs only backpropagation, but it is sensitive to the gradient's local behaviour and does not satisfy additivity.
