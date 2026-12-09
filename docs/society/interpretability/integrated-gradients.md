@@ -21,7 +21,7 @@ Plain gradients, as used in saliency maps, can be unreliable: in saturated regio
 
 ## Core idea
 
-Choose a baseline $x'$ that carries no information, such as a black image or a zero vector. Move from the baseline to the input along a straight line and add up the gradients along the way. The total is the attribution for each feature, measured relative to the baseline.
+Choose a baseline $x'$ for comparison, such as a black image or a zero vector; neither is guaranteed to be neutral for a given model or application. Move from the baseline to the input along a straight line and add up the gradients along the way. The total is the attribution for each feature, measured relative to the baseline.
 
 ## Equation
 
@@ -41,6 +41,18 @@ In practice the integral is approximated by a sum over a finite number of steps.
 Focus the figure area with Tab, then use the Left and Right arrow keys to scroll.The animation begins at baseline 0; shading shows the integral accumulated to the current position. The reverse sweep replays the illustration, rather than defining another negative attribution.
 
 *Original continuous teaching animation, CC BY-SA 4.0.* The orange marker traces the baseline-to-input path while the shaded area accumulates the gradients. For the **synthetic analytic example** $F(x)=1-e^{-4x}$ with baseline $0$ and input $1$, the endpoint derivative is $F'(1)=4e^{-4}\approx0.073$ but the integral is $\mathrm{IG}=F(1)-F(0)=1-e^{-4}\approx0.982$. In one dimension the path integral equals the output difference; this does **not** validate any attribution as a real-world causal explanation. MkDocs adds Play/Pause and a reduced-motion fallback; narrow screens can be scrolled horizontally. [GitHub-readable static overview](../../assets/concept-animations/integrated-gradients-path-still.svg).
+
+### Visual walkthrough: changing the attribution reference
+
+Hold the model score and input fixed: the synthetic linear function F(A,B)=2A+B at (3,2) returns 8. For a reference (r,0), with r moving from 0 to 2, integrated gradients (see Sundararajan et al., 2017 in References) gives feature contributions 2(3−r) and 2. The reference score is 2r. The stacked bar preserves the total score of 8 while redistributing the decomposition between the reference and feature A. At r=0 the three parts are 0, 6, 2; at r=2 they are 4, 2, 2. The sum of the two attributions therefore changes from 8 to 4, as required by completeness relative to the selected reference. Each segment uses 70 SVG pixels per score unit. This exact analytic example is **not measured model data** and does not imply that all attribution methods share the same reference semantics or that an attribution is a real-world causal effect.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/attribution-reference-shift-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/attribution-reference-shift-motion.svg" data-still-src="../../assets/concept-animations/attribution-reference-shift-still.svg" alt="A fixed score of eight is split into a growing reference component, a shrinking feature A component, and a constant feature B component.">
+</div>
+</div>
+
+*Original continuous instructional animation, CC BY-SA 4.0.* Use Play/Pause on MkDocs; focus the figure with Tab and scroll with the arrow keys. The sweep holds and resets rather than depicting a reverse computation. The [GitHub static preview](../../assets/concept-animations/attribution-reference-shift-still.svg) also serves as the reduced-motion fallback.
 
 ## Results
 

@@ -45,6 +45,18 @@ aliases:
 
 比較各層可以顯示資訊在何處出現、又在何處消失。Alain 與 Bengio（2016）在一個深度影像網路的每個深度上使用線性探測器，發現類別標籤的線性可分性通常隨深度增加。他們的工作使探測成為標準的診斷工具。
 
+### 動態圖解：結構探測器的表徵幾何
+
+結構探測器擬合線性映射，使轉換後表徵的**平方**歐氏距離近似依存句法樹中詞語間的邊數（Hewitt 與 Manning，2019；見參考文獻）。此人工示例的樹包含 A–B 與 A–C 兩條邊，凍結的輸入座標為 A=(0,0)、B=(1,0)、C=(1,1)。動畫展示將 (u,v) 映射為 (u−tv,v) 的線性映射族，其中 t 從 0 增加到 1。A、B 保持不動，C 連續移至 (0,1)。AB、AC、BC 的平方距離起初為 1、2、1，最後為 1、1、2，與樹上的距離一致。橘色虛線代表沒有直接相連的 BC 配對，並不是額外的樹邊。掃描是人為設定的內插，**不是擬合的訓練軌跡或模型實測結果**。成功還原樹的幾何結構，不代表原模型因果性地使用該結構。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/structural-probe-tree-geometry-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/structural-probe-tree-geometry-motion.svg" data-still-src="../../assets/concept-animations/structural-probe-tree-geometry-still.svg" alt="含 AB 與 AC 兩條邊的樹與三個轉換後座標比較；C 向左移動，直至平方距離與樹的邊數相符。">
+</div>
+</div>
+
+*原創連續教學動畫，CC BY-SA 4.0。* MkDocs 可播放／暫停；使用 Tab 聚焦圖區，再按左右方向鍵水平捲動。動畫單向掃描、停留後重設；重設不代表逆向計算。[GitHub 靜態預覽](../../assets/concept-animations/structural-probe-tree-geometry-still.svg)亦適用於減少動態效果。
+
 ## 主要方法
 
 - **[線性探測器](linear-probes.md)（Alain & Bengio, 2016）。** 每一層訓練一個線性分類器，以顯示類別資訊如何隨深度發展。此方法簡單快速；其弱點在於它報告的是可解碼性，而非使用情形。

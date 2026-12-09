@@ -1,7 +1,7 @@
 ---
 status: complete
 last_reviewed: 2026-10-28
-translation_reviewed: 2026-11-18
+translation_reviewed: 2026-12-10
 related:
   - society/interpretability
 tags:
@@ -22,7 +22,7 @@ aliases:
 
 ## 核心想法
 
-選擇一個不含資訊的基準 $x'$，例如全黑影像或零向量。沿直線從基準移動到輸入，並沿途把梯度加總。總和即為每個特徵的歸因，相對於基準計算。
+選擇一個用於比較的基準 $x'$，例如全黑影像或零向量；這些選擇不保證在特定模型或應用中是中性的。沿直線從基準移動到輸入，並沿途把梯度加總。總和即為每個特徵的歸因，相對於基準計算。
 
 ## 方程式
 
@@ -42,6 +42,18 @@ $$
 以 Tab 聚焦圖表區，再按左右方向鍵捲動。動畫從基準 0 開始，陰影顯示到目前位置為止的累積積分；反向移動是重播示範，不是另一個負歸因。
 
 *原創連續教學動畫，CC BY-SA 4.0。* 橘色標記沿基準到輸入的路徑移動，右側著色面積表示已累積的梯度。對**人工解析式示例** $F(x)=1-e^{-4x}$，基準為 $0$、輸入為 $1$，終點導數 $F'(1)=4e^{-4}\approx0.073$，但積分梯度 $\mathrm{IG}=F(1)-F(0)=1-e^{-4}\approx0.982$。在一維情況，路徑積分等於輸出差值；這**不能證明歸因具有現實世界的因果意義**。MkDocs 提供播放／暫停與減少動態效果時的靜態回退；窄螢幕可水平捲動。[GitHub 可閱讀的靜態預覽](../../assets/concept-animations/integrated-gradients-path-still.svg)。
+
+### 動態圖解：改變歸因的參考輸入
+
+固定模型分數與輸入：人工線性函數 F(A,B)=2A+B 在 (3,2) 的輸出為 8。當參考輸入 (r,0) 的 r 從 0 移到 2，積分梯度（見參考文獻 Sundararajan 等人，2017）得到兩個特徵的貢獻 2(3−r) 與 2，參考分數則為 2r。堆疊長條的總分維持 8，只有參考分數與特徵 A 的貢獻重新分配。r=0 時三個部分為 0、6、2；r=2 時為 4、2、2。因此兩個歸因值的總和從 8 變成 4，符合相對於所選參考輸入的完備性。每單位分數對應 70 個 SVG 像素。此精確的解析示例**不是模型實測資料**，也不表示所有歸因方法都具有相同的參考語意，或歸因值等同於真實世界的因果效應。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/attribution-reference-shift-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/attribution-reference-shift-motion.svg" data-still-src="../../assets/concept-animations/attribution-reference-shift-still.svg" alt="固定分數八分解為逐漸增加的參考分數、逐漸縮小的特徵 A 貢獻與固定的特徵 B 貢獻。">
+</div>
+</div>
+
+*原創連續教學動畫，CC BY-SA 4.0。* MkDocs 可播放／暫停；使用 Tab 聚焦圖區，再按左右方向鍵水平捲動。動畫單向掃描、停留後重設；重設不代表逆向計算。[GitHub 靜態預覽](../../assets/concept-animations/attribution-reference-shift-still.svg)亦適用於減少動態效果。
 
 ## 結果
 

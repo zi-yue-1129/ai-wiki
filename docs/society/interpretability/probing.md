@@ -44,6 +44,18 @@ The usual procedure has four steps:
 
 Comparing layers shows where information appears and where it disappears. Alain and Bengio (2016) used linear probes at each depth of a deep image network and found that linear separability of the class labels generally increased with depth. Their work made the probe a standard diagnostic.
 
+### Visual walkthrough: structural probe geometry
+
+A structural probe fits a linear map so that **squared** Euclidean distances between transformed representations approximate the number of edges between words in a dependency tree (Hewitt & Manning, 2019; see References). In this synthetic example, the tree has edges A–B and A–C. The frozen input points are A=(0,0), B=(1,0), C=(1,1). The animation illustrates the family of linear maps sending (u,v) to (u−tv,v), with t increasing from 0 to 1. A and B stay fixed; C moves continuously to (0,1). Initially the squared distances AB, AC and BC are 1, 2 and 1; finally they are 1, 1 and 2, matching the tree. The orange dashed segment is the non-edge pair BC, not an additional tree edge. The sweep is a constructed interpolation, **not a fitted training trajectory or a measured model result**. Recovering tree geometry does not establish that the original model uses that geometry causally.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/structural-probe-tree-geometry-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/structural-probe-tree-geometry-motion.svg" data-still-src="../../assets/concept-animations/structural-probe-tree-geometry-still.svg" alt="A tree with edges AB and AC is compared with three transformed points; C slides left until squared distances match tree hops.">
+</div>
+</div>
+
+*Original continuous instructional animation, CC BY-SA 4.0.* Use Play/Pause on MkDocs; focus the figure with Tab and scroll with the arrow keys. The sweep holds and resets rather than depicting a reverse computation. The [GitHub static preview](../../assets/concept-animations/structural-probe-tree-geometry-still.svg) also serves as the reduced-motion fallback.
+
 ## Key methods
 
 - **[Linear probes](linear-probes.md) (Alain & Bengio, 2016).** Train one linear classifier per layer to show how class information develops through depth. The method is simple and fast; its weakness is that it reports decodability, not use.
