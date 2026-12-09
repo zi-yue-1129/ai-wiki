@@ -38,6 +38,18 @@ SAE 在從模型某一層收集的大量激活上訓練。損失函數有兩項�
 
 Cunningham et al.（2023）在小型語言模型的激活上訓練 SAE，並報告在這個流程下，許多特徵都是可解釋的，且比它們所源自的神經元更具可解釋性。Bricken et al.（2023）把這個方法應用在一個單層的小型 Transformer 上，並報告許多特徵在檢視時看起來是單義的。
 
+### 視覺導覽：L1 收縮與特徵歸零
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/sae-l1-shrinkage-still.svg" width="640" data-motion-src="../../assets/concept-animations/sae-l1-shrinkage-motion.svg" data-still-src="../../assets/concept-animations/sae-l1-shrinkage-still.svg" alt="逐漸增加 L1 懲罰，兩個非負係數同步縮小，較小者先歸零。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 考慮固定的單位矩陣解碼器與目標 $x=(3,1)$，其編碼 $z$ 為非負。最小化 $\tfrac12\lVert x-z\rVert_2^2+\lambda\lVert z\rVert_1$ 時，若 $\lambda\geq0$，最優解為 $z_i=\max(x_i-\lambda,0)$。橘色標記將懲罰係數從 0 掃至 4 再返回，藍綠色長條是精確最優解，兩側共用每單位 70 像素的尺度。B 在 1 歸零，A 在 3 歸零。靜態圖顯示 $\lambda=2$：目標是 $(3,1)$，編碼卻為 $(1,0)$。此例分離出收縮偏差：懲罰也會減少仍處於激活狀態的係數。這不是 SAE 的訓練軌跡，也不是已學得的非正交解碼器的一般閉式解。
+
+在 MkDocs 網站使用 **播放／暫停**，或查看 [GitHub 靜態預覽](../../assets/concept-animations/sae-l1-shrinkage-still.svg)。手機可水平捲動圖示；數值為示意，**不是模型實測結果**。
+
 ## 擴展
 
 主要的問題是這個方法能否擴展。Templeton et al.（2024）在一個量產規模的模型的激活上訓練 SAE，並報告數百萬個特徵，包括具體實體的特徵與一些抽象概念的特徵，以及可用來引導行為的特徵。Gao et al.（2024）顯示，SAE 的大小與稀疏性可以依可預測的取捨來擴展，並提出一種 top-k 架構，使訓練更穩定。Lieberum et al.（2024）為一個開放的模型家族釋出一組 SAE，讓其他研究者無需自行訓練，就能研究這些特徵。[JumpReLU 稀疏自編碼器](jumprelu-sae.md)為每個特徵設定獨立閾值，以改善重建。

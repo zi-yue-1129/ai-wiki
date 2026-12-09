@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "sae-l1-shrinkage": {
+      "origins": [
+        {
+          "origin_blob": "c2a6a037a6d4f1c274154e463a6f387a76f5880c",
+          "origin_commit": "d30b1fef0e3111163de1f296f8416e98e5aa5898",
+          "path": "docs/assets/concept-animations/sae-l1-shrinkage-motion.svg"
+        },
+        {
+          "origin_blob": "19b8f439be886cb7fb3cb6a473923e6d76e3dfbf",
+          "origin_commit": "d30b1fef0e3111163de1f296f8416e98e5aa5898",
+          "path": "docs/assets/concept-animations/sae-l1-shrinkage-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "circuit-activation-patching": {
+      "origins": [
+        {
+          "origin_blob": "ca17568f50114ed20ad5a59765ca5193700023bd",
+          "origin_commit": "d30b1fef0e3111163de1f296f8416e98e5aa5898",
+          "path": "docs/assets/concept-animations/circuit-activation-patching-motion.svg"
+        },
+        {
+          "origin_blob": "f551146946ec4c5b3a497e1cc06edceed7073806",
+          "origin_commit": "d30b1fef0e3111163de1f296f8416e98e5aa5898",
+          "path": "docs/assets/concept-animations/circuit-activation-patching-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

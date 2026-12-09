@@ -53,6 +53,18 @@ aliases:
 - **路徑修補與電路發現**（Conmy et al., 2023）：自動搜尋電路的邊，其消融會最大程度改變行為，而不是手動檢查元件。
 - **特徵分析**：把激活分解為特徵，通常使用稀疏自編碼器，並檢驗這些特徵是否被因果地使用。
 
+### 視覺導覽：激活修補與部分恢復
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/circuit-activation-patching-still.svg" width="640" data-motion-src="../../assets/concept-animations/circuit-activation-patching-motion.svg" data-still-src="../../assets/concept-animations/circuit-activation-patching-still.svg" alt="將乾淨執行的激活 h 複製至受擾動執行，保留 r 的受擾動值，輸出由負一恢復至三，仍低於乾淨執行的五。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在簡化計算 $y=2h+r$ 中，乾淨執行的 $(h,r)=(2,1)$，輸出 $y=5$；受擾動執行的 $(h,r)=(0,-1)$，輸出 $y=-1$。藍綠色訊號展示修補：在另一次受擾動執行中，只將乾淨激活 $h=2$ 複製過去，保留 $r=-1$ 並重新計算輸出。結果 $y=3$，恢復原本損失的六個分數單位中的四個。第三列先重現受擾動狀態，待修補到達後再更新。這個介入只顯示 $h$ 在特定擾動及輸出指標下的因果貢獻，不代表 $h$ 是唯一原因，也不代表已找到真實電路。在真實網路中需重新計算下游激活，效果可能取決於修補位置、擾動方式與指標。
+
+在 MkDocs 網站使用 **播放／暫停**，或查看 [GitHub 靜態預覽](../../assets/concept-animations/circuit-activation-patching-still.svg)。手機可水平捲動圖示；數值為示意，**不是模型實測結果**。
+
 ## 相關連結
 
 神經科學面臨同樣的問題：一個分散式系統如何運算。但神經科學家無法檢視每個單元，也無法設定每個權重。Jonas 與 Kording（2017）主張，即使在設計完全已知的微處理器上，標準的神經科學方法也會有困難，這對兩個領域都是警示。可解釋性也為神經科學提供類比，例如對某個概念調諧的單元，這在[計算神經科學](../../brain-mind/computational-neuroscience/index.md)中有所討論。關於 Transformer 架構的背景，見[Transformer](../../theory/models/transformer/index.md)。

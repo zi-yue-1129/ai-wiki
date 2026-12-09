@@ -37,6 +37,18 @@ An SAE is trained on a large set of activations collected from one layer of a mo
 
 Cunningham et al. (2023) train SAEs on activations from a small language model and report that many features are interpretable under this procedure, more so than the neurons they were derived from. Bricken et al. (2023) apply the method to a small transformer with a single layer and report many features that look monosemantic on inspection.
 
+### Visual walkthrough: L1 shrinkage and feature removal
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/sae-l1-shrinkage-still.svg" width="640" data-motion-src="../../assets/concept-animations/sae-l1-shrinkage-motion.svg" data-still-src="../../assets/concept-animations/sae-l1-shrinkage-still.svg" alt="Increasing the L1 penalty from zero shrinks two nonnegative coefficients; the smaller reaches zero first.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Consider a fixed identity decoder and a nonnegative code $z$ for target $x=(3,1)$. Minimising $\tfrac12\lVert x-z\rVert_2^2+\lambda\lVert z\rVert_1$ gives $z_i=\max(x_i-\lambda,0)$ for $\lambda\geq0$. The orange marker sweeps the penalty from 0 to 4 and back; the two teal bars are the exact minimisers, with a common scale of 70 pixels per unit. B disappears at 1 and A at 3. The still shows $\lambda=2$, where the code is $(1,0)$ even though the target is $(3,1)$. This isolates the shrinkage bias: a penalty also reduces coefficients that remain active. It is not an SAE training trajectory or a general closed-form solution for a learned, nonorthogonal decoder.
+
+On the MkDocs site, use **Play/Pause**, or view the [GitHub-readable static preview](../../assets/concept-animations/sae-l1-shrinkage-still.svg). Scroll horizontally on narrow screens. Values are illustrative, **not measured model outputs**.
+
 ## Scaling
 
 The main question is whether the method scales. Templeton et al. (2024) train SAEs on activations from a production-scale model and report millions of features, including features for concrete entities and some abstract concepts, along with features that can be used to steer behaviour. Gao et al. (2024) show that SAE size and sparsity can be scaled with predictable trade-offs between reconstruction quality and sparsity, and introduce a top-k architecture that makes training more stable. Lieberum et al. (2024) release a suite of SAEs for an open model family, which lets other researchers study the features without training their own. A [JumpReLU autoencoder](jumprelu-sae.md) gives each feature its own threshold to improve reconstruction.
