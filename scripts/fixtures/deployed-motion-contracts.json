@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "sae-topk-rank-crossing": {
+      "origins": [
+        {
+          "origin_blob": "73acbed856d331681b566e9148835fac1e9d9433",
+          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "path": "docs/assets/concept-animations/sae-topk-rank-crossing-motion.svg"
+        },
+        {
+          "origin_blob": "a051418ac164840905e6934a65e27977b6ead6a0",
+          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "path": "docs/assets/concept-animations/sae-topk-rank-crossing-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rsa-pairwise-rdm": {
+      "origins": [
+        {
+          "origin_blob": "9afcd9c53d01aeda4f489965247d21c69baf3d80",
+          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "path": "docs/assets/concept-animations/rsa-pairwise-rdm-motion.svg"
+        },
+        {
+          "origin_blob": "46d6e9b5eff6c30f32f4ecb961b3f21f827362db",
+          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "path": "docs/assets/concept-animations/rsa-pairwise-rdm-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

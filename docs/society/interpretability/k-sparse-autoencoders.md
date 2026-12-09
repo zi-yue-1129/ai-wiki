@@ -23,7 +23,7 @@ A standard sparse autoencoder trades off reconstruction error against an L1 pena
 
 ## Core idea
 
-Replace the penalty with a hard constraint. After the encoder computes its hidden activations, keep the $k$ largest and zero all others. The decoder reconstructs the input from these few units. Because the rule itself produces sparsity, no penalty weight needs tuning, and the number of active units for every input is exactly $k$.
+Replace the penalty with a hard constraint. After the encoder computes its hidden activations, keep the $k$ largest and zero all others. The decoder reconstructs the input from these few units. Because the rule itself produces sparsity, no penalty weight needs tuning, and exactly $k$ indices are selected for each input; the number of nonzero units can be smaller if a selected value is zero.
 
 ## Algorithm
 
@@ -31,9 +31,25 @@ Replace the penalty with a hard constraint. After the encoder computes its hidde
 2. Select the indices of the $k$ largest values of $h$.
 3. Set all other entries of $h$ to zero, giving the sparse code $z$.
 4. Reconstruct the input as $\hat{x} = W_{\text{dec}} z + c$.
-5. Minimise the reconstruction error $\lVert x - \hat{x} \rVert^2$ by gradient descent. Gradients flow only through the $k$ selected units for each input.
+5. Minimise the reconstruction error $\lVert x - \hat{x} \rVert^2$ by gradient descent. Where the selected set is fixed, reconstruction gradients reach only the $k$ selected encoder coordinates.
 
 The method's sparsity is therefore fixed by $k$, not by a penalty weight. The paper also describes using the learned features as inputs to a classifier.
+
+## Animated walkthrough
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+  <div style="width:640px;min-width:640px">
+    <img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/sae-topk-rank-crossing-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/sae-topk-rank-crossing-motion.svg" data-still-src="../../assets/concept-animations/sae-topk-rank-crossing-still.svg" alt="Four encoder values feed a top-two code; B grows past C and replaces it while A stays selected and D stays zero.">
+  </div>
+</div>
+
+[Open continuous SVG animation](../../assets/concept-animations/sae-topk-rank-crossing-motion.svg) · [View GitHub-safe static preview](../../assets/concept-animations/sae-topk-rank-crossing-still.svg).
+
+In this synthetic example, A, C and D are fixed at 0.8, 0.6 and 0.2. B varies continuously from 0.3 to 0.7. Each bar has the same scale from 0 to 1. With $k=2$, the selected indices are initially A and C; at B = 0.6 the illustrated tie-break selects B, and above that point the code contains A and B. Selection changes discontinuously, even though the input varies continuously. The retained values are not shrunk or re-sorted, and unselected coordinates are exactly zero. This tie-break is a convention of the example, not a guarantee about a particular library. Away from ties, the reconstruction gradient through the fixed selection mask reaches only selected encoder coordinates. The loop sweeps a family of inputs, not successive training steps. All values are constructed for explanation, not measured model activations.
+
+On MkDocs, **Play/Pause** (Tab, then Enter or Space) switches between the animation and the complete static result; restarting begins a new loop. Narrow screens can scroll horizontally, and reduced-motion readers start with the still figure.
+
+*Original instructional artwork, CC BY-SA 4.0.*
 
 ## Results
 
@@ -41,7 +57,7 @@ Makhzani and Frey (2014) evaluate the method on MNIST and NORB. The abstract rep
 
 ## Limitations
 
-- **Fixed $k$.** Every input receives exactly $k$ active units, even inputs that are simpler or more complex than average. A learned, input-dependent sparsity can fit the data better.
+- **Fixed $k$.** Every input selects exactly $k$ indices (at most $k$ nonzero units), even inputs that are simpler or more complex than average. A learned, input-dependent sparsity can fit the data better.
 - **Dead units.** Some units may rarely or never enter the top $k$, so they learn nothing useful. The rule gives no direct pressure for every unit to be used.
 - **Dataset scale.** The paper's experiments use image datasets of modest size. Its results do not show behaviour on large language-model activations.
 - **Feature splitting.** Like other dictionary learners, a k-sparse autoencoder can split one concept into several features as its dictionary grows.
