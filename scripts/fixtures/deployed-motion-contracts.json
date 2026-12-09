@@ -461,13 +461,13 @@
     "sae-topk-rank-crossing": {
       "origins": [
         {
-          "origin_blob": "73acbed856d331681b566e9148835fac1e9d9433",
-          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "origin_blob": "57183624415ee81718d8a01e7e2c9c1613393386",
+          "origin_commit": "1563f7c202556ea484f920499bcab55b6c5c24e0",
           "path": "docs/assets/concept-animations/sae-topk-rank-crossing-motion.svg"
         },
         {
-          "origin_blob": "a051418ac164840905e6934a65e27977b6ead6a0",
-          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "origin_blob": "7b3424f99f1f16964b92a765db7a1c93a235a20e",
+          "origin_commit": "1563f7c202556ea484f920499bcab55b6c5c24e0",
           "path": "docs/assets/concept-animations/sae-topk-rank-crossing-still.svg"
         }
       ],
@@ -476,13 +476,13 @@
     "rsa-pairwise-rdm": {
       "origins": [
         {
-          "origin_blob": "9afcd9c53d01aeda4f489965247d21c69baf3d80",
-          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "origin_blob": "39fcf9a4d06ed0e92247b04593678c09d93e85a1",
+          "origin_commit": "1563f7c202556ea484f920499bcab55b6c5c24e0",
           "path": "docs/assets/concept-animations/rsa-pairwise-rdm-motion.svg"
         },
         {
-          "origin_blob": "46d6e9b5eff6c30f32f4ecb961b3f21f827362db",
-          "origin_commit": "47d473581bf09345ebfcf5a5d048280cee08fb96",
+          "origin_blob": "897aecef08525e5eb337e169d0e958eb72b4622f",
+          "origin_commit": "1563f7c202556ea484f920499bcab55b6c5c24e0",
           "path": "docs/assets/concept-animations/rsa-pairwise-rdm-still.svg"
         }
       ],
