@@ -15,6 +15,8 @@ DOCS = Path("docs")
 ASSETS = DOCS / "assets" / "concept-animations"
 NS = "{http://www.w3.org/2000/svg}"
 TOPICS = {
+    "sae-topk-rank-crossing": "society/interpretability/k-sparse-autoencoders",
+    "rsa-pairwise-rdm": "society/interpretability/representational-similarity-analysis",
     'gpipe-1f1b-schedule': 'engineering/distributed-training/gpipe',
     'gpipe-activation-liveness': 'engineering/distributed-training/gpipe',
     'dynamo-shape-guard-cache': 'engineering/frameworks/compilers-and-kernels/torch-compile',
@@ -495,7 +497,9 @@ TOPICS = {
 }
 # Canvas contracts are review-time literals, never inferred from the SVG under test.
 # Every new TOPICS entry must explicitly declare its reviewed geometry here.
-CANONICAL_VIEWBOXES = {'kernel-fusion-intermediate-traffic': '0 0 640 360',
+CANONICAL_VIEWBOXES = {'sae-topk-rank-crossing': '0 0 640 360',
+ 'rsa-pairwise-rdm': '0 0 640 360',
+ 'kernel-fusion-intermediate-traffic': '0 0 640 360',
  'ekfac-eigenvalue-correction': '0 0 640 360',
  'kfc-patch-second-moment': '0 0 640 360',
  'brier-murphy-decomposition': '0 0 640 360',
@@ -1410,6 +1414,11 @@ def main() -> int:
                 static_links = re.findall(r"\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in static_links}:
                     errors.append(f"{page}: missing GitHub static preview link for {stem}")
+            elif stem in {"sae-topk-rank-crossing", "rsa-pairwise-rdm"}:
+                errors.extend(verify_source_pair(page, text, stem))
+                preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
+                if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
+                    errors.append(f"{page}: missing independent static preview for {stem}")
             elif stem in {"activity-silent-trace", "cfm-conditional-bridge", "consistency-trajectory-map", "deep-ensemble-spread", "ece-binned-calibration", "gated-sae-gate-magnitude", "glorot-alternating-width", "glorot-equal-variance-densities", "glorot-fan-tradeoff", "glorot-tanh-saturation", "he-fan-mode-tradeoff", "he-relu-mean-shift", "he-relu-second-moment", "hmm-baum-welch-transition", "hmm-filter-smooth", "hmm-forward-sum-product", "hmm-pairwise-posterior", "hnsw-layer-descent", "ivfpq-probe-pq-lookup", "jumprelu-threshold-jump", "latent-space-denoise", "lion-sign-momentum", "muon-spectral-balancing", "mup-adam-sgd", "mup-readout-aggregation", "mup-readout-noise", "mup-transfer-protocol", "mup-transfer-validation", "mup-update-budget", "mup-width-multipliers", "pbwm-gate", "prelu-slope-gain", "prompt-injection-boundary", "qk-norm-scale-sweep", "react-evidence-loop", "rectified-reflow-coupling", "reflexion-memory-feedback", "roi-align-sampling", "sam-prompt-ambiguity", "score-sde-flow", "sigma-reparam-spectral-gain", "tsne-kl-embedding", "umap-fuzzy-union", "unigram-sampling-alpha", "unigram-viterbi-lattice", "video-joint-denoising", "watermark-greenlist-score"}:
                 errors.extend(verify_source_pair(page, text, stem))
             elif stem in {'alphazero-policy-target', 'alphazero-puct-select', 'alphazero-selfplay-labels', 'alphazero-value-backup', 'conformal-alpha-staircase', 'conformal-aps-cumulative', 'conformal-cqr-expansion', 'conformal-mondrian-groups', 'conformal-raps-penalty', 'conformal-shift-coverage', 'conformal-subgroup-coverage', 'conformal-weighted-quantile', 'itemcf-weighted-neighbors', 'neumf-dual-path'}:

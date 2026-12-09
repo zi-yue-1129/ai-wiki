@@ -39,6 +39,22 @@ $$
 
 Two systems are compared by correlating the upper triangles of their RDMs.
 
+## Animated walkthrough
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+  <div style="width:640px;min-width:640px">
+    <img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/rsa-pairwise-rdm-still.svg" width="640" height="360" data-motion-src="../../assets/concept-animations/rsa-pairwise-rdm-motion.svg" data-still-src="../../assets/concept-animations/rsa-pairwise-rdm-still.svg" alt="The same four stimuli have two-dimensional and three-dimensional responses; highlighted pairs fill both symmetric RDM entries with matching Euclidean distances.">
+  </div>
+</div>
+
+[Open continuous SVG animation](../../assets/concept-animations/rsa-pairwise-rdm-motion.svg) · [View GitHub-safe static preview](../../assets/concept-animations/rsa-pairwise-rdm-still.svg).
+
+The orange outlines select the same stimulus pair in both systems. Each pair populates two symmetric entries of its RDM. This example uses Euclidean distance rather than the correlation dissimilarity above: the systems encode each stimulus as $(x,y)$ and $(3,x+1,y+4)$, respectively. The six off-diagonal upper-triangle distances in AB, AC, AD, BC, BD, CD order are 1, 2, √5, √5, 2, 1 in both systems. The diagonal is zero and is excluded from the comparison; the upper triangles are identical, so their Pearson correlation is 1. This shows how the geometry can match despite different numbers of units and different coordinate values. It does not establish that the two systems implement the same computation. The reveal order is merely an accounting traversal, not the temporal evolution of a network. The coordinates and distances are synthetic, not neural recordings or model measurements.
+
+On MkDocs, **Play/Pause** (Tab, then Enter or Space) switches between the animation and the complete static result; restarting begins a new loop. Narrow screens can scroll horizontally, and reduced-motion readers start with the still figure.
+
+*Original instructional artwork, CC BY-SA 4.0.*
+
 ## Results
 
 Kriegeskorte et al. present RSA as a framework for comparing systems through their response geometry. The paper's contribution is the method and its use for comparison, not a single measured effect. Later work applies the same comparison to artificial networks, where the question is whether a layer's geometry matches a brain region's.
