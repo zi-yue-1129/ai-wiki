@@ -27,7 +27,7 @@ A probe that scores well on a linguistic task may have learned the task, or it m
 
 ## Core idea
 
-Build a control task by giving every word type a random output label. A representation that encodes the linguistic property should score high on the real task and low on the control task. A probe that scores high on both is memorising rather than reading the representation. Selectivity records the gap between the two scores.
+Build a control task by giving every word type a random output label. A representation that encodes the linguistic property should score high on the real task and low on the control task. A probe that scores high on both demonstrates capacity to memorise control labels; its real-task accuracy alone is therefore weak evidence of readily decodable linguistic information. Selectivity records the gap between the two scores.
 
 ## Equation
 
@@ -38,6 +38,18 @@ $$
 $$
 
 Probes are compared by selectivity rather than by raw accuracy, which places each result in the context of the probe's capacity.
+
+### Visual walkthrough: accuracy versus selectivity
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/probe-control-selectivity-still.svg" width="640" data-motion-src="../../assets/concept-animations/probe-control-selectivity-motion.svg" data-still-src="../../assets/concept-animations/probe-control-selectivity-still.svg" alt="Two probes each get nine of ten real-task predictions correct, but only three versus eight control-task predictions correct, yielding gaps of 60 and 10 percentage points.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The animation reveals correctness one evaluation example at a time, with a check for a correct prediction and a cross for an error. Both probes obtain 9/10 on the real task. Probe A gets 3/10 on the control and probe B gets 8/10, giving selectivity of 60 and 10 percentage points, respectively. The control labels are assigned randomly **once per word type** and held fixed across occurrences and splits; they are not redrawn for each token. These hypothetical prediction outcomes illustrate scoring, not probe training, and do not imply that a high control score rules out linguistic information in the representation. Compare probes on matched evaluation splits and interpret the gap alongside the two accuracies.
+
+On the MkDocs site, use **Play/Pause**; pausing shows the complete still. A [GitHub-readable static preview](../../assets/concept-animations/probe-control-selectivity-still.svg) is also available. Scroll horizontally on narrow screens. All values are illustrative, **not measured model outputs**.
 
 ## Results
 
