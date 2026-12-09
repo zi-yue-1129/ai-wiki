@@ -42,6 +42,43 @@ Crossover aligns the two genomes by innovation number. Matching genes are inheri
 where \(E\) and \(D\) count excess and disjoint genes, \(\bar W\) is the mean weight difference of matching genes, \(N\) is the size of the larger genome, and \(c_1, c_2, c_3\) are coefficients. Genomes whose distance falls below a threshold are placed in the same species.
 
 
+### Worked example: align genes before computing distance
+
+Innovation numbers identify shared history, not positions in a list. Matching IDs occur in both parents. An unmatched ID is disjoint unless it is beyond the other parent's largest ID, in which case it is excess.[^alignment] Consider these **schematic connection-gene lists**; node and endpoint fields are omitted:
+
+| Innovation ID | A weight | B weight | Classification |
+|---|---|---|---|
+| 1 | 0.5 | 0.7 | Matching |
+| 2 | 1.0 | — | Disjoint |
+| 3 | — | 0.2 | Disjoint |
+| 4 | −1.0 | −0.6 | Matching |
+| 5 | — | 0.8 | Disjoint |
+| 6 | 0.3 | — | Disjoint |
+| 7 | — | −0.2 | Excess |
+
+There are two matches, four disjoint genes and one excess gene. Count genes rather than unused numbers between IDs. The larger list has five genes, so its size is 5, not its largest innovation number, 7. The absolute weight gaps at the two matches are 0.2 and 0.4, giving
+
+$$
+\bar W=\frac{0.2+0.4}{2}=0.3.
+$$
+
+For the **illustrative** coefficients $c_1=c_2=1$ and $c_3=0.4$, normalising by the larger genome uses $N=5$. The original paper also permits $N=1$ when both genomes have fewer than 20 genes.[^alignment] The two conventions give:
+
+$$
+\begin{aligned}
+\delta_{N=5}&=\frac{1+4}{5}+0.4(0.3)=1.12,\\
+\delta_{N=1}&=1+4+0.4(0.3)=5.12.
+\end{aligned}
+$$
+
+A threshold of 3 would accept this pair under the first convention and reject it under the second. The normalisation rule must therefore be specified together with the coefficients and threshold. This is a pairwise compatibility calculation, not a complete population-clustering example.
+
+For crossover, additionally assume that A is **strictly fitter**, every listed gene is enabled, and no mutation follows. The child retains IDs 1, 2, 4 and 6: matching genes 1 and 4 can come from either parent, while A supplies its unmatched genes 2 and 6. B-only genes 3, 5 and 7 are omitted. These are inherited historical IDs, not newly assigned mutation IDs.[^alignment]
+
+The paper's compatibility comparison includes disabled genes too; an enabled-network drawing alone is not the complete genome ledger.[^alignment] All IDs and weights above are constructed teaching values, not a measured evolutionary result.
+
+[^alignment]: Stanley and Miikkulainen (2002), in References, Sections 3.2–3.3: historical crossover, compatibility distance including disabled genes, and the optional small-genome normalisation. [Author-hosted full text](https://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf).
+
 ## Animated walkthrough: add-node mutation
 
 <div role="region" tabindex="0" aria-label="Horizontally scrollable teaching animation" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain"><div style="width:640px;min-width:640px">
