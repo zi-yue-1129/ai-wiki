@@ -51,6 +51,14 @@ aliases:
 
 過程監督會獎勵推理鏈的每一步。Lightman et al.（2023）在數學解題上比較逐步的人類回饋與結果層級的回饋，並報告在他們的實驗中，獎勵每一步能得到更可靠的訊號。這個方法並未解決一般的監督問題，因為它仍需要能檢查每一步的評審，但它說明了分解如何讓困難的判斷變得容易。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/oversight-outcome-process-checks-still.svg" data-motion-src="../../assets/concept-animations/oversight-outcome-process-checks-motion.svg" data-still-src="../../assets/concept-animations/oversight-outcome-process-checks-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="兩條算術推理路徑都得到 9，結果檢查均通過，但逐步檢查揭露路徑 B 中兩個互相抵銷的錯誤。"></div></div>
+
+按 Tab 聚焦圖區，再以左右方向鍵水平捲動。MkDocs 提供播放／暫停及減少動態效果的回退圖。
+
+*原創連續教學動畫，CC BY-SA 4.0.* 跟隨移動的底線：只檢查結果時，兩條路徑的最終答案都等於正確答案 9，因此均通過。接著逐步檢查每個運算：路徑 A 為 8 + 4 = 12、12 − 3 = 9；路徑 B 則聲稱 8 + 4 = 11、11 − 3 = 9。B 的兩個局部等式都不成立，但兩個錯誤在最終答案中互相抵銷。此人工算術範例說明只查核最終答案可能遺漏推理錯誤。這裡採用精確的局部運算檢查，而非學習式過程評分或模型實測結果，也不是重現 Lightman et al.（2023）的標註協定。真實監督任務中的個別步驟本身也可能難以驗證。 [GitHub 可讀的靜態圖](../../assets/concept-animations/oversight-outcome-process-checks-still.svg).
+
 ## 由弱到強的泛化
 
 Burns et al.（2023）提出監督問題的一個具體版本。他們以遠較弱的模型所產生的標註，微調一個強的預訓練模型，並衡量結果與以真實標註訓練的模型有多接近。單純的微調只能恢復部分差距，但強模型通常會超過它的弱監督者。在他們的實驗中，對訓練目標做簡單修改，能恢復更大比例的差距。這個結果對監督是令人鼓舞的，但也有限：這些任務是刻意選擇的，使真實答案已知；作者也指出，把它類比為人類監督超人類模型並不完美。

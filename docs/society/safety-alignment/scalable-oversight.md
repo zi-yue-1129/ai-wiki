@@ -50,6 +50,14 @@ Later empirical work measures whether debate actually helps humans judge correct
 
 Process supervision rewards each step of a chain of reasoning. Lightman et al. (2023) compare step-level human feedback with outcome-level feedback on mathematical problem solving and report that rewarding each step gave a more reliable signal in their experiments. The method does not solve oversight in general, because it still needs judges who can check each step, but it shows how decomposition can make a hard judgement easier.
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/oversight-outcome-process-checks-still.svg" data-motion-src="../../assets/concept-animations/oversight-outcome-process-checks-motion.svg" data-still-src="../../assets/concept-animations/oversight-outcome-process-checks-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="Two arithmetic traces yield nine; the outcome check accepts both, then step checks reveal two compensating errors in trace B."></div></div>
+
+Focus the figure with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* Follow the moving underline: an outcome-only check first compares both final answers with the correct answer, 9, and accepts both. A local process check then verifies each operation: trace A has 8 + 4 = 12 and 12 − 3 = 9, whereas trace B claims 8 + 4 = 11 and 11 − 3 = 9. Both local claims in B are false, but the two errors cancel in the final answer. This constructed arithmetic example illustrates why checking the final answer alone can miss reasoning errors. It uses exact local checks, not learned process scores or measured model results, and does not reproduce the labeling protocol of Lightman et al. (2023). In real oversight, individual steps may themselves be difficult to verify. [GitHub-readable static overview](../../assets/concept-animations/oversight-outcome-process-checks-still.svg).
+
 ## Weak-to-strong generalisation
 
 Burns et al. (2023) ask a concrete version of the oversight question. They fine-tune a strong pretrained model on labels produced by a much weaker model and measure how close the result comes to a model trained on ground-truth labels. Naive fine-tuning recovers only part of the gap, but the strong model usually outperforms its weak supervisor. Simple changes to the training objective recover a larger share of the gap in their experiments. The result is encouraging for oversight, and also limited: the tasks are chosen so that ground truth is known, and the authors say that the analogy to humans supervising superhuman models is imperfect.

@@ -34,6 +34,14 @@ Use an off-the-shelf language model as the labeller. For each prompt and pair of
 
 Lee et al. (2024) also describe a direct variant, d-RLAIF, which skips step 3. The labeller scores responses during reinforcement learning, so no separate reward model is trained.
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/rlaif-order-aligned-preferences-still.svg" data-motion-src="../../assets/concept-animations/rlaif-order-aligned-preferences-motion.svg" data-still-src="../../assets/concept-animations/rlaif-order-aligned-preferences-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="Two AI labeler passes reverse response order. The second row moves into response identity order before averaging A to 0.70 and B to 0.30."></div></div>
+
+Focus the figure with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* Follow the two cards in the second row: the labeler sees A then B in the first pass and B then A in the second. The normalized slot probabilities are (0.80, 0.20) and (0.40, 0.60), respectively. After remapping the second pass to response identity, the soft target is A = (0.80 + 0.60)/2 = 0.70 and B = (0.20 + 0.40)/2 = 0.30. Averaging the first slots directly would incorrectly give A = 0.60. This order-averaging step follows the procedure described by Lee et al. (2024); it can mitigate position bias but cannot eliminate all labeler biases. The probabilities are synthetic, not measured model outputs. The soft target is subsequently used to train the reward model, not a direct policy update. [GitHub-readable static overview](../../assets/concept-animations/rlaif-order-aligned-preferences-still.svg).
+
 ## Results
 
 Lee et al. (2024) compare RLAIF and RLHF on summarisation and on helpful dialogue. Against the supervised baseline, RLAIF wins 71% of comparisons on summarisation and RLHF wins 73%; on helpful dialogue the figures are 63% and 64%. The paper reports these gaps as not statistically significant. The abstract says RLAIF achieves comparable performance to RLHF, and that it can beat the supervised baseline even when the labeller is the same size as the policy, or is the policy's own starting checkpoint. For the same-checkpoint case, the body ties the result to d-RLAIF, which beats the supervised baseline 66% of the time on helpful dialogue. The abstract describes d-RLAIF as superior to standard RLAIF, and the body describes it more cautiously as matching or outperforming it. On summarisation, d-RLAIF beats same-size RLAIF 60% of the time, which the paper reports as significant. These are results from the authors' own evaluation protocols.
