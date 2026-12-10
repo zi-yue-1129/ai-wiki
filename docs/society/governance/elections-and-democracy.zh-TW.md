@@ -44,6 +44,16 @@ aliases:
 
 公眾對 AI 標籤的反應也很重要。Altay 與 Gilardi 發現，人們對標示為 AI 生成的新聞標題抱持懷疑，即使內容屬實或是人寫的，因為他們假設這篇文章是完全由自動化產生的 [(Altay and Gilardi, 2024)](https://doi.org/10.1093/pnasnexus/pgae403)。因此，標籤可能同時影響對準確內容與不準確內容的信任。
 
+### 區分內容來源與事實正確性
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/news-origin-fact-check-still.svg" width="640" data-motion-src="../../assets/concept-animations/news-origin-fact-check-motion.svg" data-still-src="../../assets/concept-animations/news-origin-fact-check-still.svg" alt="四個虛構主張，兩個由人類生成、兩個由 AI 生成，各組均有一個真實與一個錯誤主張；事實查核分別揭露結果。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 四個虛構主張依實際生成來源分組，而非依可能有誤的顯示標籤分組。分別查核證據後，每組各揭露一個真實及一個錯誤主張。此刻意平衡的案例僅用來反駁來源本身便能決定事實正確性的觀念，並非錯誤資訊的實測比例，也不代表現實中兩者在統計上獨立。移動標記僅表示查核順序，並非判定真假的方法。上文已引用的 Altay 與 Gilardi（2024）探討標籤如何影響感知正確性及分享意願；感知正確性與事實正確性不同。來源標籤不能取代對主張本身的事實查核。
+
+在 MkDocs 網站使用**播放／暫停**觀察過程；GitHub 可查看[靜態 SVG 預覽](../../assets/concept-animations/news-origin-fact-check-still.svg)。
+
 ## 規範回應
 
 歐盟 AI 法規要求，部署生成或操縱深偽內容的 AI 系統的部署者，揭露該內容是人工生成的；但對部分創作與藝術性作品設有例外 [(Regulation (EU) 2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)。平台對政治內容的政策，也會施加進一步的限制，而各服務與國家的規則差異很大。

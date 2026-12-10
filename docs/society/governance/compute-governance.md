@@ -43,6 +43,16 @@ The EU AI Act sets obligations for general-purpose AI models. A model is presume
 
 Frontier-AI proposals in the policy literature use similar logic. Anderljung and colleagues describe frontier AI regulation that would require developers of the most capable models to manage emerging risks, with registration, evaluation and safety standards as possible tools [(Anderljung et al., 2023)](https://arxiv.org/abs/2307.03718). Shevlane and colleagues argue that evaluations for dangerous capabilities are needed before deployment, which is a precondition for any threshold-based regime to be useful [(Shevlane et al., 2023)](https://arxiv.org/abs/2305.15324).
 
+### Why a fixed compute proxy can drift
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/compute-proxy-efficiency-shift-still.svg" width="640" data-motion-src="../../assets/concept-animations/compute-proxy-efficiency-shift-motion.svg" data-still-src="../../assets/concept-animations/compute-proxy-efficiency-shift-still.svg" alt="An earlier model uses eight compute units and a later model uses four for the same task score of 80. A hypothetical threshold of six places them on different sides.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The earlier model uses eight arbitrary compute units. The animation then reveals the later model's four units, with both obtaining a score of 80 on the same hypothetical task under the same evaluation protocol. A fixed proxy threshold of six places the two models on different sides even though their measured task score is unchanged. The bar growth is a visual reveal, not a training trajectory. These invented units and scores are not measurements or a legal threshold. Matching one task score does not establish equal capabilities or equal risk across tasks; compute can complement, rather than replace, direct evaluations.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/compute-proxy-efficiency-shift-still.svg) is available on GitHub.
+
 ## Export controls
 
 The United States has restricted exports of advanced computing chips and chipmaking tools to some countries since 2022, and has changed the scope of those restrictions several times. Their stated aims combine national security with the goal of slowing the spread of the most capable systems. Trend data show how quickly the compute used in machine learning has grown, which is why many policymakers treat the frontier as a moving target [(Sevilla et al., 2022)](https://arxiv.org/abs/2202.05924).

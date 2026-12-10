@@ -43,6 +43,16 @@ A preregistered experiment is the most direct test of the microtargeting worry. 
 
 The public reaction to AI labels matters too. Altay and Gilardi found that people are sceptical of headlines labelled as AI-generated, even when the content is true or was written by humans, because they assume the labelled piece was fully automated [(Altay and Gilardi, 2024)](https://doi.org/10.1093/pnasnexus/pgae403). Labelling can therefore affect trust in accurate content as well as inaccurate content.
 
+### Separate provenance from factual accuracy
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/news-origin-fact-check-still.svg" width="640" data-motion-src="../../assets/concept-animations/news-origin-fact-check-motion.svg" data-still-src="../../assets/concept-animations/news-origin-fact-check-still.svg" alt="Four invented claims: two human-generated and two AI-generated, with one true and one false claim in each group. Fact checks reveal the outcomes separately.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Four invented claims are grouped by their actual origin, not by a potentially mistaken displayed label. Separate evidence checks reveal one true and one false claim in each group. This deliberately balanced example is a conceptual counterexample to the idea that origin alone determines factual accuracy, not a measured rate of misinformation or evidence of statistical independence in the real world. The moving markers indicate review order, not a method for establishing truth. Altay and Gilardi (2024), already cited above, studied how labels affect perceived accuracy and willingness to share; perceived accuracy and factual accuracy are distinct. A provenance label cannot substitute for verification of the claim itself.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/news-origin-fact-check-still.svg) is available on GitHub.
+
 ## Responses
 
 The EU AI Act requires that deployers of AI systems that generate or manipulate deepfakes disclose that the content is artificially generated, with exceptions for some creative and artistic work [(Regulation (EU) 2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj). Platform policies on political content add further constraints, and their rules differ widely across services and countries.
