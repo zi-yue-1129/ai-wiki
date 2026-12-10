@@ -38,6 +38,16 @@ AI 事件資料庫是記錄 AI 系統實際造成傷害或險些造成傷害案�
 
 OECD 也發布了對 AI 事件及相關用語的定義，讓資料庫與監管機構能就何者算事件、何者算危害取得共識 [(OECD, 2024)](https://doi.org/10.1787/d1a8d965-en)。
 
+### 報告件數與獨立事件數
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/incident-report-dedup-still.svg" width="640" data-motion-src="../../assets/concept-animations/incident-report-dedup-motion.svg" data-still-src="../../assets/concept-animations/incident-report-dedup-still.svg" alt="四筆報告對應兩個事件：其中三筆屬於事件 A，一筆屬於事件 B。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 四筆合成報告經事件身分查核後，對應兩個獨立事件：R1–R3 描述 A，R4 描述 B。移動標記代表經查核的報告與事件關聯，而非事件實際發生的時間順序。個別報告應保留作為證據，但統計已記錄的獨立事件時，每個事件只計算一次。此示意補充 McGregor（2020）對事件彙整與底層報告的區別，並非重現資料庫的比對演算法或實測資料。實際比對可能存在不確定性，錯誤合併與錯誤拆分均會使事件計數產生偏差。即使正確去除重複計數，若缺乏涵蓋範圍與曝險量資訊，仍不能推論母體事件發生率。
+
+在 MkDocs 網站上使用 **播放／暫停** 檢視過程；GitHub 可直接查看[靜態 SVG 預覽](../../assets/concept-animations/incident-report-dedup-still.svg)。
+
 ## 案例研究
 
 案例研究能揭露單一測試看不出的失敗模式。Raji 等人主張，許多已部署的 AI 系統並未達到其宣稱的功能，而這種功能落差是反覆出現的傷害來源。他們呼籲進行直接檢驗這些宣稱本身的稽核 [(Raji et al., 2022)](https://doi.org/10.1145/3531146.3533158)。部署後才出現的失敗，例如在基準測試表現良好、但在新族群中表現不佳的系統，也是事件彙整中常見的主題。
