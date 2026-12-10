@@ -13,6 +13,28 @@
 | 生成式設計 | 拓撲最佳化、生成式 CAD | 更輕、更堅固的零件 |
 | 知識保存 | 以說明書、維修紀錄與標準作業程序為基礎的 LLM 助理 | 降低對即將退休專家的依賴 |
 
+## 工業影像的區塊異常評分
+
+### PatchCore：與正常區塊的最近距離
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/patchcore-nearest-patch-still.svg" width="640" data-motion-src="../../assets/concept-animations/patchcore-nearest-patch-motion.svg" data-still-src="../../assets/concept-animations/patchcore-nearest-patch-still.svg" alt="兩個查詢特徵 2 與 8 與記憶庫中的正常特徵 1、4、5 比較，最近距離分別為 1 與 3。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [Roth et al. (2021)](https://arxiv.org/abs/2106.08265) 將正常影像的區塊嵌入儲存於記憶庫，可透過核心子集（coreset）選取縮減規模。測試區塊的分數是其嵌入與保留的最近正常嵌入之間的歐氏距離。在一維示例中，記憶庫包含 1、4、5；查詢 2 最接近 1（距離 1），查詢 8 最接近 5（距離 3）。逐步延伸的括線呈現選定的距離，而非完整搜尋軌跡。較大的局部距離可能表示異常區塊，但不是校準後的瑕疵機率。原方法還會彙整區塊分數進行影像層級偵測，並描述重新加權步驟；本圖未呈現這些操作。 所有數值為人工建構的一維特徵示意，並非模型或資料集實測結果。
+
+在 MkDocs 網站使用**播放／暫停**觀察計算過程；GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/patchcore-nearest-patch-still.svg)。
+
+### PaDiM：依空間位置判定正常程度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/padim-location-conditioned-score-still.svg" width="640" data-motion-src="../../assets/concept-animations/padim-location-conditioned-score-motion.svg" data-still-src="../../assets/concept-animations/padim-location-conditioned-score-still.svg" alt="相同查詢特徵 4 分別與平均值 2、標準差 1 與 2 的位置專屬分布比較，分數為 2 與 1。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [Defard et al. (2020)](https://arxiv.org/abs/2011.08785) 對特徵圖的每個空間位置，以正常區塊嵌入擬合多變量高斯分布。測試時依該位置自己的平均值與共變異數計算馬氏距離。一維情況可簡化為絕對偏差除以標準差。兩個示例位置的平均值皆為 2，查詢皆為 4，但標準差分別為 1 與 2，因此分數分別為 2 與 1。括線的原始長度相同，陰影區間呈現標準化距離不同的原因。實際 PaDiM 使用多維特徵與共變異數正則化；區間並非分類門檻或瑕疵機率。 所有數值為人工建構的一維特徵示意，並非模型或資料集實測結果。
+
+在 MkDocs 網站使用**播放／暫停**觀察計算過程；GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/padim-location-conditioned-score-still.svg)。
+
 ## 半導體與電子
 
 - **晶片設計**：強化學習輔助的平面規劃（Mirhoseini et al., 2021）；ML 驅動的 EDA 工具用於佈局、繞線與驗證；LLM 生成 RTL

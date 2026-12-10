@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "patchcore-nearest-patch": {
+      "origins": [
+        {
+          "origin_blob": "a15a9ef6df6e8b8608358e32eb871f28d93ca66e",
+          "origin_commit": "f93d507dfd533c22ffe980e2801e144160f2b0c7",
+          "path": "docs/assets/concept-animations/patchcore-nearest-patch-motion.svg"
+        },
+        {
+          "origin_blob": "e0446545d249a74103afbe6ba655ee22823d2d17",
+          "origin_commit": "f93d507dfd533c22ffe980e2801e144160f2b0c7",
+          "path": "docs/assets/concept-animations/patchcore-nearest-patch-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "padim-location-conditioned-score": {
+      "origins": [
+        {
+          "origin_blob": "b64abee0560a966cbbda37e7694fd1827ec47721",
+          "origin_commit": "f93d507dfd533c22ffe980e2801e144160f2b0c7",
+          "path": "docs/assets/concept-animations/padim-location-conditioned-score-motion.svg"
+        },
+        {
+          "origin_blob": "96b2303caf67e14f9dfea6e96b98708b2e297dce",
+          "origin_commit": "f93d507dfd533c22ffe980e2801e144160f2b0c7",
+          "path": "docs/assets/concept-animations/padim-location-conditioned-score-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
