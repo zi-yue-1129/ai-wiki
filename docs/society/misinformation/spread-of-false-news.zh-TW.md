@@ -21,7 +21,7 @@ Vosoughi、Roy 與 Aral（2018）以大量經事實查核判定過的謠言轉�
 ## 關鍵概念
 
 - **轉推串（cascade）**：一則故事從第一次分享開始，所形成的轉推樹狀結構。
-- **觸及、深度、廣度與速度**：衡量轉推串傳播的四項指標，分別是觸及多少人、轉傳鏈有多長、擴散到多少不同社群，以及傳播多快。
+- **觸及、深度、廣度與速度**：衡量轉推串傳播的四項指標，分別是觀察到的分享者數量、從根節點出發的最大轉傳鏈長度、同一深度的最大節點數，以及傳播速度。
 - **事實查核判定**：獨立的事實查核機構為每則故事標示的真或假結論。
 
 ## 問題
@@ -40,6 +40,18 @@ Vosoughi、Roy 與 Aral（2018）以大量經事實查核判定過的謠言轉�
 4. **區分人類與機器人。** 量測自動化帳號對真假故事傳播的影響。
 
 此方法屬於觀察性研究。它記錄平台上實際發生的事，並未對使用者進行受控實驗。
+
+### 動態圖解：轉推串規模與形狀
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/cascade-shape-time-still.svg" width="640" data-motion-src="../../assets/concept-animations/cascade-shape-time-motion.svg" data-still-src="../../assets/concept-animations/cascade-shape-time-still.svg" alt="兩棵七節點樹呈現分享傳播：寬星狀樹一步完成，深鏈狀樹六步完成。">
+</div>
+</div>
+
+*原創教學動畫, CC BY-SA 4.0.* 橘色訊號代表沿一條邊的轉傳；青綠色節點已分享，淺色節點尚未分享。兩個合成轉推串最終皆有七個節點（含根節點）。星狀樹的最大深度為 1（從根節點出發的邊數）、最大廣度為 6（同一深度的最大節點數）；鏈狀樹則為深度 6、廣度 1。在每條邊耗費一個離散時間步的人工假設下，分別於第 1 與第 6 步完成。固定標籤描述最終樹狀結構，而非即時數量。這些是轉推串指標的教學示意，不是真假新聞的實測資料，也不是分享行為的因果模型。轉推串規模計算觀察到的分享者，而非所有看過新聞的人。
+
+在 MkDocs 網站可使用**播放／暫停**檢視動畫；GitHub 或偏好減少動態效果的讀者可查看[靜態 SVG 預覽](../../assets/concept-animations/cascade-shape-time-still.svg)。
 
 ## 核心方法
 

@@ -37,6 +37,18 @@ Rössler 等人（2019）建立了 FaceForensics++，這是一個公開的人臉
 
 論文亦限制提交頻率，每位提交者每兩週只能提交一次，以減少對測試集的過度擬合。
 
+### 動態圖解：避免來源群組的資料洩漏
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/face-benchmark-source-split-still.svg" width="640" data-motion-src="../../assets/concept-animations/face-benchmark-source-split-motion.svg" data-still-src="../../assets/concept-animations/face-benchmark-source-split-still.svg" alt="六個相關影片樣本移入訓練集與測試集；混合切分使兩個來源跨集合重疊，群組切分則將 A 全部放入訓練集、B 全部放入測試集。">
+</div>
+</div>
+
+*原創教學動畫, CC BY-SA 4.0.* 此合成範例中的 A0–A2 與 B0–B2 分別來自兩段來源影片的相關版本。兩種切分的每個集合都有三筆樣本。混合切分使兩個來源群組都出現在訓練集與測試集；相關性可能讓偵測器利用來源特有的資訊，而非泛化至未見過的影片。群組切分則將所有 A 版本保留在訓練集，所有 B 版本保留在測試集。此圖解釋來源層級分離的重要性，並非精確重現 FaceForensics++ 的切分協定或實測準確率差異。當樣本依賴多段來源影片時，應將所有相連來源歸入同一群組，或以其他方式明確防止重疊。來源分離本身並不保證身分層級或生成器層級的泛化能力。原論文也區分第 4 節的固定影片訓練／驗證／測試切分，以及第 5 節額外建立的隱藏標籤影像基準。
+
+在 MkDocs 網站可使用**播放／暫停**檢視動畫；GitHub 或偏好減少動態效果的讀者可查看[靜態 SVG 預覽](../../assets/concept-animations/face-benchmark-source-split-still.svg)。
+
 ## 核心方法
 
 FaceForensics++ 是一個基準，而非單一偵測器，因此它的核心方法是其中包含的四種操縱技術。每種技術產生的假貨，製作方式各不相同。

@@ -20,7 +20,7 @@ Misinformation is often blamed on bots or on the algorithms that rank content. I
 ## Key concepts
 
 - **Cascade**: the tree of retweets that follows one story from its first share onward.
-- **Reach, depth, breadth and speed**: four measures of how a cascade spreads, covering how many people it reaches, how long its resharing chains run, how widely it spreads across communities, and how quickly it spreads.
+- **Reach, depth, breadth and speed**: four measures of how a cascade spreads, covering the number of observed sharers, the longest resharing chain from the root, the largest number of nodes at the same depth, and how quickly it spreads.
 - **Fact-checking verdict**: the label, true or false, assigned to each story by an independent fact-checking organisation.
 
 ## Problem
@@ -39,6 +39,18 @@ Reconstruct the spread of each story as a cascade of retweets, then compare true
 4. **Separate humans from bots.** Measure how automated accounts affect the spread of true and false stories.
 
 The method is observational. It records what happened on the platform and does not run controlled experiments on users.
+
+### Visual walkthrough: cascade size versus shape
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/cascade-shape-time-still.svg" width="640" data-motion-src="../../assets/concept-animations/cascade-shape-time-motion.svg" data-still-src="../../assets/concept-animations/cascade-shape-time-still.svg" alt="Two seven-node trees animate sharing: a wide star finishes in one step, a deep chain in six.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The orange pulses represent a reshare along an edge; teal nodes have shared, and pale nodes have not yet shared. Both synthetic cascades finish with seven nodes including the root. The star has maximum depth 1 (edges from the root) and maximum breadth 6 (nodes at the same depth); the chain has depth 6 and breadth 1. With the artificial assumption of one discrete time step per edge, completion occurs at steps 1 and 6 respectively. The fixed labels describe the final trees, not live counts. These are schematic examples of cascade metrics, not measured true/false news or a causal model of sharing. Cascade size counts observed sharers, not everyone exposed to a story.
+
+On the MkDocs site, use **Play/Pause** to inspect the animation; the [static SVG preview](../../assets/concept-animations/cascade-shape-time-still.svg) remains available on GitHub and for readers who prefer reduced motion.
 
 ## Key methods
 
