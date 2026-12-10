@@ -16,7 +16,7 @@ ESMFold 從單一胺基酸序列預測蛋白質的三維結構。它在 [ESM-2](
 
 ## 概況
 
-[AlphaFold 2](../alphafold-2.md) 等結構預測器在預測前會搜尋序列資料庫，建立多重序列比對。這個搜尋很耗時，而且在蛋白質的近親很少時會失效。ESMFold 的輸入只有一條序列，一次前向計算即可輸出座標與信心分數。
+[AlphaFold 2](../alphafold-2.md) 等結構預測器在預測前會搜尋序列資料庫，建立多重序列比對。這個搜尋很耗時，而且在蛋白質的近親很少時會失效。ESMFold 的輸入只有一條序列，不必在推論時搜尋相關序列；模型可透過循環精煉後輸出座標與信心分數。
 
 ## 關鍵概念
 
@@ -32,6 +32,16 @@ ESMFold 從單一胺基酸序列預測蛋白質的三維結構。它在 [ESM-2](
 2. 將表徵送入一疊摺疊區塊。每個區塊同時更新序列表徵與殘基配對表徵。
 3. 將輸出送入等變的 Transformer 結構模組，產生原子座標。
 4. 對摺疊主幹與結構步驟重複三次循環，然後輸出結構及其預測信心。
+
+## 視覺化解說：序列與配對特徵交換
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="完整示意圖；聚焦後可使用方向鍵水平捲動" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/esmfold-sequence-pair-exchange-still.svg" data-motion-src="../../../assets/concept-animations/esmfold-sequence-pair-exchange-motion.svg" data-still-src="../../../assets/concept-animations/esmfold-sequence-pair-exchange-still.svg" alt="ESMFold 摺疊區塊：配對特徵偏置序列注意力、序列特徵更新配對表徵，並示意三角更新中兩個配對項目對第三項的貢獻" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* 即使輸入不含 MSA，摺疊主幹仍會維持每個殘基的一個特徵向量，以及每個有序殘基配對的一個特徵向量。第一個移動標記表示由配對特徵產生的注意力偏置，接著表示由序列至配對的更新。在示意的向外三角更新中，兩個青綠色格子（第 1 列第 3 欄與第 2 列第 3 欄）透過共同的第三個殘基，對橘色格子（第 1 列第 2 欄）產生貢獻。為方便觀察，兩項貢獻分別呈現，並非實作的執行順序。完整運算會彙整各中介殘基，且包含學習式投影與閘控；區塊也包含其他配對更新及轉換。四個殘基與色塊僅表示張量結構及相依關係，並非實測特徵、距離、接觸機率或蛋白質摺疊結果。見 [Lin 等人（2023）](https://doi.org/10.1126/science.ade2574) 圖 2。
+
+使用 MkDocs 網站的播放／暫停控制，手機可水平捲動查看完整畫布，或查看 [GitHub 靜態預覽](../../../assets/concept-animations/esmfold-sequence-pair-exchange-still.svg)。
 
 ## 結果
 

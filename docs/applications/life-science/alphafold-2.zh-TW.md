@@ -36,6 +36,16 @@ AlphaFold 2 是一種神經網路，能從胺基酸序列預測蛋白質的三�
 4. **循環。** 預測的位置與表示被回送到步驟 2 與 3。model_1 設定為三次循環迭代。
 5. **評分。** 預測 LDDT 的輸出頭為每個殘基給出 pLDDT 分數。
 
+## 視覺化解說：循環使用預測結果
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="完整示意圖；聚焦後可使用方向鍵水平捲動" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../assets/concept-animations/alphafold-recycling-feedback-still.svg" data-motion-src="../../assets/concept-animations/alphafold-recycling-feedback-motion.svg" data-still-src="../../assets/concept-animations/alphafold-recycling-feedback-still.svg" alt="AlphaFold 循環：Evoformer 的 MSA 第一列與配對特徵，以及結構模組的原子位置，回饋至相同網路的下一次運算" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* 橘色標記表示前向運算，青綠色標記則將先前的 MSA 第一列表徵、配對表徵與預測原子位置回饋至下一次運算。由位置導出的距離及先前特徵會嵌入新的輸入表徵，各次運算共用網路權重。循環是在預測過程中反覆精煉，而不是再次執行最佳化器更新，也不是蛋白質隨時間物理摺疊的模擬。釋出的 model_1 設定在初次運算後進行三次循環（達設定上限時共四次網路運算）。為便於閱讀，動畫僅呈現兩次運算；時間與路徑均為示意，並非實測活化值、原子座標或準確度單調提升的證據。見 [Jumper 等人（2021）](https://doi.org/10.1038/s41586-021-03819-2) 及參考文獻中的原始實作。
+
+使用 MkDocs 網站的播放／暫停控制，手機可水平捲動查看完整畫布，或查看 [GitHub 靜態預覽](../../assets/concept-animations/alphafold-recycling-feedback-still.svg)。
+
 ## 結果
 
 在盲測的結構預測評估 CASP14 中，論文報告其「在多數情況下，準確度可與實驗結構相比擬，並大幅超越其他方法」。各目標的分數見論文的結果章節，本頁不重述。

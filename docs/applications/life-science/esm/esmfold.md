@@ -15,7 +15,7 @@ ESMFold predicts a protein's three-dimensional structure from a single amino-aci
 
 ## Overview
 
-Structure predictors such as [AlphaFold 2](../alphafold-2.md) search sequence databases to build a multiple sequence alignment before they predict. That search takes time and fails when a protein has few relatives. ESMFold takes one sequence as input and returns coordinates and confidence scores in one pass.
+Structure predictors such as [AlphaFold 2](../alphafold-2.md) search sequence databases to build a multiple sequence alignment before they predict. That search takes time and fails when a protein has few relatives. ESMFold takes one sequence as input and returns coordinates and confidence scores after iterative refinement, without searching for related sequences at inference time.
 
 ## Key concepts
 
@@ -31,6 +31,16 @@ Structure predictors such as [AlphaFold 2](../alphafold-2.md) search sequence da
 2. Pass the representations through a stack of folding blocks. Each block updates the sequence representation and the pairwise representation.
 3. Pass the output to an equivariant transformer structure module, which produces atomic coordinates.
 4. Repeat the trunk and structure steps for three recycling steps, then output the structure and its predicted confidences.
+
+## Visual walkthrough: sequence and pair feature exchange
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Complete diagram; focus and use arrow keys to scroll horizontally" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/esmfold-sequence-pair-exchange-still.svg" data-motion-src="../../../assets/concept-animations/esmfold-sequence-pair-exchange-motion.svg" data-still-src="../../../assets/concept-animations/esmfold-sequence-pair-exchange-still.svg" alt="ESMFold folding block: pair features bias sequence attention, sequence features update the pair state, and two highlighted pair entries contribute to a third in an illustrative triangle update" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* Even without an input MSA, the folding trunk maintains one feature vector per residue and one feature vector per ordered residue pair. The first moving marker depicts the pair-derived attention bias; the next depicts the sequence-to-pair update. In the illustrative outgoing triangular update, the two teal cells (row 1, column 3 and row 2, column 3) contribute to the orange cell (row 1, column 2), via the shared third residue. The two contributions are shown separately for visibility, not as the implementation's execution schedule. The full operation aggregates across intermediate residues and includes learned projections and gates; the block also performs other pair updates and transitions. The four residues and coloured cells represent tensor structure and dependency only, not measured features, distances, contact probabilities or a folded protein. See Fig. 2 of [Lin et al. (2023)](https://doi.org/10.1126/science.ade2574).
+
+Use the MkDocs Play/Pause control; scroll horizontally on phones to inspect the full canvas, or open the [GitHub-readable static preview](../../../assets/concept-animations/esmfold-sequence-pair-exchange-still.svg).
 
 ## Results
 
