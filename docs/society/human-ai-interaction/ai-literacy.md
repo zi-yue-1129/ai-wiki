@@ -26,14 +26,24 @@ Most people meet AI through products rather than through its technical workings.
 
 - **AI literacy**: competencies for understanding, evaluating and using AI, including knowing its limits.
 - **Mental model**: a person's internal picture of how a system works. A model can be accurate, partial or misleading.
-- **Calibration gap**: the difference between how confident people are in a system's answers and how often those answers are right.
+- **Calibration gap**: the difference between the calibration errors of human and model confidence relative to observed correctness (in the sense used by Steyvers and colleagues).
 - **Algorithmic awareness**: knowing that a service uses automated decisions, and what those decisions affect.
 
 ## How it works
 
 AI literacy is built through education, product design and public communication, and these three routes reinforce each other. Education gives learners concepts and the habit of questioning outputs. Design can make a system's uncertainty and sources visible. Public communication shapes the expectations people bring to a product before they use it.
 
-Research on how people build mental models of language models points to a central problem. Steyvers and colleagues compare how confident people are in LLM answers with how reliable those answers are. They describe a **calibration gap** and a **discrimination gap**, which measures how well people tell correct answers from incorrect ones [(Steyvers et al., 2025)](https://doi.org/10.1038/s42256-024-00976-7). A literate user is one whose trust tracks reliability, not fluency.
+Research on how people build mental models of language models points to a central problem. Steyvers and colleagues compare how confident people are in LLM answers with how reliable those answers are. They describe a **calibration gap** and a **discrimination gap**, which compares the ability of human and model confidence to distinguish correct from incorrect answers [(Steyvers et al., 2025)](https://doi.org/10.1038/s42256-024-00976-7). A literate user is one whose trust tracks reliability, not fluency.
+
+### Mean confidence versus discrimination
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/human-confidence-discrimination-still.svg" width="640" data-motion-src="../../assets/concept-animations/human-confidence-discrimination-motion.svg" data-still-src="../../assets/concept-animations/human-confidence-discrimination-still.svg" alt="Four correct and four incorrect answers initially receive the same 50% confidence. The correct group moves to 100%, the incorrect group to 0%, while the mean stays at 50%. AUC changes from 0.5 to 1.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In this deliberately idealised example, four of eight LLM answers are correct. Each marker represents the common human confidence assigned to all four answers in its group. Initially every answer receives 50% confidence, so the mean confidence equals the accuracy (50%) but the ratings cannot rank correct answers above wrong ones (ROC AUC 0.5, with ties counting as half). At the final endpoint, the correct answers receive 100% and the wrong answers 0%; mean confidence is still 50%, but AUC is 1. The movement illustrates hypothetical ratings, not a learning trajectory or an empirical effect. Matching aggregate accuracy is not sufficient to establish calibration across confidence levels. Steyvers et al. (2025) compare human and model confidence using both calibration error and discrimination (AUC); these synthetic numbers are not from their experiments.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/human-confidence-discrimination-still.svg) remains available on GitHub and for reduced motion.
 
 ## Frameworks and curricula
 

@@ -27,14 +27,24 @@ AI 素養是一組能力，讓人理解 AI 系統能做什麼、不能做什麼�
 
 - **AI 素養**：理解、評估與使用 AI 的能力，包括知道其限制。
 - **心智模型**：人對系統運作方式的內在想像。模型可能準確、片面或有誤導性。
-- **校準落差**：人們對系統答案的信心，與答案實際正確率之間的差距。
+- **校準落差**：人們的信心評分與模型自身信心在反映答案正確率時的校準誤差差距（Steyvers 等人所使用的定義）。
 - **演算法意識**：知道某項服務使用自動化決策，以及這些決策影響什麼。
 
 ## 運作方式
 
 AI 素養透過教育、產品設計與公眾溝通建立，三者相互強化。教育讓學習者掌握概念，並養成質疑輸出的習慣。設計可以讓系統的不確定性與資料來源清楚可見。公眾溝通則在人們使用產品之前，就塑造他們的期待。
 
-關於人們如何建立對語言模型心智模型的研究，指出一個核心問題。Steyvers 等人比較人們對 LLM 答案的信心，與這些答案的實際可靠度。他們描述了**校準落差**，以及衡量人們能否區分正確與錯誤答案的**區辨落差** [(Steyvers et al., 2025)](https://doi.org/10.1038/s42256-024-00976-7)。具備素養的使用者，其信任會隨可靠度而變化，而不是隨回答的流暢程度而變化。
+關於人們如何建立對語言模型心智模型的研究，指出一個核心問題。Steyvers 等人比較人們對 LLM 答案的信心，與這些答案的實際可靠度。他們描述了**校準落差**，以及比較人與模型區分正確與錯誤答案能力的**區辨落差** [(Steyvers et al., 2025)](https://doi.org/10.1038/s42256-024-00976-7)。具備素養的使用者，其信任會隨可靠度而變化，而不是隨回答的流暢程度而變化。
+
+### 平均信心與區辨能力
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/human-confidence-discrimination-still.svg" width="640" data-motion-src="../../assets/concept-animations/human-confidence-discrimination-motion.svg" data-still-src="../../assets/concept-animations/human-confidence-discrimination-still.svg" alt="四個正確及四個錯誤答案起初都得到 50% 信心評分。正確組移至 100%，錯誤組移至 0%，平均信心仍為 50%，AUC 由 0.5 變為 1。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在此刻意理想化的案例中，八個 LLM 答案有四個正確。每個標記代表該組四個答案共同的人類信心評分。起初所有答案都得到 50% 信心，因此平均信心與正確率（50%）相同，但無法將正確答案排在錯誤答案之前（ROC AUC 為 0.5，同分以半分計）。最終正確答案的信心為 100%，錯誤答案為 0%；平均信心仍為 50%，但 AUC 為 1。移動過程展示假設的評分，不是學習軌跡或實驗效果。平均信心與整體正確率相符，不足以證明各信心水準均校準良好。Steyvers et al.（2025）使用校準誤差及區辨能力（AUC）比較人與模型的信心；此處的合成數值並非該研究的實測資料。
+
+MkDocs 網站可使用**播放／暫停**檢視過程；GitHub 或偏好減少動態效果的讀者可查看[靜態 SVG 預覽](../../assets/concept-animations/human-confidence-discrimination-still.svg)。
 
 ## 架構與課程
 
