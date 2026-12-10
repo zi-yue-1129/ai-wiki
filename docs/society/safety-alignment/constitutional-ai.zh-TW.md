@@ -58,6 +58,16 @@ flowchart LR
 
 Bai et al.（2022）仍保留少量人類的有用性標註，使模型在無害之外也能保持實用。
 
+### 動態示意
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/constitutional-revision-pair-still.svg" width="640" data-motion-src="../../assets/concept-animations/constitutional-revision-pair-motion.svg" data-still-src="../../assets/concept-animations/constitutional-revision-pair-still.svg" alt="示意的表達不確定性原則，引導過度自信的草稿經批判後成為修訂回答，並作為監督式訓練的目標。">
+</div>
+
+*原創教學動畫, CC BY-SA 4.0.* 此圖以合成範例說明 Bai et al.（2022）的監督式 SL-CAI 階段。取樣的原則要求表達不確定性；草稿聲稱「一定有效」，批判指出過度斷言，修訂則改為「可能有效」。修訂回答與原始提示配對，用於監督式微調，而不是直接以批判作為目標。移動圓點表示修訂回答進入訓練樣本，並非梯度或額外一次模型更新。這些文字是教學示意，不是模型實測輸出、正確性保證或論文憲法的重現。RL-CAI 是後續的另一階段。
+
+在 MkDocs 網站使用 **播放／暫停**；窄螢幕可將焦點移至捲動區並使用方向鍵，或開啟[靜態預覽](../../assets/concept-animations/constitutional-revision-pair-still.svg)。
+
 ## 主要方法
 
 以下方法共享偏好學習的概念。這裡簡要比較，細節請見連結的頁面。
