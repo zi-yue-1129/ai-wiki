@@ -20,9 +20,19 @@ A convolutional network takes the image from one front-facing camera and outputs
 
 ## Procedure
 
-1. Record front-camera images together with the steering angle the human driver used.
-2. Train a convolutional network to predict the steering command from each image.
+1. Record images from three front-facing cameras with the corresponding human steering command.
+2. Augment with shifted and rotated views and adjusted recovery labels; train a convolutional network to predict the steering command from each image.
 3. Run the trained network in the car, setting steering from the live camera feed.
+
+## Visual walkthrough: shifted views and recovery labels
+
+<div tabindex="0" role="region" aria-label="Horizontally scrollable instructional diagram" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/steering-recovery-label-still.svg" data-motion-src="../../../assets/concept-animations/steering-recovery-label-motion.svg" data-still-src="../../../assets/concept-animations/steering-recovery-label-still.svg" alt="A centered recorded road view with a straight target, then a right-offset view with the lane shifted left relative to the camera center and an adjusted leftward target." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-safe static preview](../../../assets/concept-animations/steering-recovery-label-still.svg) · On MkDocs, use the keyboard-accessible Play/Pause control; scroll horizontally inside the figure on narrow screens. Original instructional animation (CC BY-SA 4.0).
+
+Bojarski et al. used three cameras during data collection and approximate viewpoint transformations to augment the training set with off-centre and rotated views. Crucially, the steering target is adjusted as well, to guide the vehicle back toward the desired position and orientation (Sections 2 and 5.2 of [the paper](https://arxiv.org/abs/1604.07316)). The animation holds the orange camera-centre marker fixed as the schematic road shifts left relative to a right-offset camera, then reveals a leftward recovery target instead of reusing the original straight target. The moving road is an illustration of changed viewpoint, not a simulated vehicle trajectory or the paper's projective transformation. The original system represents steering by inverse turning radius; no physical curvature, controller gain, or measured model output is implied by these arrows. In deployment the trained network uses a single centre camera. Recovery augmentation does not guarantee safe driving.
 
 ## Results
 

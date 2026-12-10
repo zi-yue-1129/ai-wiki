@@ -16,13 +16,23 @@ Robotic grasping has usually depended on calibrated cameras and a known robot po
 
 ## Core idea
 
-A large convolutional network estimates how likely a proposed gripper motion is to produce a successful grasp. It uses only the camera image, so it needs no calibration and no knowledge of the current robot pose. The trained network then guides the gripper in real time, correcting its motion from the camera.
+A large convolutional network estimates how likely a proposed gripper motion is to produce a successful grasp. The score is conditioned on the monocular camera image and proposed task-space motion, without camera calibration or an explicit current robot pose. The trained network then guides the gripper in real time, correcting its motion from the camera.
 
 ## Procedure
 
 1. Collect grasp attempts from several robot arms running in parallel, recording each image, the proposed motion and whether the grasp succeeded.
 2. Train a convolutional network to predict grasp success from the image and the proposed motion.
 3. During execution, use the network to servo the gripper, choosing motions that the network scores as most likely to succeed.
+
+## Visual walkthrough: visual feedback and action rescoring
+
+<div tabindex="0" role="region" aria-label="Horizontally scrollable instructional diagram" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/grasp-visual-feedback-still.svg" data-motion-src="../../../assets/concept-animations/grasp-visual-feedback-motion.svg" data-still-src="../../../assets/concept-animations/grasp-visual-feedback-still.svg" alt="Two successive camera observations with the object changing sides, candidate motion scores reversing, and the gripper moving first right then left." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub-safe static preview](../../../assets/concept-animations/grasp-visual-feedback-still.svg) · On MkDocs, use the keyboard-accessible Play/Pause control; scroll horizontally inside the figure on narrow screens. Original instructional animation (CC BY-SA 4.0).
+
+The network scores a proposed task-space displacement conditioned on the current monocular image, rather than predicting a calibrated object pose. In the toy example, the first image favours the rightward candidate (0.8 versus 0.2). After the gripper moves, the object has shifted to the other side in the next observation; rescoring favours the leftward candidate. The dashed circles mark the gripper's starting positions in each panel, and the highlighted border marks the current observation. This illustrates why a closed-loop controller can correct a previously chosen motion instead of blindly executing an old plan. The two candidates, displacements, timings and scores are synthetic teaching values, not measured probabilities or the paper's full action-search algorithm. The panels are schematic image-plane views, not a calibrated robot coordinate system. See [Levine et al. (2016)](https://arxiv.org/abs/1603.02199).
 
 ## Results
 
