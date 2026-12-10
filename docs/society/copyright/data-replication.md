@@ -19,7 +19,7 @@ A diffusion model is trained on a large collection of image–caption pairs and 
 
 ## Core idea
 
-Generate images from prompts that match training captions, then search the training set for images that closely resemble each generated image. If a generated image has a near-identical match in the training data, the model has replicated that training image. The method turns a vague worry about copying into a measurable search problem.
+Generate images from prompts that match training captions, then search the training set for images that closely resemble each generated image. A near-identical training image is candidate evidence of replication, but the retrieval score alone is not conclusive and further inspection is needed. The method turns a vague worry about copying into a measurable search problem.
 
 ## How the method works
 
@@ -30,6 +30,18 @@ Generate images from prompts that match training captions, then search the train
 5. **Vary the setup.** Study how replication changes with the size of the training set and with how often an image is duplicated.
 
 The abstract does not give every detail of steps 3 to 5. Read the paper before reusing the procedure.
+
+### Visual walkthrough: similarity versus verification
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/replication-review-evidence-still.svg" width="640" data-motion-src="../../assets/concept-animations/replication-review-evidence-motion.svg" data-still-src="../../assets/concept-animations/replication-review-evidence-still.svg" alt="Two synthetic image pairs receive similar illustrative scores, 0.91 and 0.90, but review confirms a match only for the first pair.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The first pair has identical geometric shapes, while the second pair has a different spatial arrangement despite a similar assigned retrieval score. Follow the orange signal from the reference to the score and then to the separate review result. The scores (0.91 and 0.90) are **arbitrarily assigned teaching values**, not computed feature similarities or measured model outputs. A high retrieval score identifies a candidate for inspection; it does not independently establish copying, memorisation, or copyright infringement. The labels describe this constructed example, not a general decision rule or a legal conclusion.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/replication-review-evidence-still.svg) remains available on GitHub and for reduced motion.
 
 ## Results
 
