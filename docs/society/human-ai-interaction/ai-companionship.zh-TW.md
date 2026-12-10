@@ -42,7 +42,17 @@ AI 陪伴指的是人與對話式 AI 系統建立長期的友誼、戀愛或情�
 
 早期研究多為質性研究或短期研究。Skjuve 等人以陪伴應用程式為例，探討人與聊天機器人關係如何形成與維持 [(Skjuve et al., 2021)](https://doi.org/10.1016/j.ijhcs.2021.102601)。
 
-規模較大的隨機對照研究來自 Fang 等人。研究歷時四週，981 位參與者被隨機分派到數種實驗條件之一，研究團隊分析了超過 30 萬則訊息。作者回報，在孤單感、與真人的社交互動、情感依賴與問題性使用等方面，**實驗條件並未產生顯著效果**。不過有兩個模式出現：無論被分派到哪種條件，自願使用越多的人結果越差；而對聊天機器人信任度與社交吸引力較高的參與者，情感依賴與問題性使用也較多 [(Fang et al., 2025)](https://arxiv.org/abs/2503.17473)。這些發現顯示，自我選擇的高度使用可能比單次對話的設計更重要，不過此研究無法確定因果方向。
+規模較大的隨機對照研究來自 Fang 等人。研究歷時四週，981 位參與者被隨機分派到數種實驗條件之一，研究團隊分析了超過 30 萬則訊息。作者回報，在孤單感、與真人的社交互動、情感依賴與問題性使用等方面，**實驗條件並未產生顯著效果**。不過有兩個模式出現：無論被分派到哪種條件，自願使用越多的人結果越差；而對聊天機器人信任度與社交吸引力較高的參與者，情感依賴與問題性使用也較多 [(Fang et al., 2025)](https://arxiv.org/abs/2503.17473)。這些結果區分了隨機分派條件的效果與自願使用量的觀察性關聯；後者不能直接解讀為因果效果。
+
+### 自願使用量與基線混雜
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/chatbot-use-baseline-confounding-still.svg" width="640" data-motion-src="../../assets/concept-animations/chatbot-use-baseline-confounding-motion.svg" data-still-src="../../assets/concept-animations/chatbot-use-baseline-confounding-still.svg" alt="合併樣本後，低使用量組有 1/10、高使用量組有 4/10 出現不良結果；依基線風險分層後，低風險層兩組皆為零，高風險層皆為二分之一。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* Fang 等人（2025）隨機分派的是互動模式與對話類型，而不是自願使用量。以合成樣本說明其中的差異：低使用量組十人中，八人基線風險較低（零件不良結果）、兩人基線風險較高（一件不良結果）；高使用量組十人中，兩人風險較低（零件）、八人風險較高（四件）。合併比例分別為 10% 與 40%，但在各基線風險層內，兩組比例相同（分別為 0% 與 50%）。在此建構案例中，合併差異來自群組組成不同。長條以 0–100% 為比例尺度，延伸只是揭露固定計數，並非縱貫變化。這些數據是虛構的，不是研究實測值，也不代表基線風險確實解釋了該研究的結果。僅依單一變項分層不能確立因果關係或排除其他效應。
+
+在 MkDocs 網站使用 **播放／暫停** 觀察過程；GitHub 與減少動態效果模式可使用[靜態 SVG 預覽](../../assets/concept-animations/chatbot-use-baseline-confounding-still.svg)。手機可水平捲動閱讀。
 
 ## 與其他頁面的關聯
 
