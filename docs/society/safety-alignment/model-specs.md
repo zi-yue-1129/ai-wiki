@@ -39,6 +39,16 @@ Two training approaches tie the spec to the model directly. Wallace et al. (2024
 
 Askell et al. (2021) describe an earlier step in the same direction. They use a general assistant, trained to be helpful, honest and harmless, as a testbed for alignment methods and argue that stated behavioural goals make it possible to measure progress.
 
+### Instruction conflict and compatible requests
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/instruction-compatible-resolution-still.svg" width="640" data-motion-src="../../assets/concept-animations/instruction-compatible-resolution-motion.svg" data-still-src="../../assets/concept-animations/instruction-compatible-resolution-still.svg" alt="A developer requires JSON. The user's plain-text preference conflicts, while the topic Trees remains compatible. The final response combines the developer's format and the user's topic.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The three signals represent a toy format policy, not an actual execution trace. The developer requires JSON; the user asks for information about trees in plain text. Under the assumed hierarchy, only the conflicting format request is discarded: the response still addresses trees, in JSON. Wallace et al. (2024) train selective instruction following under priority conflicts; a higher-priority instruction is not a reason to discard every compatible lower-priority request. The diagram describes intended behaviour, not a guarantee that a trained model implements it.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/instruction-compatible-resolution-still.svg) remains available on GitHub and for reduced motion.
+
 ## Auditing
 
 A written spec makes auditing possible. Evaluators can write test prompts that target each stated rule and check whether the model complies. Disagreement between the spec and observed behaviour is evidence of a training gap, a specification gap, or both. Auditing faces the same difficulties as other evaluations: a finite set of tests cannot cover every situation, and a model that behaves well when tested may behave differently in deployment (see [dangerous-capability evaluations](dangerous-capability-evals.md)).

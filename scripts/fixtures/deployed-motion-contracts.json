@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "instruction-compatible-resolution": {
+      "origins": [
+        {
+          "origin_blob": "e4f1fa2e46f7a24698e2ddcac85b800604a2e4c9",
+          "origin_commit": "1f9b6d02f27be43138af34c6a288728760c1df17",
+          "path": "docs/assets/concept-animations/instruction-compatible-resolution-motion.svg"
+        },
+        {
+          "origin_blob": "441c77c93906147d660b7bb6f743fd25fb17a558",
+          "origin_commit": "1f9b6d02f27be43138af34c6a288728760c1df17",
+          "path": "docs/assets/concept-animations/instruction-compatible-resolution-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "human-confidence-discrimination": {
+      "origins": [
+        {
+          "origin_blob": "8b3c13b21bf826db613bf4c3dfe434a9269efbff",
+          "origin_commit": "1f9b6d02f27be43138af34c6a288728760c1df17",
+          "path": "docs/assets/concept-animations/human-confidence-discrimination-motion.svg"
+        },
+        {
+          "origin_blob": "fcb10a303fb93c4b1a6dff1a8253843b9cfa557f",
+          "origin_commit": "1f9b6d02f27be43138af34c6a288728760c1df17",
+          "path": "docs/assets/concept-animations/human-confidence-discrimination-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

@@ -40,6 +40,16 @@ aliases:
 
 Askell et al.（2021）描述了同一方向上更早的一步。他們使用一個經過訓練、具備有用、誠實與無害特質的通用語言助理，作為對齊方法的測試平台，並主張明確的行為目標使進展可以被衡量。
 
+### 指令衝突與相容請求
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/instruction-compatible-resolution-still.svg" width="640" data-motion-src="../../assets/concept-animations/instruction-compatible-resolution-motion.svg" data-still-src="../../assets/concept-animations/instruction-compatible-resolution-still.svg" alt="開發者要求 JSON 格式，使用者的純文字偏好與此衝突，但樹木主題仍相容，最後回應結合開發者指定的格式與使用者的主題。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 三條訊號代表簡化的格式政策，而非實際執行軌跡。開發者要求 JSON，使用者則希望以純文字取得樹木的資訊。在此假設的指令層級下，只捨棄衝突的格式要求，回應仍以 JSON 提供樹木相關資訊。Wallace et al.（2024）訓練模型在優先級衝突時選擇性地遵循指令；較高優先級的指令並不代表所有相容的低優先級請求都應被捨棄。此圖描述預期行為，不保證受訓模型必然實現。
+
+MkDocs 網站可使用**播放／暫停**檢視過程；GitHub 或偏好減少動態效果的讀者可查看[靜態 SVG 預覽](../../assets/concept-animations/instruction-compatible-resolution-still.svg)。
+
 ## 稽核
 
 書面規範使稽核成為可能。評估者可以針對每條規則撰寫測試提示，並檢查模型是否遵從。規範與觀察到的行為之間的落差，就是訓練缺口、規範缺口或兩者並存的證據。稽核面臨與其他評估相同的困難：有限的測試無法涵蓋所有情況，而在測試中表現良好的模型，在部署時可能不同（參見[危險能力評估](dangerous-capability-evals.md)）。
