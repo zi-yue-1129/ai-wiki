@@ -20,7 +20,7 @@ Somepalli 等人（2022）探討影像擴散模型是會複製訓練影像，還
 
 ## 核心想法
 
-以與訓練標題相符的提示生成影像，然後在訓練集中搜尋與每張生成影像極為相似的影像。如果某張生成影像在訓練資料中有近乎相同的配對，就表示模型複製了該訓練影像。這個方法把「會不會複製」這個模糊的疑慮，轉化為可以量測的搜尋問題。
+以與訓練標題相符的提示生成影像，然後在訓練集中搜尋與每張生成影像極為相似的影像。近乎相同的訓練影像是資料重現的候選證據，仍需進一步查核，而不能單憑檢索分數下結論。這個方法把「會不會複製」這個模糊的疑慮，轉化為可以量測的搜尋問題。
 
 ## 方法如何運作
 
@@ -31,6 +31,18 @@ Somepalli 等人（2022）探討影像擴散模型是會複製訓練影像，還
 5. **改變設定。** 研究重現程度如何隨訓練集的大小與圖像重複次數而改變。
 
 摘要並未交代第 3 至 5 步的全部細節。在重用此流程前，請先閱讀原文。
+
+### 動態圖解：相似度與查核的差異
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/replication-review-evidence-still.svg" width="640" data-motion-src="../../assets/concept-animations/replication-review-evidence-motion.svg" data-still-src="../../assets/concept-animations/replication-review-evidence-still.svg" alt="兩組合成影像的示意相似度分別為 0.91 與 0.90，查核後僅第一組確認符合比對條件。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 第一組的幾何圖形相同；第二組雖有相近的指定檢索分數，空間配置卻不同。橘色訊號從參考影像移至分數，再到獨立的查核結果。0.91 與 0.90 是**任意設定的教學示意值**，並非實際計算的特徵相似度或模型實測輸出。高檢索分數只能指出待檢視的候選，不能單獨證明複製、記憶化或著作權侵害。圖中標籤只描述人工建構的案例，不是通用判定規則或法律結論。
+
+MkDocs 網站可使用**播放／暫停**檢視過程；GitHub 或偏好減少動態效果的讀者可查看[靜態 SVG 預覽](../../assets/concept-animations/replication-review-evidence-still.svg)。
 
 ## 結果
 

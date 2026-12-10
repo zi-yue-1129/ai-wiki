@@ -29,6 +29,18 @@ Use a generate-and-filter pipeline. Generate many images from the model, then ke
 
 The abstract describes the approach as generate-and-filter. The exact scoring and verification steps are in the paper and should be read before reuse.
 
+### Visual walkthrough: confirmed matches and the audit denominator
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/diffusion-audit-denominator-still.svg" width="640" data-motion-src="../../assets/concept-animations/diffusion-audit-denominator-motion.svg" data-still-src="../../assets/concept-animations/diffusion-audit-denominator-still.svg" alt="Two confirmed matches among four reviewed synthetic outputs remain two when six more nonmatching outputs are reviewed. The observed fraction falls from 50 percent to 20 percent.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In this **synthetic audit sequence**, two of the first four reviewed outputs meet a fixed verification criterion. Six additional reviewed outputs do not meet it. The numerator stays at two while the orange bracket expands and the fraction bar changes at each discrete review step, from 2/4 (50%) to 2/10 (20%). The first four are a subset of the ten, not an independent comparison group. The values are not experimental results and the example does not reproduce the paper's extraction pipeline. A selected or adaptively sampled audit set need not represent the model's overall output distribution; the observed fraction is conditional on the sampling and verification protocol. Report the denominator and protocol rather than interpreting a confirmed count alone as a model-wide rate.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/diffusion-audit-denominator-still.svg) remains available on GitHub and for reduced motion.
+
 ## Results
 
 The abstract reports that the pipeline extracts "over a thousand training examples from state-of-the-art models". It does not give separate counts for each model, and it does not say how many generated images were examined. The headline number therefore shows that extraction happens at scale, but it does not give a rate that can be compared across models or settings. The abstract also reports that the authors trained hundreds of diffusion models in various settings to test how modelling and data choices affect privacy, and that diffusion models are much less private than prior generative models such as GANs.

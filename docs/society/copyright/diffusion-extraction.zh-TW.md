@@ -30,6 +30,18 @@ Carlini 等人（2023）顯示，可以從已訓練的擴散模型中萃取出�
 
 摘要把做法描述為先生成、再過濾。具體的評分與驗證步驟見原文，重用前請先閱讀。
 
+### 動態圖解：確認比對數與稽核分母
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學概念圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/diffusion-audit-denominator-still.svg" width="640" data-motion-src="../../assets/concept-animations/diffusion-audit-denominator-motion.svg" data-still-src="../../assets/concept-animations/diffusion-audit-denominator-still.svg" alt="四個已查核的合成輸出中有兩個確認符合比對條件，再加入六個不符合條件的輸出後仍為兩個，觀察比例由 50% 降為 20%。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在此**合成稽核序列**中，最初四個已查核的輸出有兩個符合固定的驗證條件，新增的六個已查核輸出均不符合。分子維持為二，橘色括號逐步擴張，比例長條隨每次離散查核更新，由 2/4（50%）降至 2/10（20%）。前四個是十個樣本的子集合，並非獨立對照組。數值不是實驗結果，案例也不重現論文的萃取流程。經篩選或適應性取樣的稽核集合未必能代表模型的整體輸出分布；觀察比例取決於取樣與驗證協定。應一併報告分母與協定，而非僅以確認件數推論模型整體比率。
+
+MkDocs 網站可使用**播放／暫停**檢視過程；GitHub 或偏好減少動態效果的讀者可查看[靜態 SVG 預覽](../../assets/concept-animations/diffusion-audit-denominator-still.svg)。
+
 ## 結果
 
 摘要指出，此流程從最先進的模型中萃取出「逾一千個訓練樣本」。摘要沒有分別列出各模型的數字，也沒有說明審查了多少張生成影像。因此，這個數字顯示萃取在規模上確實發生，但無法得出可以在不同模型或設定之間比較的比率。摘要還指出，作者在各種設定下訓練了數百個擴散模型，以檢驗建模與資料選擇如何影響隱私，並指出擴散模型的隱私保護程度遠低於先前的生成模型，例如 GAN。
