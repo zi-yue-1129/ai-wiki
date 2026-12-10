@@ -35,6 +35,18 @@ Luccioni、Viguier 與 Ligozat（2022）估算了訓練 BLOOM（一個 1,760 億
 
 作者也測量了一個服務部署：16 個 A100 GPU 位於雲端執行個體上，在約 18 天內處理約 23 萬次請求，耗電 914 kWh，當地電網碳強度為 394 gCO2eq/kWh。這在追蹤期間約為 340 公斤 CO2eq。作者將這些數字都描述為估算值。
 
+### 視覺解說：同一次訓練，擴大核算範圍
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/carbon-accounting-boundary-still.svg" width="640" data-motion-src="../../assets/concept-animations/carbon-accounting-boundary-motion.svg" data-still-src="../../assets/concept-animations/carbon-accounting-boundary-still.svg" alt="三條堆疊長條逐步納入動態、閒置與嵌入式排放；合成示例的總量分別為 20、28 與 40 公噸。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 動畫在共同尺度上逐項加入排放來源。假設動態耗電排放為 20 公噸 CO2e、閒置耗電排放為 8 公噸、分攤至本次訓練的硬體嵌入式排放為 12 公噸，三個逐步擴大的核算範圍總量分別為 20、28 與 40 公噸 CO2e。這是同一次訓練的三種核算範圍，而非三個先後發生的時間區段；長條延伸表示納入排放來源，不代表排放量隨時間變動。所有數字僅為教學示例，不是 BLOOM 的實測值或估算值。論文的實際估算列於上方；較廣的核算範圍也不一定涵蓋完整的從搖籃到墳墓生命週期。
+
+在 MkDocs 網站使用 **播放／暫停** 控制動畫；窄螢幕可聚焦圖框後使用方向鍵水平捲動，亦可使用[靜態預覽](../../assets/concept-animations/carbon-accounting-boundary-still.svg)。
+
 ## 限制
 
 - **單一模型與單一叢集。** 估算描述的是一種硬體設定下的一次訓練執行，不能代表 ML 的一般排放率。
