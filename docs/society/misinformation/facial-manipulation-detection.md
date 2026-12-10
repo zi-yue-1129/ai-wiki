@@ -37,6 +37,18 @@ Detection needs data that is large, varied and labelled, but manipulated video i
 
 The paper also limits submissions, to one every two weeks from a single submitter, to reduce overfitting to the test set.
 
+### Visual walkthrough: prevent source-group leakage
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/face-benchmark-source-split-still.svg" width="640" data-motion-src="../../assets/concept-animations/face-benchmark-source-split-motion.svg" data-still-src="../../assets/concept-animations/face-benchmark-source-split-still.svg" alt="Six related clip examples move into train and test sets. A mixed split shares both sources across sets; a grouped split keeps source A in train and B in test.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In this synthetic example, A0–A2 and B0–B2 are related versions of two source clips. Both assignments have three examples per split. In the mixed assignment, both source groups occur in training and testing; correlations can let a detector exploit source-specific information rather than generalise to unseen footage. In the grouped assignment all A versions stay in training and all B versions in testing. This illustrates source-level separation, not an exact reconstruction of the FaceForensics++ protocol or a measured accuracy difference. When examples depend on multiple source clips, group all linked sources together or otherwise explicitly prevent overlap. Source separation does not by itself guarantee identity-level or generator-level generalisation. The paper distinguishes its fixed video train/validation/test split (Section 4) from the additional hidden-label image benchmark (Section 5).
+
+On the MkDocs site, use **Play/Pause** to inspect the animation; the [static SVG preview](../../assets/concept-animations/face-benchmark-source-split-still.svg) remains available on GitHub and for readers who prefer reduced motion.
+
 ## Key methods
 
 FaceForensics++ is a benchmark rather than a single detector, so its methods are the four manipulation techniques it includes. Each technique produces fakes that differ in how they are made.
