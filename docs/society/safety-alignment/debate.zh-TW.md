@@ -35,6 +35,16 @@ AI 辯論是一種監督協定，用來監督系統在人類評審無法直接�
 
 此提案假設誠實的一方總能以評審能理解的方式揭穿謊言。論文在此假設下給出理論論證，並在小型任務上示範這個設定。
 
+### 辯論中的可查核證據
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/debate-checkable-evidence-still.svg" width="640" data-motion-src="../../assets/concept-animations/debate-checkable-evidence-motion.svg" data-still-src="../../assets/concept-animations/debate-checkable-evidence-still.svg" alt="B 主張 13，A 以 7 加 5 等於 12 提出反駁，評審查核紀錄後接受 A。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在這個虛構的辯論中，B 先主張答案為 13，A 接著以可直接查核的算式 7 + 5 = 12 反駁。移動的標記表示兩個主張抵達評審的先後順序，裁決在兩者都抵達後顯示。評審能直接驗算這個簡短主張。此例只呈現證據查核的核心直覺，不是困難基準測試、模型實測輸出，也不保證較弱的評審一定選出正確的一方。
+
+在 MkDocs 網站使用 **播放／暫停**；窄螢幕可聚焦捲動區域並使用方向鍵，或開啟[靜態預覽](../../assets/concept-animations/debate-checkable-evidence-still.svg)。
+
 ## 結果
 
 Irving et al.（2018）包含影像分類上的小型實驗。論文是包含理論與早期示範的提案，並非大規模的實證研究。

@@ -37,6 +37,16 @@ Debate assumes that a false claim can be exposed by the opposing debater. A dish
 
 For human debaters, who cannot be copied, the post suggests backtracking to the point where a term was introduced, or bringing in a teammate who sees only the debate up to that statement. This version depends on good-faith play, because the debater must answer honestly about what was said earlier.
 
+### Comparing a saved copy with the live debate
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/debate-snapshot-consistency-still.svg" width="640" data-motion-src="../../assets/concept-animations/debate-snapshot-consistency-motion.svg" data-still-src="../../assets/concept-animations/debate-snapshot-consistency-still.svg" alt="The live debater later says lb while a copy that sees only the earlier transcript answers kg; the comparison prompts an inconsistency check.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Imagine an earlier ambiguous statement about a quantity. The live debater later says its original unit was lb; when questioned about that same original statement, a saved copy with only the earlier context answers kg. Both answers reach the comparison stage. This is a reason for the judge to investigate the discrepancy, not proof of dishonesty: the question must refer to the same statement and distinguish an actual unit conversion from a change of meaning. The copy's answer may itself be unreliable. The scenario is invented and does not establish the empirical effectiveness of the proposed copy-based protocol.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/debate-snapshot-consistency-still.svg).
+
 ## Evidence
 
 The formal studies of debate test related features, but not this copy-based mechanism. Each one is a useful comparison point:
@@ -88,4 +98,4 @@ These are research uses, not deployed systems.
 
 ## Further learning
 
-- Barnes, E. & Christiano, P. (2020). [Debate update: Obfuscated arguments problem](https://www.alignmentforum.org/posts/PJLABqQ962hZEqhdB/debate-update-obfuscated-arguments-problem). AI Alignment Forum. The original description of cross-examination, in an informal post.
+- Barnes, E. & Christiano, P. (2020). [Debate update: Obfuscated arguments problem](https://www.alignmentforum.org/posts/PJLABqQ962hZEqhdB/debate-update-obfuscated-arguments-problem). AI Alignment Forum. — The original description of cross-examination, in an informal post.
