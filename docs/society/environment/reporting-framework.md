@@ -31,6 +31,18 @@ Measure energy and estimate emissions during the experiment, not afterwards, and
 
 The paper's headline example is a class of 235 students who each run Pong five times. Using PPO instead of DQN would save 888 kWh. The authors also recommend that cloud jobs use low-carbon regions where possible.
 
+### Visual walkthrough: return versus return per kWh
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/return-energy-ranking-still.svg" width="640" data-motion-src="../../assets/concept-animations/return-energy-ranking-motion.svg" data-still-src="../../assets/concept-animations/return-energy-ranking-still.svg" alt="Run A returns 120 at 6 kWh and run B returns 100 at 2 kWh. Energy normalisation reverses the ranking to 20 and 50 return per kWh.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The left panel compares average episode return for two hypothetical training runs. The right panel reveals the same returns divided by measured training energy in kWh: A gives 120 / 6 = 20, and B gives 100 / 2 = 50. A ranks higher by return, but B ranks higher by return per kWh. The right bars grow to reveal the calculated ratios; partial bars are not intermediate measurements. Each panel has its own scale. The numbers are synthetic, not results for Pong, Breakout or any named algorithm. Compare runs only under a common task, reward convention, evaluation protocol and energy accounting boundary; the ratio alone is sensitive to reward offsets and does not establish that a minimum quality requirement was met.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/return-energy-ranking-still.svg).
+
 ## Results
 
 The framework itself is the result. The paper reports the tracking tool, the leaderboard and the case studies that suggest ways to reduce energy and emissions. Its leaderboard shows that no single algorithm wins on both games: A2C with V-trace ranks first on Pong, and PPO ranks first on Breakout.

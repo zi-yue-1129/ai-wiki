@@ -28,6 +28,18 @@ Split the footprint into factors that a practitioner controls, and measure how m
 3. **Processor.** Compare machine-learning accelerators with off-the-shelf systems.
 4. **Estimate totals.** Estimate the energy and CO2e of recent large models, including T5, Meena, GShard, Switch Transformer and GPT-3, and refine an earlier estimate for the architecture search behind the Evolved Transformer.
 
+### Visual walkthrough: multiplying footprint factors
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/training-factor-chain-still.svg" width="640" data-motion-src="../../assets/concept-animations/training-factor-chain-motion.svg" data-still-src="../../assets/concept-animations/training-factor-chain-still.svg" alt="The footprint bars shrink from 80 to 40, 20 and 5 kilograms of carbon dioxide equivalent as three illustrative factors are applied.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Each row compares an alternative configuration with the preceding one: teal is the remaining footprint and the pale extension is the reduction relative to that predecessor. Start at 80 kg CO2e. Suppose an architecture change halves energy at matched task quality, a hardware change halves the resulting energy again, and a grid change quarters the carbon intensity, holding the other accounting assumptions fixed. The resulting footprints are 40, 20 and 5 kg CO2e, respectively; the combined footprint is one sixteenth of the baseline. The continuous bar transitions illustrate applying factors, not emissions over time or actual intermediate configurations. These are hypothetical multipliers, not measurements or the paper's reported ranges. Real changes may interact, and matching quality, measurement boundaries and hardware utilisation must be checked before multiplying reductions.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/training-factor-chain-still.svg).
+
 ## Results
 
 The abstract reports the following ranges:
