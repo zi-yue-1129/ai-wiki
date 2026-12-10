@@ -41,6 +41,16 @@ aliases:
 
 Krajník 2010 的只用方位方法，儲存地點與其方位的地圖，並在由里程計定義的段落端點之間移動。Dall'Osto 等人（2020）描述一種以里程計為基礎的非同步教學與重播形式。
 
+### 局部參考與路徑修正
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/vtr-local-path-correction-still.svg" width="640" data-motion-src="../../../assets/concept-animations/vtr-local-path-correction-motion.svg" data-still-src="../../../assets/concept-animations/vtr-local-path-correction-still.svg" alt="四個儲存的關鍵影格標示教導路徑。重播軌跡起初具有橫向偏移，接著靠近教導路徑並沿路抵達目標。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 教導階段沿路儲存局部參考觀測；重播階段則相對於鄰近的儲存資料估計位姿，再透過路徑追蹤降低誤差，如 [Furgale 與 Barfoot（2010）](https://doi.org/10.1002/rob.20342) 的拓撲度量式方法。虛線表示教導路徑，移動三角形表示機器人沿示意修正軌跡行駛時的航向變化。機器人接近參考路徑時，初始橫向偏移逐漸縮小。曲線僅供示意，不是控制律模擬或實測軌跡；實際修正效果取決於控制器、定位品質與車輛動力學。本例不表示僅修正航向的變體會明確估計橫向偏移。
+
+在 MkDocs 網站可使用 **播放／暫停** 觀察過程；GitHub 提供[靜態 SVG 預覽](../../../assets/concept-animations/vtr-local-path-correction-still.svg)。
+
 ## 結果
 
 論文報告的是實地測試，具體數字在重用前應先在原始文獻中核對。Furgale 與 Barfoot 報告了漫遊車上的長距離實地測試。Krajník 等人（2017）在其摘要中報告，重播學到的速度並以相機修正航向，可使誤差不再發散。Rozsypálek 等人（2023）報告了在環境變化下長期重播的結果，這正是其多維粒子濾波器的主要應用情境。

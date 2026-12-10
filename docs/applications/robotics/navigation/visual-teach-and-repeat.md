@@ -42,6 +42,16 @@ For the replay variant, the procedure is:
 
 The Krajník 2010 bearing-only method stores a map of places and their bearings, and it moves between segment endpoints that are defined by odometry. Dall'Osto et al. (2020) describe an asynchronous teach-and-repeat formulation built on odometry.
 
+### Local reference and path correction
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/vtr-local-path-correction-still.svg" width="640" data-motion-src="../../../assets/concept-animations/vtr-local-path-correction-motion.svg" data-still-src="../../../assets/concept-animations/vtr-local-path-correction-still.svg" alt="Four stored keyframes mark a taught route. The repeat trajectory begins with a lateral offset, then approaches the taught route and follows it to the goal.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* During teaching, the robot stores local reference observations along the route. During repeat, it estimates its pose relative to the nearby stored data and uses path tracking to reduce the error, as in the topometric approach of [Furgale and Barfoot (2010)](https://doi.org/10.1002/rob.20342). The dashed line is the taught path, and the moving triangle shows the robot's changing heading along a schematic corrected trajectory. The initial lateral offset decreases as the robot approaches the reference. The curve is illustrative, not a simulated control law or measured trajectory; actual correction depends on the controller, localisation quality and vehicle dynamics. This example does not imply that the heading-only variant explicitly estimates lateral offset.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../../assets/concept-animations/vtr-local-path-correction-still.svg) is available on GitHub.
+
 ## Results
 
 The papers report field tests, and their specific numbers should be checked in the sources before reuse. Furgale and Barfoot report long-range field trials on a rover. Krajník et al. (2017) report, in their abstract, that replaying the learned velocities and correcting heading with the camera keeps the error from diverging. Rozsypálek et al. (2023) report results for long-term repeats across changing conditions, which is the main setting of their multidimensional particle filter.

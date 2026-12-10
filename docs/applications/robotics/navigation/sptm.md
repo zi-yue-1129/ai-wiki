@@ -40,6 +40,16 @@ The method has three learned or computed parts:
 2. **Retrieval network.** A Siamese network with ResNet-18 encoders produces a 512-dimensional embedding for each observation. The two embeddings are concatenated and passed through fully connected layers, and a two-way softmax predicts whether the observations are temporally close. It is trained self-supervised with cross-entropy. Positive pairs are at most 20 steps apart, and negative pairs are at least 100 steps apart.
 3. **Locomotion network and planning.** A second network takes the current observation and the next waypoint observation and outputs a softmax over seven discrete actions: no-op, forward, backward, strafe left, strafe right, turn left and turn right. The agent localises itself in the graph, finds the shortest path with Dijkstra's algorithm, and chooses as its waypoint the furthest node on the path, within a short window of steps, whose similarity to the current view exceeds a threshold.
 
+### A learned shortcut changes the planned route
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/sptm-learned-shortcut-still.svg" width="640" data-motion-src="../../../assets/concept-animations/sptm-learned-shortcut-motion.svg" data-still-src="../../../assets/concept-animations/sptm-learned-shortcut-still.svg" alt="Six observation nodes A to F form a chain. Adding the B to E shortcut reduces the shortest path from five edges to three.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The original walkthrough connects A–B–C–D–E–F. Once the retrieval network accepts a candidate shortcut between B and E, the graph includes an additional edge. For equal edge costs, the shortest path changes from five edges to three (A–B–E–F). The moving marker traces the planned path, not a simulated physical robot. This is a toy graph illustrating the memory and planning stages in [Savinov et al. (2018)](https://arxiv.org/abs/1803.00653), not measured distances, retrieval scores or a reproduced experiment. In practice the shortcut must be traversable; a mistaken retrieval can create an invalid edge, and the locomotion network still has to execute the selected waypoints.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../../assets/concept-animations/sptm-learned-shortcut-still.svg) is available on GitHub.
+
 ## Results
 
 The paper evaluates the agent on seven test mazes, with success counted as reaching the goal within 5,000 steps (Savinov et al., 2018, Table 1). SPTM reaches the goal in all trials on each test, a mean of 100%. The best baseline, a goal-agnostic LSTM, reaches a mean of 33.9%. The ratio of 100 to 33.9 is about 2.95, which the paper describes as the SPTM rate being three times higher.
