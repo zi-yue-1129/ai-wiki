@@ -28,6 +28,16 @@ Weather forecasting is one of the clearest successes of machine learning in scie
 
 Numerical weather prediction solves the equations of atmospheric physics on a grid, starting from an estimate of the current state. Learned models are usually trained on decades of reanalysis data, a reconstruction of past weather that combines observations with a numerical model. Given the current state, the model predicts the state a few hours later, and it is rolled out autoregressively to reach days ahead.
 
+### Rolling a learned forecast forward
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/graphcast-rolling-state-still.svg" width="640" data-motion-src="../../assets/concept-animations/graphcast-rolling-state-motion.svg" data-still-src="../../assets/concept-animations/graphcast-rolling-state-still.svg" alt="Three six-hour steps feed two successive weather states into the same model. The predicted plus six hour and plus twelve hour states are reused as inputs to later steps.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In GraphCast ([Lam et al., 2023](https://doi.org/10.1126/science.adi2336)), the two most recent atmospheric states, six hours apart, are inputs to a shared learned predictor. The first step uses the initial states at −6 and 0 hours to predict +6 hours; the next uses 0 and the predicted +6 hours to predict +12 hours. From the third step onward both dynamic state inputs are predictions. The dashed arrows indicate reuse of a predicted state, and the moving marker shows the active model step. Known forcing variables and other inputs are omitted for clarity. The time labels describe the model's step interval, not measured forecast accuracy or a particular weather event. Prediction errors can propagate through later steps; their magnitude need not grow monotonically.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/graphcast-rolling-state-still.svg) is available on GitHub.
+
 ## Why it is hard
 
 - **Extremes**: hurricanes, heat waves and atmospheric rivers are rare in the training record, so models can under-predict them.

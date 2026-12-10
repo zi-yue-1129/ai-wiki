@@ -17,6 +17,16 @@
 
 數值天氣預報在網格上求解大氣物理方程，並以目前狀態的估計為起點。學習式模型通常以數十年的再分析資料訓練。再分析資料是把觀測與數值模式結合起來，對過去天氣的重建。給定目前的狀態，模型預測數小時後的狀態，並以自我迴歸的方式逐步推進，得到數天後的預報。
 
+### 學習式預報的自我迴歸推進
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/graphcast-rolling-state-still.svg" width="640" data-motion-src="../../assets/concept-animations/graphcast-rolling-state-motion.svg" data-still-src="../../assets/concept-animations/graphcast-rolling-state-still.svg" alt="三個六小時步驟依序將相鄰兩個天氣狀態送入同一模型，預測的正六小時及正十二小時狀態會成為後續步驟的輸入。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* GraphCast（[Lam et al., 2023](https://doi.org/10.1126/science.adi2336)）將間隔六小時的最近兩個大氣狀態輸入共用的學習式預測器。第一次使用負六小時與零小時的初始狀態，預測正六小時；下一次使用零小時與剛預測的正六小時狀態，預測正十二小時。自第三步起，兩個動態狀態輸入皆為預測值。虛線表示預測狀態的重用，移動標記表示正在執行的模型步驟。為簡化示意，省略已知的外部強迫變數與其他輸入。時間標籤是模型步長，不代表預報準確度的實測結果或特定天氣事件。預測誤差可能傳遞至後續步驟，但誤差大小不必然單調增加。
+
+在 MkDocs 網站可使用 **播放／暫停** 控制動畫；在 GitHub 可直接查看[靜態 SVG 預覽](../../assets/concept-animations/graphcast-rolling-state-still.svg)。
+
 ## 為什麼困難
 
 - **極端事件**：颶風、熱浪與大氣河等事件在訓練紀錄中很罕見，模型可能低估其強度。
