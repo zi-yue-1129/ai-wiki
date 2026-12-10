@@ -36,6 +36,14 @@ RLHF 需要大量的人類比較模型回應。每一次比較都耗費時間與
 
 Lee et al.（2024）還描述了一個直接的變體 d-RLAIF，它跳過第 3 步。標註模型在強化學習期間為回應評分，因此不需要另外訓練獎勵模型。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/rlaif-order-aligned-preferences-still.svg" data-motion-src="../../assets/concept-animations/rlaif-order-aligned-preferences-motion.svg" data-still-src="../../assets/concept-animations/rlaif-order-aligned-preferences-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="AI 標註者以相反順序比較兩次回應，第二列依回應身分重新排列，再取平均得到 A 為 0.70、B 為 0.30。"></div></div>
+
+按 Tab 聚焦圖區，再以左右方向鍵水平捲動。MkDocs 提供播放／暫停及減少動態效果的回退圖。
+
+*原創連續教學動畫，CC BY-SA 4.0.* 觀察第二列的兩張卡片：標註者第一次看到 A、B，第二次看到 B、A。兩次正規化後的位置機率分別為 (0.80, 0.20) 與 (0.40, 0.60)。將第二次結果依回應身分重新排列後，軟標籤為 A = (0.80 + 0.60)/2 = 0.70、B = (0.20 + 0.40)/2 = 0.30。若直接平均第一個位置，會錯誤得到 A = 0.60。此順序平均步驟對應 Lee et al.（2024）描述的程序，可以緩解位置偏誤，但無法消除所有標註者偏誤。機率為合成示意數值，而非模型實測輸出。軟標籤接著用於訓練獎勵模型，而非直接更新策略。 [GitHub 可讀的靜態圖](../../assets/concept-animations/rlaif-order-aligned-preferences-still.svg).
+
 ## 結果
 
 Lee et al.（2024）比較 RLAIF 與 RLHF 在摘要以及有用對話任務上的表現。相對於監督式微調基準，摘要任務中 RLAIF 贏得 71% 的比較、RLHF 為 73%；有用對話中分別為 63% 與 64%。論文報告這些差距在統計上不顯著。摘要指出 RLAIF 與 RLHF 表現相當，並且即使標註者與策略大小相同，或就是策略的起始檢查點，RLAIF 仍能勝過監督式微調基準。就同一檢查點的情況，正文把它與 d-RLAIF 聯繫起來：d-RLAIF 在有用對話上以 66% 勝過監督式微調基準。摘要把 d-RLAIF 描述為優於標準 RLAIF，正文則較保守地說它相當或更好。在摘要任務上，d-RLAIF 以 60% 勝過同大小的 RLAIF，論文報告此差距具統計顯著性。這些結果來自作者自己的評估協定。
