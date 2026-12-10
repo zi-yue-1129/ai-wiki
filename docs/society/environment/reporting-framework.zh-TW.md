@@ -26,6 +26,18 @@ Henderson、Hu、Romoff、Brunskill、Jurafsky 與 Pineau（2020）提出一個�
 
 論文的主要例子是，一班 235 名學生各自執行五次 Pong。若改用 PPO 而非 DQN，可節省 888 kWh。作者也建議，雲端工作應盡可能使用低碳地區。
 
+### 視覺化解說：回報與每千瓦時回報
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/return-energy-ranking-still.svg" width="640" data-motion-src="../../assets/concept-animations/return-energy-ranking-motion.svg" data-still-src="../../assets/concept-animations/return-energy-ranking-still.svg" alt="執行 A 的回報為 120、耗能 6 千瓦時；執行 B 的回報為 100、耗能 2 千瓦時。能耗正規化後排名反轉，每千瓦時回報分別為 20 與 50。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 左圖比較兩次假設訓練的平均單回合回報。右圖逐步揭示同一回報除以訓練耗能（千瓦時）後的數值：A 為 120 / 6 = 20，B 為 100 / 2 = 50。按回報排名時 A 領先，按每千瓦時回報排名時則由 B 領先。右側長條逐步延伸以揭示計算結果；中間長度並非中途實測值。左右圖採不同尺度。這些數字是合成示例，不是 Pong、Breakout 或任何具名演算法的結果。比較時應採共同任務、獎勵定義、評估協定與能源核算邊界；此比率對獎勵的常數偏移敏感，也不能單獨證明已達最低品質要求。
+
+在 MkDocs 網站使用**播放／暫停**控制動畫；窄螢幕可將焦點移到捲動區域後使用方向鍵，或開啟[靜態預覽](../../assets/concept-animations/return-energy-ranking-still.svg)。
+
 ## 結果
 
 框架本身就是結果。論文報告了追蹤工具、排行榜，以及提出降低能耗與排放方法的案例研究。排行榜顯示，沒有單一演算法在兩款遊戲都領先：A2C 搭配 V-trace 在 Pong 排名第一，PPO 則在 Breakout 排名第一。

@@ -24,6 +24,18 @@ Patterson 等人（2021）分析了模型、資料中心與處理器的選擇，
 3. **處理器。** 比較機器學習加速器與現成系統。
 4. **估算總量。** 估計近期大型模型的能源與 CO2e，包括 T5、Meena、GShard、Switch Transformer 與 GPT-3，並修正先前對 Evolved Transformer 所用架構搜尋的估算。
 
+### 視覺化解說：碳足跡因子的乘數效應
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/training-factor-chain-still.svg" width="640" data-motion-src="../../assets/concept-animations/training-factor-chain-motion.svg" data-still-src="../../assets/concept-animations/training-factor-chain-still.svg" alt="依序套用三個示意因子，碳足跡長條從 80 縮短至 40、20 及 5 公斤二氧化碳當量。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 每一列將替代配置與前一個配置比較：藍綠色為剩餘碳足跡，淺色延伸部分為相對於前一配置的減量。從 80 公斤 CO2e 開始，假設在相同任務品質下，架構改變使能耗減半、硬體改變使剩餘能耗再減半，接著電網碳強度降至四分之一，其他核算假設不變。結果依序為 40、20 與 5 公斤 CO2e，合併後為基準的十六分之一。長條連續變化是套用因子的示意，不代表排放隨時間變化或存在實際中間配置。這些是假設乘數，不是實測結果或論文報告的範圍。實際改變可能相互作用，必須先核對任務品質、量測邊界與硬體利用率，才能相乘減量因子。
+
+在 MkDocs 網站使用**播放／暫停**控制動畫；窄螢幕可將焦點移到捲動區域後使用方向鍵，或開啟[靜態預覽](../../assets/concept-animations/training-factor-chain-still.svg)。
+
 ## 結果
 
 摘要報告了以下範圍：
