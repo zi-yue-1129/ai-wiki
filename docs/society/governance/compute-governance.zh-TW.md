@@ -44,6 +44,16 @@ aliases:
 
 政策文獻中的前沿 AI 提案採用類似的邏輯。Anderljung 等人描述了一種前沿 AI 法規，要求最有能力模型的開發者管理新興風險，並可採用註冊、評估與安全標準等工具 [(Anderljung et al., 2023)](https://arxiv.org/abs/2307.03718)。Shevlane 等人主張，危險能力評估應在部署前進行，這是任何以門檻為基礎的制度能發揮作用的前提 [(Shevlane et al., 2023)](https://arxiv.org/abs/2305.15324)。
 
+### 為什麼固定運算代理指標可能失準
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/compute-proxy-efficiency-shift-still.svg" width="640" data-motion-src="../../assets/concept-animations/compute-proxy-efficiency-shift-motion.svg" data-still-src="../../assets/concept-animations/compute-proxy-efficiency-shift-still.svg" alt="較早模型使用八個運算單位，較晚模型使用四個，兩者任務分數皆為 80。假設門檻為六，兩者落在門檻不同側。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 較早模型使用八個任意運算單位。動畫接著揭露較晚模型的四個單位，兩者在相同假設任務與評估協定下均取得 80 分。固定代理門檻為六時，即使任務分數不變，兩個模型仍落在門檻不同側。長條延伸只是逐步揭露數值，不是訓練軌跡。單位與分數皆為合成示意，不是實測或法定門檻。單一任務分數相同不代表跨任務能力或風險相同；運算量可作為直接評估的補充，而非替代。
+
+在 MkDocs 網站使用**播放／暫停**觀察過程；GitHub 可查看[靜態 SVG 預覽](../../assets/concept-animations/compute-proxy-efficiency-shift-still.svg)。
+
 ## 出口管制
 
 自 2022 年起，美國限制向部分國家出口先進運算晶片與晶片製造工具，並且多次調整這些限制的範圍。其宣示的目標結合了國家安全，以及減緩最強大系統擴散的考量。運算趨勢的數據顯示，機器學習所用的運算量成長得多快，這也是許多政策制定者把前沿視為移動目標的原因 [(Sevilla et al., 2022)](https://arxiv.org/abs/2202.05924)。
