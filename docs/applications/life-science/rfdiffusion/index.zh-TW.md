@@ -38,6 +38,16 @@ RFdiffusion 遵循[去噪擴散](../../../theory/paradigms/unsupervised/density-
 2. 以微調後的 RoseTTAFold 網路，依任務條件進行多步去噪。
 3. 挑選設計進行實驗測試。預印本挑選了 608 個設計進行特性鑑定。
 
+## 視覺導讀：位置與朝向
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="完整圖示；聚焦後可用方向鍵水平捲動" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/rfdiffusion-frame-geometry-still.svg" data-motion-src="../../../assets/concept-animations/rfdiffusion-frame-geometry-motion.svg" data-still-src="../../../assets/concept-animations/rfdiffusion-frame-geometry-still.svg" alt="兩個平面座標框架分別展示維持朝向的平移，以及固定中心的旋轉。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* 正式發表的 RFdiffusion 論文以 Cα 位置與剛體朝向表徵殘基幾何。左圖單獨展示平移，右圖單獨展示繞框架中心旋轉；灰色虛線表示初始座標軸。兩圖是兩類幾何自由度的獨立平面示意，實際模型使用三維框架。此動畫並非逆向擴散取樣軌跡、蛋白質結構、物理摺疊過程或實驗結果。參見下方 Watson 等人（2023）的參考文獻。
+
+使用 MkDocs 播放／暫停控制；手機上可水平捲動以檢視完整畫布，亦可開啟 [GitHub 可閱讀的靜態預覽](../../../assets/concept-animations/rfdiffusion-frame-geometry-still.svg)。
+
 ## 結果
 
 以下結果來自 2022 年的預印本。最終數字應以正式發表於 2023 年 *Nature* 的版本為準。

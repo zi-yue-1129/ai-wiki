@@ -37,6 +37,16 @@ RFdiffusion follows the [denoising diffusion](../../../theory/paradigms/unsuperv
 2. Denoise it over many steps with the fine-tuned RoseTTAFold network, conditioned on the task.
 3. Select designs for experimental testing. The preprint selected 608 designs for characterisation.
 
+## Visual walkthrough: position and orientation
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Complete diagram; focus and use arrow keys to scroll horizontally" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/rfdiffusion-frame-geometry-still.svg" data-motion-src="../../../assets/concept-animations/rfdiffusion-frame-geometry-motion.svg" data-still-src="../../../assets/concept-animations/rfdiffusion-frame-geometry-still.svg" alt="Two planar coordinate frames show translation with unchanged orientation and rotation about an unchanged center." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* The published RFdiffusion paper represents residue geometry with both a Cα position and a rigid orientation. The left panel isolates translation, while the right isolates rotation about the frame center. The gray dashed axes indicate the starting frame. These are independent planar illustrations of two geometric degrees of freedom; the actual model represents three-dimensional frames. The motion is not a reverse-diffusion sampling trajectory, protein structure, physical folding process, or experimental result. See Watson et al. (2023) in References.
+
+Use the MkDocs Play/Pause control; scroll horizontally on phones to inspect the full canvas, or open the [GitHub-readable static preview](../../../assets/concept-animations/rfdiffusion-frame-geometry-still.svg).
+
 ## Results
 
 The results below come from the 2022 preprint. The published 2023 *Nature* version should be consulted for final figures.

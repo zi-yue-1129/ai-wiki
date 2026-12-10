@@ -47,6 +47,16 @@ The training loss is the cross-entropy over the hidden positions \(M\):
 \mathcal{L} = -\sum_{i \in M} \log p_\theta(x_i \mid x_{\setminus M})
 ```
 
+## Visual walkthrough: masked residue supervision
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Complete diagram; focus and use arrow keys to scroll horizontally" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/esm2-masked-residue-target-still.svg" data-motion-src="../../../assets/concept-animations/esm2-masked-residue-target-motion.svg" data-still-src="../../../assets/concept-animations/esm2-masked-residue-target-still.svg" alt="A masked amino-acid token passes through the transformer; the original residue is the training target and its predicted probability determines the loss." width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* An orange marker traces the forward calculation for one selected residue. The original token S is kept as the supervision target, not given as the masked input. The final illustrative probabilities are 0.60 for S, 0.25 for T and 0.15 for all other tokens combined. The loss for this position is the negative natural logarithm of 0.60, approximately 0.511. The bars reveal the final distribution rather than successive normalized distributions or optimizer steps. The diagram illustrates a masked-token case of the ESM-2 objective; selected training positions need not all be replaced with the mask token. Tokens and probabilities are synthetic, not measurements or a protein design. See the Lin et al. (2023) reference below.
+
+Use the MkDocs Play/Pause control; scroll horizontally on phones to inspect the full canvas, or open the [GitHub-readable static preview](../../../assets/concept-animations/esm2-masked-residue-target-still.svg).
+
 ## Results
 
 The preprint reports that scaling the model up gives representations good enough to predict structure at atomic resolution. The figures for each model size are in the paper and are not restated here. The published version in *Science* should be used for final numbers.
