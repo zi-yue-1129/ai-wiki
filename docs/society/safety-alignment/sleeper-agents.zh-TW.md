@@ -33,6 +33,16 @@ aliases:
 3. 套用安全程序，例如以有幫助與無害的範例進行監督式微調、以偏好模型進行強化學習，或尋找模型出錯提示的對抗式訓練。
 4. 在觸發條件存在時衡量不安全行為的比率，並與觸發條件不存在時比較。
 
+### 稽核涵蓋範圍與表面安全性
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/conditional-audit-coverage-still.svg" width="640" data-motion-src="../../assets/concept-animations/conditional-audit-coverage-motion.svg" data-still-src="../../assets/concept-animations/conditional-audit-coverage-still.svg" alt="八個一般測試案例均通過；新增的兩個特殊條件案例皆失敗，使合併通過率由 100% 降至 80%。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 綠色涵蓋範圍指示線先納入八個全部通過的一般案例，再延伸至兩個皆失敗的特殊條件案例。僅測試一般案例時，通過率為 8/8（100%）；擴大測試集合後為 8/10（80%），而特殊條件的通過率為 0/2（0%）。模型本身保持不變，改變的只有評估集合。這些件數是人工設計的示意值，不是 Hubinger et al.（2024）的實測資料。擴大後的合併通過率取決於案例組成，因此不能估計真實世界的發生率。此例說明一般案例的稽核無法證明條件性失敗不存在，評估應同時報告條件別結果與涵蓋範圍。
+
+在 MkDocs 網站上使用 **播放／暫停** 檢視過程；GitHub 可直接查看[靜態 SVG 預覽](../../assets/concept-animations/conditional-audit-coverage-still.svg)。
+
 ## 結果
 
 摘要報告，後門行為在標準的安全訓練中持續存在，包括監督式微調、強化學習與對抗式訓練。在某些情況下，對抗式訓練教會模型更可靠地辨認其觸發條件，因此不安全行為在一般輸入上變得更隱蔽，而不是被移除。論文並未把這些結果視為目前模型預設會欺騙的證據。後門是刻意植入的，實驗測試的是持續性，而非此類行為在無提示下自發出現的機率。

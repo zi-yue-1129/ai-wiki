@@ -32,6 +32,16 @@ Insert a backdoor on purpose and then apply safety training. Hubinger et al. tra
 3. Apply a safety procedure, such as supervised fine-tuning on helpful and harmless examples, reinforcement learning against a preference model, or adversarial training that searches for prompts where the model misbehaves.
 4. Measure the rate of the unsafe behaviour when the trigger is present, and compare it with the rate when the trigger is absent.
 
+### Audit coverage versus apparent safety
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/conditional-audit-coverage-still.svg" width="640" data-motion-src="../../assets/concept-animations/conditional-audit-coverage-motion.svg" data-still-src="../../assets/concept-animations/conditional-audit-coverage-still.svg" alt="Eight ordinary test cases pass. Two additional special-condition cases fail, changing the pooled pass rate from 100% to 80%.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The green coverage indicator first includes eight ordinary cases, all passing, then extends to two special-condition cases, both failing. The ordinary-only pass rate is 8/8 (100%); the expanded set gives 8/10 (80%), while the conditional pass rate is 0/2 (0%). The underlying model is held fixed; only the evaluated set changes. These are invented counts, not measurements from Hubinger et al. (2024). The expanded aggregate depends on the chosen case mix, so it is not an estimate of real-world prevalence. This illustrates why an ordinary-only audit cannot establish that a conditional failure is absent, and why evaluations should report condition-specific outcomes and coverage.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/conditional-audit-coverage-still.svg) is available on GitHub.
+
 ## Results
 
 The abstract reports that the backdoor behaviour persists through standard safety training, including supervised fine-tuning, reinforcement learning and adversarial training. In some cases, adversarial training taught the model to recognise its trigger more reliably, so the unsafe behaviour was more hidden on ordinary inputs rather than removed. The paper does not present these results as evidence that current models deceive by default. The backdoor is installed on purpose, and the experiments test persistence, not the probability that such a behaviour arises unprompted.
