@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "esm2-masked-residue-target": {
+      "origins": [
+        {
+          "origin_blob": "8596dd89dd389cb41da940a2b5476511b002fe63",
+          "origin_commit": "376dd283a121c1b758fd8765b6383365b920d6d5",
+          "path": "docs/assets/concept-animations/esm2-masked-residue-target-motion.svg"
+        },
+        {
+          "origin_blob": "935938a5faa67a525a9cd6730cc944936d8dcb6d",
+          "origin_commit": "376dd283a121c1b758fd8765b6383365b920d6d5",
+          "path": "docs/assets/concept-animations/esm2-masked-residue-target-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "rfdiffusion-frame-geometry": {
+      "origins": [
+        {
+          "origin_blob": "df0cf6f8286e7b8e6e1c993e9f4fdac23a1befbf",
+          "origin_commit": "376dd283a121c1b758fd8765b6383365b920d6d5",
+          "path": "docs/assets/concept-animations/rfdiffusion-frame-geometry-motion.svg"
+        },
+        {
+          "origin_blob": "7b8fbdd829fddb654c3b3915a474dc6ea7f0c654",
+          "origin_commit": "376dd283a121c1b758fd8765b6383365b920d6d5",
+          "path": "docs/assets/concept-animations/rfdiffusion-frame-geometry-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

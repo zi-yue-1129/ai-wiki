@@ -48,6 +48,16 @@ ESM-2 是一個只在蛋白質序列上訓練的 Transformer 語言模型。它�
 \mathcal{L} = -\sum_{i \in M} \log p_\theta(x_i \mid x_{\setminus M})
 ```
 
+## 視覺導讀：遮罩殘基的監督訊號
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="完整圖示；聚焦後可用方向鍵水平捲動" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/esm2-masked-residue-target-still.svg" data-motion-src="../../../assets/concept-animations/esm2-masked-residue-target-motion.svg" data-still-src="../../../assets/concept-animations/esm2-masked-residue-target-still.svg" alt="遮罩後的胺基酸詞元經 Transformer 處理；原始殘基作為訓練目標，其預測機率決定損失。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* 橘色標記追蹤一個選定殘基的前向運算。原始詞元 S 保留為監督目標，而非直接作為遮罩輸入。最終示意機率為 S 的 0.60、T 的 0.25，以及其他詞元合計 0.15。此位置的損失為 0.60 的負自然對數，約 0.511。長條逐步揭露最終分布，而非連續的正規化機率分布或最佳化器更新步驟。圖示為 ESM-2 目標函數的遮罩詞元案例；被選中的訓練位置不一定全部以遮罩詞元取代。詞元與機率均為合成示意，並非實測結果或蛋白質設計。參見下方 Lin 等人（2023）的參考文獻。
+
+使用 MkDocs 播放／暫停控制；手機上可水平捲動以檢視完整畫布，亦可開啟 [GitHub 可閱讀的靜態預覽](../../../assets/concept-animations/esm2-masked-residue-target-still.svg)。
+
 ## 結果
 
 預印本報告指出，擴大模型規模後，其表徵足以預測原子解析度的結構。各模型大小的具體數字在論文中，這裡不再重述。最終數字應以正式發表於 *Science* 的版本為準。
