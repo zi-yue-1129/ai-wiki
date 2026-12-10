@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "grasp-visual-feedback": {
+      "origins": [
+        {
+          "origin_blob": "ceae3c0413753f1f940a05bbdcbea9efc24cd847",
+          "origin_commit": "0121e0b67e406b30e2b7e6aa344d7007e810a11d",
+          "path": "docs/assets/concept-animations/grasp-visual-feedback-motion.svg"
+        },
+        {
+          "origin_blob": "c4077a976c95a5cd2d2d304d046e709286c1258e",
+          "origin_commit": "0121e0b67e406b30e2b7e6aa344d7007e810a11d",
+          "path": "docs/assets/concept-animations/grasp-visual-feedback-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "steering-recovery-label": {
+      "origins": [
+        {
+          "origin_blob": "3eba868997b4256a0e8f0c84eb8da5d1ffb991f2",
+          "origin_commit": "0121e0b67e406b30e2b7e6aa344d7007e810a11d",
+          "path": "docs/assets/concept-animations/steering-recovery-label-motion.svg"
+        },
+        {
+          "origin_blob": "9020ecc023b3511f516ef7cabf946edd7280b0e7",
+          "origin_commit": "0121e0b67e406b30e2b7e6aa344d7007e810a11d",
+          "path": "docs/assets/concept-animations/steering-recovery-label-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

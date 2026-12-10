@@ -15,13 +15,23 @@ Levine 等人問：機器人能否只靠原始單眼影像，在不做相機校�
 
 ## 核心想法
 
-大型卷積網路估計某個候選夾爪動作能成功抓取的機率。它只使用相機影像，因此不需要校正，也不需要知道目前的機器人姿態。訓練好的網路接著即時引導夾爪，依相機畫面修正動作。
+大型卷積網路估計某個候選夾爪動作能成功抓取的機率。評分以單眼相機影像與候選任務空間動作為條件，不需要相機校正或明確的目前機器人姿態。訓練好的網路接著即時引導夾爪，依相機畫面修正動作。
 
 ## 程序
 
 1. 收集數台機械手臂同時執行的抓取嘗試，記錄每張影像、候選動作以及該次抓取是否成功。
 2. 訓練卷積網路，依影像與候選動作預測抓取成功的機率。
 3. 執行時，利用網路伺服控制夾爪，挑選網路評分最可能成功的動作。
+
+## 動畫解讀: 視覺回饋與動作重新評分
+
+<div tabindex="0" role="region" aria-label="可水平捲動的教學動畫" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../../assets/concept-animations/grasp-visual-feedback-still.svg" data-motion-src="../../../assets/concept-animations/grasp-visual-feedback-motion.svg" data-still-src="../../../assets/concept-animations/grasp-visual-feedback-still.svg" alt="兩次相機觀測中物體改變相對位置，候選動作分數反轉，夾爪先向右再向左移動。" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto" />
+</div>
+
+[GitHub 靜態預覽](../../../assets/concept-animations/grasp-visual-feedback-still.svg) · 在 MkDocs 網站使用可透過鍵盤操作的播放／暫停控制；手機可在圖內水平捲動。原創教學動畫（CC BY-SA 4.0）。
+
+網路根據當前單眼影像對候選任務空間位移評分，而不是預測經校正的物體姿態。此簡化例子中，第一次觀測偏好向右的候選動作（0.8 對 0.2）。夾爪移動後，下一次觀測中的物體已移至另一側，重新評分後改為偏好向左的候選動作。虛線圓圈表示各面板的夾爪起點，外框高亮表示目前的觀測。這說明閉迴路控制器如何修正先前選定的動作，而非盲目執行舊計畫。兩個候選動作、位移、時間與分數皆為人工建構的教學數值，並非實測機率或論文完整的動作搜尋演算法；面板是影像平面示意，不是經校正的機器人座標系。見 [Levine 等人（2016）](https://arxiv.org/abs/1603.02199)。
 
 ## 結果
 
