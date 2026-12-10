@@ -31,17 +31,25 @@ Organise the training data so that each place is seen from several viewpoints, a
 ## How it works
 
 1. **Partition the map.** The training map, given as UTM coordinates, is split into 15 m by 15 m cells. Cells are grouped into subsets so that no two neighbouring cells share a subset, and the grid shifts after each epoch.
-2. **Find a focal point per cell.** Within a cell, the method runs a principal component analysis on the centred coordinates. The first component approximates the road direction, and the second approximates the side of the road, where the facades are assumed to be. The focal point is
+2. **Find a focal point per cell.** Within a cell, the method runs a principal component analysis on the centred coordinates. The first component approximates the road direction, and the second approximates the side of the road, where the facades are assumed to be. The lateral focal point is
 
 $$
 c_i = \mathbb{E}[X_i] + D\, v_1,
 $$
 
-   where $\mathbb{E}[X_i]$ is the cell centre, $v_1$ is the first principal component and $D$ is the focal distance, set to 10 m in the main experiments.
+   where $\mathbb{E}[X_i]$ is the cell centre, $v_1$ is the second principal component (the paper denotes it $V_1$ using the SVD index) and $D$ is the focal distance, set to 10 m in the main experiments.
 3. **Form classes.** Images whose orientation points closest to the focal point are grouped into one class. Each cell gives a lateral class (focal point along the second component) and, for front-facing datasets, a frontal class. Each class therefore holds views of the same place from different positions and headings.
 4. **Train and retrieve.** A convolutional backbone is trained on these classes, and the learned descriptor is stored for the database. For a query, the nearest stored descriptor gives the match.
 
 The authors train on the San Francisco eXtra Large (SF-XL) dataset.
+
+## Visual walkthrough: selecting views of a focal point
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Complete diagram; focus and use arrow keys to scroll horizontally" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls style="width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/eigenplaces-focal-view-selection-still.svg" data-motion-src="../../../assets/concept-animations/eigenplaces-focal-view-selection-motion.svg" data-still-src="../../../assets/concept-animations/eigenplaces-focal-view-selection-still.svg" alt="Four fixed camera headings are compared with bearings to a shared focal point; three views enter the class">
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* The triangles indicate fixed recorded camera headings. The dashed rays show the required bearing from each camera position to one lateral focal point. The first three views face that point and are retained in the same training class; the fourth faces away and is rejected for this class. No camera rotates during selection, and the order in which the rays appear is merely a reading aid. A real implementation selects the closest available heading for each position and applies orientation tolerance; this toy geometry depicts only one candidate per position. The focal point is a geometric construction, not a verified landmark correspondence, and the drawing is **not real GPS data, a learned embedding or measured retrieval performance**. See Berton et al. (2023), Section 3.2, in References. Use Play/Pause on the MkDocs site, or see the [GitHub-readable final-state preview](../../../assets/concept-animations/eigenplaces-focal-view-selection-still.svg). On narrow screens, scroll horizontally to view the whole diagram.
 
 ## Results
 

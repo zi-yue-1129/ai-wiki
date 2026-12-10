@@ -30,17 +30,25 @@ EigenPlaces 是一個以地點為類別做分類訓練的卷積網路。每個�
 ## 運作方式
 
 1. **切分地圖。** 以 UTM 座標表示的訓練地圖被切成 15 公尺乘 15 公尺的格子。格子被分成數個子集，使相鄰的格子不屬於同一子集，且每個訓練週期後網格會位移。
-2. **為每個格子找出焦點。** 在格子內，方法對中心化的座標執行主成分分析。第一主成分近似道路方向，第二主成分近似道路的一側，也就是假設建築立面所在的方向。焦點為
+2. **為每個格子找出焦點。** 在格子內，方法對中心化的座標執行主成分分析。第一主成分近似道路方向，第二主成分近似道路的一側，也就是假設建築立面所在的方向。橫向焦點為
 
 $$
 c_i = \mathbb{E}[X_i] + D\, v_1,
 $$
 
-   其中 $\mathbb{E}[X_i]$ 是格子中心，$v_1$ 是第一主成分，$D$ 是焦距，主要實驗中設為 10 公尺。
+   其中 $\mathbb{E}[X_i]$ 是格子中心，$v_1$ 是第二主成分（論文依 SVD 索引記為 $V_1$），$D$ 是焦距，主要實驗中設為 10 公尺。
 3. **形成類別。** 朝向焦點的方位角最接近的影像被歸為同一類。每個格子產生一個橫向類別（焦點沿第二主成分），對於正面拍攝的資料集，還會產生一個正面類別（焦點沿第一主成分）。因此每個類別包含同一地點從不同位置與航向拍攝的影像。
 4. **訓練與檢索。** 卷積骨幹在這些類別上訓練，學得的描述子存入資料庫。對於查詢影像，最近的已儲存描述子即為匹配結果。
 
 作者以 San Francisco eXtra Large（SF-XL）資料集進行訓練。
+
+## 視覺解說：共同焦點的視角選取
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="完整示意圖；聚焦後可用方向鍵水平捲動" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls style="width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/eigenplaces-focal-view-selection-still.svg" data-motion-src="../../../assets/concept-animations/eigenplaces-focal-view-selection-motion.svg" data-still-src="../../../assets/concept-animations/eigenplaces-focal-view-selection-still.svg" alt="四個固定相機航向與共同焦點的方位比較，三個視角被納入同一類別">
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* 三角形表示已記錄且固定的相機航向。虛線表示從各相機位置指向同一個橫向焦點所需的方位角。前三個視角朝向該焦點，因而納入同一訓練類別；第四個視角背離焦點，因此不納入此類別。選取過程並沒有旋轉相機，虛線出現順序僅供閱讀。實際方法會依各位置選取最接近目標方位的可用影像，並考量方位容許範圍；此玩具案例每個位置只畫出一個候選視角。焦點是幾何構造，不代表已驗證的地標對應；圖示**不是實際 GPS 資料、學得的嵌入或實測檢索表現**。見參考文獻 Berton 等人（2023）第 3.2 節。 在 MkDocs 網站可用播放／暫停控制觀察各階段；亦可查看 [GitHub 靜態預覽](../../../assets/concept-animations/eigenplaces-focal-view-selection-still.svg)。手機上可水平捲動完整畫布。
 
 ## 結果
 

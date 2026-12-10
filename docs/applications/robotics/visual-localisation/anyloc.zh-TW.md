@@ -42,6 +42,14 @@ $$
 
 詞彙是依領域分別建立的。作者以主成分分析（PCA）投影全域的 DINOv2 描述子，把資料庫分成城市、室內、航空、地下、退化影像與水下等領域。論文中 AnyLoc-VLAD-DINOv2 的設定使用 32 個聚類中心。
 
+## 視覺解說：VLAD 殘差累積
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="完整示意圖；聚焦後可用方向鍵水平捲動" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls style="width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/anyloc-vlad-residual-sum-still.svg" data-motion-src="../../../assets/concept-animations/anyloc-vlad-residual-sum-motion.svg" data-still-src="../../../assets/concept-animations/anyloc-vlad-residual-sum-still.svg" alt="VLAD 將四個純量特徵的殘差分別加總至兩個有正負號的區塊，再串接">
+</div>
+
+*原創教學動畫（CC BY-SA 4.0）。* 圓形代表純量局部特徵，方形代表最近的詞彙中心。本例中心為 `0` 與 `8`，特徵為 `−1, 2, 6, 7`。逐漸延伸的線段表示特徵空間中帶正負號的差值，而非影像區塊移動。前兩個殘差 `−1, +2` 加總為 `+1`，其餘殘差 `−2, −1` 加總為 `−3`。任何區塊或全域正規化之前的原始串接結果為 `[+1, −3]`。這說明殘差方向可以互相抵消，聚合並非分群直方圖。逐項加總的順序僅為閱讀輔助，不影響數學上的加總結果。這些純量特徵與中心均為人工示意，**不是 DINOv2 實測嵌入或檢索結果**；實際局部描述子具有多個維度。見參考文獻 Keetha 等人（2023）第 III-C 與 III-D 節。 在 MkDocs 網站可用播放／暫停控制觀察各階段；亦可查看 [GitHub 靜態預覽](../../../assets/concept-animations/anyloc-vlad-residual-sum-still.svg)。手機上可水平捲動完整畫布。
+
 ## 結果
 
 論文在多個基準上評估前一名召回率（R@1）。與主張相關的數字如下：

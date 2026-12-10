@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "anyloc-vlad-residual-sum": {
+      "origins": [
+        {
+          "origin_blob": "90cf76edcf44db5eadcaba147f4cbb880e3ffd64",
+          "origin_commit": "a31fb835315151a01b5100a29542652cd059abb1",
+          "path": "docs/assets/concept-animations/anyloc-vlad-residual-sum-motion.svg"
+        },
+        {
+          "origin_blob": "0af943dcf8033beabbe07b3e24d15cce672f4bc5",
+          "origin_commit": "a31fb835315151a01b5100a29542652cd059abb1",
+          "path": "docs/assets/concept-animations/anyloc-vlad-residual-sum-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "eigenplaces-focal-view-selection": {
+      "origins": [
+        {
+          "origin_blob": "cc9ae0c133749c0e5277b25ef1cd4ac40fd320a5",
+          "origin_commit": "a31fb835315151a01b5100a29542652cd059abb1",
+          "path": "docs/assets/concept-animations/eigenplaces-focal-view-selection-motion.svg"
+        },
+        {
+          "origin_blob": "8ae7283118a09ab26ecace24ad8bf1d830475f05",
+          "origin_commit": "a31fb835315151a01b5100a29542652cd059abb1",
+          "path": "docs/assets/concept-animations/eigenplaces-focal-view-selection-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

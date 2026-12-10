@@ -43,6 +43,14 @@ $$
 
 The vocabulary is built per domain. The authors project global DINOv2 descriptors with PCA and separate the database into domains such as urban, indoor, aerial, subterranean, degraded and underwater. The paper's VLAD configuration uses 32 clusters.
 
+## Visual walkthrough: VLAD residual accumulation
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Complete diagram; focus and use arrow keys to scroll horizontally" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls style="width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/anyloc-vlad-residual-sum-still.svg" data-motion-src="../../../assets/concept-animations/anyloc-vlad-residual-sum-motion.svg" data-still-src="../../../assets/concept-animations/anyloc-vlad-residual-sum-still.svg" alt="VLAD residuals from four scalar features are accumulated into two signed blocks, then concatenated">
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* Each circle is a scalar local feature, and each square is its nearest vocabulary center. The example uses centers `0` and `8` and features `−1, 2, 6, 7`. The extending segments represent signed differences in feature space, not motion of image patches. The first two residuals `−1, +2` accumulate to `+1`; the remaining residuals `−2, −1` accumulate to `−3`. The raw concatenation is `[+1, −3]`, before any block or global normalization. This shows why residual directions can cancel and why the aggregation is not a cluster histogram. The order of addition is only a reading aid; it does not affect the mathematical sum. These invented scalar features and centers are **not measured DINOv2 embeddings or retrieval results**; real local descriptors are multidimensional. See Keetha et al. (2023), Sections III-C and III-D, in References. Use Play/Pause on the MkDocs site, or see the [GitHub-readable final-state preview](../../../assets/concept-animations/anyloc-vlad-residual-sum-still.svg). On narrow screens, scroll horizontally to view the whole diagram.
+
 ## Results
 
 The paper evaluates recall at one (R@1) across many benchmarks. Some of the numbers that bear on the claim:
