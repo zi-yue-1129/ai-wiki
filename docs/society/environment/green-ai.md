@@ -31,6 +31,18 @@ Make efficiency part of the evaluation, not a footnote. Report the price tag of 
 
 The paper leaves the choice of a specific efficiency measure to the field.
 
+### Visual walkthrough: accuracy under a compute budget
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/green-ai-budget-frontier-still.svg" width="640" data-motion-src="../../assets/concept-animations/green-ai-budget-frontier-motion.svg" data-still-src="../../assets/concept-animations/green-ai-budget-frontier-still.svg" alt="A budget boundary sweeps across four synthetic methods; the best feasible accuracy increases at A, B and D, while C is dominated by B.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The shaded region expands with the compute budget; the solid step reveals the highest accuracy attainable among the four affordable candidates. The synthetic (cost, accuracy) pairs are A (2, 80%), B (4, 84%), C (6, 82%) and D (8, 88%). A budget below 2 admits none; budgets of 2, 4, 6 and 8 yield best accuracies of 80%, 84%, 84% and 88%. C is dominated by B, which costs less and scores higher. The step's vertical segments denote jumps, not attainable intermediate methods. These values are illustrative, not model measurements or a reproduction of the position paper; the comparison assumes the same task, evaluation protocol and comparable compute units.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/green-ai-budget-frontier-still.svg).
+
 ## Results
 
 As a position paper, Green AI has no experiment of its own. Its influence is best read through the reporting practices that followed, such as the estimates on the [Training Energy Cost](training-energy-cost.md) and [Emissions Calculator](emissions-calculator.md) pages, and the tracking tool on the [Reporting Energy and Carbon](reporting-framework.md) page, which records energy as an experiment runs.

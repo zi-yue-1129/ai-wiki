@@ -26,6 +26,18 @@ Schwartz、Dodge、Smith 與 Etzioni（2019，2020 年正式發表）主張，�
 
 論文將具體的效率指標如何定義留給整個領域。
 
+### 視覺解說：運算預算下的最佳準確度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/green-ai-budget-frontier-still.svg" width="640" data-motion-src="../../assets/concept-animations/green-ai-budget-frontier-motion.svg" data-still-src="../../assets/concept-animations/green-ai-budget-frontier-still.svg" alt="預算邊界掃過四個合成方法；最佳可行準確度在 A、B、D 處提高，而 C 被 B 支配。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 陰影區域隨運算預算擴張；實線階梯顯示四個候選方法中，符合預算者可達到的最高準確度。合成的（成本、準確度）為 A（2，80%）、B（4，84%）、C（6，82%）、D（8，88%）。預算低於 2 時沒有可行方法；預算為 2、4、6、8 時，最佳準確度依序為 80%、84%、84%、88%。B 的成本更低、準確度更高，因此支配 C。階梯的垂直線代表跳躍，不代表存在可達到中間值的方法。數字僅為教學示例，不是模型實測或立場文章的重現；比較假設任務、評估協定與運算單位皆可相互比較。
+
+在 MkDocs 網站使用 **播放／暫停** 控制動畫；窄螢幕可聚焦圖框後使用方向鍵水平捲動，亦可使用[靜態預覽](../../assets/concept-animations/green-ai-budget-frontier-still.svg)。
+
 ## 結果
 
 作為立場文章，綠色 AI 本身沒有實驗。它的影響最好從之後形成的報告做法來理解，例如[訓練能源成本](training-energy-cost.zh-TW.md)與[機器學習排放計算器](emissions-calculator.zh-TW.md)頁面的估算，以及[能源與排放的報告](reporting-framework.zh-TW.md)頁面中，在實驗執行期間記錄能源的追蹤工具。

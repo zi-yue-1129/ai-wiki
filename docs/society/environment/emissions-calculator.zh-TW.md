@@ -26,6 +26,18 @@ Lacoste 等人（2019）提出了機器學習排放計算器，這是一種工�
 
 論文將供應商的抵換（offset）列為變數之一，但沒有說明它如何進入計算，因此工具的主要輸出仍取決於上述三項輸入。
 
+### 視覺解說：相同耗能，不同訓練時段
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/grid-time-shift-still.svg" width="640" data-motion-src="../../assets/concept-animations/grid-time-shift-motion.svg" data-still-src="../../assets/concept-animations/grid-time-shift-still.svg" alt="兩種替代排程皆執行兩小時、消耗 4 kWh；較早與較晚執行的最終排放分別為 2.4 與 0.4 公斤 CO2e。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 移動標記沿合成的四小時電網碳強度時間軸前進，長條只在各替代排程的兩小時執行期間增加。兩者的功率皆固定為 2 kW，耗能皆為 4 kWh。若碳強度分別為每 kWh 0.6 與 0.1 公斤 CO2e，則較早與較晚執行的排放分別為 2.4 與 0.4 公斤 CO2e（右側為最終值）。實際只會採用其中一種排程。這是時間相依核算的教學示例，不代表原始計算器具有逐時核算功能，也不是實際電網資料；假設耗能相同、無排程額外成本，且使用指定的核算碳強度，而非估計電網實際避免的因果排放。
+
+在 MkDocs 網站使用 **播放／暫停** 控制動畫；窄螢幕可聚焦圖框後使用方向鍵水平捲動，亦可使用[靜態預覽](../../assets/concept-animations/grid-time-shift-still.svg)。
+
 ## 結果
 
 本文的重點是工具本身，並未報告基準測試結果。論文的示例數字顯示地點的重要性。碳強度從魁北克的約 20 gCO2eq/kWh，到愛荷華州的約 737 gCO2eq/kWh 不等，在論文所考慮的區域中相差約 40 倍。作者指出，對於以數個 GPU 訓練數週的 VGG 或 BERT 等模型，選擇低碳地區可以避免數百公斤的二氧化碳當量排放。
