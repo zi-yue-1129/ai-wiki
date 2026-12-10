@@ -39,6 +39,16 @@ SPTM 由 Savinov、Dosovitskiy 與 Koltun（arXiv 2018）提出，是一種用�
 2. **檢索網路。** 一個 Siamese 網路，以 ResNet-18 編碼器為每個觀測產生 512 維的嵌入。兩個嵌入串接後通過全連接層，並由二路 softmax 預測兩個觀測在時間上是否接近。它以自監督方式使用交叉熵訓練。正例配對至多相距 20 步，負例配對至少相距 100 步。
 3. **移動網路與規劃。** 第二個網路以目前的觀測與下一個路點的觀測為輸入，對七個離散動作輸出 softmax：無動作、前進、後退、向左平移、向右平移、左轉與右轉。代理在圖中定位自己，以 Dijkstra 演算法找出最短路徑，並選擇路徑上最遠、且在一段短的步數窗口內與目前視野相似度超過門檻的節點作為路點。
 
+### 學得的捷徑如何改變規劃路徑
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../../assets/concept-animations/sptm-learned-shortcut-still.svg" width="640" data-motion-src="../../../assets/concept-animations/sptm-learned-shortcut-motion.svg" data-still-src="../../../assets/concept-animations/sptm-learned-shortcut-still.svg" alt="六個觀測節點 A 至 F 組成鏈狀圖，加入 B 到 E 的捷徑後，最短路徑由五條邊減為三條。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 原始走訪依序連接 A–B–C–D–E–F。檢索網路接受 B 與 E 之間的候選捷徑後，記憶圖便新增一條邊。假設每條邊成本相同，最短路徑由五條邊縮短為三條（A–B–E–F）。移動標記描繪規劃路徑，而不是實體機器人的運動模擬。這是用於說明 [Savinov 等人（2018）](https://arxiv.org/abs/1803.00653) 記憶與規劃階段的簡化圖例，並非實測距離、檢索分數或論文實驗重現。實際捷徑必須可通行；錯誤的檢索可能產生無效連線，移動網路仍須執行選定的路點。
+
+在 MkDocs 網站可使用 **播放／暫停** 觀察過程；GitHub 提供[靜態 SVG 預覽](../../../assets/concept-animations/sptm-learned-shortcut-still.svg)。
+
 ## 結果
 
 論文在七個測試迷宮中評估代理，成功的定義是在 5,000 步內抵達目標（Savinov et al., 2018, Table 1）。SPTM 在每個測試中都抵達目標，平均為 100%。最佳基線是不以目標為條件的 LSTM，平均為 33.9%。100 與 33.9 的比值約為 2.95，論文將其描述為 SPTM 的成功率高出三倍。
