@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Same energy, different time</title><desc id="desc">Two alternative two-hour jobs each use four kilowatt-hours. The early job runs at 0.6 kg CO2e per kilowatt-hour and the late job at 0.1, yielding 2.4 and 0.4 kg respectively. The moving time marker and growing bars reveal the accumulation.</desc>
+<rect width="640" height="360" rx="12" fill="#f5f8fa"/><g font-family="Arial,sans-serif" fill="#183344" font-size="18">
+<text x="24" y="34" font-size="22" font-weight="bold">Same energy, different time</text>
+<rect x="20" y="50" width="600" height="274" rx="8" fill="white" stroke="#c5d3dd"/>
+<text x="36" y="80" font-size="16">Grid intensity (kg CO2e/kWh)</text>
+<rect x="164" y="92" width="208" height="38" rx="4" fill="#f3dfd2"/><rect x="372" y="92" width="208" height="38" rx="4" fill="#d6ede7"/>
+<text x="268" y="117" text-anchor="middle" fill="#97491b" font-weight="bold">0.6</text><text x="476" y="117" text-anchor="middle" fill="#08665e" font-weight="bold">0.1</text>
+<text x="36" y="159" font-weight="bold">Early</text><text x="36" y="200" font-weight="bold">Late</text>
+<rect x="164" y="140" width="208" height="28" rx="4" fill="#526b80"/><rect x="372" y="181" width="208" height="28" rx="4" fill="#526b80"/>
+<g fill="white" font-size="16" text-anchor="middle"><text x="268" y="159">4 kWh</text><text x="476" y="200">4 kWh</text></g>
+<path d="M164 218H580M164 214V222M372 214V222M580 214V222" stroke="#8296a5" fill="none"/><g font-size="15" text-anchor="middle"><text x="164" y="239">0 h</text><text x="372" y="239">2 h</text><text x="580" y="239">4 h</text></g>
+<line x1="164" x2="164" y1="209" y2="227" stroke="#97491b" stroke-width="2" stroke-dasharray="4 4"><animate attributeName="x1" values="164;164;580;580;164" keyTimes="0;.1;.8;.98;1" dur="10s" repeatCount="indefinite"/><animate attributeName="x2" values="164;164;580;580;164" keyTimes="0;.1;.8;.98;1" dur="10s" repeatCount="indefinite"/></line>
+<text x="36" y="266" font-size="16">Early CO2e</text><text x="36" y="302" font-size="16">Late CO2e</text>
+<rect x="164" y="247" width="360" height="24" rx="4" fill="#edf2f5"/><rect x="164" y="283" width="360" height="24" rx="4" fill="#edf2f5"/>
+<rect x="164" y="247" width="0" height="24" rx="4" fill="#97491b"><animate attributeName="width" values="0;0;360;360;360;0" keyTimes="0;.1;.45;.8;.98;1" dur="10s" repeatCount="indefinite"/></rect>
+<rect x="164" y="283" width="0" height="24" rx="4" fill="#08776c"><animate attributeName="width" values="0;0;60;60;0" keyTimes="0;.45;.8;.98;1" dur="10s" repeatCount="indefinite"/></rect>
+<g font-size="16" font-weight="bold" text-anchor="end"><text x="604" y="265" fill="#97491b">2.4 kg</text><text x="604" y="301" fill="#08665e">0.4 kg</text></g>
+<text x="24" y="345" font-size="15">Alternative runs · 2 kW</text><text x="616" y="345" text-anchor="end" font-size="15">Bars: final totals at right</text>
+</g></svg>
