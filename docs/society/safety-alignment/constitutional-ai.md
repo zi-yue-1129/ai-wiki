@@ -57,6 +57,16 @@ flowchart LR
 
 Bai et al. (2022) also keep a small set of human helpfulness labels, so that the resulting model remains useful as well as harmless.
 
+### Animated example
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/constitutional-revision-pair-still.svg" width="640" data-motion-src="../../assets/concept-animations/constitutional-revision-pair-motion.svg" data-still-src="../../assets/concept-animations/constitutional-revision-pair-still.svg" alt="A hypothetical uncertainty principle leads from an overconfident draft through critique to a revised answer that becomes the supervised training target.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* A toy example of the supervised SL-CAI stage described by Bai et al. (2022). A sampled principle asks for uncertainty; the draft says “Always works”, the critique identifies an overclaim, and the revision says “May work”. The revised answer is paired with the original prompt for supervised fine-tuning, rather than using the critique itself as the target. The moving dot marks the transfer of the revised answer into the training example, not a gradient or an additional model update. The wording is invented for illustration; it is not a measured output, a guarantee of correctness, or a reproduction of the paper's constitution. RL-CAI is a separate later stage.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/constitutional-revision-pair-still.svg).
+
 ## Key methods
 
 The following methods share the preference-learning idea. Each is compared briefly here, and the detail sits on the linked pages.

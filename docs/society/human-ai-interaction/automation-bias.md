@@ -39,6 +39,16 @@ Parasuraman and Manzey (2010) review the research on complacency and bias in hum
 
 Skitka, Mosier and Burdick (1999) study whether automated decision aids bias people's decisions, in a paper titled "Does automation bias decision-making?"
 
+### Animated example
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/automation-bias-decision-errors-still.svg" width="640" data-motion-src="../../assets/concept-animations/automation-bias-decision-errors-motion.svg" data-still-src="../../assets/concept-animations/automation-bias-decision-errors-still.svg" alt="Two conflicting evidence and AI advice cases lead to a missed fault (omission) and an unnecessary action (commission) when advice is followed without checking.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Two fictional equipment-monitoring decisions illustrate the omission and commission distinction discussed by Parasuraman and Manzey (2010). In the first case, independent evidence indicates a fault, but the aid issues no alert; the operator follows the aid and fails to act. In the second, independent evidence indicates normal operation, but the aid signals an alert; the operator acts unnecessarily. The moving dots represent the adoption of the aid's recommendation and the revealed labels classify the resulting human decisions. An erroneous alert alone is not a commission error by the operator; it becomes one here because the advice is followed despite conflicting evidence. These are illustrative cases, not experimental observations or estimated error rates.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/automation-bias-decision-errors-still.svg).
+
 ## Key methods
 
 Experimental approaches differ in how they try to reduce the effect:

@@ -40,6 +40,16 @@ Parasuraman 與 Manzey（2010）回顧自滿與自動化偏誤的研究，並依
 
 Skitka、Mosier 與 Burdick（1999）研究自動決策輔助是否使人的判斷產生偏誤，論文標題即為〈Does automation bias decision-making?〉。
 
+### 動態示意
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/automation-bias-decision-errors-still.svg" width="640" data-motion-src="../../assets/concept-animations/automation-bias-decision-errors-motion.svg" data-still-src="../../assets/concept-animations/automation-bias-decision-errors-still.svg" alt="兩個獨立證據與 AI 建議互相矛盾的案例，在未查核就採納建議時，分別造成故障未處理的遺漏錯誤與不必要操作的誤作為錯誤。">
+</div>
+
+*原創教學動畫, CC BY-SA 4.0.* 以兩個虛構的設備監控決策說明 Parasuraman 與 Manzey（2010）討論的遺漏與誤作為差異。第一個案例中，獨立證據顯示有故障，但輔助工具未發出警示；操作者採納工具建議而未採取行動。第二個案例中，獨立證據顯示運作正常，但輔助工具發出警示；操作者因而採取不必要的行動。移動圓點代表採納輔助工具的建議，隨後出現的標籤則分類人的決策錯誤。單純的錯誤警示並不等同於操作者的誤作為錯誤；此例因操作者忽略矛盾證據而採納建議，才造成誤作為。這些是教學案例，不是實驗觀察或錯誤率估計。
+
+在 MkDocs 網站使用 **播放／暫停**；窄螢幕可將焦點移至捲動區並使用方向鍵，或開啟[靜態預覽](../../assets/concept-animations/automation-bias-decision-errors-still.svg)。
+
 ## 主要方法
 
 實驗研究在嘗試降低此效應時採取的方式各有不同：
