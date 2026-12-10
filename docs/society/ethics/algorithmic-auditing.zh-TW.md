@@ -43,6 +43,14 @@ aliases:
 
 Raji 等人（2020）提出一套內部演算法稽核框架，支援 AI 系統從開發到部署的端到端流程，並套用於組織內部的整個開發生命週期。其目標是在部署前找出危害，並將部署後出現的問題追溯到其來源。實務中的稽核在範圍與嚴謹程度上差異極大。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/audit-intersection-error-split-still.svg" data-motion-src="../../assets/concept-animations/audit-intersection-error-split-motion.svg" data-still-src="../../assets/concept-animations/audit-intersection-error-split-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="四個單一屬性群體的錯誤率皆為 20%。每列的四筆錯誤移入實際交叉群體，顯示 0%、40%、40% 與 0% 的錯誤率。"></div></div>
+
+使用 Tab 聚焦圖形區域，再用左右方向鍵捲動。MkDocs 提供播放／暫停及減少動態效果的靜態回退。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 假設兩個屬性分別有 A/B 與 1/2 兩個水準，每個交叉群體各有 10 筆案例。A1、A2、B1、B2 的錯誤數依序為 0、4、4、0。每個單一屬性群體皆有 20 筆案例及四筆錯誤（20%）。橘色區塊代表每列的四筆錯誤，動畫將它們移至實際的交叉群體；拆分完成後，以各格 10 筆案例為分母，錯誤率為 0%、40%、40%、0%。邊際結果保持不變。這是僅稽核邊際群體不足的合成反例，並非部署模型的實測結果。實際稽核時應報告各格樣本數及不確定性，並在解讀小型子群體前考量隱私及多重比較。 [GitHub 可讀的靜態圖](../../assets/concept-animations/audit-intersection-error-split-still.svg).
+
 ### 文件工具
 
 - **模型卡。** Mitchell 等人（2019）提出模型卡：附隨於訓練好模型的簡短文件，提供跨文化與人口群體等條件下的基準評估。目的是讓未參與訓練的人也能看見模型的預定用途與限制。

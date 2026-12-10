@@ -52,6 +52,14 @@ Obermeyer 等人（2019）研究美國醫療體系廣泛使用的一套演算法
 
 這個案例顯示，模型對其宣稱目標可以相當準確，卻仍然有偏見，因為目標本身帶有就醫機會不平等的歷史。它屬於量測偏誤的案例，而不是資料量不足的案例。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可水平捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/audit-proxy-target-shift-still.svg" data-motion-src="../../assets/concept-animations/audit-proxy-target-shift-motion.svg" data-still-src="../../assets/concept-animations/audit-proxy-target-shift-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="兩個案例的需求皆為 8，但成本代理分數分別為 8 與 4。分數逐步改用需求目標時，B 跨越固定閾值 6。"></div></div>
+
+使用 Tab 聚焦圖形區域，再用左右方向鍵捲動。MkDocs 提供播放／暫停及減少動態效果的靜態回退。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 兩個案例的合成需求皆為 8 單位。以成本為代理的分數，A 為 8、B 為 4；固定決策規則選取分數至少為 6 的案例。動畫由成本分數內插至需求分數，A 維持不變，B 從 4 增至 8；短虛線標示 B 的初始分數，最後兩者皆達到閾值。此例隔離目標不一致的影響：即使完美預測成本代理目標，相同需求仍可能獲得不同決策。數值與線性內插皆為教學建構，並非 Obermeyer 等人（2019）的量測、實際模型訓練結果或臨床資源配置建議。改變目標可降低這項差異來源，但本身不足以證明公平性。 [GitHub 可讀的靜態圖](../../assets/concept-animations/audit-proxy-target-shift-still.svg).
+
 ## 案例四：語言模型的刻板印象與方言偏見
 
 大型語言模型會重現訓練文本中存在的刻板印象。Bender 等人（2021）討論極大型語言模型所帶來的風險，如其標題所示。Hofmann 等人（2024）研究方言。其預印本報告，語言模型對非裔美國英語使用者持有隱性刻板印象，其負面程度超過實驗中記錄到的任何人類刻板印象，並將此與就業能力及犯罪判斷等決策連結起來。
