@@ -39,6 +39,14 @@ D\bigl(M(x), M(y)\bigr) \le d(x, y) \quad \text{對所有個人 } x, y \text{ �
 
 論文採用全變差距離與最大散度作為 \(D\) 的選擇。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/individual-fairness-tv-bound-still.svg" data-motion-src="../../assets/concept-animations/individual-fairness-tv-bound-motion.svg" data-still-src="../../assets/concept-animations/individual-fairness-tv-bound-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="A 的輸出機率維持 0.4，B 的機率從 0.45 移到 0.85，跨出 0.2 至 0.6 的允許範圍。"></div></div>
+
+按 Tab 聚焦圖示區域，再使用左右方向鍵捲動。MkDocs 提供播放／暫停與減少動態效果的靜態回退。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 對兩個採用二元隨機化決策的個人 A 與 B，令 $p_A$ 與 $p_B$ 為輸出結果為 1 的機率。全變差距離為 $|p_A-p_B|$。固定其任務距離 $d(A,B)=0.20$，並固定 $p_A=0.40$。有外框的區域標示 $p_B$ 的允許範圍 0.20 至 0.60（含端點）。移動圓點將 $p_B$ 從 0.45 增加至 0.85；括線標示與 A 的距離，從 0.05（滿足界限）增至 0.45（違反界限）。空心圓點標示起始值。這是合成的敏感度示例，而非訓練軌跡或模型實測值。單一配對不能證明所有配對均滿足條件，且界限是否適切取決於所選的任務度量。 [GitHub 可讀的靜態總覽](../../assets/concept-animations/individual-fairness-tv-bound-still.svg)。
+
 ## 結果
 
 論文屬於理論性質，未報告任何實驗。主要結果如下：

@@ -38,6 +38,14 @@ D\bigl(M(x), M(y)\bigr) \le d(x, y) \quad \text{for all individuals } x, y.
 
 The paper uses total variation distance and max-divergence as choices of \(D\).
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/individual-fairness-tv-bound-still.svg" data-motion-src="../../assets/concept-animations/individual-fairness-tv-bound-motion.svg" data-still-src="../../assets/concept-animations/individual-fairness-tv-bound-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="A's output probability stays at 0.4 while B's moves from 0.45 to 0.85, crossing the allowed probability band from 0.2 to 0.6."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* For two individuals A and B with binary randomised decisions, write $p_A$ and $p_B$ for their probabilities of outcome 1. Total variation is $|p_A-p_B|$. Fix their task distance at $d(A,B)=0.20$ and fix $p_A=0.40$. The outlined band shows the allowable $p_B$ range from 0.20 to 0.60 (inclusive). The moving dot sweeps $p_B$ from 0.45 to 0.85; its distance from A, marked by the bracket, grows from 0.05 (satisfies the bound) to 0.45 (violates it). The hollow dot marks the starting value. This is a synthetic sensitivity example, not a training trajectory or a model measurement. A single pair does not certify the all-pairs condition, and the validity of the bound depends on the chosen task metric. [GitHub-readable static overview](../../assets/concept-animations/individual-fairness-tv-bound-still.svg).
+
 ## Results
 
 The paper is theoretical, and it reports no experiments. Its main results are:

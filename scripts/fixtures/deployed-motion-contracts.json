@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "individual-fairness-tv-bound": {
+      "origins": [
+        {
+          "origin_blob": "fbfe80e6df034cf2c5398811599fbb2e46db3fdc",
+          "origin_commit": "eb4012baadb565407dc621c860c8d53355ba3aba",
+          "path": "docs/assets/concept-animations/individual-fairness-tv-bound-motion.svg"
+        },
+        {
+          "origin_blob": "51b66101f7351d6de98ef43c356d6d228e8681de",
+          "origin_commit": "eb4012baadb565407dc621c860c8d53355ba3aba",
+          "path": "docs/assets/concept-animations/individual-fairness-tv-bound-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "counterfactual-fairness-proxy-intervention": {
+      "origins": [
+        {
+          "origin_blob": "4bfcdc6c9eecba9eaf23c3e01658f57b742c3526",
+          "origin_commit": "eb4012baadb565407dc621c860c8d53355ba3aba",
+          "path": "docs/assets/concept-animations/counterfactual-fairness-proxy-intervention-motion.svg"
+        },
+        {
+          "origin_blob": "16d72c2ead2b5971dae674e0c8222c5ac9603555",
+          "origin_commit": "eb4012baadb565407dc621c860c8d53355ba3aba",
+          "path": "docs/assets/concept-animations/counterfactual-fairness-proxy-intervention-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
