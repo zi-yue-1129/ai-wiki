@@ -42,6 +42,14 @@ A model that performs well on a benchmark can still fail for particular users, i
 
 Raji et al. (2020) introduce a framework for algorithmic auditing that supports AI system development end to end, applied throughout the internal organisation's development lifecycle. Its aim is to identify harms before deployment and to trace issues that emerge after it back to their source. Audits in practice vary widely in scope and rigour.
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/audit-intersection-error-split-still.svg" data-motion-src="../../assets/concept-animations/audit-intersection-error-split-motion.svg" data-still-src="../../assets/concept-animations/audit-intersection-error-split-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="All four single-attribute groups have a 20 percent error rate. Four errors from each row move to their actual intersection cell, revealing rates 0, 40, 40 and 0 percent."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* Suppose two attributes have levels A/B and 1/2, respectively, with ten cases per intersection. The error counts for A1, A2, B1 and B2 are 0, 4, 4 and 0. Each single-attribute group contains 20 cases and four errors (20%). The orange blocks represent each row's four errors; the animation routes them to their actual intersection cells. Once the split is complete, the cell rates are 0%, 40%, 40% and 0%, using ten cases as each denominator. The marginal results remain unchanged. This is a synthetic counterexample to auditing only marginal groups, not a result from a deployed classifier. In an actual audit, report cell sizes and uncertainty, and consider privacy and multiple comparisons before interpreting small subgroups. [GitHub-readable static overview](../../assets/concept-animations/audit-intersection-error-split-still.svg).
+
 ### Documentation artefacts
 
 - **Model cards.** Mitchell et al. (2019) propose model cards: short documents that accompany a trained model and provide benchmarked evaluation across conditions such as cultural and demographic groups. The purpose is to make the model's intended use and limits visible to people who did not train it.

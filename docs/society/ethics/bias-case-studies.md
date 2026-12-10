@@ -51,6 +51,14 @@ Obermeyer et al. (2019) studied a widely used algorithm in the US health care sy
 
 The case shows that a model can be accurate for its stated target and still be biased, because the target itself carries a history of unequal access to care. It is a measurement-bias case rather than a data-volume case.
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/audit-proxy-target-shift-still.svg" data-motion-src="../../assets/concept-animations/audit-proxy-target-shift-motion.svg" data-still-src="../../assets/concept-animations/audit-proxy-target-shift-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="Two cases have equal need 8, but different cost proxy scores 8 and 4. As the score moves toward the need target, B crosses the fixed threshold 6."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* Both cases have the same synthetic need (8 units). A cost-based score is 8 for A and 4 for B; a fixed decision rule selects scores of at least 6. The animation interpolates from cost to need scores, with A unchanged and B rising from 4 to 8. The short dashed mark records B's starting score. Both cases then meet the threshold. This isolates target mismatch: even perfectly predicting the cost proxy can give different decisions for equal need. The values and linear interpolation are constructed for teaching, not measurements from Obermeyer et al. (2019), a fitted model, or a prescription for clinical allocation. Changing the target can reduce this source of disparity, but does not by itself certify fairness. [GitHub-readable static overview](../../assets/concept-animations/audit-proxy-target-shift-still.svg).
+
 ## Case 4: Language-model stereotypes and dialect bias
 
 Large language models reproduce stereotypes present in their training text. Bender et al. (2021) discuss the risks of very large language models, as the title states. Hofmann et al. (2024) study dialect. Their preprint reports that language models hold covert stereotypes about speakers of African American English that are more negative than any human stereotypes recorded experimentally, and links them to decisions about employability and criminality.
