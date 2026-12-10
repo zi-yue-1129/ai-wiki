@@ -30,6 +30,18 @@ Estimate the energy a run uses from the GPU type and the training time, then con
 
 The paper lists provider offsets among the variables but does not explain how they enter the calculation, so the tool's main output depends on the three inputs above.
 
+### Visual walkthrough: the same energy at different times
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/grid-time-shift-still.svg" width="640" data-motion-src="../../assets/concept-animations/grid-time-shift-motion.svg" data-still-src="../../assets/concept-animations/grid-time-shift-still.svg" alt="Two alternative two-hour jobs each consume 4 kWh; the early job's final emissions are 2.4 kg CO2e and the late job's 0.4 kg.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The moving marker advances through a synthetic four-hour grid-intensity profile; the bars grow only during each alternative job's two-hour window. Both jobs draw a constant 2 kW and use 4 kWh. With intensities of 0.6 and 0.1 kg CO2e/kWh, the early and late alternatives yield 2.4 and 0.4 kg CO2e respectively (final totals at right). Only one of these alternative schedules would actually run. This illustrates time-dependent accounting, not the original calculator's time-resolved implementation, nor actual grid data. It assumes equal energy, no scheduling overhead, and a specified accounting intensity rather than a causal estimate of avoided grid emissions.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/grid-time-shift-still.svg).
+
 ## Results
 
 The paper is about the tool, and it reports no benchmark. Its illustrative figures show how much location matters. Carbon intensity ranges from about 20 gCO2eq/kWh for Quebec to about 737 gCO2eq/kWh for Iowa, a spread of roughly 40 times across the regions it considers. For models such as VGG or BERT trained on several GPUs for weeks, the authors say that choosing a low-carbon location could avoid several hundred kilograms of CO2 equivalent.
