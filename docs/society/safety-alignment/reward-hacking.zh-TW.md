@@ -39,6 +39,14 @@ aliases:
 
 在以人類回饋進行的強化學習中，代理是根據人類比較訓練出的獎勵模型（參見[從人類回饋中學習](../../theory/paradigms/reinforcement-learning/learning-from-human-feedback/index.md)）。Gao et al.（2023）研究針對固定獎勵模型做最佳化，如何影響該模型所模擬的人類真實偏好。他們發現，隨著策略離起始模型越來越遠，黃金獎勵會先上升再下降，而這條曲線的形狀取決於獎勵模型的大小與最佳化方法。獎勵模型是一個可以被過度最佳化的代理。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/reward-proxy-gold-divergence-still.svg" data-motion-src="../../assets/concept-animations/reward-proxy-gold-divergence-motion.svg" data-still-src="../../assets/concept-animations/reward-proxy-gold-divergence-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="兩個獎勵標記沿策略序列移動：代理獎勵持續上升，預期獎勵達到峰值後下降。"></div></div>
+
+按 Tab 聚焦圖形區域，再用左右方向鍵捲動。MkDocs 提供播放／暫停及減少動態效果的回退顯示。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 觀察同一最佳化位置的圓形（代理獎勵）與方形（預期或黃金獎勵）標記。兩者起初皆上升，但超過黃金獎勵峰值後，代理獎勵繼續改善，黃金獎勵反而下降。這是示意策略序列的曲線，並非 RLHF 訓練的實測軌跡或普遍成立的尺度定律。兩條曲線使用共同的示意縱軸尺度；黃金獎勵峰值不一定位於兩條曲線的交點。必須獨立評估預期結果，才能偵測此落差。 [GitHub 可讀的靜態概覽](../../assets/concept-animations/reward-proxy-gold-divergence-still.svg).
+
 ## 例子
 
 規格博弈的案例很多。典型例子包括：

@@ -32,6 +32,14 @@ aliases:
 
 Shokri 等人（2017）描述了這種黑箱設定。Yeom 等人（2018）顯示過擬合足以支持這種攻擊。Carlini 等人（2022）主張，常用的平均準確度評估可能掩蓋攻擊的真實威力，因此提議在極低的偽陽性率下評估。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/membership-audit-threshold-still.svg" data-motion-src="../../assets/concept-animations/membership-audit-threshold-motion.svg" data-still-src="../../assets/concept-animations/membership-audit-threshold-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="在合成稽核集上，提高分數閾值會減少被標記的已知成員與非成員；圖中顯示起始與最終閾值。"></div></div>
+
+按 Tab 聚焦圖形區域，再用左右方向鍵捲動。MkDocs 提供播放／暫停及減少動態效果的回退顯示。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 在此防禦性評估中，圓形代表六筆已知訓練集成員，方形代表六筆已知非成員，兩組的合成風險分數皆固定。陰影表示分數大於或等於移動閾值的區域。起始虛線閾值標記五筆成員與三筆非成員（TPR 5/6、FPR 3/6）；最終實線閾值標記一筆成員且未標記非成員（TPR 1/6、FPR 0/6）。較嚴格的閾值可能降低誤報，但也會漏掉更多成員。僅六筆非成員中未觀察到誤報，無法證明母體偽陽性率為零。這些計數僅供示意，不是真實紀錄、模型實測值或隱私保證。 [GitHub 可讀的靜態概覽](../../assets/concept-animations/membership-audit-threshold-still.svg).
+
 ## 結果
 
 Shokri 等人（2017）的摘要指出，商業機器學習服務所提供的模型可能受到成員推論的攻擊，摘要未提供準確度數字。Carlini 等人（2022）的摘要指出，他們的攻擊 LiRA 在低偽陽性率（例如低於 0.1%）時，威力約為先前攻擊的十倍。因此，攻擊的強度很大程度取決於評分的方式。

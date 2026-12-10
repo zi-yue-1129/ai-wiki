@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "reward-proxy-gold-divergence": {
+      "origins": [
+        {
+          "origin_blob": "5d2ba2f8394d056b8e778be22ae8b6ee2ab0d36e",
+          "origin_commit": "17c2af40bf6e023b2e6341dd5cda0e4d1bc101b6",
+          "path": "docs/assets/concept-animations/reward-proxy-gold-divergence-motion.svg"
+        },
+        {
+          "origin_blob": "7550ed7e047fb2fa61de5d8908ac8887a195702e",
+          "origin_commit": "17c2af40bf6e023b2e6341dd5cda0e4d1bc101b6",
+          "path": "docs/assets/concept-animations/reward-proxy-gold-divergence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "membership-audit-threshold": {
+      "origins": [
+        {
+          "origin_blob": "4a8ea4663a32c9bed461d7e6a5a2be8f64591c49",
+          "origin_commit": "17c2af40bf6e023b2e6341dd5cda0e4d1bc101b6",
+          "path": "docs/assets/concept-animations/membership-audit-threshold-motion.svg"
+        },
+        {
+          "origin_blob": "6501ee6124556c8b1c37b015a87be40c6c185b1a",
+          "origin_commit": "17c2af40bf6e023b2e6341dd5cda0e4d1bc101b6",
+          "path": "docs/assets/concept-animations/membership-audit-threshold-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

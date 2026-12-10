@@ -31,6 +31,14 @@ Train the attacker to recognise the difference in how the model responds to memb
 
 Shokri et al. (2017) describe this black-box setting. Yeom et al. (2018) show that overfitting is sufficient for such an attack. Carlini et al. (2022) argue that the usual evaluation, which reports average accuracy, can hide an attack's real power, and they propose evaluating at very low false-positive rates.
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/membership-audit-threshold-still.svg" data-motion-src="../../assets/concept-animations/membership-audit-threshold-motion.svg" data-still-src="../../assets/concept-animations/membership-audit-threshold-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="On a synthetic audit set, raising a score cutoff reduces flagged known members and nonmembers; the initial and final cutoffs are shown."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* In this defensive evaluation, circles represent six known training members and squares six known nonmembers, with fixed synthetic risk scores. The shaded region marks scores at or above the moving cutoff. At the initial dashed cutoff, five members and three nonmembers are flagged (TPR 5/6, FPR 3/6). At the final solid cutoff, one member and no nonmembers are flagged (TPR 1/6, FPR 0/6). A stricter cutoff can reduce false alarms at the cost of missed members. Zero observed false positives among only six nonmembers does not establish a zero population false-positive rate. These counts are illustrative, not real records, model measurements or a privacy guarantee. [GitHub-readable static overview](../../assets/concept-animations/membership-audit-threshold-still.svg).
+
 ## Results
 
 The abstract of Shokri et al. (2017) reports that models from commercial machine-learning services can be vulnerable to membership inference, and it gives no accuracy figure. The abstract of Carlini et al. (2022) reports that their attack, LiRA, is about ten times more powerful than prior attacks at low false-positive rates, such as below 0.1%. The strength of an attack therefore depends heavily on how it is scored.
