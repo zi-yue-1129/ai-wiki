@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "alphafold-recycling-feedback": {
+      "origins": [
+        {
+          "origin_blob": "c1589cb5094dd277aa6c243888a7e12271f32752",
+          "origin_commit": "337def0296783268e4914d2b2bb79417076a5206",
+          "path": "docs/assets/concept-animations/alphafold-recycling-feedback-motion.svg"
+        },
+        {
+          "origin_blob": "f521d63ed034aad203005295f693baa24b9db2db",
+          "origin_commit": "337def0296783268e4914d2b2bb79417076a5206",
+          "path": "docs/assets/concept-animations/alphafold-recycling-feedback-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "esmfold-sequence-pair-exchange": {
+      "origins": [
+        {
+          "origin_blob": "2c8521e4352ecef75029027dc82c1ce01b7a0596",
+          "origin_commit": "337def0296783268e4914d2b2bb79417076a5206",
+          "path": "docs/assets/concept-animations/esmfold-sequence-pair-exchange-motion.svg"
+        },
+        {
+          "origin_blob": "57c4f29cacbc233080df360fe342e3bf0815e6af",
+          "origin_commit": "337def0296783268e4914d2b2bb79417076a5206",
+          "path": "docs/assets/concept-animations/esmfold-sequence-pair-exchange-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

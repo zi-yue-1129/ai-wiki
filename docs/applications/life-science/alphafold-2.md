@@ -45,6 +45,16 @@ The released implementation runs these steps for model_1:
 4. **Recycle.** The predicted positions and representations feed back into steps 2 and 3. The model_1 configuration sets three recycling iterations.
 5. **Score.** A predicted-LDDT head outputs a pLDDT score for each residue.
 
+## Visual walkthrough: recycling predictions
+
+<div class="concept-motion-scroll" role="region" tabindex="0" aria-label="Complete diagram; focus and use arrow keys to scroll horizontally" style="max-width:100%;overflow-x:auto">
+<img data-source-asset-urls src="../../assets/concept-animations/alphafold-recycling-feedback-still.svg" data-motion-src="../../assets/concept-animations/alphafold-recycling-feedback-motion.svg" data-still-src="../../assets/concept-animations/alphafold-recycling-feedback-still.svg" alt="AlphaFold recycling: MSA first-row and pair features from the Evoformer and atom positions from the structure module feed back into another pass through the same network" width="640" height="360" style="width:640px;min-width:640px;max-width:none;height:auto;display:block" />
+</div>
+
+*Original instructional animation (CC BY-SA 4.0).* The orange markers trace the forward pass, while the teal markers carry the previous MSA first-row representation, pair representation and predicted atom positions back into the next pass. Position-derived distances and previous features are embedded into the new input representations; the network shares its weights across passes. Recycling is iterative refinement within prediction, not another optimizer update or a simulation of physical folding over time. The released model_1 configuration uses three recycles after the initial pass (four network evaluations at the configured maximum). The animation depicts only two passes for clarity; the timing and paths are schematic, not measured activations, coordinates or evidence of monotonic accuracy improvement. See [Jumper et al. (2021)](https://doi.org/10.1038/s41586-021-03819-2) and the released implementation in References.
+
+Use the MkDocs Play/Pause control; scroll horizontally on phones to inspect the full canvas, or open the [GitHub-readable static preview](../../assets/concept-animations/alphafold-recycling-feedback-still.svg).
+
 ## Results
 
 At CASP14, the blind structure prediction assessment, the paper reports "accuracy competitive with experimental structures in a majority of cases and greatly outperforming other methods." Per-target scores are in the paper's results section and are not restated here.
