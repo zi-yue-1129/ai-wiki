@@ -37,6 +37,16 @@ A typical cycle has four steps. Developers define risk domains and thresholds be
 
 Phuong et al. (2024), working at Google DeepMind, describe evaluations for several dangerous capabilities, including persuasion, cyber-security tasks and self-proliferation, and report results for several frontier models on those tasks. Kinniment et al. (2023) evaluate language-model agents on realistic autonomous tasks, such as multi-step software and research work, to see how far models can complete tasks that would matter for autonomous replication. Biological risk is assessed with benchmarks such as WMDP, which Li et al. (2024) build to measure hazardous knowledge in biosecurity, cybersecurity and chemical security, and which they use to test unlearning methods.
 
+### From evaluation score to a policy gate
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/capability-policy-threshold-still.svg" width="640" data-motion-src="../../assets/concept-animations/capability-policy-threshold-motion.svg" data-still-src="../../assets/concept-animations/capability-policy-threshold-still.svg" alt="Two candidate scores, 0.4 and 0.7, compared with a threshold of 0.6. A remains under review; B is held pending safeguards.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The bars reveal two fixed, invented capability scores, not capability changes during training. In this toy policy, a score of at least 0.6 triggers a hold pending required safeguards: candidate B (0.7) crosses that threshold, while candidate A (0.4) remains under review for other risks. Neither score is a probability of harm or a release decision. This illustrates the distinction between evidence and deployment policy discussed by Shevlane et al. (2023); the numbers and gate are not taken from a real developer framework. A finite test may miss capabilities, and a low score alone does not establish safety.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/capability-policy-threshold-still.svg) remains available on GitHub and for reduced motion. Scroll horizontally on narrow screens.
+
 ## Key methods
 
 Evaluation practice is still forming, so the landmark items are better described as approaches than as single algorithms:

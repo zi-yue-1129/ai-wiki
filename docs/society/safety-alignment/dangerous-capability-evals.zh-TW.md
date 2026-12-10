@@ -38,6 +38,16 @@ aliases:
 
 Phuong et al.（2024）在 Google DeepMind 工作，描述了數種危險能力的評估，包括說服、網路安全任務與自我擴散，並報告數個前沿模型在這些任務上的結果。Kinniment et al.（2023）在實際的自主任務上評估語言模型代理，例如多步驟的軟體與研究工作，以了解模型能多大程度完成對自主複製有意義的任務。生物風險則以 WMDP 等基準評估。Li et al.（2024）建立該基準，用來衡量生物安全、網路安全與化學安全中的危險知識，並用它來測試遺忘方法。
 
+### 從評估分數到政策門檻
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/capability-policy-threshold-still.svg" width="640" data-motion-src="../../assets/concept-animations/capability-policy-threshold-motion.svg" data-still-src="../../assets/concept-animations/capability-policy-threshold-still.svg" alt="兩個候選模型的分數 0.4 與 0.7 對照門檻 0.6；A 仍須審查，B 暫緩部署直到符合防護要求。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 長條依序呈現兩個固定的虛構能力分數，並非訓練期間能力的變化。在此示意政策中，分數達 0.6 即暫緩部署，直到符合必要防護要求：候選模型 B（0.7）跨過門檻，A（0.4）仍須接受其他風險審查。分數既不是危害發生機率，也不是發布決策本身。此例說明 Shevlane 等人（2023）討論的評估證據與部署政策之區別；數值和規則並非任何實際開發者框架的規定。有限測試可能漏掉能力，低分本身不能證明安全。
+
+在 MkDocs 網站使用 **播放／暫停** 觀察過程；GitHub 與減少動態效果模式可使用[靜態 SVG 預覽](../../assets/concept-animations/capability-policy-threshold-still.svg)。手機可水平捲動閱讀。
+
 ## 主要方法
 
 評估的實務仍在形成中，因此關鍵項目較適合被描述為方法，而非單一演算法：

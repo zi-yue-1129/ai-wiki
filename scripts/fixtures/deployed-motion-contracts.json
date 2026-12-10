@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "capability-policy-threshold": {
+      "origins": [
+        {
+          "origin_blob": "5f9291c1b64d8d45ede7254b6b024618fe2ca1d7",
+          "origin_commit": "1de612da2925517507a6bc69284adcbbc2bea012",
+          "path": "docs/assets/concept-animations/capability-policy-threshold-motion.svg"
+        },
+        {
+          "origin_blob": "415ef8c8a8c46022ce217addecc870a319300208",
+          "origin_commit": "1de612da2925517507a6bc69284adcbbc2bea012",
+          "path": "docs/assets/concept-animations/capability-policy-threshold-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "chatbot-use-baseline-confounding": {
+      "origins": [
+        {
+          "origin_blob": "9ce4372923364b5099add6a92badfce25d5cc165",
+          "origin_commit": "1de612da2925517507a6bc69284adcbbc2bea012",
+          "path": "docs/assets/concept-animations/chatbot-use-baseline-confounding-motion.svg"
+        },
+        {
+          "origin_blob": "c8f873f92ae38cea15d7273e15ba1f8a2aebb7f1",
+          "origin_commit": "1de612da2925517507a6bc69284adcbbc2bea012",
+          "path": "docs/assets/concept-animations/chatbot-use-baseline-confounding-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
