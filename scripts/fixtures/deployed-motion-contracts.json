@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "debate-checkable-evidence": {
+      "origins": [
+        {
+          "origin_blob": "f30002b473ccb6d48c543e574e3c0856e26ee2f8",
+          "origin_commit": "598feb1ee46fb42930f501031c7887ccb1ca3d1b",
+          "path": "docs/assets/concept-animations/debate-checkable-evidence-motion.svg"
+        },
+        {
+          "origin_blob": "5a793c7a2efa99fb30675a0141ac2ecfc96bef90",
+          "origin_commit": "598feb1ee46fb42930f501031c7887ccb1ca3d1b",
+          "path": "docs/assets/concept-animations/debate-checkable-evidence-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "debate-snapshot-consistency": {
+      "origins": [
+        {
+          "origin_blob": "52c2ad627e6d56137650c2b428b10692b832dad8",
+          "origin_commit": "598feb1ee46fb42930f501031c7887ccb1ca3d1b",
+          "path": "docs/assets/concept-animations/debate-snapshot-consistency-motion.svg"
+        },
+        {
+          "origin_blob": "5184df2d9bf06c23d5aae4d556a4dae545f1bd38",
+          "origin_commit": "598feb1ee46fb42930f501031c7887ccb1ca3d1b",
+          "path": "docs/assets/concept-animations/debate-snapshot-consistency-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

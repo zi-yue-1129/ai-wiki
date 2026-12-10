@@ -38,6 +38,16 @@ aliases:
 
 對於無法被複製的人類辯者，文章建議回溯到某個術語被引入的地方，或請一位只看過該陳述之前辯論內容的隊友加入。這個版本依賴善意的遊戲，因為辯者必須誠實回答先前說過的內容。
 
+### 比較存檔副本與當前辯論
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/debate-snapshot-consistency-still.svg" width="640" data-motion-src="../../assets/concept-animations/debate-snapshot-consistency-motion.svg" data-still-src="../../assets/concept-animations/debate-snapshot-consistency-still.svg" alt="當前辯者後來說單位是磅，而只看過較早紀錄的存檔副本回答公斤；兩個回答送交比較以查核不一致。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 假設較早的陳述對某個數量的單位有所歧義。當前辯者後來表示原始單位是磅；針對同一句原始陳述追問時，只具有較早脈絡的存檔副本卻回答公斤。兩個回答進入比較階段。這讓評審有理由查核差異，但不能直接證明不誠實：提問必須指向同一陳述，並區分真正的單位換算與語意變更。副本本身的回答也可能不可靠。此情境為人工設計，並未證實基於副本的交叉詰問協定在實務上的效果。
+
+在 MkDocs 網站使用 **播放／暫停**；窄螢幕可聚焦捲動區域並使用方向鍵，或開啟[靜態預覽](../../assets/concept-animations/debate-snapshot-consistency-still.svg)。
+
 ## 證據
 
 正式的辯論研究測試的是相關特徵，但並未測試這種基於副本的機制。以下每一項都是有用的比較點：
@@ -89,4 +99,4 @@ aliases:
 
 ## 延伸學習
 
-- Barnes, E. & Christiano, P. (2020). [Debate update: Obfuscated arguments problem](https://www.alignmentforum.org/posts/PJLABqQ962hZEqhdB/debate-update-obfuscated-arguments-problem). AI Alignment Forum. 交叉詰問的原始描述，見於這篇非正式文章。
+- Barnes, E. & Christiano, P. (2020). [Debate update: Obfuscated arguments problem](https://www.alignmentforum.org/posts/PJLABqQ962hZEqhdB/debate-update-obfuscated-arguments-problem). AI Alignment Forum. — 交叉詰問的原始描述，見於這篇非正式文章。

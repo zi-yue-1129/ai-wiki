@@ -33,6 +33,16 @@ Treat the question as a zero-sum game. Each debater is rewarded only if the judg
 
 The proposal assumes that the honest debater can always expose a lie in a way the judge can follow. The paper gives a theoretical argument under this assumption, and it demonstrates the setup on small tasks.
 
+### Checkable evidence in debate
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/debate-checkable-evidence-still.svg" width="640" data-motion-src="../../assets/concept-animations/debate-checkable-evidence-motion.svg" data-still-src="../../assets/concept-animations/debate-checkable-evidence-still.svg" alt="B claims 13, A challenges it with 7 plus 5 equals 12, and the judge checks the record and accepts A.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In this invented exchange, B first claims 13, then A challenges the claim with the locally checkable calculation 7 + 5 = 12. The moving markers show the order in which the two contributions reach the judge; the verdict appears after both. The judge can verify this short claim directly. This illustrates the evidence-checking intuition, not a difficult benchmark, measured model output, or a guarantee that a weaker judge will select the truthful debater.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/debate-checkable-evidence-still.svg).
+
 ## Results
 
 Irving et al. (2018) include small experiments on image classification. The paper is a proposal with theory and early demonstrations, not a large empirical study.
