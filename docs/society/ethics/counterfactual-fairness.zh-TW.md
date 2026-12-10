@@ -38,6 +38,14 @@ aliases:
 
 則具有反事實公平。其中 \(U\) 表示因果模型中未觀察到的背景變數，\(\hat{Y}_{A \leftarrow a}\) 是在 \(A\) 被設為 \(a\) 的世界中的預測。
 
+### 視覺化解說
+
+<div role="region" tabindex="0" aria-label="可捲動的概念動畫" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/counterfactual-fairness-proxy-intervention-still.svg" data-motion-src="../../assets/concept-animations/counterfactual-fairness-proxy-intervention-motion.svg" data-still-src="../../assets/concept-animations/counterfactual-fairness-proxy-intervention-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="因果圖將 U 固定為 1，介入 A 使其從 0 變為 1。X 等於 U 加 A；使用代理變數的預測從 1 變為 2，而僅使用 U 的預測維持 1。"></div></div>
+
+按 Tab 聚焦圖示區域，再使用左右方向鍵捲動。MkDocs 提供播放／暫停與減少動態效果的靜態回退。
+
+*原創連續教學動畫，CC BY-SA 4.0。* 考慮一個確定性的合成結構因果模型，其受保護屬性為 $A$，背景變數為 $U$，後代變數為 $X=U+A$。固定該個人的背景值 $U=1$。在事實世界中 $A=0$，故 $X=1$。介入令 $A=1$，保持同一個 $U$ 不變，重新計算得 $X=2$。橘色訊號呈現重新計算並傳遞至僅使用代理變數的預測器 $f(X)=X$；即使它沒有直接使用 $A$，輸出仍從 1 變為 2。相較之下，預測器 $g(U)=U$ 在兩種介入下皆維持 1。中間影格代表計算順序，而非額外的反事實世界。數值為教學示意，並非模型實測值；僅使用 U 的預測器在此假設的因果模型下具有不變性，但真實背景變數可能是潛在變數，因果圖也可能設定錯誤。此例不能證明其他公平性定義也成立。 [GitHub 可讀的靜態總覽](../../assets/concept-animations/counterfactual-fairness-proxy-intervention-still.svg)。
+
 ## 結果
 
 Kusner 等人（2017）在一項由法學院招生委員會（Law School Admission Council）調查的資料上，建立法學院成績預測模型，資料涵蓋 163 所學校、21,790 名學生，變數包括 LSAT、GPA 與第一年平均成績。各模型的均方根誤差（RMSE）如下：

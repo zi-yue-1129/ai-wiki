@@ -37,6 +37,14 @@ With protected attribute \(A\), the predictor \(\hat{Y}\) is counterfactually fa
 
 where \(U\) denotes the unobserved background variables of the causal model, and \(\hat{Y}_{A \leftarrow a}\) is the prediction in the world where \(A\) is set to \(a\).
 
+### Visual walkthrough
+
+<div role="region" tabindex="0" aria-label="Scrollable concept animation" style="overflow-x:auto;max-width:100%"><div style="width:640px;min-width:640px"><img data-source-asset-urls src="../../assets/concept-animations/counterfactual-fairness-proxy-intervention-still.svg" data-motion-src="../../assets/concept-animations/counterfactual-fairness-proxy-intervention-motion.svg" data-still-src="../../assets/concept-animations/counterfactual-fairness-proxy-intervention-still.svg" width="640" height="360" style="display:block;width:640px;min-width:640px;max-width:none;height:auto" alt="A causal graph holds U at 1 and intervenes on A from 0 to 1. X equals U plus A; its proxy prediction changes from 1 to 2, while the U-only prediction remains 1."></div></div>
+
+Focus the figure area with Tab, then use the Left and Right arrow keys to scroll. MkDocs provides Play/Pause and a reduced-motion fallback.
+
+*Original continuous teaching animation, CC BY-SA 4.0.* Consider a deterministic synthetic structural causal model with protected attribute $A$, background variable $U$, and descendant $X=U+A$. Fix the individual's background value at $U=1$. In the factual world $A=0$, so $X=1$. Intervene to set $A=1$, hold the same $U$ fixed, and recompute $X=2$. The orange signal follows this recomputation into a proxy-only predictor $f(X)=X$, whose output changes from 1 to 2 even though it does not directly use $A$. In contrast, a predictor $g(U)=U$ is unchanged at 1 under either intervention. Intermediate frames show computation order, not additional counterfactual worlds. The numbers are illustrative, not measured model outputs; the U-only predictor is invariant in this assumed causal model, but real background variables may be latent and the graph may be misspecified. The example does not certify fairness under other definitions. [GitHub-readable static overview](../../assets/concept-animations/counterfactual-fairness-proxy-intervention-still.svg).
+
 ## Results
 
 Kusner et al. (2017) fit law-school success predictors on a survey by the Law School Admission Council covering 163 schools and 21,790 students, with LSAT, GPA and first-year average as variables. The root-mean-square error of the models is:
