@@ -30,6 +30,18 @@ Estimate the energy each model used from its hardware and training time, then co
 
 The table gives the inputs for each row, and the exact multipliers are in the paper.
 
+### Visual walkthrough: power, energy and emissions
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/training-energy-accumulation-still.svg" width="640" data-motion-src="../../assets/concept-animations/training-energy-accumulation-motion.svg" data-still-src="../../assets/concept-animations/training-energy-accumulation-still.svg" alt="Two growing energy lines distinguish IT energy and facility energy; a synchronized emissions bar reaches 4 kg CO2e at four hours.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The solid lines extend with elapsed training time; the dashed lines show the full four-hour trajectories. With constant IT power of 2 kW and PUE of 1.25 (facility energy divided by IT energy), four hours consume 8 kWh of IT energy and 10 kWh of facility energy. At a fixed grid intensity of 0.4 kg CO2e/kWh, the orange bar accumulates to 4 kg CO2e. The numbers on the right are final values, not live counters. This is an illustrative constant-power, constant-intensity calculation, not a measurement of any model in the table. The brief reset begins a new visual cycle; energy does not decrease during the run.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/training-energy-accumulation-still.svg).
+
 ## Results
 
 The table in the paper reports estimated figures for several models. Some examples:

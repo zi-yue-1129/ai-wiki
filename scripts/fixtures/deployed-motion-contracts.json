@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "training-energy-accumulation": {
+      "origins": [
+        {
+          "origin_blob": "8f60eb6984f6ef833bcba3e904692566bba58b99",
+          "origin_commit": "e144570760c54f4b826afde529914ed0ce11bf4d",
+          "path": "docs/assets/concept-animations/training-energy-accumulation-motion.svg"
+        },
+        {
+          "origin_blob": "330c0d239052da81d33a31b185cfac5cb113c147",
+          "origin_commit": "e144570760c54f4b826afde529914ed0ce11bf4d",
+          "path": "docs/assets/concept-animations/training-energy-accumulation-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "carbon-accounting-boundary": {
+      "origins": [
+        {
+          "origin_blob": "d60609eb51a0cb91deba67115c0b3d062dbe726f",
+          "origin_commit": "e144570760c54f4b826afde529914ed0ce11bf4d",
+          "path": "docs/assets/concept-animations/carbon-accounting-boundary-motion.svg"
+        },
+        {
+          "origin_blob": "a38fd62d27f50c3dff8207aa02bc37ebbbaecd86",
+          "origin_commit": "e144570760c54f4b826afde529914ed0ce11bf4d",
+          "path": "docs/assets/concept-animations/carbon-accounting-boundary-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

@@ -26,6 +26,18 @@ NLP 的準確度進步伴隨著運算量的快速成長，但多數論文並未�
 
 表格列出了各列的輸入，確切的乘數則在論文中。
 
+### 視覺解說：功率、能量與排放
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/training-energy-accumulation-still.svg" width="640" data-motion-src="../../assets/concept-animations/training-energy-accumulation-motion.svg" data-still-src="../../assets/concept-animations/training-energy-accumulation-still.svg" alt="兩條逐漸延伸的曲線區分 IT 耗能與設施總耗能；同步增加的碳排長條在四小時達到 4 公斤 CO2e。">
+</div>
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 實線隨訓練時間延伸，虛線為完整四小時的軌跡。假設 IT 設備功率固定為 2 kW，PUE（設施總耗能除以 IT 耗能）為 1.25，四小時的 IT 耗能為 8 kWh，設施總耗能為 10 kWh。若電網碳強度固定為每 kWh 0.4 公斤 CO2e，橘色長條累積至 4 公斤 CO2e。右側數字為最終值，而非即時讀數。這是固定功率與碳強度的教學示例，不是表中任何模型的實測值。短暫重設代表下一次播放，不代表訓練期間耗能減少。
+
+在 MkDocs 網站使用 **播放／暫停** 控制動畫；窄螢幕可聚焦圖框後使用方向鍵水平捲動，亦可使用[靜態預覽](../../assets/concept-animations/training-energy-accumulation-still.svg)。
+
 ## 結果
 
 論文的表格列出數個模型的估算數字。以下為部分例子：

@@ -40,6 +40,18 @@ The training run used about 433 MWh of dynamic energy on about 1.08 million GPU 
 
 The authors also measure a serving deployment: 16 A100 GPUs on a cloud instance that handled about 230,000 requests over about 18 days, using 914 kWh, with a grid intensity of 394 gCO2eq/kWh. This gives roughly 340 kg CO2eq over the tracking period. The authors describe all of these as estimates.
 
+### Visual walkthrough: the same run, wider accounting boundaries
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<div style="width:640px;min-width:640px">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/carbon-accounting-boundary-still.svg" width="640" data-motion-src="../../assets/concept-animations/carbon-accounting-boundary-motion.svg" data-still-src="../../assets/concept-animations/carbon-accounting-boundary-still.svg" alt="Three stacked bars progressively include dynamic, idle and embodied emissions; totals are 20, 28 and 40 tonnes in a synthetic example.">
+</div>
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The animation adds components on a shared scale. In a synthetic example, dynamic emissions are 20 t CO2e, idle emissions are 8 t, and allocated embodied emissions are 12 t. The nested totals are 20, 28 and 40 t CO2e. These are three accounting boundaries for the same run, not three successive time periods; the growing bars reveal components rather than emissions changing over time. The values are illustrative, not BLOOM measurements or estimates. The paper's actual estimates are given above; a broader boundary still need not cover a complete cradle-to-grave life cycle.
+
+Use **Play/Pause** on the MkDocs site; focus the scroll region and use the arrow keys on narrow screens, or open the [static preview](../../assets/concept-animations/carbon-accounting-boundary-still.svg).
+
 ## Limitations
 
 - **One model and one cluster.** The estimate describes one training run on one hardware setup. It does not give a general rate for ML.
