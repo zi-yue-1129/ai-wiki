@@ -36,6 +36,8 @@ RePaint (Lugmayr et al., 2022) adapts a pretrained unconditional DDPM at inferen
 
 *Original instructional animation, CC BY-SA 4.0.* At each illustrated reverse step, the known pixels are sampled from the forward-noised observation at the appropriate destination noise level, and the missing region is sampled from the DDPM reverse transition. The mask selects complementary regions, producing one sample for the next operation. The known region is not pasted in clean at every noisy intermediate step. Green and orange represent the source of each region, not actual pixel intensities; the diagram is schematic, not a model output. The selected missing-region content is a plausible completion, not a verified recovery of the original.
 
+Notice that matching the noise level does not make the two regions independent of one another in subsequent steps. The next reverse-model call reads the entire merged sample, so the known region can influence the generated region through the network's spatial context. The mask determines which sampled values are retained, not which pixels the denoising network is allowed to read.
+
 On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/repaint-mask-merge-still.svg).
 
 ### Resampling: revisit a noise level
@@ -45,6 +47,8 @@ On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens
 </div>
 
 *Original instructional animation, CC BY-SA 4.0.* The progressively revealed trace follows a simplified schedule: 4 → 3 → 2 → 3 → 2 → 1 → 0. The dashed upward segment is a forward diffusion transition that adds noise; the repeated reverse step then conditions on the observation again. RePaint uses such resampling to give the model more opportunity to harmonise the generated region with known content. This can require additional model evaluations. The indices and equal horizontal spacing are illustrative, not the paper's default jump schedule, measured runtime or evidence of improved quality in this particular example. The line between discrete points represents playback, not continuous-time sampling.
+
+In the toy trace, the first 3 → 2 transition and the second 3 → 2 transition use different sampled states at index 3. The intervening 2 → 3 operation adds fresh noise to the current sample; it is not an undo operation that restores the previous state at index 3. Counting transitions gives five reverse steps and one forward step, compared with four reverse steps for 4 → 3 → 2 → 1 → 0.
 
 On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/repaint-resampling-path-still.svg).
 
@@ -93,4 +97,4 @@ Three methods underlie most image and video generators. Each links to the page t
 
 - Hui et al. (2024). The Short-Term Effects of Generative Artificial Intelligence on Employment: Evidence from an Online Labor Market. *Organization Science*. https://doi.org/10.1287/orsc.2023.18441 — Online labour market study of how generative AI affected freelance demand.
 
-[^repaint]: Lugmayr et al. (2022), [RePaint](https://arxiv.org/abs/2201.09865), Sections 4.1–4.2.
+[^repaint]: Lugmayr et al. (2022), [RePaint](https://arxiv.org/abs/2201.09865), Sections 4.1–4.2 — Derives the known-region sampling and mask merge, then describes forward diffusion and repeated reverse sampling to reconcile the regions.
