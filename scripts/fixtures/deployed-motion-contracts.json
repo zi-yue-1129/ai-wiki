@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "legal-citation-scope": {
+      "origins": [
+        {
+          "origin_blob": "9b8b81f93ebfe554b84cd5fdd1fb5769d236729e",
+          "origin_commit": "659aacfdd7f9a9437ea5eadcf35db2f6bfdb1b7e",
+          "path": "docs/assets/concept-animations/legal-citation-scope-motion.svg"
+        },
+        {
+          "origin_blob": "8889d4b2fd77e361b006d4eef3ac089bcbd088e2",
+          "origin_commit": "659aacfdd7f9a9437ea5eadcf35db2f6bfdb1b7e",
+          "path": "docs/assets/concept-animations/legal-citation-scope-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "contract-nli-exception": {
+      "origins": [
+        {
+          "origin_blob": "e42f0f7e28d52ac36c5d5b5c8c5e2f10348ec225",
+          "origin_commit": "659aacfdd7f9a9437ea5eadcf35db2f6bfdb1b7e",
+          "path": "docs/assets/concept-animations/contract-nli-exception-motion.svg"
+        },
+        {
+          "origin_blob": "63db1eec2920b46fbce2e556824de39f744ee656",
+          "origin_commit": "659aacfdd7f9a9437ea5eadcf35db2f6bfdb1b7e",
+          "path": "docs/assets/concept-animations/contract-nli-exception-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
