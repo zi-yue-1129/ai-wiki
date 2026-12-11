@@ -56,6 +56,32 @@ aliases:
 5. **Human–AI teaming**: clinicians with AI vs clinicians alone vs AI alone — the combination doesn't always win
 6. Reporting guidelines: TRIPOD+AI, CONSORT-AI, SPIRIT-AI, DECIDE-AI, CLAIM
 
+## Operational evaluation examples
+
+### Image-quality gating before classification
+
+The pivotal diabetic-retinopathy screening trial of Abràmoff et al. (2018) distinguished sufficient image acquisition from disease-level output and reported imageability in addition to diagnostic performance.[^quality-gate] A quality failure is not a negative disease prediction.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/healthcare-image-quality-gate-still.svg" width="640" data-motion-src="../../assets/concept-animations/healthcare-image-quality-gate-motion.svg" data-still-src="../../assets/concept-animations/healthcare-image-quality-gate-still.svg" alt="Two fictional acquisition sequences start with inadequate image quality. A successful retry enables a diagnostic output, whereas a persistently inadequate retry ends without a diagnostic output.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Follow each acquisition through a quality check and retry. In the upper row the new image meets the quality requirement, so a disease-level result can be produced; the lower row illustrates an acquisition protocol that ends with insufficient quality. The images and two retry paths are schematic, not patient data, clinical findings or the trial's full acquisition protocol. A quality acceptance does not establish diagnostic accuracy. Report the frequency of no-result cases alongside accuracy on evaluable cases, because excluding failed acquisitions can conceal gaps in coverage.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/healthcare-image-quality-gate-still.svg).
+
+### Repeated scores and alert burden
+
+Wong et al. (2021) evaluated sepsis prediction at the hospitalization and prediction-horizon levels and considered alternative alerting strategies.[^alert-burden] A sequence of scores is not the same thing as a sequence of independent patients or notifications.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/healthcare-alert-event-count-still.svg" width="640" data-motion-src="../../assets/concept-animations/healthcare-alert-event-count-motion.svg" data-still-src="../../assets/concept-animations/healthcare-alert-event-count-still.svg" alt="Across five time steps, stay A has two qualifying scores, stay B has three and stay C has none. The five score events include two outlined first events, one in each affected stay.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Follow the time marker from left to right. An exclamation mark means a score meets a hypothetical alert condition, and a dash means it does not. If every qualifying score generates a notification, there are five notifications; if only the first qualifying score in each stay generates one, there are two (outlined). Both policies reach the same two stays in this toy sequence. Neither count establishes the number of true cases, the clinical usefulness of an alert or the time available to intervene. Re-alerting rules, outcome timing and the reference outcome need separate evaluation. Suppressing repeats can reduce burden but may also hide clinically relevant changes. The events and policies are synthetic, not recommendations or measured results.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/healthcare-alert-event-count-still.svg).
+
 ## Regulation
 
 - **US FDA**: Software as a Medical Device; predetermined change control plans let cleared models be updated
@@ -89,6 +115,10 @@ Three methods underlie most of the systems above. Each links to the page that ex
 ### Surveys and textbooks
 
 - Rajpurkar, P. et al. (2022). AI in health and medicine. *Nature Medicine*. https://doi.org/10.1038/s41591-021-01614-0 — Reviews where AI works in clinical practice and what is still unproven.
+
+[^quality-gate]: Abràmoff et al. (2018). https://doi.org/10.1038/s41746-018-0040-6 — Reports image acquisition adequacy, imageability, and diagnostic accuracy in the pivotal autonomous screening trial.
+
+[^alert-burden]: Wong et al. (2021). https://doi.org/10.1001/jamainternmed.2021.2626 — Compares hospitalization-level and time-horizon performance and examines the burden of alternative alerting strategies.
 
 ## Further learning
 
