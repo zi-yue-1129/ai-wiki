@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "finance-aml-label-mask": {
+      "origins": [
+        {
+          "origin_blob": "8fd5094fa8c15eb8f6814bc6c4556ff68c143eb5",
+          "origin_commit": "1e0bb0c62b3f0b2d61b1d8d2fd987319bcac08db",
+          "path": "docs/assets/concept-animations/finance-aml-label-mask-motion.svg"
+        },
+        {
+          "origin_blob": "6e0cf123c652c194d23c9b8970581d3a2cb6c693",
+          "origin_commit": "1e0bb0c62b3f0b2d61b1d8d2fd987319bcac08db",
+          "path": "docs/assets/concept-animations/finance-aml-label-mask-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "finance-backtest-running-max": {
+      "origins": [
+        {
+          "origin_blob": "7dc292d6cf7520a2a54cb1734ae710a35e466ea6",
+          "origin_commit": "1e0bb0c62b3f0b2d61b1d8d2fd987319bcac08db",
+          "path": "docs/assets/concept-animations/finance-backtest-running-max-motion.svg"
+        },
+        {
+          "origin_blob": "229cf86be0b6184391350f9936d3fea7a63e6ad0",
+          "origin_commit": "1e0bb0c62b3f0b2d61b1d8d2fd987319bcac08db",
+          "path": "docs/assets/concept-animations/finance-backtest-running-max-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
