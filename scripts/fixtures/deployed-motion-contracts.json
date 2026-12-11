@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "mental-reward-scale-rate": {
+      "origins": [
+        {
+          "origin_blob": "ac4bc925f20c3eacb54dfb1e4d7edf00ca9b00d5",
+          "origin_commit": "ce8ea6c52729693150b6ed0bda9150b272b5fdfb",
+          "path": "docs/assets/concept-animations/mental-reward-scale-rate-motion.svg"
+        },
+        {
+          "origin_blob": "a329f9b5fd07d8b81a01098c4a2795d3bd5b0db0",
+          "origin_commit": "ce8ea6c52729693150b6ed0bda9150b272b5fdfb",
+          "path": "docs/assets/concept-animations/mental-reward-scale-rate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "mental-sensor-missingness": {
+      "origins": [
+        {
+          "origin_blob": "6a73e656a28a41882af729cd580f767737ff272d",
+          "origin_commit": "ce8ea6c52729693150b6ed0bda9150b272b5fdfb",
+          "path": "docs/assets/concept-animations/mental-sensor-missingness-motion.svg"
+        },
+        {
+          "origin_blob": "93f6a72ff834dabb1762c91d69ec37c8a5154758",
+          "origin_commit": "ce8ea6c52729693150b6ed0bda9150b272b5fdfb",
+          "path": "docs/assets/concept-animations/mental-sensor-missingness-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {
