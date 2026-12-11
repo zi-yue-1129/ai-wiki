@@ -34,6 +34,30 @@
 - 對數百萬本書、圖像與電影的文化分析
 - 瀕危語言的翻譯與復振
 
+### Ithaca：優先修復信心最高的缺字位置
+
+Ithaca 的文字修復輸出頭根據銘文上下文預測缺失字元。其非循序束搜尋（beam search）依照信心選擇缺字位置，而非要求所有缺字都由左至右填入。原研究的束寬為 100，並向歷史學家呈現排名前 20 的解碼修復假設。[^ithaca-restoration]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/ithaca-confidence-restore-still.svg" width="640" data-motion-src="../../assets/concept-animations/ithaca-confidence-restore-motion.svg" data-still-src="../../assets/concept-animations/ithaca-confidence-restore-still.svg" alt="三個缺字位置的示意信心分數為 0.55、0.90、0.70。先將 B 填入第二個位置；重新計算信心後選擇第一個位置，最後填入第三個位置，得到 A B C。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 每個數字代表尚未填入的位置中，假設最佳候選字元的信心分數。橘框標示信心最高的缺字位置；綠色字元代表已填入的結果。第二個位置填入 B 後，重新計算其他缺字的信心，因此接著選擇第一個位置，最後才是第三個位置。圖中只展示一條示意束搜尋路徑，並非完整束搜尋或 Ithaca 的實測執行紀錄。實際搜尋會保留替代假設，高模型分數也不能證明修復結果在歷史上正確。歷史學家仍須以獨立的文本與考古證據比較候選結果。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/ithaca-confidence-restore-still.svg)。
+
+### Ithaca：以日期區間而非單一年份表示監督訊號
+
+在年代歸屬任務中，Ithaca 預測以十年為一區間的類別機率分布。年代標註可能是一段範圍，而不是某個已知年份；原論文將跨越數個十年的標註範圍表示為分配至所涵蓋區間的機率質量。[^ithaca-dates]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/ithaca-date-interval-still.svg" width="640" data-motion-src="../../assets/concept-animations/ithaca-date-interval-motion.svg" data-still-src="../../assets/concept-animations/ithaca-date-interval-still.svg" alt="兩張長條圖使用相同機率尺度。110 至未滿 140 年的區間涵蓋三個十年區間，各分配三分之一目標機率；125 年的單點標註則將所有目標機率分配至 120 至未滿 130 年的區間。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 示意區間 [110, 140) 涵蓋三個十年區間，各分配三分之一目標機率，其餘區間為零。單點日期 125 年則將所有目標機率分配至 [120, 130) 區間。兩種目標機率總和皆為一；長條逐漸增高只是展示目標向量的建構，並非銘文的時間演進或最佳化軌跡。目標分布用來編碼年代標註，預測分布則是模型的輸出。標註範圍與預測分布的平均值都無法確立精確的歷史年代。圖中日期及機率為教學示意，並非 Ithaca 的實測預測。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/ithaca-date-interval-still.svg)。
+
 ## 方法上的提醒
 
 - 以人工編碼的黃金標準驗證測量結果
@@ -65,3 +89,6 @@
 ### 綜述與教科書
 
 - Ziems et al. (2024). Can Large Language Models Transform Computational Social Science? *Computational Linguistics*. https://doi.org/10.1162/coli_a_00502 — 回顧大型語言模型如何用於計算社會科學。
+
+[^ithaca-restoration]: Assael et al.（2022），https://doi.org/10.1038/s41586-022-04448-z — 方法段落說明依信心排序的束搜尋與修復假設排序。
+[^ithaca-dates]: Assael et al.（2022），https://doi.org/10.1038/s41586-022-04448-z — 說明年代類別機率分布與十年區間的目標編碼。
