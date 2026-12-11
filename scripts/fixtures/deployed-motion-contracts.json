@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "learned-communication-noisy-channel": {
+      "origins": [
+        {
+          "origin_blob": "b952f5f339b1c50c400dfc88d4a7e7285645a44c",
+          "origin_commit": "7e59fd9deb31246007cc28dbe5f41416dc88dcc0",
+          "path": "docs/assets/concept-animations/learned-communication-noisy-channel-motion.svg"
+        },
+        {
+          "origin_blob": "366fb82522551b39264feff23bd0657417adb7a3",
+          "origin_commit": "7e59fd9deb31246007cc28dbe5f41416dc88dcc0",
+          "path": "docs/assets/concept-animations/learned-communication-noisy-channel-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "deeprm-multi-resource-wait": {
+      "origins": [
+        {
+          "origin_blob": "4022afef5e5618d504571966030be24db8fdfc33",
+          "origin_commit": "7e59fd9deb31246007cc28dbe5f41416dc88dcc0",
+          "path": "docs/assets/concept-animations/deeprm-multi-resource-wait-motion.svg"
+        },
+        {
+          "origin_blob": "6e583968c199be5be4d4a0cf4ab015b4dbd6306e",
+          "origin_commit": "7e59fd9deb31246007cc28dbe5f41416dc88dcc0",
+          "path": "docs/assets/concept-animations/deeprm-multi-resource-wait-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

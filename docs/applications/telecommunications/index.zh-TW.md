@@ -42,6 +42,28 @@ aliases:
 - [聯邦學習](../../theory/paradigms/federated/index.md)：在不把原始資料集中到單一地點的前提下，跨多個裝置或基地台訓練。
 - [大型語言模型](../../theory/models/llm/index.md)：回答關於標準與營運文件的問題；TeleQnA（Maatouk 等人，2023）是測試此能力的基準。
 
+## 從學習式訊號到資源決策
+
+### 將通訊視為重建任務
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/learned-communication-noisy-channel-still.svg" width="640" data-motion-src="../../assets/concept-animations/learned-communication-noisy-channel-motion.svg" data-still-src="../../assets/concept-animations/learned-communication-noisy-channel-still.svg" alt="訊息 B 編碼成訊號平面上的點，經通道雜訊偏移後解碼成四個示意機率，其中 B 的 0.70 最大。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [O'Shea & Hoydis (2017)](https://doi.org/10.1109/TCCN.2017.2758370) 將發射端與接收端視為通訊自編碼器中可聯合訓練的元件。編碼器將訊息映射為受功率限制的訊號，通道擾動訊號，解碼器再估計原始訊息。本例在二維訊號平面上放置四個人工建構的碼字；橘色菱形表示碼字 B 的一次含雜訊觀測，解碼器對 B 給出最大的示意機率（0.70），因此重建為 B。長條逐步揭露單次輸出分布，而非訓練軌跡。訓練可最小化訊息重建損失（例如類別交叉熵），並限制發射功率，避免單純提高訊號振幅的平凡解。點位、雜訊位移與機率均為示意，並非訓練後編碼器輸出或實測錯誤率；雜訊也可能造成解碼錯誤。
+
+在 MkDocs 網站使用**播放／暫停**觀察運算；GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/learned-communication-noisy-channel-still.svg)。
+
+### DeepRM：多資源可行性限制
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/deeprm-multi-resource-wait-still.svg" width="640" data-motion-src="../../assets/concept-animations/deeprm-multi-resource-wait-motion.svg" data-still-src="../../assets/concept-animations/deeprm-multi-resource-wait-still.svg" alt="CPU 與記憶體容量各為四單位。工作 A 與 B 占用資源；時間 2 雖然釋出 CPU，記憶體仍不足，工作 C 必須等到時間 3 才能執行。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [Mao et al. (2016)](https://doi.org/10.1145/3005745.3005750) 將線上多資源運算叢集排程建構為強化學習問題。移動的時間指標呈現不可搶占的簡化排程，CPU 與記憶體容量各為四單位。A 從時間 0 起占用 (3, 1) 共兩個時間單位，B 同時占用 (1, 3) 共三個時間單位。C 需要 (2, 2) 共一個時間單位。時間 2 時 A 結束，雖然剩餘三單位 CPU，但記憶體僅剩一單位，因此 C 仍無法開始。時間 3 時 B 結束，C 才能執行。這是人工選定的可行排程，不是 DeepRM 策略輸出，也未宣稱為最佳解。DeepRM 依工作負載經驗學習排程決策，以工作減速比等目標最佳化；本圖只解釋資源限制，省略原方法完整的狀態與動作編碼，亦非無線電排程器實測結果。
+
+在 MkDocs 網站使用**播放／暫停**觀察運算；GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/deeprm-multi-resource-wait-still.svg)。
+
 ## 關聯
 
 模型的邊緣部署見[裝置端與邊緣 AI](../../engineering/on-device-edge/index.md)。故障偵測的一側使用[異常偵測](../../theory/paradigms/unsupervised/anomaly-detection/index.md)，與資安共用的網路部分見[資訊安全](../cybersecurity/index.md)。
