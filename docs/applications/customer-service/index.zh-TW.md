@@ -17,6 +17,26 @@
 
 多數正式系統把語言模型與確定性的檢查結合起來。模型理解訊息並草擬回覆。政策層決定模型可以做什麼，例如退款上限、身分驗證與轉接規則。紀錄會回饋到評估集，失敗的對話則轉交真人處理。
 
+### 跨輪次更新對話狀態
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/customer-dialogue-slot-update-still.svg" width="640" data-motion-src="../../assets/concept-animations/customer-dialogue-slot-update-motion.svg" data-still-src="../../assets/concept-animations/customer-dialogue-slot-update-still.svg" alt="三輪對話先建立退貨意圖，再填入訂單編號 42，最後依照更正將編號替換為 73；退貨意圖保持不變。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 以框架為基礎的對話管理可以跨輪次追蹤意圖與具名槽位（見 Bocklisch 等人，2017）。此合成案例中，第一輪建立退貨意圖，但尚未取得訂單編號；下一輪將訂單槽位填入 42；使用者更正後，以 73 取代舊值，而非新增另一筆訂單。虛線箭頭代表保留既有意圖，不代表重複分類或呼叫工具。實際系統可能保留不確定性、請求確認，或採用不同的對話策略更新槽位。訂單編號為虛構資料，此時尚未執行退貨。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/customer-dialogue-slot-update-still.svg)。
+
+### 驗證實際結果，而非僅檢查回覆
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/customer-goal-state-check-still.svg" width="640" data-motion-src="../../assets/concept-animations/customer-goal-state-check-motion.svg" data-still-src="../../assets/concept-animations/customer-goal-state-check-still.svg" alt="兩次執行皆回覆 Done。第一次觀測到的帳戶狀態為 Closed，符合目標；第二次仍為 Open，不符合目標。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 流暢的確認訊息不能證明外部操作成功。τ-bench 的評估會比較對話結束後的資料庫狀態與標註的目標狀態（Yao 等人，2024）。在此示意任務中，兩個帳戶的初始狀態皆為 Open，目標皆為 Closed。兩次執行皆回覆 Done，但只有第一次的最終狀態符合目標。移動標記代表依序檢查證據，而非回覆文字造成資料庫變更的因果路徑。這個簡化的狀態檢查僅說明任務評估的一部分，不是 τ-bench 的完整實作、政策遵循稽核或基準實測結果。實際系統還應檢查必要的外部副作用、提供給使用者的資訊與政策限制。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/customer-goal-state-check-still.svg)。
+
 ## 為什麼困難
 
 - **政策遵循**：一個樂於助人卻忽略退款規則或揭露義務的代理人，會造成真實的法律責任。
