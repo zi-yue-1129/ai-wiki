@@ -36,6 +36,30 @@ Uses the models of [reinforcement learning](../../theory/paradigms/reinforcement
 
 Huys, Maia & Frank (2016), "Computational psychiatry as a bridge from neuroscience to clinical applications", *Nature Neuroscience*, is a standard review.
 
+### Reward sensitivity versus learning rate
+
+Computational models can separate the subjective scale of a reward from the speed of updating its expected value. Huys et al. (2013) investigated this distinction in a model-based meta-analysis of reward-learning tasks.[^mental-reward]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/mental-reward-scale-rate-still.svg" width="640" data-motion-src="../../assets/concept-animations/mental-reward-scale-rate-motion.svg" data-still-src="../../assets/concept-animations/mental-reward-scale-rate-still.svg" alt="Three value trajectories over twelve unit-reward trials start at zero. The baseline approaches one rapidly; lower reward sensitivity approaches one half; a smaller learning rate approaches one more slowly. The latter two share the first update of 0.25.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In this single-value example, the reward is 1 on every trial, the initial value is 0, and the update is `Q_next = Q + alpha * (rho * reward - Q)`. Reward sensitivity rho scales the target; learning rate alpha scales the prediction-error update. The baseline uses rho = 1 and alpha = 0.5. Low reward sensitivity (rho = 0.5, alpha = 0.5) and slow updating (rho = 1, alpha = 0.25) both yield 0.25 on the first trial, but approach different limiting values (0.5 and 1 respectively). Line segments connect discrete trial values; the sweep reveals them in order. A short or noisy behavioural task may not identify these parameters separately. These values are synthetic, not fitted patient parameters, diagnostic criteria or a claim that every person with depression has the same mechanism.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/mental-reward-scale-rate-still.svg).
+
+## Digital phenotyping: missing observations are not zero activity
+
+Smartphone sensing can produce gaps because of permissions, operating-system restrictions or other technical and behavioural factors. Currey and Torous (2023) examined coverage and the consequences of missing sensor data for derived features.[^mental-coverage]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/mental-sensor-missingness-still.svg" width="640" data-motion-src="../../assets/concept-animations/mental-sensor-missingness-motion.svg" data-still-src="../../assets/concept-animations/mental-sensor-missingness-still.svg" alt="Six scheduled windows yield activity counts 4, 0, missing, 2, missing and 6. Four of six windows were observed. Their mean is 12 divided by 4, or 3; replacing both missing values with zero gives 12 divided by 6, or 2.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The scanning marker reveals six equal-duration scheduled windows. Green cells contain valid event counts (including an observed zero); orange dashes represent unavailable observations. Four of six expected windows are available, so coverage is two thirds. The observed-window mean is 3; treating missing windows as zeros lowers it to 2 without adding evidence of inactivity. Neither estimate necessarily equals the full-period mean: the observed mean can also be biased if missingness depends on activity or other factors. Report the sampling schedule and coverage alongside the feature, retain a missingness mask, and investigate the reasons for gaps before interpreting them. These are invented counts, not patient data or a diagnostic threshold.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/mental-sensor-missingness-still.svg).
+
 ## Chatbots and LLMs
 
 **Evidence:**
@@ -73,8 +97,14 @@ Three methods are most relevant here. Each links to the page that explains it.
 - Vaswani, A. et al. (2017). *Attention Is All You Need*. NeurIPS. https://arxiv.org/abs/1706.03762 — Introduces the Transformer, built on multi-head self-attention.
 - Ouyang, L. et al. (2022). Training language models to follow instructions with human feedback. NeurIPS. https://arxiv.org/abs/2203.02155 — InstructGPT, instruction tuning from human preference feedback.
 
+- Huys, Q. J. M., Pizzagalli, D. A., Bogdan, R. & Dayan, P. (2013). Mapping anhedonia onto reinforcement learning: a behavioural meta-analysis. *Biology of Mood & Anxiety Disorders*. https://pmc.ncbi.nlm.nih.gov/articles/PMC3701611/ — Separates reward sensitivity and learning rate using model-based behavioural analysis.
+- Currey, D. & Torous, J. (2023). Increasing the value of digital phenotyping through reducing missingness: a retrospective review and analysis of prior studies. *BMJ Mental Health*. https://pmc.ncbi.nlm.nih.gov/articles/PMC10231441/ — Analyses sensor coverage and the effects of missing data on derived behavioural features.
+
 ### Surveys and textbooks
 
 - Huys, Maia & Frank (2016). Computational psychiatry as a bridge from neuroscience to clinical applications. *Nature Neuroscience*. https://doi.org/10.1038/nn.4238 — Review of how computational models can link neuroscience to psychiatric practice.
 - Torous et al. (2021). The growing field of digital psychiatry: current evidence and the future of apps, social media, chatbots, and virtual reality. *World Psychiatry*. https://doi.org/10.1002/wps.20883 — Reviews evidence for digital tools in psychiatry, including chatbots.
 - Stade et al. (2024). Large language models could change the future of behavioral healthcare: a proposal for responsible development and evaluation. *npj Mental Health Research*. https://doi.org/10.1038/s44184-024-00056-z — Proposes responsible development and evaluation of LLMs in behavioural healthcare.
+
+[^mental-reward]: Huys et al. (2013), https://pmc.ncbi.nlm.nih.gov/articles/PMC3701611/ — Defines reward sensitivity and learning rate in the prediction-error update and discusses parameter distinguishability.
+[^mental-coverage]: Currey & Torous (2023), https://pmc.ncbi.nlm.nih.gov/articles/PMC10231441/ — Describes smartphone sensor non-collection, data coverage and consequences for derived features.
