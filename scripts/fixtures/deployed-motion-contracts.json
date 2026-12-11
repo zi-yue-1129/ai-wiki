@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "retail-stockout-demand-censoring": {
+      "origins": [
+        {
+          "origin_blob": "66894e10a45e1a21440c224d92cb65f5f865d67b",
+          "origin_commit": "d0f85aca47e70e0582b4d3df010f4f5ec4adead7",
+          "path": "docs/assets/concept-animations/retail-stockout-demand-censoring-motion.svg"
+        },
+        {
+          "origin_blob": "7c6759197882861068a7716d66dbfd56e56625d5",
+          "origin_commit": "d0f85aca47e70e0582b4d3df010f4f5ec4adead7",
+          "path": "docs/assets/concept-animations/retail-stockout-demand-censoring-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "retail-retention-uplift": {
+      "origins": [
+        {
+          "origin_blob": "82709d353fe6fb645115c0820cbce0cf0e01edc0",
+          "origin_commit": "d0f85aca47e70e0582b4d3df010f4f5ec4adead7",
+          "path": "docs/assets/concept-animations/retail-retention-uplift-motion.svg"
+        },
+        {
+          "origin_blob": "2c06f95855417ada8ea86f87c8642153e532f57e",
+          "origin_commit": "d0f85aca47e70e0582b4d3df010f4f5ec4adead7",
+          "path": "docs/assets/concept-animations/retail-retention-uplift-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
