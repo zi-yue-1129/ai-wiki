@@ -29,9 +29,29 @@ aliases:
 
 以項目為基礎的協同過濾是早期且廣泛使用的方法。它從使用者評分矩陣中找出項目之間的關係，再推薦與顧客已喜歡的項目相關的商品（Sarwar 等人，2001）。亞馬遜的項目對項目系統是知名的產業案例（Linden 等人，2003）。Ferreira 等人（2016）分析了某線上零售商的需求預測與價格最佳化。
 
+### 缺貨造成需求設限
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/retail-stockout-demand-censoring-still.svg" width="640" data-motion-src="../../assets/concept-animations/retail-stockout-demand-censoring-motion.svg" data-still-src="../../assets/concept-animations/retail-stockout-demand-censoring-still.svg" alt="同一組假設需求與累積銷量起初重合；時間 3 時三件庫存售罄，銷量停在三件，而潛在需求達六件。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在不補貨、不替代商品且不接受欠貨訂單的單一商品期間，記錄銷量為潛在需求與期初庫存中的較小值。假設六筆需求依序到達，每個時間單位一筆，但庫存僅有三件。第三筆需求前兩條曲線重合，之後記錄銷量不再增加，虛線表示原本無法觀測的需求。銷售紀錄為三件時，無法辨別需求恰為三件或更多。Ferreira 等人（2016）在預測需求前估計歷史流失銷量；此圖呈現資料問題，不是其估計演算法或實測結果。[^retail-lost-sales]
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/retail-stockout-demand-censoring-still.svg)。
+
 ## 顧客流失
 
 預測哪些顧客會離開，是標準的監督式學習問題。裝袋與提升分類樹是其中一組用於此問題的方法（Lemmens & Croux，2006）。留存優惠接著需要鎖定對象，這使預測與「誰能拿到折扣」的決策相連。
+
+### 流失風險與增量留存效果
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/retail-retention-uplift-still.svg" width="640" data-motion-src="../../assets/concept-animations/retail-retention-uplift-motion.svg" data-still-src="../../assets/concept-animations/retail-retention-uplift-still.svg" alt="A 群未提供優惠與提供優惠的流失機率分別為 80% 和 75%，下降 5 個百分點；B 群為 40% 和 15%，下降 25 個百分點。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 流失風險模型可以依未介入時離開的機率排序顧客；增益模型（uplift model）則估計發送留存優惠所造成的變化。此合成案例中，A 群未提供優惠及提供優惠時的流失機率分別為 80% 與 75%（下降 5 個百分點），B 群則為 40% 與 15%（下降 25 個百分點）。在群組規模、顧客價值及優惠成本相同的假設下，B 群每位鎖定對象的預期留存效益較高。動畫依序顯示兩種群組層級估計值，並非個人的時間軌跡或已訓練模型的預測。Ascarza（2018）以隨機化實地實驗研究介入效果的異質性；僅以觀察資料比較時，仍須具備因果識別假設。實際優惠決策也應考量成本、顧客價值與不確定性。[^retail-retention]
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/retail-retention-uplift-still.svg)。
 
 ## 服務與生成式 AI
 
@@ -68,6 +88,11 @@ Huang & Rust（2018）討論 AI 如何改變服務工作。生成式工具現在
 - Ferreira, K. J., Lee, B. H. A. & Simchi-Levi, D. (2016). Analytics for an Online Retailer: Demand Forecasting and Price Optimization. *Manufacturing & Service Operations Management* 18(1). https://doi.org/10.1287/msom.2015.0561 — 線上零售商的需求預測與價格最佳化。
 - Lemmens, A. & Croux, C. (2006). Bagging and Boosting Classification Trees to Predict Churn. *Journal of Marketing Research* 43(2). https://doi.org/10.1509/jmkr.43.2.276 — 以裝袋與提升分類樹預測顧客流失。
 
+- Ascarza, E. (2018). Retention Futility: Targeting High-Risk Customers Might be Ineffective. *Journal of Marketing Research* 55(1). https://doi.org/10.1509/jmr.16.0163 — 以隨機化實地實驗比較流失風險排序與介入反應排序的留存策略。
+
 ### 教科書與綜述
 
 - Huang, M.-H. & Rust, R. T. (2018). Artificial Intelligence in Service. *Journal of Service Research* 21(2). https://doi.org/10.1177/1094670517752459 — 討論 AI 如何改變服務工作與服務業。
+
+[^retail-lost-sales]: Ferreira、Lee 與 Simchi-Levi（2016），[Analytics for an Online Retailer](https://doi.org/10.1287/msom.2015.0561) — 流失銷量估計與需求預測。
+[^retail-retention]: Ascarza（2018），[Retention Futility](https://doi.org/10.1509/jmr.16.0163) — 依介入效果異質性而非基線流失風險選擇對象。
