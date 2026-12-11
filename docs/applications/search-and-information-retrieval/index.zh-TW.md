@@ -17,6 +17,26 @@
 
 典型的系統分階段運作。一個成本低的檢索器（稀疏索引、密集向量索引，或兩者並用）挑出數百個候選。接著由學習式排序器重新排列，通常分兩輪，第二輪使用較昂貴的神經模型。最後的後處理層會去除重複內容、套用政策規則；在答案引擎中，還會請語言模型根據前幾份文件，附上引用進行摘要。
 
+### 為什麼重排序無法找回遺漏的候選文件
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/search-candidate-rerank-still.svg" width="640" data-motion-src="../../assets/concept-animations/search-candidate-rerank-motion.svg" data-still-src="../../assets/concept-animations/search-candidate-rerank-still.svg" alt="第一階段順序為 A、B、C、D，僅保留前三名；重排序將 B 移到 A 前面，C 維持第三，D 無法出現在結果中。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [Nogueira 與 Cho（2019）](https://arxiv.org/abs/1901.04085) 以 BERT 示範先檢索再重排序的架構。在此示意中，第一階段依分數排出 A、B、C、D，但僅將前三名交給下一階段。動畫沿著路徑呈現重排序後的 B、A、C。即使更精確的評分器可能偏好 D，D 也不會出現在最終清單中。若沒有額外的檢索步驟，第一階段候選召回率就限制了重排序器能找回的相關文件。順序和截斷值均為示意，並非基準測試結果或原論文實際的檢索深度。
+
+在 MkDocs 網站使用**播放／暫停**觀察過程，必要時水平捲動；GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/search-candidate-rerank-still.svg)。
+
+### 位置偏誤：檢視機會不等於相關性
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/search-position-examination-still.svg" width="640" data-motion-src="../../assets/concept-animations/search-position-examination-motion.svg" data-still-src="../../assets/concept-animations/search-position-examination-still.svg" alt="第一名和第五名各有十次曝光，預期檢視次數分別為八與四；檢視後的點擊機率均為 50%，預期點擊次數分別為四與二。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在簡化的檢視模型中，點擊必須先經過檢視，因此點擊機率等於檢視機率乘以已檢視條件下的點擊機率。假設第一名與第五名各有十次曝光，檢視機率分別為 0.8 和 0.4，而已檢視條件下的點擊機率均為 0.5。動畫由十次曝光依序揭露八次與四次預期檢視，再到四次與二次預期點擊。原始預期點擊率為 40% 和 20%，儘管條件點擊率相同。長條呈現期望次數，並非使用者操作軌跡或實測的位置傾向分數。[Joachims 等人（2017）](https://arxiv.org/abs/1608.04468) 提出以傾向分數加權從有偏回饋中學習的方法；修正效果依賴模型假設及傾向分數估計品質。實際點擊亦可能受到情境、信任和呈現方式影響。
+
+在 MkDocs 網站使用**播放／暫停**觀察過程，必要時水平捲動；GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/search-position-examination-still.svg)。
+
 ## 為什麼困難
 
 - **有偏差的回饋**：使用者只會點擊被展示的結果，因此原始點擊紀錄同時混入了相關性與位置效應。Joachims（2002）展示了如何用點擊資料訓練排序器，而偏誤問題此後一直是核心議題。
@@ -64,6 +84,7 @@
 
 ### 開創性論文
 
+- Joachims, T., Swaminathan, A. & Schnabel, T. (2017). Unbiased Learning-to-Rank with Biased Feedback. *WSDM*. https://arxiv.org/abs/1608.04468 — 提出以傾向分數加權估計排序風險，並從有偏的隱性回饋訓練排序器。
 - Joachims, T. (2002). Optimizing search engines using clickthrough data. *Proceedings of the 8th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*. https://doi.org/10.1145/775047.775067 — 展示如何以點擊紀錄作為隱性相關性回饋來訓練排序函數。
 - Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain Question Answering. *EMNLP*. https://arxiv.org/abs/2004.04906 — 分別訓練問題與段落編碼器，使檢索化為密集向量上的最近鄰搜尋。
 - Khattab, O. & Zaharia, M. (2020). ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT. *SIGIR*. https://arxiv.org/abs/2004.12832 — 以逐詞元方式對查詢與段落評分，兼顧交叉編碼器的準確度與雙編碼器的速度。
