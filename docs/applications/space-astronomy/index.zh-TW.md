@@ -50,6 +50,26 @@ AI 在科學上的應用見[科學研究](../science/index.md)。以少量標籤
 - 從偵測器資料即時偵測重力波事件，以便望遠鏡及早跟進（George & Huerta, 2018）。
 - 在既有太空望遠鏡資料中偵測系外行星凌日，包括早期搜尋漏掉的行星（Shallue & Vanderburg, 2018）。
 
+### 系外行星候選訊號篩選：相位折疊
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/exoplanet-phase-fold-still.svg" width="640" data-motion-src="../../assets/concept-animations/exoplanet-phase-fold-motion.svg" data-still-src="../../assets/concept-animations/exoplanet-phase-fold-still.svg" alt="三個連續軌道週期的觀測點從時間軸移至共用的相位軸。亮度下降對齊在相位零，通量值保持不變。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [Shallue 與 Vanderburg（2018）](https://arxiv.org/abs/1712.05044) 使用卷積網路分類候選凌日訊號。相位折疊利用候選週期與參考凌日時間，將不同週期的觀測映射到共用的軌道相位。圖中三個週期各有五個樣本，相位分別為 -0.4、-0.2、0、0.2 與 0.4；不同顏色的點保留其通量值，亮度下降對齊於零相位。點移動的中間位置僅用於呈現映射過程，不是物理軌跡或亮度變化。原方法將折疊後的資料分箱，建立涵蓋完整週期的全域視圖及凌日附近的局部視圖，使分類器同時取得較廣的背景資訊與細部凌日形狀。錯誤的折疊週期可能使事件無法對齊，週期性亮度下降本身也不足以證實行星存在。圖中通量與週期皆為示意，並非 Kepler 實測值。
+
+在 MkDocs 網站上可使用**播放／暫停**檢視過程；GitHub 可查看[靜態 SVG 預覽](../../assets/concept-animations/exoplanet-phase-fold-still.svg)。
+
+### 星系多視角特徵的權重共享
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/galaxy-shared-viewpoints-still.svg" width="640" data-motion-src="../../assets/concept-animations/galaxy-shared-viewpoints-motion.svg" data-still-src="../../assets/concept-animations/galaxy-shared-viewpoints-still.svg" alt="三個不同旋轉角度的視圖經過共享權重的卷積網路，各自產生的特徵區塊串接後送入全連接層。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [Dieleman、Willett 與 Dambre（2015）](https://arxiv.org/abs/1503.07077) 利用旋轉對稱性預測星系形態：旋轉影像不應改變其形態標籤。原網路透過旋轉、鏡射與裁切擷取 16 個視角，以共享權重的卷積網路分別處理，再將各視角產生的特徵圖串接，送入全連接層。動畫只使用三個示意旋轉視角來說明權重共享與串接；彩色區塊代表不同特徵圖，而非實測的活化值。共享特徵擷取器降低為每個視角分別配置參數的需求，但有順序的串接及學得的全連接預測頭本身並不能從數學上保證對任意旋轉皆不變。
+
+在 MkDocs 網站上可使用**播放／暫停**檢視過程；GitHub 可查看[靜態 SVG 預覽](../../assets/concept-animations/galaxy-shared-viewpoints-still.svg)。
+
 ## 開放問題
 
 - 在一個巡天上訓練的模型，如何在不重新標註所有資料的情況下，轉移到下一台儀器？
