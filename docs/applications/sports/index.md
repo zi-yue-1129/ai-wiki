@@ -53,6 +53,26 @@ Sports analytics was an early and visible adopter of data science. Tracking syst
 - Officiating assistance, such as line calls and goal-line decisions
 - Training load management for injury prevention
 
+### Expected goals: location is not the whole context
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/xg-shot-context-still.svg" width="640" data-motion-src="../../assets/concept-animations/xg-shot-context-motion.svg" data-still-src="../../assets/concept-animations/xg-shot-context-still.svg" alt="Two shots share the same location and goal angle. One defender is inside the triangle from the ball to the goalposts in shot A, and outside it in shot B.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* [Anzer & Bauer (2021)](https://doi.org/10.3389/fspor.2021.624475) estimate the probability of scoring from a shot using synchronised event and positional data, including shot angle, distance, goalkeeper position and the number of defenders inside the triangle from the shot location to the two goalposts. The two schematic snapshots have identical ball and goal positions, but moving the defender outside the triangle changes that input feature from one to zero. The transition compares two possible contexts, not a recorded player trajectory. The goalkeeper and other players are omitted for clarity. No xG probability is computed in the figure: the magnitude of any change depends on the fitted model and other features, and a clear lane does not guarantee a goal.
+
+On the MkDocs site, use **Play/Pause** to inspect the process; scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/xg-shot-context-still.svg).
+
+### VAEP: scoring gain minus conceding risk
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/vaep-action-value-delta-still.svg" width="640" data-motion-src="../../assets/concept-animations/vaep-action-value-delta-motion.svg" data-still-src="../../assets/concept-animations/vaep-action-value-delta-still.svg" alt="For the same team, the scoring estimate rises from 0.10 to 0.18 while the conceding estimate rises from 0.06 to 0.09. The offensive contribution is plus 0.08 and the defensive contribution is minus 0.03, giving an action value of plus 0.05.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* [Decroos et al. (2019)](https://doi.org/10.1145/3292500.3330758) value an on-ball action by the change in the acting team's probability of scoring in a short future horizon minus the change in its probability of conceding. In this toy example with the same team perspective and horizon, the offensive contribution is 0.18 − 0.10 = 0.08, the defensive contribution is −(0.09 − 0.06) = −0.03, and the total VAEP value is +0.05. The bars transition between two state estimates (full bar scale: 0.30); the intermediate lengths are visual interpolation, not additional predictions. This is a synthetic calculation, not a measured match outcome, an xG value for a single shot, or a causal estimate of player skill.
+
+On the MkDocs site, use **Play/Pause** to inspect the process; scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/vaep-action-value-delta-still.svg).
+
 ## Risks and limits
 
 - **Overfitting to small samples**: a model can confidently rank players on very little data.
