@@ -42,6 +42,28 @@ Four method families cover most of the field. Each links to the page that explai
 - [Federated learning](../../theory/paradigms/federated/index.md): training across many devices or base stations without moving raw data to one place.
 - [Large language models](../../theory/models/llm/index.md): answering questions over standards and operational documents; TeleQnA (Maatouk et al., 2023) is a benchmark for this.
 
+## From learned signals to resource decisions
+
+### Communication as a reconstruction task
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/learned-communication-noisy-channel-still.svg" width="640" data-motion-src="../../assets/concept-animations/learned-communication-noisy-channel-motion.svg" data-still-src="../../assets/concept-animations/learned-communication-noisy-channel-still.svg" alt="Message B is encoded as a point, displaced by channel noise, then decoded into four illustrative probabilities, with B largest at 0.70.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* [O'Shea & Hoydis (2017)](https://doi.org/10.1109/TCCN.2017.2758370) treat the transmitter and receiver as jointly trainable parts of a communication autoencoder. The encoder maps a message to a power-constrained signal, the channel perturbs that signal, and the decoder estimates the original message. Here four invented codewords occupy a two-dimensional signal plane. The orange diamond shows one noisy observation of codeword B; the decoder assigns B the largest illustrative probability (0.70), so it recovers B. The bars reveal a single output distribution rather than a training trajectory. Training can minimise message reconstruction loss (such as categorical cross-entropy), with transmit-power constraints to prevent a trivial increase in signal amplitude. The points, noise displacement and probabilities are schematic, not outputs of a trained encoder or a measured error rate; noise can also cause a decoding error.
+
+On the MkDocs site, use **Play/Pause** to follow the operation; GitHub has a [static SVG preview](../../assets/concept-animations/learned-communication-noisy-channel-still.svg).
+
+### DeepRM: feasibility across multiple resources
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/deeprm-multi-resource-wait-still.svg" width="640" data-motion-src="../../assets/concept-animations/deeprm-multi-resource-wait-motion.svg" data-still-src="../../assets/concept-animations/deeprm-multi-resource-wait-still.svg" alt="CPU and memory each have four units. Jobs A and B occupy both resources; job C waits even when CPU becomes free at time 2 because memory is insufficient, and runs from time 3.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* [Mao et al. (2016)](https://doi.org/10.1145/3005745.3005750) formulate online multi-resource cluster scheduling as a reinforcement learning problem. The moving time cursor illustrates a toy non-preemptive schedule with CPU and memory capacities of four units each. A occupies (3, 1) for two time units and B occupies (1, 3) for three, both starting at time zero. C needs (2, 2) for one unit. When A ends at time 2, three CPU units are free but only one memory unit is free, so C still cannot start. At time 3 B ends and C can run. The schedule is a hand-selected feasible example, not a DeepRM policy output or an optimality claim. DeepRM learns scheduling choices from workload experience against an objective such as job slowdown; the figure illustrates the resource constraint, not the original full state or action encoding, and is not a radio scheduler measurement.
+
+On the MkDocs site, use **Play/Pause** to follow the operation; GitHub has a [static SVG preview](../../assets/concept-animations/deeprm-multi-resource-wait-still.svg).
+
 ## Connections
 
 Edge deployment of models is covered in [On-Device & Edge AI](../../engineering/on-device-edge/index.md). The fault-detection side uses [Anomaly Detection](../../theory/paradigms/unsupervised/anomaly-detection/index.md), and the shared network with cybersecurity is covered in [Cybersecurity](../cybersecurity/index.md).
