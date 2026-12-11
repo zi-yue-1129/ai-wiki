@@ -50,6 +50,8 @@ Pangu-Weather trains separate predictors for 1-, 3-, 6- and 24-hour transitions.
 
 On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/weather-pangu-step-composition-still.svg).
 
+**Read the timeline as a dependency graph.** If only the +30 h state is needed, the two-call path is 0 → 24 → 30. If the output must include +6, +12 and +18 h as well, these three states still need to be generated; for example, a separate six-hour chain from 0 → 6 → 12 → 18 provides them. The mixed schedule now uses five calls in total to produce all five six-hourly states through +30 h, rather than two. The +24 h state on that schedule comes directly from the initial state, not from +18 h. This is a constructed call-count example, not a benchmark or a claim of identical predictions.
+
 ### WeatherBench 2: weighting errors by represented area
 
 An equally spaced latitude–longitude grid does not represent equal areas on a sphere. WeatherBench 2 weights grid-cell errors by area before computing global metrics such as RMSE.[^weather-area]
@@ -61,6 +63,8 @@ An equally spaced latitude–longitude grid does not represent equal areas on a 
 *Original instructional animation, CC BY-SA 4.0.* Consider only two cells with the same longitude span and symmetric, equal latitude spans, centered at 0 and 60 degrees. On a spherical Earth their areas are proportional to the sine of the upper latitude boundary minus the sine of the lower boundary; the ratio is 2:1. The colored rectangles schematically show this width difference. With absolute errors 1 and 2 in arbitrary units, equal-cell averaging gives a mean squared error of (1 + 4)/2 = 2.5 and RMSE of about 1.58. Normalizing the two areas gives weights 2/3 and 1/3, yielding a mean squared error of (2 + 4)/3 = 2 and RMSE of about 1.41. The interpolation illustrates the change in weighting, not a physical change in the cells or an optimization trajectory. The actual benchmark uses the full grid, common evaluation resolution and appropriate masks; area weighting can raise or lower a score depending on the spatial distribution of errors. These are toy values, not observed forecast scores.
 
 On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/weather-area-weighted-error-still.svg).
+
+**Try reversing the model ranking.** Keep the two areas in the animation fixed, but compare two hypothetical forecasts on the same cells and valid mask. Forecast A has absolute errors 1 and 3; B has errors 2 and 2. The equal-cell RMSEs are about 2.24 and 2.00, respectively; the area-weighted RMSEs are about 1.91 and 2.00. B wins by equal-cell RMSE, but A wins by area-weighted RMSE. The metric is not just a rescaling of every forecast by the same constant: it changes which errors count most. These synthetic values are not scores from WeatherBench 2.
 
 ## Why it is hard
 

@@ -34,6 +34,8 @@ Logistics turns forecasts into movement: which goods go where, on which vehicle,
 
 On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/cvrp-remaining-capacity-mask-still.svg) is available on GitHub.
 
+**Separate feasibility from preference.** Pause just after A is served. B and the depot are legal next actions under the simplified CVRP rules, while A and C are excluded for different reasons: A has already been served and C exceeds the remaining capacity. Suppose the unmasked logits for A, B, C and D are 8, 0, 10 and 0. Replacing the logits of A and C by negative infinity before softmax yields probabilities 0, 0.5, 0 and 0.5. Without masking, the high score for C would dominate despite being infeasible. Appendix A.2 of Kool et al. also prohibits two consecutive depot selections; reloading does not reset the served-customer mask. These logits are invented for this exercise; feasibility alone says nothing about which legal route is shorter.
+
 ## Why it is hard
 
 - **Combinatorial size**: routing and scheduling problems grow faster than any exact method can handle at national scale.
