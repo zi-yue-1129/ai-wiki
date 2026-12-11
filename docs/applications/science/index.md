@@ -36,6 +36,32 @@ AI is changing how science is done: as **surrogate simulator**, **pattern finder
 - **Literature-based discovery**: LLMs mining millions of papers for connections
 - **AI scientists**: agents that generate hypotheses, run computational experiments and write papers (Sakana's AI Scientist, Google's AI co-scientist, FutureHouse's agents); outputs still need careful human vetting
 
+## Materials discovery: stability and verification
+
+GNoME uses graph networks to predict crystal energies and prioritize candidate structures for first-principles calculations. The candidates compete with other phases at the same overall composition; a low energy alone is not sufficient to establish stability.[^gnome-hull]
+
+### A new phase changes the convex hull
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/gnome-convex-hull-update-still.svg" width="640" data-motion-src="../../assets/concept-animations/gnome-convex-hull-update-motion.svg" data-still-src="../../assets/concept-animations/gnome-convex-hull-update-still.svg" alt="Binary composition and formation energy plot: old hull passes through C and D; new phase E lowers the hull and leaves C and D 0.05 and 0.20 eV per atom above it.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The dashed line is the lower convex envelope of the initially known phases. A mixture of phases on a hull segment has the composition-weighted energy on that segment. With pure A and B at zero and a new phase E at a B fraction of 0.5 and formation energy −0.60 eV/atom, the old hull is replaced by A–E–B. At B fraction 0.25 the new envelope is −0.30, so C at −0.25 is now 0.05 eV/atom above it. D at fraction 0.5 is 0.20 above the new envelope. Their energies did not change; the competing phases did. These invented energies illustrate a zero-temperature formation-energy comparison, not a real material or a measured prediction. Finite-temperature free energies, kinetics, and experimental synthesis require separate evidence.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/gnome-convex-hull-update-still.svg).
+
+### DFT verification provides new training data
+
+GNoME filters candidates by predicted stability, evaluates selected structures using density functional theory (DFT), and incorporates calculated energies of relaxed structures into further training rounds.[^gnome-hull] The model is a screening tool rather than an independent experimental confirmation.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/gnome-dft-feedback-still.svg" width="640" data-motion-src="../../assets/concept-animations/gnome-dft-feedback-motion.svg" data-still-src="../../assets/concept-animations/gnome-dft-feedback-still.svg" alt="Three candidates receive GNN scores. A and C pass the toy filter; DFT gives A a negative score and C a positive score. Both labeled results feed the next training round; B has no DFT result.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The numbers are toy signed energy differences relative to the same fixed reference hull, not nonnegative distances to a hull that includes each candidate. A negative value suggests a possible improvement to the reference envelope. With an illustrative threshold of zero, A and C are selected. Their DFT-derived scores differ from predictions: A remains below the reference hull while C lies above it. Both calculated results provide energy supervision for later training; the dataset stores structure and calculated energy, not just a binary stability flag. B is unverified, not a confirmed unstable structure. The threshold, energies, selection rate and timing are schematic, not GNoME results or its actual screening policy. DFT remains a computational approximation, and a new hull must be recomputed across competing structures.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/gnome-dft-feedback-still.svg).
+
 ## Concerns
 
 - **Reproducibility**: data leakage in ML-based science is widespread (Kapoor & Narayanan, 2023, found leakage across many fields)
@@ -65,3 +91,5 @@ Three methods are most relevant here. Each links to the page that explains it.
 - Wang et al. (2023). Scientific discovery in the age of artificial intelligence. *Nature*. https://doi.org/10.1038/s41586-023-06221-2 — Review of AI across the stages of scientific discovery.
 - Karniadakis et al. (2021). Physics-informed machine learning. *Nature Reviews Physics*. https://doi.org/10.1038/s42254-021-00314-5 — Review of embedding physical laws into machine learning models.
 - Messeri & Crockett (2024). Artificial intelligence and illusions of understanding in scientific research. *Nature*. https://doi.org/10.1038/s41586-024-07146-0 — Argues that AI tools can create illusions of understanding in science.
+
+[^gnome-hull]: Merchant et al. (2023), [Scaling deep learning for materials discovery](https://www.nature.com/articles/s41586-023-06735-9), GNoME and Active learning — Describes stability relative to competing phases, model-based candidate filtering, DFT evaluation and iterative training on computed energies.

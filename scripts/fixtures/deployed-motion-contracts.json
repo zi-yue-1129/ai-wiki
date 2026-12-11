@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "gnome-convex-hull-update": {
+      "origins": [
+        {
+          "origin_blob": "242c856bbc162d9a2e4c10414d396c75dc2d5e34",
+          "origin_commit": "5a4544166989c37033111174515976445532192e",
+          "path": "docs/assets/concept-animations/gnome-convex-hull-update-motion.svg"
+        },
+        {
+          "origin_blob": "da7001bc7967fd296fb9273b2eafd4144e10acc8",
+          "origin_commit": "5a4544166989c37033111174515976445532192e",
+          "path": "docs/assets/concept-animations/gnome-convex-hull-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "gnome-dft-feedback": {
+      "origins": [
+        {
+          "origin_blob": "68db55d4bf6764c75c4efa9fdf6a10d0ec7bdffc",
+          "origin_commit": "5a4544166989c37033111174515976445532192e",
+          "path": "docs/assets/concept-animations/gnome-dft-feedback-motion.svg"
+        },
+        {
+          "origin_blob": "7e0611175c64725a4ad4e88f5dec2eb306ea4102",
+          "origin_commit": "5a4544166989c37033111174515976445532192e",
+          "path": "docs/assets/concept-animations/gnome-dft-feedback-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
