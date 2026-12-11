@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "translation-backtranslation-pairs": {
+      "origins": [
+        {
+          "origin_blob": "71a0bcfa243347ea8a4e890bdcf0159bcfab84c3",
+          "origin_commit": "d640876da2b436f4771918f463f005b4d8afca4f",
+          "path": "docs/assets/concept-animations/translation-backtranslation-pairs-motion.svg"
+        },
+        {
+          "origin_blob": "a0ad0a1080daae4b37fccb53153f00348ed37156",
+          "origin_commit": "d640876da2b436f4771918f463f005b4d8afca4f",
+          "path": "docs/assets/concept-animations/translation-backtranslation-pairs-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "translation-bleu-clipped-unigrams": {
+      "origins": [
+        {
+          "origin_blob": "1c28e8e50c8886271210463157f9e499ca3966a7",
+          "origin_commit": "d640876da2b436f4771918f463f005b4d8afca4f",
+          "path": "docs/assets/concept-animations/translation-bleu-clipped-unigrams-motion.svg"
+        },
+        {
+          "origin_blob": "cea716e24f71cff39d8f7243809b8ed433a8da52",
+          "origin_commit": "d640876da2b436f4771918f463f005b4d8afca4f",
+          "path": "docs/assets/concept-animations/translation-bleu-clipped-unigrams-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
