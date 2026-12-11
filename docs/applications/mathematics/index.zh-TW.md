@@ -21,6 +21,32 @@ AI 在數學中有兩種不同的用法。語言模型以自然語言解題與�
 - **稀疏獎勵**：大多數證明嘗試都會失敗，學習訊號因此很少。
 - **錯誤形式化**：形式證明可能正確地證明了與原意不同的命題。
 
+## 結合搜尋與驗證的兩個例子
+
+### 幾何證明的輔助構造
+
+AlphaGeometry 在符號演繹未達目標時，由語言模型提出輔助構造，再交由符號引擎繼續演繹。[^math-auxiliary] 輔助構造擴充可用的幾何物件與關係，但構造本身並不是目標命題的證明。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/math-auxiliary-parallel-proof-still.svg" width="640" data-motion-src="../../assets/concept-animations/math-auxiliary-parallel-proof-motion.svg" data-still-src="../../assets/concept-animations/math-auxiliary-parallel-proof-still.svg" alt="三角形 ABC 過 A 作 BC 的平行線；B、C 兩角的同色角弧出現在 A 的兩側，與 A 的內角共同形成平角。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 過 A 作 BC 的平行線。B、C 的橘色與藍色內角分別等於 A 旁的對應內錯角，再加上 A 的綠色內角，三者恰好組成 180 度的平角。這個初等歐氏幾何證明示範新增構造如何提供可供演繹的關係，並非 AlphaGeometry 的實際執行紀錄，也不表示其引擎無法直接推得三角形內角和定理。實際系統會搜尋候選構造，由符號引擎檢查演繹，而非因語言模型提出構造就認定證明成立。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/math-auxiliary-parallel-proof-still.svg)。
+
+### FunSearch：評估程式執行結果，而非只有文字
+
+在線上裝箱問題中，FunSearch 演化用來評分各箱子的優先順序函式，固定的裝箱演算法根據分數從可行箱子中選擇。評估器在指定輸入上執行候選程式並評分其裝箱結果；已評分程式可引導後續提案。[^math-packing]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/math-funsearch-packing-heuristic-still.svg" width="640" data-motion-src="../../assets/concept-animations/math-funsearch-packing-heuristic-motion.svg" data-still-src="../../assets/concept-animations/math-funsearch-packing-heuristic-still.svg" alt="兩個容量十的箱子初始負載為四和六。依序到達的物件三、四、三，最佳適配放入第二、第一、第三箱；替代方案放入第一、第二、第一箱，分別使用三箱和兩箱。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 兩種策略都從容量 10、負載分別為 4 與 6 的兩箱開始。最佳適配（best fit）選擇剩餘空間最小且能容納物件的既有箱子：大小 3 放入第二箱、大小 4 放入第一箱，最後的大小 3 需要新箱。替代方案依序放入第一箱、第二箱、第一箱，恰好填滿原本兩箱。每個物件到達時立即分配，不重新搬移先前物件。替代路徑是可行的教學算例，並非 FunSearch 實際發現的函式，也不代表對某資料分布的效能。實際搜尋須在多個輸入上評估優先順序函式、排除無效執行，並在未見過的案例上獨立檢驗泛化能力。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/math-funsearch-packing-heuristic-still.svg)。
+
 ## 關鍵方法
 
 - [思維鏈推理](../../theory/models/reasoning/chain-of-thought.md)：逐步的自然語言推理，是語言模型處理競賽數學的常用途徑。
@@ -69,3 +95,6 @@ AI 在數學中有兩種不同的用法。語言模型以自然語言解題與�
 
 - Davies, A. et al. (2021). Advancing mathematics by guiding human intuition with AI. *Nature*. https://doi.org/10.1038/s41586-021-04086-x — 展示學習模型如何提出猜想，再由數學家證明，涵蓋紐結理論與表示論。
 - Lample, G. & Charton, F. (2019). Deep Learning for Symbolic Mathematics. arXiv. https://arxiv.org/abs/1912.01412 — 訓練序列到序列模型求解積分與微分方程。
+
+[^math-auxiliary]: Trinh et al.（2024），https://doi.org/10.1038/s41586-023-06747-5 — 說明 AlphaGeometry 的輔助構造與符號演繹交替迴圈。
+[^math-packing]: Romera-Paredes et al.（2024），https://doi.org/10.1038/s41586-023-06924-6 — 說明線上裝箱的程式演化與評估器評分。
