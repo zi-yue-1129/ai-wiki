@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "exoplanet-phase-fold": {
+      "origins": [
+        {
+          "origin_blob": "3aa30009813879abdda38ac30644d8b45c39cb19",
+          "origin_commit": "548b96608196564cac843699493766b1eb367fa0",
+          "path": "docs/assets/concept-animations/exoplanet-phase-fold-motion.svg"
+        },
+        {
+          "origin_blob": "936d95ac20307d5f93f8884677f4ffc7d382ce66",
+          "origin_commit": "548b96608196564cac843699493766b1eb367fa0",
+          "path": "docs/assets/concept-animations/exoplanet-phase-fold-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "galaxy-shared-viewpoints": {
+      "origins": [
+        {
+          "origin_blob": "00a3d9a8e628d1341bd1135a169cf143cf695dc5",
+          "origin_commit": "548b96608196564cac843699493766b1eb367fa0",
+          "path": "docs/assets/concept-animations/galaxy-shared-viewpoints-motion.svg"
+        },
+        {
+          "origin_blob": "c94ad9cb43166ac4ee280cd7449735425609e82b",
+          "origin_commit": "548b96608196564cac843699493766b1eb367fa0",
+          "path": "docs/assets/concept-animations/galaxy-shared-viewpoints-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

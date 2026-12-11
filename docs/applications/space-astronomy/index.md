@@ -50,6 +50,26 @@ The science side of AI is covered in [Scientific Discovery](../science/index.md)
 - Real-time detection of gravitational-wave events from detector data, to alert telescopes that can follow up quickly (George & Huerta, 2018).
 - Detecting exoplanet transits in archival space-telescope data, including planets missed by earlier searches (Shallue & Vanderburg, 2018).
 
+### Phase folding for exoplanet candidate vetting
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/exoplanet-phase-fold-still.svg" width="640" data-motion-src="../../assets/concept-animations/exoplanet-phase-fold-motion.svg" data-still-src="../../assets/concept-animations/exoplanet-phase-fold-still.svg" alt="Observations from three successive orbits move from the time axis to a common phase axis. The dips align at phase zero while flux is preserved.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* [Shallue & Vanderburg (2018)](https://arxiv.org/abs/1712.05044) classify candidate transit signals using a convolutional network. Phase folding uses a candidate period and reference transit time to map observations from different cycles onto a common orbital phase. The toy sequence has three cycles, each with five samples at phases -0.4, -0.2, 0, 0.2 and 0.4. The coloured points retain their flux; dips align at zero. Intermediate moving positions are a visual transition, not a physical trajectory or a change in brightness. The original method bins the folded data into a global view over the full period and a local view around the transit, giving the classifier both wider context and detailed transit shape. Folding at an incorrect period can misalign events, and a periodic dip alone does not establish a planet. All flux values and periods in the illustration are schematic, not Kepler measurements.
+
+On the MkDocs site, use **Play/Pause** to inspect the process; GitHub has a [static SVG preview](../../assets/concept-animations/exoplanet-phase-fold-still.svg).
+
+### Shared filters for galaxy viewpoints
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/galaxy-shared-viewpoints-still.svg" width="640" data-motion-src="../../assets/concept-animations/galaxy-shared-viewpoints-motion.svg" data-still-src="../../assets/concept-animations/galaxy-shared-viewpoints-still.svg" alt="Three differently rotated views pass through convolutional networks with shared weights. Their separate feature blocks are concatenated before dense layers.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* [Dieleman, Willett & Dambre (2015)](https://arxiv.org/abs/1503.07077) exploit rotational symmetry for galaxy morphology prediction: a rotated image should not change its morphological label. Their network extracts 16 viewpoints by rotation, reflection and cropping, processes each with a shared convolutional stack, then concatenates the resulting feature maps before dense layers. The animation uses just three schematic rotated views to show weight sharing and concatenation; the coloured blocks stand for separate feature maps, not measured activation values. Sharing the feature extractor reduces the need for separate parameters for each view, but the ordered concatenation and learned dense head alone do not mathematically guarantee invariance to every arbitrary rotation.
+
+On the MkDocs site, use **Play/Pause** to inspect the process; GitHub has a [static SVG preview](../../assets/concept-animations/galaxy-shared-viewpoints-still.svg).
+
 ## Open questions
 
 - How can models trained on one survey be transferred to the next instrument without relabelling everything?
