@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "insurance-exposure-offset": {
+      "origins": [
+        {
+          "origin_blob": "6d9f43f790dd4705d1ccd7a549eb4317b9375aea",
+          "origin_commit": "46867ceb767da7c90822289ed64572ebfdd22c1f",
+          "path": "docs/assets/concept-animations/insurance-exposure-offset-motion.svg"
+        },
+        {
+          "origin_blob": "d9a1593e6ead1d161380b07d5225e9e49a9f0b46",
+          "origin_commit": "46867ceb767da7c90822289ed64572ebfdd22c1f",
+          "path": "docs/assets/concept-animations/insurance-exposure-offset-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "insurance-frequency-severity": {
+      "origins": [
+        {
+          "origin_blob": "c0780128db66307a7b18d69c6303c51d87e2c872",
+          "origin_commit": "46867ceb767da7c90822289ed64572ebfdd22c1f",
+          "path": "docs/assets/concept-animations/insurance-frequency-severity-motion.svg"
+        },
+        {
+          "origin_blob": "d029ab7a02d7624e16045f0daae1cf4ab52fae0c",
+          "origin_commit": "46867ceb767da7c90822289ed64572ebfdd22c1f",
+          "path": "docs/assets/concept-animations/insurance-frequency-severity-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
