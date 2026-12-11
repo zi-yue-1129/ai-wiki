@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "urban-facade-condition-pair": {
+      "origins": [
+        {
+          "origin_blob": "70e17601c41fbb4d308910f8bf381064f9d7088b",
+          "origin_commit": "eacc6c4558e6f0c9147edbf2b7c749709848b8b1",
+          "path": "docs/assets/concept-animations/urban-facade-condition-pair-motion.svg"
+        },
+        {
+          "origin_blob": "d61419ff61a2553bc3d9ddfd2fbfc1eca9fbc5e8",
+          "origin_commit": "eacc6c4558e6f0c9147edbf2b7c749709848b8b1",
+          "path": "docs/assets/concept-animations/urban-facade-condition-pair-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "structural-damage-transfer-update": {
+      "origins": [
+        {
+          "origin_blob": "baebedbc9ac738a9be458f2da90292378cbc0fef",
+          "origin_commit": "eacc6c4558e6f0c9147edbf2b7c749709848b8b1",
+          "path": "docs/assets/concept-animations/structural-damage-transfer-update-motion.svg"
+        },
+        {
+          "origin_blob": "58c8025c80b9bf985ac1c27bceecdc571af32f81",
+          "origin_commit": "eacc6c4558e6f0c9147edbf2b7c749709848b8b1",
+          "path": "docs/assets/concept-animations/structural-damage-transfer-update-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {

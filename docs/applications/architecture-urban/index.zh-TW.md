@@ -41,6 +41,26 @@ aliases:
 - [圖神經網路](../../theory/models/gnn/index.md)：把街道網路、交通路線與建築之間的互動建模成圖。
 - [生成模型](../../theory/paradigms/unsupervised/density-and-generative-models/generative-models/index.md)：提出配置與立面方案；Isola 等人（2017）是成對影像轉換的開創性範例。
 
+## 結構損傷辨識：特徵擷取與微調
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/structural-damage-transfer-update-still.svg" width="640" data-motion-src="../../assets/concept-animations/structural-damage-transfer-update-motion.svg" data-still-src="../../assets/concept-animations/structural-damage-transfer-update-still.svg" alt="兩種訓練策略接收相同的示意損傷影像。凍結編碼器時，橘色更新路徑僅到任務輸出頭；微調時也延伸至可訓練的編碼器。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* Gao 與 Mosalam（2018）比較預訓練 VGG 網路的特徵擷取及微調策略，用於結構構件辨識與混凝土剝落辨識等任務。[^urban-transfer] 上列凍結編碼器，由其提供特徵給新的任務輸出頭，只更新輸出頭參數；下列的損失亦能更新編碼器中可訓練的參數。觀察橘色標記的移動及可訓練區塊的顏色變化。實務上微調也可只解凍部分網路層。箭頭表示參數更新的範圍，不是最佳化器實際寫入參數的先後順序，亦無模型活化值或準確率的實測數據。裂縫圖示僅供示意，影像分類結果不等同於結構安全鑑定。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/structural-damage-transfer-update-still.svg)。
+
+## 建築立面生成：空間條件的對應
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/urban-facade-condition-pair-still.svg" width="640" data-motion-src="../../assets/concept-animations/urban-facade-condition-pair-motion.svg" data-still-src="../../assets/concept-animations/urban-facade-condition-pair-still.svg" alt="兩個候選立面共用相同的輸入標籤圖，其中左側是窗戶、右側是門。上列在框選的窗戶座標一致，下列的門窗互換，與輸入條件不符。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* Isola 等人（2017）使用成對影像轉換，包含建築立面標籤圖與照片。[^urban-facade] pix2pix 的條件式判別器同時接收輸入與真實配對目標或生成器的輸出。動畫先標記兩組示意影像的相同空間座標，再揭露配置是否一致：下列候選雖然具有合理的門窗外觀，卻將門放在標籤圖指定窗戶的位置。圖中標籤表示此合成案例的幾何對應關係，並非實際判別器的輸出；網路會學習判別依據，而非套用圖示規則。外觀合理的生成結果仍需要獨立的工程與法規檢查。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/urban-facade-condition-pair-still.svg)。
+
 ## 關聯
 
 建築能源使用與[氣候與能源](../climate-energy/index.md)直接相關。城市運算的資料面與[隱私](../../society/privacy/index.md)重疊，因為移動與攝影機資料能識別個人。建築方法在檢查上與[製造與工業](../manufacturing/index.md)所用的方法相同。
@@ -75,3 +95,6 @@ aliases:
 ### 文章與文件
 
 - Gao, Y. & Mosalam, K. M. (2018). Deep Transfer Learning for Image-Based Structural Damage Recognition. *Computer-Aided Civil and Infrastructure Engineering*. https://doi.org/10.1111/mice.12363 — 顯示從預訓練影像模型遷移學習，可減少辨識結構損傷所需的標註資料。
+
+[^urban-transfer]: Gao 與 Mosalam（2018），[Deep Transfer Learning for Image-Based Structural Damage Recognition](https://doi.org/10.1111/mice.12363) — 比較結構影像分類的特徵擷取與微調策略。
+[^urban-facade]: Isola 等人（2017），[Image-to-Image Translation with Conditional Adversarial Networks](https://arxiv.org/abs/1611.07004) — 成對條件式影像轉換，包含建築立面合成。
