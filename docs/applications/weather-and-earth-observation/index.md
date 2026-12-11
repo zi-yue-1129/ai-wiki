@@ -38,6 +38,30 @@ Numerical weather prediction solves the equations of atmospheric physics on a gr
 
 On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/graphcast-rolling-state-still.svg) is available on GitHub.
 
+### Pangu-Weather: composing different forecast intervals
+
+Pangu-Weather trains separate predictors for 1-, 3-, 6- and 24-hour transitions. Its hierarchical temporal aggregation selects the largest interval that does not exceed the remaining lead time, feeding each predicted state into the next selected model.[^weather-pangu]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/weather-pangu-step-composition-still.svg" width="640" data-motion-src="../../assets/concept-animations/weather-pangu-step-composition-motion.svg" data-still-src="../../assets/concept-animations/weather-pangu-step-composition-still.svg" alt="Two timelines reach 30 hours: the fixed interval uses five six-hour model calls, while the mixed schedule uses one 24-hour call followed by one six-hour call. Colored bars progressively fill the intervals.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* To reach +30 hours, a hypothetical fixed six-hour rollout calls its predictor five times; the mixed schedule calls the 24-hour predictor once and the six-hour predictor once. The bars indicate successive model calls, not intermediate hourly predictions within a single call. This is an arithmetic illustration of the scheduling rule, not measured inference time or accuracy. Fewer calls reduce opportunities for repeated error propagation, but do not guarantee smaller error for every weather state. A different output cadence may require additional forecasts, and the separately trained models need not give identical results along different paths to the same lead time.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/weather-pangu-step-composition-still.svg).
+
+### WeatherBench 2: weighting errors by represented area
+
+An equally spaced latitude–longitude grid does not represent equal areas on a sphere. WeatherBench 2 weights grid-cell errors by area before computing global metrics such as RMSE.[^weather-area]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/weather-area-weighted-error-still.svg" width="640" data-motion-src="../../assets/concept-animations/weather-area-weighted-error-motion.svg" data-still-src="../../assets/concept-animations/weather-area-weighted-error-still.svg" alt="Two cells with equal angular spans centered at zero and sixty degrees latitude have relative areas two to one. Equal weights of one half change to two thirds and one third. With absolute errors one and two, equal-cell RMSE is 1.58 and area-weighted RMSE is 1.41.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Consider only two cells with the same longitude span and symmetric, equal latitude spans, centered at 0 and 60 degrees. On a spherical Earth their areas are proportional to the sine of the upper latitude boundary minus the sine of the lower boundary; the ratio is 2:1. The colored rectangles schematically show this width difference. With absolute errors 1 and 2 in arbitrary units, equal-cell averaging gives a mean squared error of (1 + 4)/2 = 2.5 and RMSE of about 1.58. Normalizing the two areas gives weights 2/3 and 1/3, yielding a mean squared error of (2 + 4)/3 = 2 and RMSE of about 1.41. The interpolation illustrates the change in weighting, not a physical change in the cells or an optimization trajectory. The actual benchmark uses the full grid, common evaluation resolution and appropriate masks; area weighting can raise or lower a score depending on the spatial distribution of errors. These are toy values, not observed forecast scores.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/weather-area-weighted-error-still.svg).
+
 ## Why it is hard
 
 - **Extremes**: hurricanes, heat waves and atmospheric rivers are rare in the training record, so models can under-predict them.
@@ -95,3 +119,6 @@ On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG pr
 ### Articles and documentation
 
 - Bodnar, C. et al. (2025). A foundation model for the Earth system. *Nature*. https://doi.org/10.1038/s41586-025-09005-y — Aurora, a model pretrained on diverse Earth-system data and adapted to several forecasting tasks.
+
+[^weather-pangu]: Bi et al. (2023), https://doi.org/10.1038/s41586-023-06185-3 — Introduces hierarchical temporal aggregation to reduce repeated forecast iterations.
+[^weather-area]: Rasp et al. (2024), https://doi.org/10.1029/2023MS004019 — Defines spatial area weighting and deterministic RMSE in Section 4.3.

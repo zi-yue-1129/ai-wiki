@@ -9708,6 +9708,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "weather-pangu-step-composition": {
+      "origins": [
+        {
+          "origin_blob": "c2e42002983c031d37af1d03a276ca0b2402519e",
+          "origin_commit": "27806b0c57b101cd1327beb1a0c95d63c3b8b61b",
+          "path": "docs/assets/concept-animations/weather-pangu-step-composition-motion.svg"
+        },
+        {
+          "origin_blob": "394700a956a9f694afce9fa07c8001a3e2a35d1f",
+          "origin_commit": "27806b0c57b101cd1327beb1a0c95d63c3b8b61b",
+          "path": "docs/assets/concept-animations/weather-pangu-step-composition-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "weather-area-weighted-error": {
+      "origins": [
+        {
+          "origin_blob": "c1962aed10d8d8c9c5948cefe5a00389d136dadb",
+          "origin_commit": "27806b0c57b101cd1327beb1a0c95d63c3b8b61b",
+          "path": "docs/assets/concept-animations/weather-area-weighted-error-motion.svg"
+        },
+        {
+          "origin_blob": "818e5b6c4533a4f39002add8eb71b70a233c5db8",
+          "origin_commit": "27806b0c57b101cd1327beb1a0c95d63c3b8b61b",
+          "path": "docs/assets/concept-animations/weather-area-weighted-error-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

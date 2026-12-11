@@ -27,6 +27,30 @@
 
 在 MkDocs 網站可使用 **播放／暫停** 控制動畫；在 GitHub 可直接查看[靜態 SVG 預覽](../../assets/concept-animations/graphcast-rolling-state-still.svg)。
 
+### Pangu-Weather：組合不同的預報時間間隔
+
+Pangu-Weather 分別訓練 1、3、6、24 小時轉移的預測器。其階層式時間聚合（hierarchical temporal aggregation）選擇不超過剩餘預報前置時間的最大間隔，並將每一步的預測狀態送入下一個選定的模型。[^weather-pangu]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/weather-pangu-step-composition-still.svg" width="640" data-motion-src="../../assets/concept-animations/weather-pangu-step-composition-motion.svg" data-still-src="../../assets/concept-animations/weather-pangu-step-composition-still.svg" alt="兩條時間軸都達到正三十小時：固定間隔需要五次六小時模型呼叫，混合間隔先呼叫一次二十四小時模型，再呼叫一次六小時模型；色塊依序填滿各間隔。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 要達到正 30 小時，假設固定六小時推進的預測器需呼叫五次；混合排程只需呼叫一次 24 小時預測器及一次六小時預測器。色塊代表依序執行的模型呼叫，而不是一次呼叫內產生的逐小時預報。這是排程規則的算術示意，並非推論時間或準確度實測。較少呼叫可減少反覆傳遞誤差的機會，但不保證每個天氣狀態的誤差都較小。不同輸出頻率可能需要額外預報，而分別訓練的模型沿不同路徑達到同一前置時間時，結果不必相同。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/weather-pangu-step-composition-still.svg)。
+
+### WeatherBench 2：依代表的地表面積加權誤差
+
+等角度間距的經緯度網格，在球面上並不代表等面積。WeatherBench 2 先依網格單元面積對誤差加權，再計算 RMSE 等全球評估指標。[^weather-area]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/weather-area-weighted-error-still.svg" width="640" data-motion-src="../../assets/concept-animations/weather-area-weighted-error-motion.svg" data-still-src="../../assets/concept-animations/weather-area-weighted-error-still.svg" alt="中心緯度為零度與六十度且角度跨度相同的兩個網格單元，面積比例為二比一。等權重各二分之一改為三分之二及三分之一；絕對誤差為一與二時，等權重 RMSE 為 1.58，面積加權 RMSE 為 1.41。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 僅考慮經度跨度相同、緯度跨度相等且對稱、中心緯度分別為 0 度與 60 度的兩個網格單元。在球形地球上，面積正比於上緯度邊界與下緯度邊界的正弦值之差，比例為 2:1。色塊以示意寬度呈現此差異。假設絕對誤差分別為 1 和 2（任意單位），等權重平均的均方誤差為 (1 + 4)/2 = 2.5，RMSE 約為 1.58。面積正規化得到權重 2/3 和 1/3，均方誤差為 (2 + 4)/3 = 2，RMSE 約為 1.41。動畫的漸變呈現加權方式的切換，不是網格實際變形或最佳化軌跡。真正的基準使用完整網格、共同評估解析度及適當遮罩；依誤差的空間分布，面積加權可能讓分數上升或下降。上述皆為教學算例，非預報實測分數。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/weather-area-weighted-error-still.svg)。
+
 ## 為什麼困難
 
 - **極端事件**：颶風、熱浪與大氣河等事件在訓練紀錄中很罕見，模型可能低估其強度。
@@ -84,3 +108,6 @@
 ### 文章與文件
 
 - Bodnar, C. et al. (2025). A foundation model for the Earth system. *Nature*. https://doi.org/10.1038/s41586-025-09005-y — Aurora，在多樣的地球系統資料上預訓練，並適應多項預報任務的模型。
+
+[^weather-pangu]: Bi et al.（2023），https://doi.org/10.1038/s41586-023-06185-3 — 介紹減少反覆預報迭代的階層式時間聚合。
+[^weather-area]: Rasp et al.（2024），https://doi.org/10.1029/2023MS004019 — 第 4.3 節定義空間面積加權與確定性 RMSE。
