@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "healthcare-image-quality-gate": {
+      "origins": [
+        {
+          "origin_blob": "b2eb5bde6cf1188f0df5c070b086b54845c91749",
+          "origin_commit": "3a8c675a38c847bd97dbd6704a93fc0e1e5cbaf2",
+          "path": "docs/assets/concept-animations/healthcare-image-quality-gate-motion.svg"
+        },
+        {
+          "origin_blob": "f7c207d9d394e0dd6bba9c8b3818651a9969764b",
+          "origin_commit": "3a8c675a38c847bd97dbd6704a93fc0e1e5cbaf2",
+          "path": "docs/assets/concept-animations/healthcare-image-quality-gate-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "healthcare-alert-event-count": {
+      "origins": [
+        {
+          "origin_blob": "560d4f168196d4bba5167dd16d2ef661745ad193",
+          "origin_commit": "3a8c675a38c847bd97dbd6704a93fc0e1e5cbaf2",
+          "path": "docs/assets/concept-animations/healthcare-alert-event-count-motion.svg"
+        },
+        {
+          "origin_blob": "000046d7266ca7741ba4faff25eb985ee2f73ad2",
+          "origin_commit": "3a8c675a38c847bd97dbd6704a93fc0e1e5cbaf2",
+          "path": "docs/assets/concept-animations/healthcare-alert-event-count-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

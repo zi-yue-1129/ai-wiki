@@ -44,6 +44,32 @@
 5. **人機協作**：有 AI 的臨床醫師、只有臨床醫師、只有 AI 三者的比較——兩者結合不一定最好
 6. 報告規範：TRIPOD+AI、CONSORT-AI、SPIRIT-AI、DECIDE-AI、CLAIM
 
+## 臨床運作評估範例
+
+### 分類之前的影像品質檢查
+
+Abràmoff 等人（2018）的糖尿病視網膜病變篩檢關鍵性試驗，區分影像擷取是否充分與能否產出疾病判斷結果，並在診斷效能之外報告可成像率（imageability）。[^quality-gate] 影像品質不合格不等於疾病判斷為陰性。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/healthcare-image-quality-gate-still.svg" width="640" data-motion-src="../../assets/concept-animations/healthcare-image-quality-gate-motion.svg" data-still-src="../../assets/concept-animations/healthcare-image-quality-gate-still.svg" alt="兩組虛構的影像擷取流程一開始皆品質不足。上列重拍成功後可產出診斷結果，下列重拍仍不合格，因此沒有診斷結果。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 依序觀察兩組影像擷取、品質檢查與重拍。上列的新影像符合品質要求，因此可以產出疾病判斷結果；下列則示意擷取流程結束時品質仍不足的情況。圖中的影像與兩條重拍路徑皆為示意，並非患者資料、臨床發現或原試驗的完整擷取流程。通過品質檢查也不代表診斷正確。評估時應同時報告無結果案例的比例與可評估案例的準確度，因為排除擷取失敗案例可能掩蓋涵蓋率不足的問題。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/healthcare-image-quality-gate-still.svg)。
+
+### 重複評分與警示負擔
+
+Wong 等人（2021）以住院事件及預測時間窗為單位評估敗血症預測，並比較不同警示策略。[^alert-burden] 一連串評分並不等於彼此獨立的患者或通知。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/healthcare-alert-event-count-still.svg" width="640" data-motion-src="../../assets/concept-animations/healthcare-alert-event-count-motion.svg" data-still-src="../../assets/concept-animations/healthcare-alert-event-count-still.svg" alt="五個時間步中，住院事件 A 有兩次達到條件的評分，B 有三次，C 沒有。五次評分事件中有兩個以外框標出的首次事件，分屬兩次住院。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 隨時間標記由左至右觀察。驚嘆號代表評分符合假設的警示條件，短橫線代表不符合。若每次符合條件皆發出通知，共五次；若每次住院只在首次符合條件時通知，則為兩次（以外框標示）。此示意中兩種策略涵蓋相同的兩次住院。兩種計數皆無法直接證明真實病例數、警示的臨床效用或可介入時間。重複警示規則、結果發生時間與參考結果須獨立評估。抑制重複警示可減輕負擔，但也可能掩蓋具有臨床意義的變化。事件與策略皆為合成示意，非建議或實測結果。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/healthcare-alert-event-count-still.svg)。
+
 ## 法規
 
 - **美國 FDA**：將軟體視為醫療器材（SaMD）；預定變更管理計畫讓已核准的模型可以更新
@@ -77,6 +103,10 @@
 ### 綜述與教科書
 
 - Rajpurkar, P. et al. (2022). AI in health and medicine. *Nature Medicine*. https://doi.org/10.1038/s41591-021-01614-0 — 回顧 AI 在臨床實務中的成效與尚未證實之處。
+
+[^quality-gate]: Abràmoff 等人（2018）。https://doi.org/10.1038/s41746-018-0040-6 — 報告自主篩檢關鍵性試驗的影像擷取充分性、可成像率與診斷準確度。
+
+[^alert-burden]: Wong 等人（2021）。https://doi.org/10.1001/jamainternmed.2021.2626 — 比較住院事件與預測時間窗的效能，並檢視不同警示策略的負擔。
 
 ## 延伸學習
 
