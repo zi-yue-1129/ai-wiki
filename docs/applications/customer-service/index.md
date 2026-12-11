@@ -28,6 +28,26 @@ Customer service was one of the first business uses of conversational AI and one
 
 Most production systems combine a language model with deterministic checks. The model interprets the message and drafts a response. A policy layer decides what the model may do, such as refund limits, identity verification and escalation rules. Logs feed evaluation sets, and conversations that fail are routed to a person.
 
+### Dialogue state updates across turns
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/customer-dialogue-slot-update-still.svg" width="640" data-motion-src="../../assets/concept-animations/customer-dialogue-slot-update-motion.svg" data-still-src="../../assets/concept-animations/customer-dialogue-slot-update-still.svg" alt="Three turns establish a return intent, fill order ID 42, and replace it with 73 after a correction; the return intent is retained.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Frame-based dialogue management can track an intent and named slots across turns (see Bocklisch et al., 2017). In this synthetic example, the first turn establishes the return intent without an order ID. The next turn fills the order slot with 42; a correction replaces that value with 73 rather than appending a second order. The dashed arrows indicate retained intent, not repeated classification or a tool call. Actual systems may represent uncertainty, ask for confirmation, or update slots through different dialogue policies. The order IDs are fictional and no return has yet been executed.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/customer-dialogue-slot-update-still.svg).
+
+### Verify the outcome, not only the reply
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/customer-goal-state-check-still.svg" width="640" data-motion-src="../../assets/concept-animations/customer-goal-state-check-motion.svg" data-still-src="../../assets/concept-animations/customer-goal-state-check-still.svg" alt="Two runs have the same reply, Done. The first observed account state is Closed and matches the requested goal; the second remains Open and does not match.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* A fluent acknowledgement is not evidence of a successful external action. The τ-bench evaluation compares the final database state with an annotated goal state (Yao et al., 2024). In this toy task, both accounts initially have the state Open and the requested goal is Closed. Both runs say Done, but only the first has a matching final state. The moving markers represent the sequence of checking evidence, not a causal path by which a reply changes a database. This simplified state check illustrates one aspect of task evaluation; it is not a complete implementation of τ-bench, a policy-compliance audit, or a benchmark result. Real systems should also check required side effects and any user-facing information or policy constraints.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/customer-goal-state-check-still.svg).
+
 ## Why it is hard
 
 - **Policy compliance**: an agent that is helpful but ignores refund rules or disclosure obligations creates real liability.
