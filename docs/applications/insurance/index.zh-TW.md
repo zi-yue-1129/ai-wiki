@@ -13,6 +13,28 @@
 | 文件與理賠文字 | 用於閱讀醫療與維修報告的語言模型 | 新的錯誤與偏誤來源 |
 | 核保與承保資格 | 關於保障範圍的自動化決定 | 受消費者保護規則規範 |
 
+## 理賠頻率與嚴重程度建模
+
+### 風險暴露量決定預期理賠件數的尺度
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/insurance-exposure-offset-still.svg" width="640" data-motion-src="../../assets/concept-animations/insurance-exposure-offset-motion.svg" data-still-src="../../assets/concept-animations/insurance-exposure-offset-still.svg" alt="兩個保險組合分別累積 10 與 5 保單年暴露量，預期理賠頻率皆為每保單年 0.2 件；對應的預期件數成比例增加至 2 與 1。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 計數模型需要一致的風險暴露量單位。例如在採用對數連結函數、且暴露量已知並為正值的卜瓦松模型中，將暴露量的對數作為固定偏移項（offset），可使預期件數等於暴露量乘以預測理賠頻率（見 Wüthrich 與 Merz，第 7 章）。同步增長的長條表示兩個合成保險組合以相同的每保單年 0.2 件預期理賠頻率累積暴露量。最後 10 與 5 保單年分別對應 2 與 1 件預期理賠。兩組長條使用各自的單位尺度。較高的預期件數不代表每單位暴露量的風險較高。這種比例關係是一項模型假設，而非普遍定律；本例為合成數值，件數是期望值而非觀測到的理賠事件。
+
+在 MkDocs 網站上使用 **播放／暫停** 檢視變化過程；窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/insurance-exposure-offset-still.svg)。
+
+### 理賠頻率與嚴重程度的權衡
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/insurance-frequency-severity-still.svg" width="640" data-motion-src="../../assets/concept-animations/insurance-frequency-severity-motion.svg" data-still-src="../../assets/concept-animations/insurance-frequency-severity-still.svg" alt="等成本曲線連結每保單年 0.2 件、每件 500 貨幣單位，以及每保單年 0.5 件、每件 200 貨幣單位的兩組頻率與嚴重程度；兩者的預期理賠成本均為每保單年 100 貨幣單位。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在理賠金額同分布且與理賠件數獨立的複合計數模型中，預期總理賠成本等於預期件數乘以平均每件理賠金額。以每保單年為單位時，預期理賠成本因而等於預測理賠頻率乘以預測平均嚴重程度（見 Loss Data Analytics，第 10 章）。移動標記沿著常數乘積曲線的分段線性近似移動：0.2 × 500 與 0.5 × 200 均得到每保單年 100 貨幣單位。兩種保險組合的損失變異數及尾部風險不一定相同；完整定價模型也可能需要納入營運費用、資本成本及其他調整。曲線呈現假設輸入值的變化，而非訓練迭代、實際損失或真實保費。
+
+在 MkDocs 網站上使用 **播放／暫停** 檢視變化過程；窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/insurance-frequency-severity-still.svg)。
+
 ## 為什麼困難
 
 - **罕見事件**：詐欺與大額理賠很少見，因此模型必須仔細校準，並以正確的指標評估。
@@ -65,3 +87,4 @@
 
 - Wüthrich, M. V. & Merz, M. (2023). *Statistical Foundations of Actuarial Learning and its Applications*. Springer. https://doi.org/10.1007/978-3-031-12409-9 — 把精算統計與現代機器學習連結起來的教科書，涵蓋定價與準備金。
 - European Union. Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act). *Official Journal of the European Union*. https://eur-lex.europa.eu/eli/reg/2024/1689/oj — 具約束力的法條原文；其前言列出用於健康險與人壽險風險評估與定價的 AI 屬於高風險用途。
+- *Loss Data Analytics*，第二版，第 10 章：Premium Foundations. https://openacttexts.github.io/LDAVer2/ChapPremiumFoundations.html — 說明理賠成本的頻率與嚴重程度分解，以及保險定價中的額外費用及利潤組成。
