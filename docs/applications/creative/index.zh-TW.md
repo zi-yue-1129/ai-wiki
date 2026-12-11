@@ -12,6 +12,30 @@
 | 設計 | 版面、標誌、UI 草圖 | 內建生成功能的設計工具 |
 | 電影與視覺特效 | 去背（rotoscoping）、年齡調整、預演、配音 | 製作公司的流程 |
 
+## 使用擴散模型進行局部重繪
+
+RePaint（Lugmayr 等人，2022）在推論時調整預訓練的無條件 DDPM，而非針對特定遮罩重新訓練模型。[^repaint] 下列兩項操作說明如何運用觀測影像，以及為何取樣過程的雜訊時間索引不必嚴格遞減。
+
+### 合併已知與缺失區域
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/repaint-mask-merge-still.svg" width="640" data-motion-src="../../assets/concept-animations/repaint-mask-merge-motion.svg" data-still-src="../../assets/concept-animations/repaint-mask-merge-still.svg" alt="在相同雜訊層級，遮罩保留加噪觀測影像的已知區域，以及 DDPM 反向取樣的缺失區域。兩個移動標記指向包含這兩個區域的合併樣本。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在圖示的每次反向步驟中，從加噪的觀測影像依目標雜訊層級取樣已知像素，並從 DDPM 反向轉移取樣缺失區域。遮罩選擇互補的區域，組成供下一次操作使用的樣本。不是在每個帶雜訊的中間步驟直接貼回乾淨的已知區域。綠色和橘色表示區域來源，而非實際像素強度；圖示不是模型輸出。缺失區域的生成結果是合理的候選補全，而非經驗證的原始內容復原。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/repaint-mask-merge-still.svg)。
+
+### 重新取樣：回到先前的雜訊層級
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/repaint-resampling-path-still.svg" width="640" data-motion-src="../../assets/concept-animations/repaint-resampling-path-motion.svg" data-still-src="../../assets/concept-animations/repaint-resampling-path-still.svg" alt="示意雜訊索引依序為 4、3、2、3、2、1、0。向上的虛線表示從索引 2 加噪回到 3，隨後重做一次反向步驟，其餘線段為去噪。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 逐步揭露的軌跡呈現簡化排程：4 → 3 → 2 → 3 → 2 → 1 → 0。向上的虛線為加入雜訊的正向擴散轉移；隨後的反向步驟再次以觀測影像作為條件。RePaint 藉由重新取樣，讓模型有更多機會協調生成區域與已知內容，但可能需要額外的模型運算。索引與等距的橫軸皆為示意，並非論文預設的跳躍排程、實測時間或此例生成品質改善的證據。離散點之間的線段只是動畫播放效果，不代表連續時間取樣。
+
+在 MkDocs 網站使用 **播放／暫停**，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/repaint-resampling-path-still.svg)。
+
 ## 創造力研究
 
 - **AI 有創造力嗎？** Boden 區分了組合式、探索式與轉換式的創造力（Boden, 2009）；多數生成式 AI 擅長前兩種
@@ -51,6 +75,10 @@
 - Boden (2009). Computer Models of Creativity. *AI Magazine*. https://doi.org/10.1609/aimag.v30i3.2254 — 計算創造力的回顧，包含三種創造力類型。
 - Epstein et al. (2023). Art and the science of generative AI. *Science*. https://doi.org/10.1126/science.adh4451 — 概述生成式 AI 在藝術中的用途，以及它對創作者的影響。
 
+- Lugmayr, A. et al. (2022). RePaint: Inpainting using Denoising Diffusion Probabilistic Models. CVPR. https://arxiv.org/abs/2201.09865 — 在取樣期間以已知像素約束預訓練的無條件 DDPM，並藉由正向加噪跳躍重做反向步驟。
+
 ### 文章與文件
 
 - Hui et al. (2024). The Short-Term Effects of Generative Artificial Intelligence on Employment: Evidence from an Online Labor Market. *Organization Science*. https://doi.org/10.1287/orsc.2023.18441 — 線上勞動市場研究，探討生成式 AI 對自由接案需求的影響。
+
+[^repaint]: Lugmayr 等人（2022），[RePaint](https://arxiv.org/abs/2201.09865)，第 4.1–4.2 節。
