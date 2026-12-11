@@ -24,6 +24,28 @@ aliases:
 | Supply chain and food | Demand forecasting, food-safety inspection, reducing waste, alternative proteins |
 | Advisory | LLM-based advisory services in local languages for smallholder farmers (e.g. Farmer.CHAT, Digital Green) |
 
+## From spectral measurements to spatial labels
+
+### NDVI: pair the bands at the same pixel
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/agriculture-ndvi-band-pair-still.svg" width="640" data-motion-src="../../assets/concept-animations/agriculture-ndvi-band-pair-motion.svg" data-still-src="../../assets/concept-animations/agriculture-ndvi-band-pair-still.svg" alt="Three aligned pixels A, B and C have red and near-infrared reflectances of 0.2 and 0.6, 0.4 and 0.4, and 0.3 and 0.1, respectively. Their NDVI values are +0.50, 0.00 and −0.50.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Chiu et al. (2020) describe the use of red and near-infrared (NIR) bands and the Normalized Difference Vegetation Index (NDVI) in agricultural image annotation. For each aligned spatial location, subtract the red reflectance from NIR and divide by their sum, provided that sum is nonzero. The moving marker selects the two bands at one pixel before revealing the computed index. The three synthetic pairs give +0.50, 0.00 and −0.50. NDVI is a handcrafted spectral feature, not a learned classifier probability or a direct measurement of crop health; the illustrated values are not sensor measurements or diagnostic thresholds. Real imagery requires appropriate radiometric preprocessing and spatial alignment.
+
+On the MkDocs site, use **Play/Pause** to inspect the process; scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/agriculture-ndvi-band-pair-still.svg).
+
+### Agriculture-Vision: overlapping pattern labels
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/agriculture-overlapping-pattern-masks-still.svg" width="640" data-motion-src="../../assets/concept-animations/agriculture-overlapping-pattern-masks-motion.svg" data-still-src="../../assets/concept-animations/agriculture-overlapping-pattern-masks-still.svg" alt="Two separate three-by-three binary masks mark cloud shadow and standing water. At the outlined center pixel both masks equal one. The combined display uses a diagonally split cell and the label vector [1, 1].">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The [Agriculture-Vision challenge dataset](https://www.agriculture-vision.com/agriculture-vision-2020/dataset), a subset of the original dataset, stores its six pattern annotations in separate binary masks because categories may overlap. The two toy masks here mark cloud shadow and standing water. As each mask is incorporated, the outlined spatial location retains both positive labels, represented by the vector [1, 1], not a mutually exclusive class or a scalar class ID of 2. The split color is a visualization of two labels at one pixel, not two spatial subpixels. In a multilabel segmentation formulation, separate outputs can represent both annotations; this illustration does not prescribe a particular network, loss, or challenge evaluation metric. Boundary and valid-pixel masks also matter in the real dataset. These are synthetic labels, not aerial observations or measured predictions.
+
+On the MkDocs site, use **Play/Pause** to inspect the process; scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/agriculture-overlapping-pattern-masks-still.svg).
+
 ## Challenges
 
 - **Variability**: weather, soil, crop varieties and lighting differ field to field — distribution shift is the norm

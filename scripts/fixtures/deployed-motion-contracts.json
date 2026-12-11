@@ -458,6 +458,36 @@
   },
   "basis": "Independently audited original-source contracts against deployed 5b89; CLR original anchors restored in 15711. This committed review fixture is not computed from validator sets or current SVG contents. Intentional new scope requires explicit source review and fixture update.",
   "canonical": {
+    "agriculture-ndvi-band-pair": {
+      "origins": [
+        {
+          "origin_blob": "c2cbfaafa01360e618a2c3fe9405c4bf152b4cb7",
+          "origin_commit": "dfd9b16ea0e5da65a2fbe570e6ce10c4dc53b735",
+          "path": "docs/assets/concept-animations/agriculture-ndvi-band-pair-motion.svg"
+        },
+        {
+          "origin_blob": "495dfde5ad13486a29955ebe61af593466cb6639",
+          "origin_commit": "dfd9b16ea0e5da65a2fbe570e6ce10c4dc53b735",
+          "path": "docs/assets/concept-animations/agriculture-ndvi-band-pair-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "agriculture-overlapping-pattern-masks": {
+      "origins": [
+        {
+          "origin_blob": "9414cc89782a73bf4f9519e2663607843d7f8c65",
+          "origin_commit": "dfd9b16ea0e5da65a2fbe570e6ce10c4dc53b735",
+          "path": "docs/assets/concept-animations/agriculture-overlapping-pattern-masks-motion.svg"
+        },
+        {
+          "origin_blob": "44fcfca29f3228ed1a4121222d2808ff3d97f77b",
+          "origin_commit": "dfd9b16ea0e5da65a2fbe570e6ce10c4dc53b735",
+          "path": "docs/assets/concept-animations/agriculture-overlapping-pattern-masks-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
     "gpipe-1f1b-schedule": {
       "origins": [
         {
