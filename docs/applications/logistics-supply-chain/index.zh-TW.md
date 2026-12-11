@@ -13,6 +13,18 @@
 | 港口與貨運作業 | 碼頭排程、貨櫃追蹤、海關風險評分 | 資料共享常受限 |
 | 韌性與短缺預測 | 供應商依賴關係的網路模型；早期預警訊號 | 在中斷發生前很難驗證 |
 
+## 學習式路徑規劃的容量遮罩
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學動畫" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/cvrp-remaining-capacity-mask-still.svg" width="640" data-motion-src="../../assets/concept-animations/cvrp-remaining-capacity-mask-motion.svg" data-still-src="../../assets/concept-animations/cvrp-remaining-capacity-mask-still.svg" alt="車輛初始容量為五，服務 A 與 B 後容量用盡，C 因此被遮罩，直到車輛回配送中心補貨。已服務的客戶仍維持遮罩。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 在不允許分批配送的容量限制車輛路徑問題中，解碼器只有在尚未服務的客戶需求不超過剩餘容量時，才能選取該客戶。[Kool et al.（2019）](https://arxiv.org/abs/1803.08475) 的注意力式路徑策略在選擇節點前，會遮罩不可行客戶的 logits；回到配送中心則重設可用容量。示意路線 D–A–B–D–C–D 的容量為 5，三位客戶需求依序為 3、2、4。服務 A 後剩餘容量為 2，因此 B 可行而 C 不可行。服務 B 後，車輛回 D 補貨至容量 5，便可服務 C。反白列表示上一次完成動作後的客戶遮罩，移動圓環表示兩次決策間的路線；最後回 D 結束路線。這些需求及選定的可行路線皆為人工示意，不代表訓練後策略的輸出、最短路線或基準實測結果。圖中只顯示客戶是否可被選取，並非完整的配送中心動作遮罩或模型學到的選擇機率。
+
+在 MkDocs 網站可使用 **播放／暫停** 控制動畫；在 GitHub 可直接查看[靜態 SVG 預覽](../../assets/concept-animations/cvrp-remaining-capacity-mask-still.svg)。
+
+**區分可行性與策略偏好。** 在服務 A 完成後暫停動畫。依簡化的 CVRP 規則，B 與配送中心均為合法的下一步，但 A 與 C 分別因已服務及需求超過剩餘容量而被排除。假設 A、B、C、D 在遮罩前的 logits 為 8、0、10、0；在 softmax 前將 A 與 C 的 logits 設為負無限大，得到的機率依序為 0、0.5、0、0.5。若未遮罩，C 即使不可行，仍會因較高分數而主導選擇。Kool et al. 的附錄 C.2（Masking） 也禁止連續兩步選取配送中心；補貨不會重設已服務客戶的遮罩。上述 logits 為練習用的人工數值；可行性本身無法判定哪條合法路線較短。
+
 ## 為什麼困難
 
 - **組合規模**：路線與排程問題的規模增長快於任何精確方法能處理的速度，遑論全國等級。

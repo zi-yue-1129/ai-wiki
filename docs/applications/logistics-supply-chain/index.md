@@ -24,6 +24,18 @@ Logistics turns forecasts into movement: which goods go where, on which vehicle,
 | Port and freight operations | Berth scheduling, container tracking, customs risk scoring | Often data-sharing limited |
 | Resilience and shortage prediction | Network models of supplier dependencies; early-warning signals | Hard to validate until a disruption happens |
 
+## Capacity masks in learned routing
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/cvrp-remaining-capacity-mask-still.svg" width="640" data-motion-src="../../assets/concept-animations/cvrp-remaining-capacity-mask-motion.svg" data-still-src="../../assets/concept-animations/cvrp-remaining-capacity-mask-still.svg" alt="A vehicle starts with capacity five. Serving A and B consumes all remaining capacity, so C is masked until the vehicle reloads at the depot. Served customers remain masked.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* In the capacitated vehicle routing problem without split deliveries, a decoder may select an unserved customer only if its demand fits the remaining capacity. The attention-based routing policy of [Kool et al. (2019)](https://arxiv.org/abs/1803.08475) masks infeasible customer logits before selecting a node; visiting the depot resets the available capacity. In the toy route D–A–B–D–C–D, capacity is 5 and demands are 3, 2 and 4. After A, remaining capacity is 2, so B is feasible but C is not. After B, the vehicle returns to D, replenishes to 5, and can serve C. The highlighted row shows the customer mask after the last completed action; the moving ring traces the route between decisions. The final return to D closes the route. These are invented demands and a chosen feasible route, not a trained policy output, distance-optimal solution or benchmark measurement. The diagram shows customer eligibility only, not the full depot-action mask or the model's learned selection probabilities.
+
+On the MkDocs site, use **Play/Pause** to inspect the sequence; a [static SVG preview](../../assets/concept-animations/cvrp-remaining-capacity-mask-still.svg) is available on GitHub.
+
+**Separate feasibility from preference.** Pause just after A is served. B and the depot are legal next actions under the simplified CVRP rules, while A and C are excluded for different reasons: A has already been served and C exceeds the remaining capacity. Suppose the unmasked logits for A, B, C and D are 8, 0, 10 and 0. Replacing the logits of A and C by negative infinity before softmax yields probabilities 0, 0.5, 0 and 0.5. Without masking, the high score for C would dominate despite being infeasible. Appendix C.2 (Masking) of Kool et al. also prohibits two consecutive depot selections; reloading does not reset the served-customer mask. These logits are invented for this exercise; feasibility alone says nothing about which legal route is shorter.
+
 ## Why it is hard
 
 - **Combinatorial size**: routing and scheduling problems grow faster than any exact method can handle at national scale.
