@@ -30,6 +30,30 @@ Many AI tools are, at heart, assistive: they describe images to blind users, cap
 
 VizWiz (Bigham et al., 2010) let blind users take a photo, ask a spoken question, and receive answers from remote workers, usually within minutes. A field deployment with 11 blind participants reported answers in about two minutes on average. Automatic alternative text takes the next step: Wu et al. (2017) describe a system that generates image descriptions for screen reader users on a social network, and a field test with about 9,000 VoiceOver users. Ga11y (Zhang et al., 2022) describes animated GIFs with a combination of automation and human annotation.
 
+### Answerability depends on the question
+
+The later VizWiz Grand Challenge dataset (Gurari et al., 2018) makes predicting whether a question is answerable a task in its own right.[^vizwiz-answerability] An image can be sharp enough to recognize an object yet lack the evidence needed for a particular question.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/accessibility-vqa-answerability-still.svg" width="640" data-motion-src="../../assets/concept-animations/accessibility-vqa-answerability-motion.svg" data-still-src="../../assets/concept-animations/accessibility-vqa-answerability-still.svg" alt="The same drawing of a plain blue mug is paired with two questions. The color question yields Blue; the brand question yields Not visible because there is no visible brand evidence.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The moving markers follow two question-image pairs with the image held fixed. The color is visible, but a brand is not identifiable from the depicted surface. These outcomes are authored examples, not predictions or measurements from VizWiz. An answerability decision concerns whether the provided evidence suffices; a model's confidence is not proof of that sufficiency. An assistive system can communicate missing evidence and offer a specific recapture suggestion (for example, photograph the underside for a brand mark), rather than inventing an answer. The figure does not prescribe a particular architecture or threshold.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/accessibility-vqa-answerability-still.svg).
+
+### Reuse human annotations for animated content
+
+Ga11y (Zhang et al., 2022) searches for a visually similar GIF with an existing human annotation; when no match is found, it returns a machine annotation and exposes the unannotated GIF to volunteers.[^ga11y-reuse] A later human annotation can be stored for subsequent retrieval.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/accessibility-gif-annotation-reuse-still.svg" width="640" data-motion-src="../../assets/concept-animations/accessibility-gif-annotation-reuse-motion.svg" data-still-src="../../assets/concept-animations/accessibility-gif-annotation-reuse-still.svg" alt="GIF A has no matching human annotation and receives machine text. A volunteer adds human text to the annotation database. Later, visually similar GIF B matches the stored annotation and receives human text.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Follow the first request, the asynchronous volunteer contribution, and the later request. The dashed path appears when the annotation is available for reuse. Orange identifies machine-generated text and green identifies human text; neither color certifies correctness. This is a simplified sequence of two hypothetical requests, not measured latency or an implementation of the matching algorithm. Retrieval updates the available annotation, not necessarily model parameters. Visual similarity is not guaranteed semantic equivalence, especially when text, timing or context differs; the reused annotation still needs a way to be corrected.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/accessibility-gif-annotation-reuse-still.svg).
+
 ## Standards
 
 Web Content Accessibility Guidelines 2.2 (W3C, 2024) set testable criteria for making web content usable by people with a wide range of disabilities. AI features are judged against the same criteria as other interface features, so an automatic description that is wrong or missing still counts as a failure. The World Health Organization (2019) reports how many people live with vision loss and how eye care can be strengthened, which sets the scale of the need.
@@ -63,6 +87,8 @@ Fairness and inclusion issues are covered in [Ethics & Fairness](../../society/e
 - Wu, S. et al. (2017). Automatic Alt-text: Computer-generated Image Descriptions for Blind Users on a Social Network Service. *CSCW '17*. https://doi.org/10.1145/2998181.2998364 — Facebook's automatic image descriptions for screen reader users, with a two-week field test of about 9,000 VoiceOver users.
 - Zhang, M. R., Zhong, M. & Wobbrock, J. O. (2022). Ga11y: An Automated GIF Annotation System for Visually Impaired Users. *CHI '22*. https://doi.org/10.1145/3491102.3502092 — Annotates animated GIFs for blind and low-vision users, comparing three annotation interface styles.
 
+- Gurari, D. et al. (2018). VizWiz Grand Challenge: Answering Visual Questions from Blind People. CVPR. https://arxiv.org/abs/1802.08218 — Introduces real user visual questions and evaluates both answer prediction and visual question answerability.
+
 ### Surveys and textbooks
 
 - World Health Organization (2019). *World report on vision*. WHO. https://www.who.int/publications/i/item/9789241516570 — Reports how many people live with vision loss and how eye-care services can be strengthened.
@@ -70,3 +96,7 @@ Fairness and inclusion issues are covered in [Ethics & Fairness](../../society/e
 ### Articles and documentation
 
 - W3C (2024). *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation. https://www.w3.org/TR/WCAG22/ — Testable standard for making web content usable by people with a wide range of disabilities.
+
+[^vizwiz-answerability]: Gurari et al. (2018), [VizWiz Grand Challenge](https://arxiv.org/abs/1802.08218), Sections 2 and 5.2 — Explains why image content or capture quality can make questions unanswerable and evaluates answerability classifiers.
+
+[^ga11y-reuse]: Zhang et al. (2022), [Ga11y](https://doi.org/10.1145/3491102.3502092) — Describes similarity-based human annotation retrieval, machine fallback and subsequent volunteer annotation updates.
