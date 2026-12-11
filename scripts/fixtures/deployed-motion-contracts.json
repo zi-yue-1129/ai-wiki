@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "math-auxiliary-parallel-proof": {
+      "origins": [
+        {
+          "origin_blob": "694e1e2192c16b5af5d6dc75eb20ee32c5408bb5",
+          "origin_commit": "19690cd48cf0e8cb8c6e127c94fa250955170b78",
+          "path": "docs/assets/concept-animations/math-auxiliary-parallel-proof-motion.svg"
+        },
+        {
+          "origin_blob": "8ec79692705eda9cb72824110ce957f5023793c6",
+          "origin_commit": "19690cd48cf0e8cb8c6e127c94fa250955170b78",
+          "path": "docs/assets/concept-animations/math-auxiliary-parallel-proof-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "math-funsearch-packing-heuristic": {
+      "origins": [
+        {
+          "origin_blob": "705a87a8bf51cb6620c13eae067b6a8cd403e814",
+          "origin_commit": "19690cd48cf0e8cb8c6e127c94fa250955170b78",
+          "path": "docs/assets/concept-animations/math-funsearch-packing-heuristic-motion.svg"
+        },
+        {
+          "origin_blob": "037c404403245d5adec0d2cd24cdd13d2b435bca",
+          "origin_commit": "19690cd48cf0e8cb8c6e127c94fa250955170b78",
+          "path": "docs/assets/concept-animations/math-funsearch-packing-heuristic-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

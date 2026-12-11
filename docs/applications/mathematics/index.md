@@ -32,6 +32,32 @@ AI is used in mathematics in two distinct ways. Language models solve and write 
 - **Sparse reward**: most proof attempts fail, so the signal for learning is rare.
 - **Misformalisation**: a formal proof can be correct about a statement that differs from the intended one.
 
+## Two examples of search with verification
+
+### Auxiliary constructions in geometry
+
+AlphaGeometry alternates symbolic deduction with a language model that proposes auxiliary constructions when deduction alone has not reached the goal.[^math-auxiliary] A construction extends the set of available objects and relations; it is not itself a proof of the target.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/math-auxiliary-parallel-proof-still.svg" width="640" data-motion-src="../../assets/concept-animations/math-auxiliary-parallel-proof-motion.svg" data-still-src="../../assets/concept-animations/math-auxiliary-parallel-proof-still.svg" alt="In triangle ABC, a parallel to BC is drawn through A. Matching coloured angle arcs at B and C reappear beside angle A, so all three interior angles form a straight angle.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Draw a line through A parallel to BC. The orange and blue angles at B and C equal the corresponding alternate interior angles at A. Together with the green interior angle at A, they partition a straight angle of 180 degrees. This elementary Euclidean proof illustrates how a new construction can expose relations for deduction; it is not a recorded AlphaGeometry run or a claim that its engine cannot already derive the angle-sum theorem. In the actual system, candidate constructions are searched and deductions are checked by the symbolic engine, rather than accepted because a language model proposed them.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/math-auxiliary-parallel-proof-still.svg).
+
+### FunSearch: evaluate the program, not just its text
+
+For online bin packing, FunSearch evolves a priority-scoring function while a fixed packing algorithm uses its scores to choose among feasible bins. An evaluator executes candidate programs on specified inputs and scores the resulting packings; scored programs can guide later proposals.[^math-packing]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/math-funsearch-packing-heuristic-still.svg" width="640" data-motion-src="../../assets/concept-animations/math-funsearch-packing-heuristic-motion.svg" data-still-src="../../assets/concept-animations/math-funsearch-packing-heuristic-still.svg" alt="Two capacity-ten bins begin with loads four and six. Incoming items three, four and three go to bins two, one and three under best fit, but to bins one, two and one under the alternative, using three versus two bins.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Both policies begin with loads 4 and 6 in two bins of capacity 10. Best fit chooses the tightest feasible existing bin: item 3 goes to bin 2, item 4 to bin 1, and the final item 3 needs a new bin. An alternative chooses bin 1 for the first item, then bin 2, then bin 1, filling the two original bins exactly. Each item is assigned immediately without relocating earlier items. The alternative trace is feasible but is only a teaching example, not a function discovered by FunSearch or a performance claim over a distribution. Actual search evaluates priority functions on many inputs, rejects invalid executions and must separately assess generalisation on unseen instances.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/math-funsearch-packing-heuristic-still.svg).
+
 ## Key methods
 
 - [Chain-of-thought reasoning](../../theory/models/reasoning/chain-of-thought.md): step-by-step natural-language reasoning, the usual route for language models on competition mathematics.
@@ -80,3 +106,6 @@ AI is used in mathematics in two distinct ways. Language models solve and write 
 
 - Davies, A. et al. (2021). Advancing mathematics by guiding human intuition with AI. *Nature*. https://doi.org/10.1038/s41586-021-04086-x — Shows how learned models can suggest conjectures that mathematicians then prove, in knot theory and representation theory.
 - Lample, G. & Charton, F. (2019). Deep Learning for Symbolic Mathematics. arXiv. https://arxiv.org/abs/1912.01412 — Trains sequence-to-sequence models to solve integration and differential equations.
+
+[^math-auxiliary]: Trinh et al. (2024), https://doi.org/10.1038/s41586-023-06747-5 — Describes the alternating construction and symbolic deduction loop in AlphaGeometry.
+[^math-packing]: Romera-Paredes et al. (2024), https://doi.org/10.1038/s41586-023-06924-6 — Explains program evolution and evaluator scoring for online bin packing.
