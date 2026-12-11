@@ -1373,7 +1373,7 @@ def main() -> int:
                           if stem in (img.get("src") or "")]
                 if not images or any(not (img.get("alt") or "").strip() for img in images):
                     errors.append(f"{page}: marked motion image needs non-whitespace alt text")
-                preview_links = re.findall(r"(?<!!)\\[[^]]+\\]\\(([^)]+\\.svg)\\)", text)
+                preview_links = re.findall(r"(?<!!)\[[^]]+\]\(([^)]+\.svg)\)", text)
                 if static_path.resolve() not in {(page.parent / link).resolve() for link in preview_links}:
                     errors.append(f"{page}: missing independent static preview hyperlink for {stem}")
             if stem in SOURCE_ALT_CONTRACT_STEMS:
