@@ -21,6 +21,30 @@
 - 在史丹佛的一項評估中，即使是專門的法律 RAG 工具，在相當比例的查詢中仍會產生幻覺（Magesh et al., 2024）
 - 專業團體已就律師使用生成式 AI 時的能力、保密與查證發布指引
 
+### 查證法律適用性，而非只檢查引文是否存在
+
+Magesh et al.（2024）區分事實正確性與以適用的法律依據為基礎的程度。[^legal-grounding] 真實存在的引文仍可能不適用於問題所涉及的司法管轄區。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/legal-citation-scope-still.svg" width="640" data-motion-src="../../assets/concept-animations/legal-citation-scope-motion.svg" data-still-src="../../assets/concept-animations/legal-citation-scope-still.svg" alt="以兩個真實存在於虛構案例中的來源查證同一主張：規則 A 適用於區域 X。區域 X 的來源支持主張，區域 Y 的來源則無法證明規則適用於區域 X。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 觀察兩個引文依序經過適用範圍比對。兩個來源皆存在且主張不變，但第二個來源規範另一個虛構區域，因此不能支持該主張。本例假設不存在跨區域適用性，且第一個來源是該主張的有效權威依據。查證時也須確認來源是否真正支持主張，以及是否仍然適用。這只是引文依據錯置的一種示意機制，不是原研究的完整分類、自動法律查證器或模型實測輸出。
+
+在 MkDocs 網站使用 **播放／暫停** 控制動畫，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/legal-citation-scope-still.svg)。
+
+### 合約推論必須考慮例外條款與證據片段
+
+ContractNLI（Koreeda 與 Manning，2021）要求判斷合約是否蘊涵某個假設、與之矛盾，或未提及該假設，並為蘊涵或矛盾的判斷辨識證據片段。[^contract-nli] 相關證據可能分散在多個不相鄰的條款中。
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/contract-nli-exception-still.svg" width="640" data-motion-src="../../assets/concept-animations/contract-nli-exception-motion.svg" data-still-src="../../assets/concept-animations/contract-nli-exception-still.svg" alt="虛構合約含有禁止分享的條款，以及經同意可分享的例外。綜合兩項條款後，可判斷「任何情況皆禁止分享」的假設與合約矛盾。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* 第一個反白條款本身不足以完成判斷，第二個條款則限定禁止分享的範圍。例外構成全稱假設的反例，因此結果為矛盾，而非蘊涵。若文件對另一個不相關的假設完全未提及，也不能視為矛盾，而是基準中的 NotMentioned。反白與移動標記表示證據蒐集過程，並非原研究模型的實作或實際預測。條款為合成示意，並非真實合約或法律建議。
+
+在 MkDocs 網站使用 **播放／暫停** 控制動畫，窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/contract-nli-exception-still.svg)。
+
 ## 評測基準
 
 - GPT-4 通過了美國統一律師考試（Katz et al., 2023）
@@ -53,6 +77,12 @@
 - Vaswani, A. et al. (2017). *Attention Is All You Need*. NeurIPS. https://arxiv.org/abs/1706.03762 — 提出 Transformer，以多頭自注意力為核心。
 - Ouyang, L. et al. (2022). Training language models to follow instructions with human feedback. NeurIPS. https://arxiv.org/abs/2203.02155 — InstructGPT，以人類偏好回饋進行指令微調。
 
+- Koreeda, Y. & Manning, C. (2021). ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts. *Findings of EMNLP*. https://aclanthology.org/2021.findings-emnlp.164/ — 提出合約文件層級的推論標籤與證據片段辨識任務。
+
 ### 綜述與教科書
 
 - Surden (2025). Artificial Intelligence and Law – An Overview of Recent Technological Changes in Large Language Models and Law. *SSRN*. https://doi.org/10.2139/ssrn.5135305 — 概述大型語言模型如何改變法律實務。
+
+[^legal-grounding]: Magesh et al.（2024），[Hallucination-Free?](https://arxiv.org/abs/2405.20362)，第 4 節 — 區分事實正確性與適用法律依據的支持程度。
+
+[^contract-nli]: Koreeda 與 Manning（2021），[ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/) — 定義三種推論標籤及合約中的證據片段辨識。

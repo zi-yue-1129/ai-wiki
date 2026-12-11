@@ -32,6 +32,30 @@ This page covers AI used **in** legal practice. For laws that regulate AI, see [
 - Even specialised legal RAG tools hallucinated in a substantial share of queries in a Stanford evaluation (Magesh et al., 2024)
 - Professional bodies have issued guidance on competence, confidentiality and verification when lawyers use generative AI
 
+### Check legal applicability, not just citation existence
+
+Magesh et al. (2024) distinguish factual correctness from grounding in applicable legal authority.[^legal-grounding] A real citation can still be inappropriate to the question's jurisdiction.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/legal-citation-scope-still.svg" width="640" data-motion-src="../../assets/concept-animations/legal-citation-scope-motion.svg" data-still-src="../../assets/concept-animations/legal-citation-scope-still.svg" alt="The same fictional claim that Rule A applies in Area X is checked against two existing sources. The source for Area X supports the claim; the source for Area Y does not establish applicability to Area X.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Follow each cited source through a scope comparison. Both sources exist and the claim is unchanged; the second source fails because it governs a different fictional area. The example assumes no cross-area applicability and that the first source is authoritative for the claim. A citation check also needs to establish whether the source actually supports the proposition and remains applicable. This is one illustrative misgrounding mechanism, not the paper's entire taxonomy, an automated legal verifier or a measured model output.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/legal-citation-scope-still.svg).
+
+### Contract inference needs exceptions and evidence spans
+
+ContractNLI (Koreeda & Manning, 2021) asks whether a hypothesis is entailed, contradicted or not mentioned by a contract, and identifies evidence spans for entailment or contradiction.[^contract-nli] Relevant evidence may occur in multiple nonadjacent clauses.
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/contract-nli-exception-still.svg" width="640" data-motion-src="../../assets/concept-animations/contract-nli-exception-motion.svg" data-still-src="../../assets/concept-animations/contract-nli-exception-still.svg" alt="A fictional contract contains a prohibition on sharing and an exception allowing sharing with consent. Reading both clauses contradicts the hypothesis that sharing is always prohibited.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The first highlighted clause is insufficient on its own; the second qualifies the prohibition. The exception provides a counterexample to the universal hypothesis, so the result is contradiction rather than entailment. If the document is silent on an unrelated hypothesis, that is not a contradiction: it is NotMentioned in the benchmark. The highlight and data markers illustrate evidence collection, not an implementation of the published model or an actual model prediction. The clauses are synthetic and do not describe a real agreement or provide legal advice.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/contract-nli-exception-still.svg).
+
 ## Benchmarks
 
 - GPT-4 passed the Uniform Bar Exam (Katz et al., 2023)
@@ -64,6 +88,12 @@ Three methods are most relevant here. Each links to the page that explains it.
 - Vaswani, A. et al. (2017). *Attention Is All You Need*. NeurIPS. https://arxiv.org/abs/1706.03762 — Introduces the Transformer, built on multi-head self-attention.
 - Ouyang, L. et al. (2022). Training language models to follow instructions with human feedback. NeurIPS. https://arxiv.org/abs/2203.02155 — InstructGPT, instruction tuning from human preference feedback.
 
+- Koreeda, Y. & Manning, C. (2021). ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts. *Findings of EMNLP*. https://aclanthology.org/2021.findings-emnlp.164/ — Introduces document-level inference labels and evidence-span identification for contract review.
+
 ### Surveys and textbooks
 
 - Surden (2025). Artificial Intelligence and Law – An Overview of Recent Technological Changes in Large Language Models and Law. *SSRN*. https://doi.org/10.2139/ssrn.5135305 — Overview of how large language models are changing legal practice.
+
+[^legal-grounding]: Magesh et al. (2024), [Hallucination-Free?](https://arxiv.org/abs/2405.20362), Section 4 — Distinguishes factual correctness from grounding in applicable legal authority.
+
+[^contract-nli]: Koreeda & Manning (2021), [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/) — Defines three inference labels and identifies evidence spans in contracts.
