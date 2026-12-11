@@ -9678,6 +9678,36 @@
         }
       ],
       "viewBox": "0 0 720 400"
+    },
+    "ithaca-confidence-restore": {
+      "origins": [
+        {
+          "origin_blob": "9d637035ef345fd80e0450fca63c64eab41cd5f2",
+          "origin_commit": "fbfc67c2fca906ec49c3e1e797361187b8a50d54",
+          "path": "docs/assets/concept-animations/ithaca-confidence-restore-motion.svg"
+        },
+        {
+          "origin_blob": "3c7a4df90afdb1d77cb7669546e5d3705bdc4435",
+          "origin_commit": "fbfc67c2fca906ec49c3e1e797361187b8a50d54",
+          "path": "docs/assets/concept-animations/ithaca-confidence-restore-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
+    },
+    "ithaca-date-interval": {
+      "origins": [
+        {
+          "origin_blob": "9d9a68859fc1710f195c2e2048f26aa3167156a5",
+          "origin_commit": "fbfc67c2fca906ec49c3e1e797361187b8a50d54",
+          "path": "docs/assets/concept-animations/ithaca-date-interval-motion.svg"
+        },
+        {
+          "origin_blob": "1c3887397c3d7a92613e86a7e178ab7622956639",
+          "origin_commit": "fbfc67c2fca906ec49c3e1e797361187b8a50d54",
+          "path": "docs/assets/concept-animations/ithaca-date-interval-still.svg"
+        }
+      ],
+      "viewBox": "0 0 640 360"
     }
   },
   "extra": {

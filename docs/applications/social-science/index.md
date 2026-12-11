@@ -45,6 +45,30 @@ aliases:
 - Cultural analytics over millions of books, images and films
 - Translation and revitalisation of endangered languages
 
+### Ithaca: restore high-confidence gaps first
+
+Ithaca's restoration head predicts missing characters from the surrounding inscription. Its non-sequential beam search chooses positions according to confidence, rather than requiring every missing character to be filled from left to right. The published system keeps a beam of width 100 and presents the top 20 decoded restoration hypotheses for historians to examine.[^ithaca-restoration]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/ithaca-confidence-restore-still.svg" width="640" data-motion-src="../../assets/concept-animations/ithaca-confidence-restore-motion.svg" data-still-src="../../assets/concept-animations/ithaca-confidence-restore-still.svg" alt="Three missing positions have confidence scores 0.55, 0.90 and 0.70. The second position is filled first with B; the recomputed scores then select the first position, and finally the third, yielding A B C in this illustrative path.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Each number is the confidence of a hypothetical best character at an unfilled position. The orange outline marks the highest-confidence gap; green letters are characters already filled. After B is inserted in gap 2, the remaining confidences are recomputed, so gap 1 is selected next and gap 3 last. The diagram follows one illustrative beam path, not the full beam search or a measured Ithaca trace. Actual search keeps alternative hypotheses, and a high model score is not proof that a restoration is historically correct. The historian can compare alternatives against independent textual and archaeological evidence.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/ithaca-confidence-restore-still.svg).
+
+### Ithaca: encode a date interval rather than a single year
+
+For chronological attribution, Ithaca predicts a categorical distribution over ten-year bins. Date annotations may specify a range rather than one known year; the paper represents a multi-decade range with probability mass shared among its covered bins.[^ithaca-dates]
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/ithaca-date-interval-still.svg" width="640" data-motion-src="../../assets/concept-animations/ithaca-date-interval-motion.svg" data-still-src="../../assets/concept-animations/ithaca-date-interval-still.svg" alt="Two histograms use the same probability scale. An interval from 110 up to 140 covers three ten-year bins with one third of the target mass each; a point date of 125 has all target mass in the 120 to 130 bin.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* The toy interval [110, 140) assigns one third of the target probability to each of the three covered decades and zero to the others. A point date of 125 gives all target mass to the [120, 130) bin. Both targets sum to one; the rising bars illustrate construction of the target vector, not a time evolution of the inscription or an optimisation trace. The target distribution encodes the date annotation, whereas the predicted distribution is the model's output. Neither an annotation range nor the mean of a predicted distribution establishes the exact historical date. The dates and probabilities here are illustrative, not measured Ithaca predictions.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/ithaca-date-interval-still.svg).
+
 ## Methodological cautions
 
 - Validate measurement against human-coded gold standards
@@ -76,3 +100,6 @@ Three methods are most relevant here. Each links to the page that explains it.
 ### Surveys and textbooks
 
 - Ziems et al. (2024). Can Large Language Models Transform Computational Social Science? *Computational Linguistics*. https://doi.org/10.1162/coli_a_00502 — Review of how large language models can be used in computational social science.
+
+[^ithaca-restoration]: Assael et al. (2022), https://doi.org/10.1038/s41586-022-04448-z — Describes confidence-ordered beam search and ranked restoration hypotheses in Methods.
+[^ithaca-dates]: Assael et al. (2022), https://doi.org/10.1038/s41586-022-04448-z — Explains the categorical date distribution and decade-based interval targets.
