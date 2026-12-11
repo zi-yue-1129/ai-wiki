@@ -42,11 +42,31 @@ Three landmark ideas shaped neural translation. Each links to the page that expl
 
 Most of the world's languages have little parallel text, so systems trained on web data serve them poorly. The NLLB project (2022) built a system covering 200 languages, with new datasets gathered by interviewing native speakers. Its authors report large gains over earlier systems, but the quality gap between high-resource and low-resource languages remains, and a single benchmark cannot show how a system works for every community.
 
+### Back-translation: which side is synthetic?
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/translation-backtranslation-pairs-still.svg" width="640" data-motion-src="../../assets/concept-animations/translation-backtranslation-pairs-motion.svg" data-still-src="../../assets/concept-animations/translation-backtranslation-pairs-still.svg" alt="Two original target sentences y1 and y2 enter a reverse target-to-source translator, yielding synthetic source sentences. Each synthetic source is paired with its original target to train the forward source-to-target model.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* Sennrich et al. (2016) use target-language monolingual text to create additional training pairs.[^translation-back] Follow the moving markers from the original target sentences (green), through a reverse translation model, to generated source sentences (orange). The lower row reuses those generated sentences as inputs and the unchanged original target sentences as supervision for the forward model. Each index denotes a separate pair, not a concatenated sentence. The moving markers illustrate data flow, not decoder steps or measured training dynamics. Generated source text may contain translation errors, and the benefit depends on the reverse model and the data domain.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/translation-backtranslation-pairs-still.svg).
+
 ## Evaluation
 
 - Automatic scores such as BLEU compare system output with reference translations. They correlate only roughly with human judgement, and they can mislead when references are few.
 - Human evaluation is the standard for publication, but it is slow and costly.
 - Safety checks, such as toxicity benchmarks, are now part of major multilingual evaluations.
+
+### BLEU: clip repeated matches
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="Horizontally scrollable instructional diagram" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/translation-bleu-clipped-unigrams-still.svg" width="640" data-motion-src="../../assets/concept-animations/translation-bleu-clipped-unigrams-motion.svg" data-still-src="../../assets/concept-animations/translation-bleu-clipped-unigrams-still.svg" alt="The reference is A B B C and the candidate is A A A B. A scan accepts the first A and the B, rejects two excess A tokens, and yields clipped unigram precision 2 out of 4 rather than 4 out of 4.">
+</div>
+
+*Original instructional animation, CC BY-SA 4.0.* BLEU's modified n-gram precision caps each candidate n-gram's count at its largest count in any single reference.[^translation-bleu] Follow the scan of candidate tokens: the first A consumes the reference's one A, so the next two As do not count. One B counts even though the reference has two Bs. The denominator remains four candidate unigrams. An unclipped membership count would give 4/4, but clipped unigram precision is 2/4. The scan order is illustrative; the actual count is independent of the order in which matching occurrences are assigned. These toy tokens are not measured translations. Full corpus BLEU aggregates clipped counts for several n-gram orders, uses a geometric mean and a brevity penalty, and is not itself a semantic accuracy measure.
+
+On the MkDocs site, use **Play/Pause** and scroll horizontally on narrow screens. GitHub has a [static SVG preview](../../assets/concept-animations/translation-bleu-clipped-unigrams-still.svg).
 
 ## Risks
 
@@ -74,6 +94,12 @@ Most of the world's languages have little parallel text, so systems trained on w
 - Sennrich, R., Haddow, B. & Birch, A. (2015). Neural Machine Translation of Rare Words with Subword Units. arXiv. https://arxiv.org/abs/1508.07909 — Splits rare words into subword units, so neural systems can translate words they have not seen before.
 - NLLB Team (2022). No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv. https://arxiv.org/abs/2207.04672 — A translation system for 200 languages, built with new datasets and an open evaluation across more than 40,000 language pairs.
 
+- Sennrich, R., Haddow, B. & Birch, A. (2016). Improving Neural Machine Translation Models with Monolingual Data. ACL. https://aclanthology.org/P16-1009/ — Generates synthetic source sentences from target-language monolingual data for additional supervised translation training.
+- Papineni, K., Roukos, S., Ward, T. & Zhu, W.-J. (2002). BLEU: a Method for Automatic Evaluation of Machine Translation. ACL. https://aclanthology.org/P02-1040/ — Defines clipped n-gram precision, geometric aggregation and brevity penalty for corpus-level translation evaluation.
+
 ### Surveys and textbooks
 
 - Koehn, P. (2009). *Statistical Machine Translation*. Cambridge University Press. https://www.cambridge.org/core/books/statistical-machine-translation/94EADF9F680558E13BE759997553CDE5 — A textbook on statistical machine translation, covering word-based, phrase-based and tree-based models, and evaluation.
+
+[^translation-back]: Sennrich et al. (2016), [Improving Neural Machine Translation Models with Monolingual Data](https://aclanthology.org/P16-1009/) — Pairs target-side monolingual text with automatic back-translations.
+[^translation-bleu]: Papineni et al. (2002), [BLEU: a Method for Automatic Evaluation of Machine Translation](https://aclanthology.org/P02-1040/) — Defines modified n-gram precision and corpus aggregation.
