@@ -14,6 +14,28 @@
 | 供應鏈與食品 | 需求預測、食品安全檢測、減少浪費、替代蛋白質 |
 | 諮詢服務 | 以當地語言提供給小農的 LLM 諮詢服務（例如 Farmer.CHAT、Digital Green） |
 
+## 從光譜量測到空間標籤
+
+### NDVI：配對同一像素的波段
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/agriculture-ndvi-band-pair-still.svg" width="640" data-motion-src="../../assets/concept-animations/agriculture-ndvi-band-pair-motion.svg" data-still-src="../../assets/concept-animations/agriculture-ndvi-band-pair-still.svg" alt="三個對齊的像素 A、B、C，其紅光與近紅外光反射率依序為 0.2 與 0.6、0.4 與 0.4、0.3 與 0.1，對應的 NDVI 分別為 +0.50、0.00、−0.50。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* Chiu 等人（2020）說明農業影像標註如何運用紅光、近紅外光（NIR）波段及常態化差值植生指數（NDVI）。對每個已對齊的空間位置，將近紅外光反射率減去紅光反射率，再除以兩者總和，前提是總和不為零。移動標記選取同一像素的兩個波段，再揭露計算出的指數。三組合成數值的結果為 +0.50、0.00 與 −0.50。NDVI 是人工定義的光譜特徵，不是學習式分類器輸出的機率，也不是作物健康程度的直接量測；圖中的數值不是感測器實測值或診斷門檻。實際影像須進行適當的輻射前處理與空間對齊。
+
+在 MkDocs 網站上使用 **播放／暫停** 檢視運算過程；窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/agriculture-ndvi-band-pair-still.svg)。
+
+### Agriculture-Vision：重疊的農地樣態標籤
+
+<div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" role="region" aria-label="可水平捲動的教學圖" tabindex="0">
+<img data-source-asset-urls style="width:640px;min-width:640px;max-width:none;height:auto" src="../../assets/concept-animations/agriculture-overlapping-pattern-masks-still.svg" width="640" data-motion-src="../../assets/concept-animations/agriculture-overlapping-pattern-masks-motion.svg" data-still-src="../../assets/concept-animations/agriculture-overlapping-pattern-masks-still.svg" alt="兩個獨立的 3×3 二元遮罩分別標記雲影及積水，框選的中央像素在兩個遮罩中均為 1。合併顯示以對角分色的格子及標籤向量 [1, 1] 呈現。">
+</div>
+
+*原創教學動畫，CC BY-SA 4.0。* [Agriculture-Vision 競賽資料集](https://www.agriculture-vision.com/agriculture-vision-2020/dataset) 是原始資料集的子集；由於各類農地樣態可能重疊，六類標註以獨立的二元遮罩儲存。本例使用雲影與積水兩個合成遮罩。依序加入各遮罩時，框選的同一空間位置仍保有兩個正標籤，以向量 [1, 1] 表示，而非互斥類別或數值為 2 的純量類別 ID。對角分色只代表同一像素的兩個標籤，不代表兩個空間子像素。多標籤分割可用獨立輸出表示兩種標註；本圖未指定特定網路、損失函數或競賽評估指標。實際資料還須考量田區邊界及有效像素遮罩。本例為合成標籤，並非實際航拍觀測或模型預測結果。
+
+在 MkDocs 網站上使用 **播放／暫停** 檢視運算過程；窄螢幕可水平捲動。GitHub 提供[靜態 SVG 預覽](../../assets/concept-animations/agriculture-overlapping-pattern-masks-still.svg)。
+
 ## 挑戰
 
 - **變異性大**：天氣、土壤、作物品種與光線因田區而異——分布偏移是常態
