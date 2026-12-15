@@ -69,7 +69,42 @@ $$
 \mathcal{L} = 20\,\mathcal{L}_{\text{focal}} + \mathcal{L}_{\text{dice}} + \mathcal{L}_{\text{IoU}}.
 $$
 
-Ambiguity is handled by predicting three masks for a single prompt, which the authors describe as corresponding to the whole object, a part and a subpart. During training only the mask with the lowest loss receives gradient, so each output specialises in one level of granularity. At inference the predicted IoU scores rank the three masks. When several prompts are given, the model returns a single mask.
+Ambiguous prompts can produce three alternative masks. The paper backpropagates the minimum loss over the alternatives during training and predicts each mask's IoU to support ranking at inference.[^sam-ranking] Whole, part and subpart are examples of nested interpretations, rather than fixed semantic class labels.
+
+### Training choice, quality ranking and output mode
+
+Let $\ell_j$ be the training loss used to compare mask candidate $j$, and $\hat q_j$ its predicted IoU. The minimum-loss training choice and a highest-quality-score inference choice use different quantities:
+
+$$
+\begin{aligned}
+j_{\text{train}}&=\arg\min_j \ell_j,\\
+j_{\text{rank}}&=\arg\max_j \hat q_j.
+\end{aligned}
+$$
+
+Consider these **invented candidate statistics**, with no ties:
+
+| Candidate | Training loss $\ell_j$ | Predicted IoU $\hat q_j$ | Measured IoU |
+|---|---:|---:|---:|
+| A | 0.18 | 0.93 | 0.60 |
+| B | 0.12 | 0.85 | 0.80 |
+| C | 0.30 | 0.70 | 0.50 |
+
+Training selects B by loss; ranking by predicted quality selects A. B has the highest measured IoU, showing how a ranking error can occur. Measured IoU needs a reference annotation, which is generally unavailable at deployment. These are illustrative statistics, not SAM measurements or a reconstruction of its training run.
+
+A score such as 0.93 estimates overlap quality; it is not a 93% probability of a semantic class. The three scores are not class-softmax probabilities and need not sum to one.[^sam-ranking][^sam-api]
+
+In the original SAM implementation, `SamPredictor.predict` exposes `multimask_output`; its default is `True`. Prompt count alone does not switch this flag. The decoder uses separate mask-token outputs for the two modes:[^sam-api]
+
+| Flag | Masks returned | Meaning |
+|---|---:|---|
+| `True` | 3 | Alternatives that the caller can rank by predicted IoU |
+| `False` | 1 | A dedicated single-mask output, not the best of the other three |
+
+Thus, selecting the maximum score from a three-mask result differs from requesting the single-mask mode. The predictor documentation recommends considering `False` for less ambiguous inputs such as multiple prompts; that recommendation does not promise a particular object granularity.[^sam-api]
+
+[^sam-ranking]: Kirillov et al. (2023), listed in References; see §3, “Resolving ambiguity”, in the [conference paper](https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=5).
+[^sam-api]: The official implementation entry in References links the checked `SamPredictor.predict` documentation and `MaskDecoder.forward` output slicing at revision `dca509f`.
 
 The data engine runs in three stages.
 
@@ -120,3 +155,7 @@ The model returns masks for objects, not class labels. Naming the object require
 ### Surveys and textbooks
 
 - Minaee, S., Boykov, Y., Porikli, F. et al. (2021). Image Segmentation Using Deep Learning: A Survey. *IEEE Transactions on Pattern Analysis and Machine Intelligence*. doi:[10.1109/TPAMI.2021.3059968](https://doi.org/10.1109/TPAMI.2021.3059968). — Survey of deep-learning methods for image segmentation, for readers who want the wider landscape.
+
+### Official implementation
+
+- Meta AI. *Segment Anything implementation*, revision `dca509f`. [SamPredictor](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/predictor.py) and [MaskDecoder](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/modeling/mask_decoder.py) — Primary implementation reference for output modes, predicted mask quality, and mask-token selection in the original SAM.

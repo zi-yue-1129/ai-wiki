@@ -1,5 +1,5 @@
 ---
-translation_reviewed: 2026-11-14
+translation_reviewed: 2026-12-15
 related:
   - theory/models/computer-vision/object-detection
 ---
@@ -57,7 +57,42 @@ $$
 \mathcal{L} = 20\,\mathcal{L}_{\text{focal}} + \mathcal{L}_{\text{dice}} + \mathcal{L}_{\text{IoU}}.
 $$
 
-含糊性的處理方式是：對單一提示預測三個遮罩，作者將其描述為分別對應整個物件、部分與次部分。訓練時只有損失最低的遮罩接收梯度，因此每個輸出會專精於一個粒度層級。推論時，預測的 IoU 分數為三個遮罩排序。若給定多個提示，模型只回傳一個遮罩。
+含糊的提示可產生三個替代遮罩。論文在訓練時只對候選中的最低損失反向傳播，並預測各遮罩的 IoU，供推論時排序。[^sam-ranking] 整體、部分與子部分是巢狀解讀的例子，而非固定的語意類別標籤。
+
+### 訓練選取、品質排序與輸出模式
+
+令 $\ell_j$ 為比較第 $j$ 個候選遮罩時使用的訓練損失，$\hat q_j$ 為其預測 IoU。訓練時選取最低損失，以及推論時選取最高品質分數，依據的是不同的量：
+
+$$
+\begin{aligned}
+j_{\text{train}}&=\arg\min_j \ell_j,\\
+j_{\text{rank}}&=\arg\max_j \hat q_j.
+\end{aligned}
+$$
+
+考慮以下**自訂的候選統計值**，其中沒有並列：
+
+| 候選 | 訓練損失 $\ell_j$ | 預測 IoU $\hat q_j$ | 實測 IoU |
+|---|---:|---:|---:|
+| A | 0.18 | 0.93 | 0.60 |
+| B | 0.12 | 0.85 | 0.80 |
+| C | 0.30 | 0.70 | 0.50 |
+
+訓練依損失選取 B；依預測品質排序則選取 A。B 的實測 IoU 最高，說明排序可能出錯。實測 IoU 需要參考標註，而部署時通常沒有這項資料。這些是教學統計值，並非 SAM 的實測結果，也不是其訓練過程的重現。
+
+0.93 這類分數估計的是重疊品質，不代表某個語意類別有 93% 的機率。三個分數並非類別 softmax 機率，總和不必等於一。[^sam-ranking][^sam-api]
+
+原始 SAM 實作的 `SamPredictor.predict` 提供 `multimask_output`，預設為 `True`。提示數量本身不會切換這個旗標。解碼器為兩種模式使用不同的遮罩 token 輸出：[^sam-api]
+
+| 旗標 | 回傳遮罩數 | 意義 |
+|---|---:|---|
+| `True` | 3 | 呼叫端可依預測 IoU 排序的替代候選 |
+| `False` | 1 | 專用的單一遮罩輸出，而非另外三個候選中的最佳者 |
+
+因此，從三遮罩結果中選取最高分數，與要求單遮罩模式，是不同的操作。預測器文件建議，對多個提示等較無歧義的輸入，可考慮使用 `False`；這項建議並不保證某種特定的物件粒度。[^sam-api]
+
+[^sam-ranking]: Kirillov 等人（2023），見參考文獻；依據[會議論文](https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=5)第 3 節的〈Resolving ambiguity〉。
+[^sam-api]: 參考文獻的官方實作條目連結至已查核版本 `dca509f` 的 `SamPredictor.predict` 文件，以及 `MaskDecoder.forward` 的輸出切片。
 
 資料引擎分為三個階段。
 
@@ -108,3 +143,7 @@ $$
 ### 綜述與教科書
 
 - Minaee, S., Boykov, Y., Porikli, F. et al. (2021). Image Segmentation Using Deep Learning: A Survey. *IEEE Transactions on Pattern Analysis and Machine Intelligence*. doi:[10.1109/TPAMI.2021.3059968](https://doi.org/10.1109/TPAMI.2021.3059968)。 — 深度學習影像分割方法的綜述，適合想了解更完整脈絡的讀者。
+
+### 官方實作
+
+- Meta AI。*Segment Anything implementation*，版本 `dca509f`。[SamPredictor](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/predictor.py) 與 [MaskDecoder](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/modeling/mask_decoder.py) — 原始 SAM 的第一手實作資料，說明輸出模式、預測遮罩品質與遮罩 token 的選取方式。
