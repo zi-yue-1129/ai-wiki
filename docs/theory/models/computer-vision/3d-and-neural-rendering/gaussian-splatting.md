@@ -35,7 +35,58 @@ The covariance of each Gaussian is
 
 $$\Sigma = R S S^\top R^\top$$
 
-where $R$ is a rotation and $S$ is a diagonal scale. For a pixel, the colour is alpha-blended over the depth-sorted Gaussians $i$ that cover it:
+where $R$ is a rotation and $S$ is a diagonal scale.[^covariance]
+
+### Keeping the covariance valid
+
+The paper optimises scale and rotation separately, normalising the rotation quaternion. It uses an exponential activation for scales, which can be written $s_k=\exp(u_k)>0$ for unconstrained parameters $u_k$.[^covariance]
+
+The factorisation guarantees positive semidefiniteness: for any vector $v$,
+
+$$
+v^\top\Sigma v=\lVert S^\top R^\top v\rVert_2^2\geq0.
+$$
+
+With positive scales, the expression is strictly positive for every nonzero $v$, so the covariance is positive definite. Symmetry alone would not provide this guarantee. For example, the **invented two-dimensional matrix**
+
+$$
+B=\begin{bmatrix}1&2\\2&1\end{bmatrix}
+$$
+
+is symmetric, but $v=(1,-1)^\top$ gives $v^\top Bv=-2$. It cannot be a covariance matrix.
+
+### A rotation-and-scale example
+
+For an **invented 3D Gaussian**, take $S=\operatorname{diag}(2,1,1/2)$ and rotate by $45^\circ$ about the third axis:
+
+$$
+R=\begin{bmatrix}
+1/\sqrt{2}&-1/\sqrt{2}&0\\
+1/\sqrt{2}&1/\sqrt{2}&0\\
+0&0&1
+\end{bmatrix}.
+$$
+
+The resulting covariance is
+
+$$
+\Sigma=R S S^\top R^\top=
+\begin{bmatrix}
+5/2&3/2&0\\
+3/2&5/2&0\\
+0&0&1/4
+\end{bmatrix}.
+$$
+
+Its principal variances are $4$, $1$ and $1/4$: the **squares** of the three scales. Rotation changes their directions; the off-diagonal entries record that the first two principal axes are tilted relative to the coordinate axes. The determinant is $1$, and all eigenvalues are positive. If all scales were equal, $S=sI$ would give $\Sigma=s^2I$, so rotation would not change the covariance.
+
+These calculations illustrate world-space shape, not a fitted scene or a projected pixel footprint. Camera projection and per-pixel opacity evaluation are additional steps before compositing.[^covariance]
+
+[^covariance]: Kerbl et al. (2023), listed in References; see §4, equation (6), and §5.1 in the [authors' paper](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/3d_gaussian_splatting_low.pdf#page=5).
+
+### Pixel colour
+
+For a pixel, the colour is alpha-blended over the depth-sorted Gaussians $i$ that cover it:
 
 $$C = \sum_{i \in N} c_i \,\alpha_i \prod_{j=1}^{i-1}(1 - \alpha_j)$$
 
