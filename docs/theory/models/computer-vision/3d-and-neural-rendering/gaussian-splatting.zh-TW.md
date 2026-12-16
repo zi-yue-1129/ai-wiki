@@ -1,7 +1,7 @@
 ---
 status: draft
 last_reviewed: 2026-10-28
-translation_reviewed: 2026-11-15
+translation_reviewed: 2026-12-16
 related:
   - theory/models/computer-vision/3d-and-neural-rendering
 tags:
@@ -36,7 +36,58 @@ aliases:
 
 $$\Sigma = R S S^\top R^\top$$
 
-其中 $R$ 為旋轉，$S$ 為對角縮放。對於一個像素，其顏色是覆蓋它的、依深度排序之高斯 $i$ 的 alpha 混合：
+其中 $R$ 為旋轉，$S$ 為對角縮放。[^covariance]
+
+### 維持有效的協方差
+
+論文分別最佳化縮放與旋轉，並正規化旋轉四元數。縮放使用指數活化函數，可寫成 $s_k=\exp(u_k)>0$，其中 $u_k$ 是不受限制的參數。[^covariance]
+
+此分解保證半正定性：對任意向量 $v$，
+
+$$
+v^\top\Sigma v=\lVert S^\top R^\top v\rVert_2^2\geq0.
+$$
+
+當縮放為正時，對每個非零 $v$，此式都嚴格大於零，因此協方差為正定。只有對稱性並不能提供這項保證。例如，以下**自訂的二維矩陣**
+
+$$
+B=\begin{bmatrix}1&2\\2&1\end{bmatrix}
+$$
+
+雖然對稱，但取 $v=(1,-1)^\top$ 時，得到 $v^\top Bv=-2$，因此它不能作為協方差矩陣。
+
+### 旋轉與縮放算例
+
+對一個**自訂的三維高斯**，取 $S=\operatorname{diag}(2,1,1/2)$，並繞第三軸旋轉 $45^\circ$：
+
+$$
+R=\begin{bmatrix}
+1/\sqrt{2}&-1/\sqrt{2}&0\\
+1/\sqrt{2}&1/\sqrt{2}&0\\
+0&0&1
+\end{bmatrix}.
+$$
+
+得到的協方差為
+
+$$
+\Sigma=R S S^\top R^\top=
+\begin{bmatrix}
+5/2&3/2&0\\
+3/2&5/2&0\\
+0&0&1/4
+\end{bmatrix}.
+$$
+
+它的主軸變異數為 $4$、$1$ 與 $1/4$，也就是三個縮放值的**平方**。旋轉改變主軸方向；非對角元素記錄了前兩個主軸相對座標軸的傾斜。行列式為 $1$，而且所有特徵值都為正。若所有縮放相同，$S=sI$ 會得到 $\Sigma=s^2I$，此時旋轉不會改變協方差。
+
+這些計算說明世界座標中的形狀，並非經擬合的場景或投影後的像素覆蓋範圍。相機投影與逐像素不透明度評估，是合成之前另外需要的步驟。[^covariance]
+
+[^covariance]: Kerbl 等人（2023），見參考文獻；依據[作者提供的論文](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/3d_gaussian_splatting_low.pdf#page=5)第 4 節式（6），以及第 5.1 節。
+
+### 像素顏色
+
+對於一個像素，其顏色是覆蓋它的、依深度排序之高斯 $i$ 的 alpha 混合：
 
 $$C = \sum_{i \in N} c_i \,\alpha_i \prod_{j=1}^{i-1}(1 - \alpha_j)$$
 
