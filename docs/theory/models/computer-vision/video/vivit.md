@@ -16,11 +16,11 @@ aliases:
 
 # ViViT: video vision Transformer
 
-ViViT is a video classification model built from Transformer layers. It turns a clip into spatiotemporal tokens, each a tubelet spanning several frames, and applies self-attention over them. The paper proposes several ways to factorise attention across space and time, and reports state-of-the-art results on several video benchmarks.
+ViViT is a video classification model built from Transformer layers. It extracts spatial or spatiotemporal tokens from a clip and applies self-attention over them.[^token-shapes] The paper proposes several ways to factorise attention across space and time, and reports state-of-the-art results on several video benchmarks.
 
 ## Overview
 
-The [video chapter](index.md) gives the wider context. This page covers the model. Following the Vision Transformer, the clip is cut into tubelets, which are embedded as tokens.
+The [video chapter](index.md) gives the wider context. This page covers the model. ViViT extends the Vision Transformer's image-token construction to video.
 
 ## Problem
 
@@ -28,7 +28,7 @@ Attention over all spatiotemporal tokens is costly, because the number of tokens
 
 ## Core idea
 
-A clip is cut into non-overlapping tubelets, and each is embedded as a token. The paper proposes factorised encoders:
+One input representation uses non-overlapping tubelets, each embedded as a token.[^token-shapes] The paper proposes factorised encoders:
 
 - **Factorised encoder (Model 2):** a spatial Transformer encoder runs first, then a temporal encoder runs over its output.
 - **Factorised self-attention (Model 3):** each block applies multi-head self-attention across the spatial tokens, then across the temporal tokens.
@@ -52,7 +52,46 @@ For \(T=3\) and \(P=4\), the two attention operations contain \(TP^2=48\) and \(
 
 ## Equation
 
-The per-layer computations of the factorised self-attention model are given in Eqs. 4–6 of the paper, which this page does not restate. The attention itself is the standard scaled dot-product form from the Transformer paper.
+### Tubelet token counts
+
+The paper considers both spatial patches from uniformly sampled frames and spatiotemporal tubelets.[^token-shapes] For the tubelet case, let $F$ be the number of sampled input frames, $H,W$ the frame dimensions, and $C$ the channels. A tubelet covers $\tau$ frames and $h\times w$ pixels.
+
+Assume exact divisibility and no padding. The temporal and spatial grid sizes, matching the lab's $T,P$ notation, are
+
+$$
+\begin{aligned}
+T&=F/\tau,\\
+P&=(H/h)(W/w),\\
+N&=TP.
+\end{aligned}
+$$
+
+A flattened tubelet has $d_{\mathrm{raw}}$ scalar values. A learned projection embeds it at width $d$, producing a token matrix $Z$:
+
+$$
+\begin{aligned}
+d_{\mathrm{raw}}&=\tau h w C,\\
+E&\in\mathbb R^{d_{\mathrm{raw}}\times d},\\
+Z&\in\mathbb R^{N\times d}.
+\end{aligned}
+$$
+
+These shapes omit the video-batch axis and extra classification tokens. The projection changes feature width, not the number of tubelets.[^token-shapes]
+
+For an **illustrative input**, take $F=32$, $H=W=224$, $C=3$, $\tau=2$ and $h=w=16$. Then $T=16$, $P=196$, $N=3136$ and $d_{\mathrm{raw}}=1536$. Thus 32 input frames yield 16 temporal token positions; 1536 is a tubelet's raw feature width, while 3136 is the clip's token count. These are shape calculations, not measured compute or runtime.
+
+### Where Models 2 and 3 differ
+
+The same token grid feeds different temporal computations:[^token-shapes]
+
+| Variant | Input to temporal attention, omitting extra class tokens | Spatial information |
+|---|---|---|
+| Model 2: factorised encoder | $T\times d$ | One summary per temporal index, obtained from the spatial encoder's class token or average pooling |
+| Model 3: factorised self-attention | $P$ sequences of shape $T\times d$ | Patch-level tokens remain; reshaping groups the same spatial position across time |
+
+In the example, Model 2's temporal encoder receives 16 summaries. Model 3's temporal operation handles 196 sequences of 16 tokens; it does not collapse the grid into 16 summaries. This grouping describes the architecture, not a claim that the variants have equal FLOPs, parameters or accuracy.
+
+[^token-shapes]: Arnab et al. (2021), listed in References; see §3.2 (input encoding) and §3.3 (Models 2 and 3) in the [full paper](https://arxiv.org/pdf/2103.15691).
 
 ## Results
 
