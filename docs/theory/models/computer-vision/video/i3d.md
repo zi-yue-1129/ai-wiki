@@ -15,7 +15,7 @@ aliases:
 
 # I3D: inflated 3D convolutional networks
 
-I3D is a video action recognition model that inflates two-dimensional image filters into three dimensions. Its three-dimensional filters are initialised from the two-dimensional ones, and it is trained on the Kinetics video dataset. The abstract reports 80.9% accuracy on HMDB-51 and 98.0% on UCF-101 after Kinetics pretraining.
+I3D is a video action recognition model that inflates two-dimensional image filters into three dimensions. Its three-dimensional filters can be initialised from the two-dimensional ones, and it is trained on the Kinetics video dataset.[^inflation] The abstract reports 80.9% accuracy on HMDB-51 and 98.0% on UCF-101 after Kinetics pretraining.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Three-dimensional convolutional networks can learn motion directly, but training
 
 ## Core idea
 
-Each two-dimensional filter is inflated along the temporal axis. Its weights are repeated across time and divided by the temporal size, which gives a three-dimensional filter. The paper notes that for a boring video of identical frames, the inflated network gives the same response as the image network applied to a single frame. The paper calls this a fixed point for boring video.
+To reuse pretrained weights, repeat each two-dimensional filter along time and divide by the temporal extent. The paper's boring-video fixed-point target is to preserve the image network's pooled activations on a video of identical frames.[^inflation] The calculation below makes the linear convolution step and its boundary conditions explicit.
 
 ### Visual walkthrough: repeat, rescale and accumulate
 
@@ -47,11 +47,46 @@ Use **Previous / Next, Play / Pause, Seek, Speed, Reset**, or arrow keys on the 
 
 ## Equation
 
-For an $N \times N$ filter $W$, the paper repeats it $N$ times along time and divides by $N$, giving an $N \times N \times N$ filter:
+### Separate temporal extent from spatial size
 
-$$W_{\text{3D}}(t, i, j) = \frac{1}{N} W(i, j), \qquad t = 1, \ldots, N$$
+The paper describes turning an $N\times N$ filter into a cube and dividing each temporal copy by $N$.[^inflation] More generally, write the spatial size as $h\times w$ and choose $K$ temporal taps. At initialisation, use
 
-Summing over the $N$ temporal copies of a constant input recovers $W$, which is the fixed-point property above.
+$$
+\begin{aligned}
+W_{\mathrm{3D}}(r,i,j)&=\frac{W(i,j)}{K},\\
+r&=0,\ldots,K-1.
+\end{aligned}
+$$
+
+The divisor is the number of temporal copies, $K$, rather than the spatial area $hw$. This notation also covers the lab's two-by-two filter repeated three times. It describes weight initialisation; the copies can change independently during training.
+
+### What the fixed point preserves
+
+Let $X_s$ be the spatial input at time $s$, and let $*$ denote spatial convolution, evaluated at one output position. Omit bias and channel indices. By linearity, the initialised 3D layer averages the corresponding 2D responses:[^inflation]
+
+$$
+\begin{aligned}
+R_s&=W*X_s,\\
+Y_t&=\frac{1}{K}\sum_{r=0}^{K-1}R_{t+r},\\
+R_{t+r}=R\ \text{for all }r&\implies Y_t=R.
+\end{aligned}
+$$
+
+Thus identical inputs across a full temporal window preserve the **2D output response**, not the filter $W$ itself. Simply repeating the weights without dividing would give $KR$. If a bias is included, add the copied bias once after the temporal sum.
+
+### A temporal boundary counterexample
+
+For a **constructed zero-padding example**, suppose only $q$ of the $K$ taps contain the identical real input; the rest see zeros. The bias-free output is then $(q/K)R$. With the lab's $K=3$ and $R=3.5$:
+
+| Temporal inputs | Real taps $q$ | Output |
+|---|---|---|
+| $X,X,X$ | 3 | $3.5$ |
+| $0,X,X$ | 2 | $7/3$ |
+| $0,X,0$ | 1 | $7/6$ |
+
+The zero in this table denotes a zero-valued input, not another copy of $X$. These values follow from the linear example; they are not measured I3D activations. The equality requires a full window of identical inputs, or a boundary treatment that supplies them. This calculation explains the interior-window assumption in the animation and lab; it does not establish equality for every padded layer of a complete network.
+
+[^inflation]: Carreira and Zisserman (2017), listed in References; see §2.4, especially “Bootstrapping 3D filters from 2D Filters”, in the [full paper](https://arxiv.org/pdf/1705.07750). The equations and boundary values here spell out the linear convolution calculation.
 
 ## Results
 
@@ -60,7 +95,7 @@ The abstract reports 80.9% on HMDB-51 and 98.0% on UCF-101 after pretraining on 
 ## Limitations
 
 - The reported accuracies follow Kinetics pretraining, and the abstract does not report results without it.
-- The inflation rule is stated for filters of this form. Other architectures need their own derivation.
+- The fixed-point calculation concerns initialised weights and matching inputs. Changed temporal inputs, boundary padding and later weight updates can change the response; other layers require their own analysis.
 
 ## Connections
 
