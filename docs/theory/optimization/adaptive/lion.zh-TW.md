@@ -1,14 +1,14 @@
 ---
-translation_reviewed: 2026-11-18
+translation_reviewed: 2026-12-22
 ---
 
 # Lion
 
-Lion 是一種由程式搜尋發現的最佳化器，其更新只使用以動量為基礎之量的符號。因此每個參數在每一步的移動量都相同。它只保存一個動量緩衝，Adam 則保存兩個。Chen 等人（2023）提出此方法，報告在影像、語言與擴散任務上取得準確率與運算量的改善。上層概述見[自適應方法](index.md)。
+Lion 是一種由程式搜尋發現的最佳化器，其更新只使用以動量為基礎之量的符號。非零符號分量的大小相同，但權重衰減會使完整參數步長有所不同。[^update] 它只保存一個動量緩衝，Adam 則保存兩個。Chen 等人（2023）提出此方法，報告在影像、語言與擴散任務上取得準確率與運算量的改善。上層概述見[自適應方法](index.md)。
 
 ## 概述
 
-Lion 以符號運算取代 Adam 的逐座標縮放。這移除了二階矩狀態，並使各參數的更新大小一致，因此學習率的設定方式也隨之改變。
+Lion 以符號運算取代 Adam 的逐座標縮放。這移除了二階矩狀態，並使非零符號分量的大小一致，因此學習率的設定方式也隨之改變。
 
 ## 問題
 
@@ -20,15 +20,36 @@ Adam 的兩個狀態緩衝使最佳化器所需的記憶體加倍。對大型模
 
 ## 演算法
 
-令動量為 \(m_t\)，內插係數為 \(\beta_1\)，動量衰減為 \(\beta_2\)，更新為
+先使用舊動量 $m_{t-1}$ 形成目前更新方向，再以另一個衰減率儲存新動量。令學習率為 $\eta$、解耦權重衰減為 $\lambda$：[^update]
 
-\[
-c_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t,\qquad
-\theta_{t+1} = \theta_t - \eta\,\big(\operatorname{sign}(c_t) + \lambda\theta_t\big),\qquad
-m_t = \beta_2 m_{t-1} + (1 - \beta_2) g_t,
-\]
+$$
+\begin{aligned}
+c_t&=\beta_1m_{t-1}+(1-\beta_1)g_t,\\
+\theta_{t+1}&=(1-\eta\lambda)\theta_t\\
+&\quad-\eta\operatorname{sign}(c_t),\\
+m_t&=\beta_2m_{t-1}+(1-\beta_2)g_t.
+\end{aligned}
+$$
 
-其中 \(\lambda\) 為解耦的權重衰減。\(c_t\) 的符號在每個座標上為 \(\pm 1\)，因此每個座標的步長大小相同。
+符號運算逐元素進行，且 $\operatorname{sign}(0)=0$。只有**非零的符號更新分量**大小為 $\eta$；完整更新還包含依參數值而定的 $-\eta\lambda\theta_t$。
+
+### 更新方向與儲存動量可能不同號
+
+在動畫第二步中，舊動量為 $0.26$、梯度為 $-1$，示意衰減率為 $\beta_1=0.8$、$\beta_2=0.7$。此時 $c_t=0.008$，但 $m_t=-0.118$。因此，目前符號分量會讓參數減少，即使新儲存的動量為負。若改取 $m_t$ 的符號，就會實作成另一條規則。[^update]
+
+### 區分符號步長與權重衰減
+
+在一個人工構造的三座標示例中，令 $\theta_t=(2,-3,4)$、$c_t=(0.008,-0.5,0)$、$\eta=0.1$、$\lambda=0.2$：
+
+| 座標 | 符號分量 | 完整更新 |
+|---|---|---|
+| 1 | $-0.1$ | $-0.14$ |
+| 2 | $+0.1$ | $+0.16$ |
+| 3 | $0$ | $-0.08$ |
+
+新參數為 $(1.86,-2.84,3.92)$。在座標 3，符號為零仍會留下權重衰減的貢獻。衰減使用舊參數值，並在符號運算之外相加。[^update] 這些是教學計算，不是模型量測或建議超參數。
+
+[^update]: 參考文獻中的 Chen 等人（2023）算法 2 與程式 1；[完整論文](https://arxiv.org/pdf/2302.06675)將符號更新、權重衰減與動量更新分開。參考文獻中的作者實作亦依此順序執行。
 
 
 <img data-source-asset-urls src="../../../assets/concept-animations/lion-sign-momentum-still.svg" data-motion-src="../../../assets/concept-animations/lion-sign-momentum-motion.svg" data-still-src="../../../assets/concept-animations/lion-sign-momentum-still.svg" alt="Lion 五個時間步的梯度、動量內插量與等長符號更新；遊標沿時間序列移動" width="640" height="360" loading="lazy">
@@ -76,3 +97,7 @@ m_t = \beta_2 m_{t-1} + (1 - \beta_2) g_t,
 ### 綜述與教科書
 
 - Bottou, L., Curtis, F. E. & Nocedal, J.（2018）。*Optimization Methods for Large-Scale Machine Learning*。SIAM Review。https://arxiv.org/abs/1606.04838 — 自適應隨機方法及其在大規模訓練中取捨的綜述。
+
+### 官方實作
+
+- Google Research（2023）。*lion_pytorch.py*。https://github.com/google/automl/blob/master/lion/lion_pytorch.py — 作者實作，將參數衰減、舊動量混合值的符號，以及儲存動量更新分開。查閱日期：2026-12-22。
