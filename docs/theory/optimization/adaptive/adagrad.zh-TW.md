@@ -1,10 +1,10 @@
 ---
-translation_reviewed: 2026-11-14
+translation_reviewed: 2026-12-23
 ---
 
 # AdaGrad
 
-AdaGrad 把每個參數的步長，依其過去所有平方梯度之和的平方根來縮放。收到較大或較頻繁梯度的參數會走較小的步，很少被更新的參數則保有較大的步長。Duchi、Hazan 與 Singer（2011）為線上學習與隨機最佳化提出此方法。上層概述見[自適應方法](index.md)。
+AdaGrad 把每個參數的步長，依其過去所有平方梯度之和的平方根來縮放。累積平方梯度較大的座標會得到較小的縮放增益；實際更新量還取決於目前梯度。Duchi、Hazan 與 Singer（2011）為線上學習與隨機最佳化提出此方法。上層概述見[自適應方法](index.md)。
 
 ## 概述
 
@@ -16,7 +16,7 @@ AdaGrad 是最早被廣泛使用的逐座標自適應方法。後來的變體 RM
 
 ## 核心想法
 
-為每個座標 \(i\) 保存其平方梯度的累加和。該座標的步長除以此總和的平方根。梯度歷史大的座標步長較小，歷史少的座標則保持接近基礎學習率的步長。
+為每個座標 \(i\) 保存其平方梯度的累加和。該座標的步長除以此總和的平方根。累加器控制縮放增益，再乘上目前梯度形成實際更新量。
 
 <div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="概念動畫；聚焦後可水平捲動">
 <img data-source-asset-urls src="../../../assets/concept-animations/adagrad-coordinate-gain-still.svg" data-motion-src="../../../assets/concept-animations/adagrad-coordinate-gain-motion.svg" data-still-src="../../../assets/concept-animations/adagrad-coordinate-gain-still.svg" alt="AdaGrad 六次觀測中頻繁與稀疏座標的梯度、累積平方梯度及縮放增益隨時間逐步出現的教學動畫" style="width:640px;min-width:640px;max-width:none;height:auto">
@@ -35,11 +35,51 @@ AdaGrad 是最早被廣泛使用的逐座標自適應方法。後來的變體 RM
 
 令 \(g_t\) 為第 \(t\) 步的梯度，\(G_{t} = \sum_{s \le t} g_s \odot g_s\) 為累積的平方梯度，其中 \(\odot\) 為逐元素乘積。更新式為
 
-\[
-\theta_{t+1} = \theta_t - \eta\, \frac{g_t}{\sqrt{G_t} + \epsilon},
-\]
+$$
+\theta_{t+1}=\theta_t-\eta\frac{g_t}{\sqrt{G_t}+\epsilon}.
+$$
 
 其中除法逐元素進行，\(\eta\) 為基礎學習率，\(\epsilon\) 為維持數值穩定的小常數。
+
+
+
+### 座標增益不等於更新量大小
+
+對上述不受約束的對角更新規則，取 $G_0=0$、固定 $\eta>0$、$\epsilon>0$，且不加權重衰減。對單一座標，定義增益 $a_t$ 與實際變化 $\Delta\theta_t$：
+
+$$
+\begin{aligned}
+G_t&=G_{t-1}+g_t^2,\\
+a_t&=\frac{\eta}{\sqrt{G_t}+\epsilon},\\
+\Delta\theta_t&=-a_tg_t.
+\end{aligned}
+$$
+
+累加器不會減少，因此增益不會增加。實際變化還取決於目前梯度，不一定每一步都縮小。[^gain] 零梯度使 $G_t$ 不變，且更新量為零。使用正的 epsilon 時，即使尚未出現非零梯度也成立；若此時省略 epsilon，則會得到未定義的 $0/0$。
+
+在一個**教學序列**中，取 $g_t=(1,0,3)$、$\eta=1$。僅在此表令 $\epsilon=0$，且第一個梯度非零：
+
+| 步驟 | 累加器 $G_t$ | 增益 $a_t$ | 實際變化 |
+|---|---|---|---|
+| 1 | $1$ | $1$ | $-1$ |
+| 2 | $1$ | $1$ | $0$ |
+| 3 | $10$ | $1/\sqrt{10}$ | $-3/\sqrt{10}$ |
+
+第三步的增益降低，但更新量大小從零增加至約 $0.9487$。這些是人工構造的計算，不是實測訓練軌跡。
+
+### 此基本規則的上界
+
+由於 $G_t$ 包含目前的平方梯度，因此 $\sqrt{G_t}\geq |g_t|$。所以
+
+$$
+|\Delta\theta_t|
+=\frac{\eta|g_t|}{\sqrt{G_t}+\epsilon}
+\leq\eta.
+$$
+
+這是在所述規則下的逐座標上界，不是收斂保證，也不是向量總範數的上界。累加器不遞減，也不代表它一定無界增長：最後一個非零梯度之後，累加器與增益都會保持不變。增益持續變小的問題，出現在平方梯度持續累積時。[^gain]
+
+[^gain]: 參考文獻中的 Duchi、Hazan 與 Singer（2011）在[原始論文](https://jmlr.org/papers/volume12/duchi11a/duchi11a.pdf)中提出對角自適應縮放。Zeiler（2012）第 2.2 節討論 AdaGrad 持續累加的分母。此處示例與上界將上述不含正則化的基本更新具體展開。
 
 ## 主要結果
 
@@ -47,14 +87,14 @@ Duchi 等人（2011）摘要提出一族次梯度方法，這些方法會動態�
 
 ## 限制
 
-- 累加和從不遞減，因此有效步長會持續縮小。訓練可能在收斂前就停滯，在深度網路中尤其如此，這也是 RMSProp 與 Adam 出現的動機。
+- 累加和從不遞減，因此在固定基礎學習率下，座標增益不會增加。訓練可能在收斂前就停滯，在深度網路中尤其如此，這也是 RMSProp 與 Adam 出現的動機。
 - 基礎學習率仍需調校，且最佳值取決於問題。
-- 每個參數都需要一個累加器，記憶體成本與其他逐座標方法相同。
+- 對角規則為每個參數保存一個累加器；另外保存動量的方法則需要更多狀態。
 
 ## 關聯
 
 - [自適應方法](index.md)是上層概述，AdaGrad 與 RMSProp、Adam 及後續變體並列於其中。
-- [RMSProp](rmsprop.md)把總和換成指數平均，使步長不會縮小到零。
+- [RMSProp](rmsprop.md)把總和換成指數平均，降低舊梯度的權重，而非保留累積總和。
 - [Adam](adam.md)把逐座標縮放與動量項及偏差校正結合。
 - [Shampoo](../shampoo.md)把逐座標的想法延伸到完整的矩陣預條件子。
 
