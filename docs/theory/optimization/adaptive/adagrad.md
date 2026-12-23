@@ -15,7 +15,7 @@ aliases:
 
 # AdaGrad
 
-AdaGrad scales the step size of each parameter by the square root of the sum of all its past squared gradients. Parameters that have received large or frequent gradients take smaller steps, and rarely updated parameters keep larger steps. Duchi, Hazan and Singer (2011) introduced it for online learning and stochastic optimisation. The parent overview is [Adaptive Methods](index.md).
+AdaGrad scales the step size of each parameter by the square root of the sum of all its past squared gradients. Coordinates with large accumulated squared gradients receive smaller scaling gains; the actual update also depends on the current gradient. Duchi, Hazan and Singer (2011) introduced it for online learning and stochastic optimisation. The parent overview is [Adaptive Methods](index.md).
 
 ## Overview
 
@@ -27,7 +27,7 @@ With a single global learning rate, features that occur rarely receive tiny upda
 
 ## Core idea
 
-Keep, for each coordinate \(i\), the running sum of its squared gradients. Divide the step on that coordinate by the square root of the sum. Coordinates with a history of large gradients get smaller steps, and coordinates with little history keep steps near the base rate.
+Keep, for each coordinate \(i\), the running sum of its squared gradients. Divide the step on that coordinate by the square root of the sum. The accumulator controls a scaling gain, which multiplies the current gradient to produce the actual update.
 
 <div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Concept animation; focus to scroll horizontally">
 <img data-source-asset-urls src="../../../assets/concept-animations/adagrad-coordinate-gain-still.svg" data-motion-src="../../../assets/concept-animations/adagrad-coordinate-gain-motion.svg" data-still-src="../../../assets/concept-animations/adagrad-coordinate-gain-still.svg" alt="AdaGrad continuously reveals frequent and sparse gradients, their accumulated squared gradients, and their inverse-root coordinate gains" style="width:640px;min-width:640px;max-width:none;height:auto">
@@ -46,11 +46,51 @@ Use **Play/Pause, Previous/Next, the seek slider, and 0.5×/1×/2× playback spe
 
 Let \(g_t\) be the gradient at step \(t\), and \(G_{t} = \sum_{s \le t} g_s \odot g_s\) the accumulated squared gradients, with \(\odot\) the elementwise product. The update is
 
-\[
-\theta_{t+1} = \theta_t - \eta\, \frac{g_t}{\sqrt{G_t} + \epsilon},
-\]
+$$
+\theta_{t+1}=\theta_t-\eta\frac{g_t}{\sqrt{G_t}+\epsilon}.
+$$
 
 where the division is elementwise, \(\eta\) is the base learning rate, and \(\epsilon\) is a small constant for numerical stability.
+
+
+
+### Coordinate gain is not the update magnitude
+
+For the unconstrained diagonal rule above, take $G_0=0$, fixed $\eta>0$ and $\epsilon>0$, with no weight decay. For one coordinate, define the gain $a_t$ and actual change $\Delta\theta_t$:
+
+$$
+\begin{aligned}
+G_t&=G_{t-1}+g_t^2,\\
+a_t&=\frac{\eta}{\sqrt{G_t}+\epsilon},\\
+\Delta\theta_t&=-a_tg_t.
+\end{aligned}
+$$
+
+The accumulator cannot decrease, so the gain cannot increase. The actual change also depends on the current gradient; it need not shrink at every step.[^gain] A zero gradient leaves $G_t$ unchanged and gives a zero update. With positive epsilon this also holds before any nonzero gradient; omitting epsilon there would give the undefined ratio $0/0$.
+
+For an **illustrative sequence**, use $g_t=(1,0,3)$ and $\eta=1$. Set $\epsilon=0$ only for this table; its first gradient is nonzero:
+
+| Step | Accumulator $G_t$ | Gain $a_t$ | Actual change |
+|---|---|---|---|
+| 1 | $1$ | $1$ | $-1$ |
+| 2 | $1$ | $1$ | $0$ |
+| 3 | $10$ | $1/\sqrt{10}$ | $-3/\sqrt{10}$ |
+
+The gain decreases at step 3, but the update magnitude rises from zero to about $0.9487$. These are constructed calculations, not a measured training trajectory.
+
+### A bound for this basic rule
+
+Because $G_t$ includes the current squared gradient, $\sqrt{G_t}\geq |g_t|$. Consequently,
+
+$$
+|\Delta\theta_t|
+=\frac{\eta|g_t|}{\sqrt{G_t}+\epsilon}
+\leq\eta.
+$$
+
+This is a per-coordinate bound for the stated rule, not a convergence guarantee or a bound on a vector's total norm. Nondecreasing accumulation also does not imply unbounded growth: after the final nonzero gradient, the accumulator and gain remain constant. The concern about diminishing gains applies when squared gradients keep accumulating.[^gain]
+
+[^gain]: Duchi, Hazan and Singer (2011), listed in References, develop diagonal adaptive scaling in the [original paper](https://jmlr.org/papers/volume12/duchi11a/duchi11a.pdf). Zeiler (2012), §2.2, discusses AdaGrad's accumulating denominator. The examples and bound here spell out the basic unregularised update shown above.
 
 ## Key results
 
@@ -58,14 +98,14 @@ The abstract of Duchi et al. (2011) presents a family of subgradient methods tha
 
 ## Limitations
 
-- The accumulated sum never decreases, so the effective step size shrinks steadily. Training can stall before convergence, especially in deep networks, which motivated RMSProp and Adam.
+- The accumulated sum never decreases, so the coordinate gain cannot increase when the base learning rate is fixed. Training can stall before convergence, especially in deep networks, which motivated RMSProp and Adam.
 - The base learning rate still needs tuning, and the best value depends on the problem.
-- Storage is one accumulator per parameter, the same memory cost as the other per-coordinate methods.
+- The diagonal rule stores one accumulator per parameter; methods that also store momentum need additional state.
 
 ## Connections
 
 - [Adaptive Methods](index.md) is the overview where AdaGrad sits beside RMSProp, Adam and the later variants.
-- [RMSProp](rmsprop.md) replaces the sum with an exponential average, which keeps the step size from shrinking to zero.
+- [RMSProp](rmsprop.md) replaces the sum with an exponential average, which discounts older gradients rather than keeping a cumulative sum.
 - [Adam](adam.md) combines the per-coordinate scaling with a momentum term and bias correction.
 - [Shampoo](../shampoo.md) extends the per-coordinate idea to full matrix preconditioners.
 
