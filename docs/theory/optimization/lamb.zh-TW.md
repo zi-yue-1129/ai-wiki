@@ -1,10 +1,10 @@
 ---
-translation_reviewed: 2026-11-11
+translation_reviewed: 2026-12-27
 ---
 
 # LAMB
 
-LAMB（用於批次訓練的逐層自適應動量）把 LARS 的逐層信任比套用到類似 Adam 的更新上。You 等人（2019）以它以極大批次訓練 BERT，把訓練時間從三天縮短到 76 分鐘（在 TPU Pod 上）。上層概述見[梯度裁剪與正規化更新](gradient-clipping-and-normalisation.md)，它所延伸的逐座標方法是 [Adam](adaptive/adam.md)。
+LAMB（用於批次訓練的逐層自適應動量）把 LARS 的逐層信任比套用到類似 Adam 的更新上。You 等人（2019 年預印本；ICLR 2020）以它用極大批次訓練 BERT，把訓練時間從三天縮短到 76 分鐘（在 TPU Pod 上）。上層概述見[梯度裁剪與正規化更新](gradient-clipping-and-normalisation.md)，它所延伸的逐座標方法是 [Adam](adaptive/adam.md)。
 
 ## 概述
 
@@ -16,17 +16,48 @@ LARS 以信任比縮放每一層的步長，但它只適用於 SGD 類的更新�
 
 ## 核心想法
 
-為每一層計算 Adam 方向，然後乘上信任比。信任比等於經 \(\phi\) 裁剪後的該層權重範數，除以更新的範數。如同 LARS，這使每一層的變化與自身權重成正比，同時保留 Adam 的逐座標行為。
+為每一層計算 Adam 方向，加入衰減貢獻後，再套用依合併方向計算的信任比。[^trust]如同 LARS，這使每一層的變化與自身權重成正比，同時保留 Adam 的逐座標行為。
 
 ## 演算法
 
-對於第 \(\ell\) 層，參數為 \(x_t\)。令 \(r_t = \dfrac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}\) 為經偏差校正的 Adam 方向（不含權重衰減），\(\lambda\) 為權重衰減係數。令 \(\phi(z)=\min\{\max\{z,\gamma_l\},\gamma_u\}\) 為上下界為 \(\gamma_l\)、\(\gamma_u\) 的裁剪函數，\(\phi(z)=z\) 為其特例。
+對單一層，令 $x_t$ 為權重，$r_t=\hat m_t/(\sqrt{\hat v_t}+\epsilon)$ 為逐元素、經偏差校正的 Adam 方向，不含衰減。先與權重衰減合併，**再**計算該層的歐幾里得範數：[^trust]
 
-1. 計算信任比 \(\dfrac{\phi(\|x_t\|)}{\|r_t+\lambda x_t\|}\)。
-2. 更新 \(x_{t+1} = x_t - \eta_t\,\dfrac{\phi(\|x_t\|)}{\|r_t+\lambda x_t\|}\,(r_t+\lambda x_t)\)。
+$$
+u_t=r_t+\lambda x_t,\qquad
+\rho_t=\frac{\phi(\|x_t\|_2)}{\|u_t\|_2},\qquad
+\Delta x_t=-\eta_t\rho_t u_t.
+$$
 
-此更新式已對照論文全文核對。
+其中 $x_{t+1}=x_t+\Delta x_t$。可選擇 $\phi(z)=\min\{\max\{z,\gamma_l\},\gamma_u\}$，或使用不裁剪的恆等函數 $\phi(z)=z$。衰減不進入 Adam 動差估計，但同一個信任比會**同時**縮放 $r_t$ 與 $\lambda x_t$。[^trust]
 
+### 範數保留什麼、不保留什麼
+
+當 $\eta_t>0$、$\phi(\|x_t\|_2)>0$ 且 $u_t\ne0$ 時，取範數可得
+
+$$
+\|\Delta x_t\|_2=\eta_t\phi(\|x_t\|_2).
+$$
+
+因此，使用恆等 $\phi$ 且該層權重非零時，相對變化 $\|\Delta x_t\|_2/\|x_t\|_2$ 等於 $\eta_t$。裁剪權重範數會改變這個關係；這不是裁剪原始梯度範數。
+
+正的信任比保留的是 **$u_t$ 的方向**。當 $\lambda=0$ 時，它保留 Adam 方向 $r_t$；加入 $\lambda x_t$ 則可能改變方向。因此，衰減貢獻通常也不是 [AdamW](adaptive/adamw.md) 的固定收縮 $-\eta_t\lambda x_t$。
+
+### 衰減改變方向的示例
+
+使用**人工構造的數值** $x_t=(3,4)$、$r_t=(0,2)$、$\eta_t=0.1$、$\phi(z)=z$：
+
+| 衰減係數 | 合併方向 $u_t$ | 信任比 $\rho_t$ | 更新範數 |
+|---|---|---|---|
+| $\lambda=0$ | $(0,2)$ | $2.5$ | $0.5$ |
+| $\lambda=0.5$ | $(1.5,4)$ | $10/\sqrt{73}$ | $0.5$ |
+
+第二個參數變化為 $(-1.5/\sqrt{73},-4/\sqrt{73})\approx(-0.1756,-0.4682)$。其範數仍為 0.5，但方向與第一個變化 $(0,-0.5)$ 不同。若改用權重範數上限 $\gamma_u=4$、下限 $\gamma_l=0$，兩者的更新範數都變成 0.4。這些是算術示例，不是 BERT 量測或建議超參數。
+
+### 零分母邊界
+
+上述比值要求 $\|u_t\|_2>0$。即使 $r_t$ 非零，也可能抵消衰減：當 $r_t=-\lambda x_t$ 時，$u_t=0$。Adam 逐元素分母中的 $\epsilon$ 不會穩定化這個獨立的層範數。數值實作需要明確的零範數處理政策；上述範數等式不代表任何通用的替代規則。
+
+[^trust]: 參考文獻中的 You 等人（2020）第 3.2 節及算法 2；[完整論文](https://arxiv.org/pdf/1904.00962)在加入衰減後，對合併方向做正規化。
 
 ## 動態演示
 
@@ -53,7 +84,7 @@ LARS 以信任比縮放每一層的步長，但它只適用於 SGD 類的更新�
 
 - [LARS](lars.md)是基於 SGD 的方法，LAMB 採用了它的信任比。
 - [Adam](adaptive/adam.md)提供 LAMB 所縮放的更新。
-- [AdamW](adaptive/adamw.md)把權重衰減與自適應步驟分開，LAMB 的更新也需要處理這一點。
+- [AdamW](adaptive/adamw.md)讓衰減不進入動差；LAMB 則另行縮放合併後的自適應與衰減方向。
 - [漸進式預熱與線性縮放](gradual-warm-up.md)是大批次預訓練中與它一起使用的排程做法。
 - [大批次與分散式訓練](large-batch-and-distributed.md)是此方法在實務中使用的場景。
 
@@ -66,7 +97,7 @@ LARS 以信任比縮放每一層的步長，但它只適用於 SGD 類的更新�
 
 ### 開創性論文
 
-- You, Y., et al. (2019). *Large Batch Optimization for Deep Learning: Training BERT in 76 Minutes*. ICLR. https://arxiv.org/abs/1904.00962 — 提出 LAMB，一種基於 Adam 的逐層最佳化器，用於極大批次的 BERT 預訓練。
+- You, Y., et al. (2020; preprint 2019). *Large Batch Optimization for Deep Learning: Training BERT in 76 Minutes*. ICLR. https://arxiv.org/abs/1904.00962 — 提出 LAMB，一種基於 Adam 的逐層最佳化器，用於極大批次的 BERT 預訓練。
 - You, Y., Gitman, I. & Ginsburg, B. (2017). *Large Batch Training of Convolutional Networks*. arXiv. https://arxiv.org/abs/1708.03888 — LAMB 延伸到 Adam 的 SGD 版信任比想法。
 - Kingma, D. P. & Ba, J. (2015). *Adam: A Method for Stochastic Optimization*. ICLR. https://arxiv.org/abs/1412.6980 — LAMB 逐層縮放的逐座標更新。
 - Loshchilov, I. & Hutter, F. (2017). *Decoupled Weight Decay Regularization*. arXiv:1711.05101（ICLR 2019）. https://arxiv.org/abs/1711.05101 — 解耦的權重衰減，與信任比一同用於自適應更新。
