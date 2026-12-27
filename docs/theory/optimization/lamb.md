@@ -15,7 +15,7 @@ aliases:
 
 # LAMB
 
-LAMB (Layer-wise Adaptive Moments for Batch training) applies the layer-wise trust ratio of LARS to an Adam-style update. You et al. (2019) used it to train BERT with very large batches, reducing training time from three days to 76 minutes on a TPU Pod. The parent overview is [Gradient Clipping and Normalised Updates](gradient-clipping-and-normalisation.md), and the per-coordinate method it extends is [Adam](adaptive/adam.md).
+LAMB (Layer-wise Adaptive Moments for Batch training) applies the layer-wise trust ratio of LARS to an Adam-style update. You et al. (2019 preprint; ICLR 2020) used it to train BERT with very large batches, reducing training time from three days to 76 minutes on a TPU Pod. The parent overview is [Gradient Clipping and Normalised Updates](gradient-clipping-and-normalisation.md), and the per-coordinate method it extends is [Adam](adaptive/adam.md).
 
 ## Overview
 
@@ -27,17 +27,48 @@ The abstract states the aim as large-batch training without degradation in perfo
 
 ## Core idea
 
-Compute the Adam direction for each layer, then multiply it by a trust ratio equal to the layer's weight norm, clipped by \(\phi\), divided by the norm of the update. This makes each layer's change proportional to its own weights, as in LARS, while keeping Adam's per-coordinate behaviour.
+Compute the Adam direction for each layer, add the decay contribution, then apply a trust ratio based on that combined direction.[^trust] With no clipping of the weight norm, the magnitude of a nonzero layer update is proportional to that norm, as in LARS. The Adam component still uses per-coordinate normalisation.
 
 ## Algorithm
 
-For layer \(\ell\) with weights \(x_t\), let \(r_t = \dfrac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}\) be the bias-corrected Adam direction, without weight decay, and let \(\lambda\) be the weight-decay coefficient. Let \(\phi(z) = \min\{\max\{z, \gamma_l\}, \gamma_u\}\) be a clipping function with bounds \(\gamma_l\) and \(\gamma_u\), where \(\phi(z) = z\) is a special case.
+For one layer, let $x_t$ be its weights and $r_t=\hat m_t/(\sqrt{\hat v_t}+\epsilon)$ the elementwise, bias-corrected Adam direction, excluding decay. Combine it with weight decay **before** computing the layer's Euclidean norm:[^trust]
 
-1. Compute the trust ratio \(\dfrac{\phi(\|x_t\|)}{\|r_t + \lambda x_t\|}\).
-2. Update \(x_{t+1} = x_t - \eta_t\, \dfrac{\phi(\|x_t\|)}{\|r_t + \lambda x_t\|}\,(r_t + \lambda x_t)\).
+$$
+u_t=r_t+\lambda x_t,\qquad
+\rho_t=\frac{\phi(\|x_t\|_2)}{\|u_t\|_2},\qquad
+\Delta x_t=-\eta_t\rho_t u_t.
+$$
 
-The update is taken from the method description in the paper and was checked against the full text.
+Here $x_{t+1}=x_t+\Delta x_t$. One choice is $\phi(z)=\min\{\max\{z,\gamma_l\},\gamma_u\}$; the unclipped identity choice is $\phi(z)=z$. Decay stays outside the Adam moment estimates, but the same trust ratio scales **both** $r_t$ and $\lambda x_t$.[^trust]
 
+### What the norm does and does not preserve
+
+For $\eta_t>0$, $\phi(\|x_t\|_2)>0$ and $u_t\ne0$, taking the norm gives
+
+$$
+\|\Delta x_t\|_2=\eta_t\phi(\|x_t\|_2).
+$$
+
+Thus, with the identity $\phi$ and a nonzero layer, the relative change $\|\Delta x_t\|_2/\|x_t\|_2$ equals $\eta_t$. Clipping the weight norm changes that relation; it is not clipping the raw gradient norm.
+
+The scaled direction $\rho_t u_t$ points the same way as $u_t$, but the actual parameter change $\Delta x_t=-\eta_t\rho_t u_t$ points the opposite way. When $\lambda=0$, the scaled direction is parallel to the Adam direction $r_t$; adding $\lambda x_t$ can rotate it. This is also why the decay contribution is not generally the fixed shrinkage $-\eta_t\lambda x_t$ of [AdamW](adaptive/adamw.md).
+
+### A decay-direction example
+
+Use the **constructed values** $x_t=(3,4)$, $r_t=(0,2)$, $\eta_t=0.1$ and $\phi(z)=z$:
+
+| Decay coefficient | Combined direction $u_t$ | Trust ratio $\rho_t$ | Update norm |
+|---|---|---|---|
+| $\lambda=0$ | $(0,2)$ | $2.5$ | $0.5$ |
+| $\lambda=0.5$ | $(1.5,4)$ | $10/\sqrt{73}$ | $0.5$ |
+
+The second parameter change is $(-1.5/\sqrt{73},-4/\sqrt{73})\approx(-0.1756,-0.4682)$. Its norm stays 0.5 while its direction differs from the first change $(0,-0.5)$. If the weight-norm cap is instead $\gamma_u=4$ with $\gamma_l=0$, both update norms become 0.4. These are arithmetic examples, not BERT measurements or suggested hyperparameters.
+
+### Zero-denominator boundary
+
+The displayed ratio requires $\|u_t\|_2>0$. Even a nonzero $r_t$ can cancel decay: $r_t=-\lambda x_t$ gives $u_t=0$. The $\epsilon$ in Adam's elementwise denominator does not regularise this separate layer norm. A numerical implementation needs an explicit zero-norm policy; no universal fallback is implied by the norm identity above.
+
+[^trust]: You et al. (2020), §3.2 and Algorithm 2, listed in References; the [full paper](https://arxiv.org/pdf/1904.00962) normalises the combined direction after adding decay.
 
 ## Visual walkthrough
 
@@ -62,7 +93,7 @@ The update is taken from the method description in the paper and was checked aga
 
 - [LARS](lars.md) is the SGD-based method whose trust ratio LAMB adopts.
 - [Adam](adaptive/adam.md) provides the update that LAMB rescales.
-- [AdamW](adaptive/adamw.md) separates weight decay from the adaptive step, which LAMB's update also needs to handle.
+- [AdamW](adaptive/adamw.md) keeps decay outside the moments; LAMB additionally rescales the combined adaptive and decay direction.
 - [Gradual warm-up and linear scaling](gradual-warm-up.md) is the schedule recipe used alongside it in large-batch pre-training.
 - [Large-batch and distributed training](large-batch-and-distributed.md) is where the method is used in practice.
 
@@ -75,7 +106,7 @@ The update is taken from the method description in the paper and was checked aga
 
 ### Seminal papers
 
-- You, Y., et al. (2019). *Large Batch Optimization for Deep Learning: Training BERT in 76 Minutes*. ICLR. https://arxiv.org/abs/1904.00962 — Introduces LAMB, an Adam-based layer-wise optimiser, for BERT pre-training with very large batches.
+- You, Y., et al. (2020; preprint 2019). *Large Batch Optimization for Deep Learning: Training BERT in 76 Minutes*. ICLR. https://arxiv.org/abs/1904.00962 — Introduces LAMB, an Adam-based layer-wise optimiser, for BERT pre-training with very large batches.
 - You, Y., Gitman, I. & Ginsburg, B. (2017). *Large Batch Training of Convolutional Networks*. arXiv. https://arxiv.org/abs/1708.03888 — The trust-ratio idea for SGD that LAMB extends to Adam.
 - Kingma, D. P. & Ba, J. (2015). *Adam: A Method for Stochastic Optimization*. ICLR. https://arxiv.org/abs/1412.6980 — The per-coordinate update that LAMB rescales layer by layer.
 - Loshchilov, I. & Hutter, F. (2017). *Decoupled Weight Decay Regularization*. arXiv:1711.05101 (ICLR 2019). https://arxiv.org/abs/1711.05101 — Decoupled weight decay, which the adaptive update uses alongside the trust ratio.
