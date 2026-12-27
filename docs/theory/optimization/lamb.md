@@ -27,7 +27,7 @@ The abstract states the aim as large-batch training without degradation in perfo
 
 ## Core idea
 
-Compute the Adam direction for each layer, add the decay contribution, then apply a trust ratio based on that combined direction.[^trust] This makes each layer's change proportional to its own weights, as in LARS, while keeping Adam's per-coordinate behaviour.
+Compute the Adam direction for each layer, add the decay contribution, then apply a trust ratio based on that combined direction.[^trust] With no clipping of the weight norm, the magnitude of a nonzero layer update is proportional to that norm, as in LARS. The Adam component still uses per-coordinate normalisation.
 
 ## Algorithm
 
@@ -51,7 +51,7 @@ $$
 
 Thus, with the identity $\phi$ and a nonzero layer, the relative change $\|\Delta x_t\|_2/\|x_t\|_2$ equals $\eta_t$. Clipping the weight norm changes that relation; it is not clipping the raw gradient norm.
 
-The positive trust ratio preserves the direction of **$u_t$**. It preserves the Adam direction $r_t$ when $\lambda=0$, but adding $\lambda x_t$ can rotate it. This is also why the decay contribution is not generally the fixed shrinkage $-\eta_t\lambda x_t$ of [AdamW](adaptive/adamw.md).
+The scaled direction $\rho_t u_t$ points the same way as $u_t$, but the actual parameter change $\Delta x_t=-\eta_t\rho_t u_t$ points the opposite way. When $\lambda=0$, the scaled direction is parallel to the Adam direction $r_t$; adding $\lambda x_t$ can rotate it. This is also why the decay contribution is not generally the fixed shrinkage $-\eta_t\lambda x_t$ of [AdamW](adaptive/adamw.md).
 
 ### A decay-direction example
 
