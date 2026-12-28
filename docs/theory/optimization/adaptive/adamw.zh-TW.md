@@ -1,5 +1,5 @@
 ---
-translation_reviewed: 2026-10-29
+translation_reviewed: 2026-12-26
 ---
 
 # AdamW
@@ -8,24 +8,50 @@ AdamW 是帶有解耦權重衰減的 Adam。它把權重衰減懲罰直接作用
 
 ## 概述
 
-在普通 SGD 中，在損失中加入 L2 懲罰 \(\frac{\lambda}{2}\|\theta\|^2\) 再做梯度步，等同於衰減係數為 \(\eta\lambda\) 的權重衰減。Loshchilov 與 Hutter 觀察到，在 Adam 下這個等價性會失效。L2 項進入梯度，因此 Adam 會把它除以二階矩的平方根。梯度大的參數因此得到較少的衰減，這與正則化的用意正好相反。
+在普通 SGD 中，在損失中加入 L2 懲罰 \(\frac{\lambda}{2}\|\theta\|^2\) 再做梯度步，等同於衰減係數為 \(\eta\lambda\) 的權重衰減。Loshchilov 與 Hutter 觀察到，在 Adam 下這個等價性會失效。L2 項會進入 Adam 的兩個動差估計，而解耦衰減會繞過它們。這改變了更新規則，而不只是替損失懲罰改名。[^decoupling]
 
 ## 核心概念
 
 - **L2 正則化**：加在損失上的懲罰，其梯度會被最佳化器縮放。
 - **權重衰減**：每步對參數的收縮，施加在梯度之外。
 - **解耦**：以自己的係數 \(\lambda\) 施加衰減，與自適應分母無關。
-- **學習率獨立性**：論文指出，採用解耦衰減後，最佳的衰減係數大致與學習率無關，因此兩者可以分開調校。
+- **超參數調校**：論文實驗顯示，最佳學習率與衰減設定之間的耦合減少；這不保證每種係數慣例的收縮量都與學習率無關。[^decoupling]
 
 ## 運作方式
 
-依 [Adam](adam.md) 中的定義取 \(\hat m_t\) 與 \(\hat v_t\)，AdamW 的更新為
+令 $g_t$ 為不含 L2 懲罰的任務損失梯度。以下為一般 AdamW（不含 AMSGrad），所有運算皆逐元素進行。偏差校正動差 $\hat m_t$ 與 $\hat v_t$ 的定義同 [Adam](adam.md)：[^implementation]
 
-\[
-\theta_t = \theta_{t-1} - \eta\left(\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon} + \lambda\,\theta_{t-1}\right)
-\]
+$$
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\qquad
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,
+$$
 
-衰減項 \(\lambda\theta_{t-1}\) 在自適應步驟之後加入，因此不會被 \(\sqrt{\hat v_t}\) 除。若使用 L2 正則化的 Adam，則會把 \(\lambda\theta_{t-1}\) 放進梯度 \(g_t\) 中，於是自適應縮放會削弱梯度大的參數的衰減。
+$$
+\theta_t=(1-\eta_t\lambda)\theta_{t-1}
+-\eta_t\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}.
+$$
+
+收縮使用舊參數 $\theta_{t-1}$；自適應方向則使用任務梯度的動差。帶耦合 L2 正則化的 Adam 會在**兩個動差遞迴式**中，把 $g_t$ 換成 $q_t=g_t+\lambda_{\mathrm{L2}}\theta_{t-1}$，並省略獨立收縮。因此 L2 同時改變分子的歷史與分母，而不只是縮放一個獨立的懲罰項。[^decoupling]
+
+### 第一步示例
+
+取**人工構造的數值** $\theta_0=(1,10)$、$g_1=(0,0)$、$m_0=v_0=0$、$\eta_1=0.1$、$\beta_1=0.9$、$\beta_2=0.999$、$\epsilon=10^{-8}$。僅為比較兩種運算，令 $\lambda=\lambda_{\mathrm{L2}}=0.1$：
+
+| 量 | AdamW | 帶耦合 L2 的 Adam |
+|---|---|---|
+| 動差的輸入 | $(0,0)$ | $(0.1,1)$ |
+| 偏差校正一階動差 | $(0,0)$ | $(0.1,1)$ |
+| 偏差校正二階動差 | $(0,0)$ | $(0.01,1)$ |
+| 新參數 | $(0.99,9.9)$ | 約為 $(0.9,9.9)$ |
+
+AdamW 從兩個座標移除相同**比例**（1%）；耦合 Adam 的第一個自適應步則各移除約 0.1。這些是算術示例，不是訓練結果或建議設定。若先前仍有動量，當前任務梯度為零不代表自適應步為零；此例明確從零狀態開始。
+
+### 核對係數慣例
+
+此處 $\eta_t$ 同時乘上兩項，符合 PyTorch 文件的慣例：僅考慮衰減時，乘數為 $1-\eta_t\lambda$。解耦讓衰減不進入動差，**不代表**此乘數與學習率無關。[^implementation] 原論文算法 2 則以排程乘數乘上基礎學習率來縮放自適應項，並以排程乘數乘上另一個衰減係數來收縮。跨慣例沿用係數數值前，應先比對完整更新式。[^decoupling] 累積衰減與訓練長度的影響見 [AdamW 權重衰減縮放](../weight-norm-dynamics/adamw-weight-decay-scaling.md)。
+
+[^decoupling]: 參考文獻中的 Loshchilov 與 Hutter（2019）第 2 節及算法 2。
+[^implementation]: 參考文獻中的 PyTorch《AdamW》算法框；核對日期為 2026-12-26。
 
 ![四階段比較帶 L2 正則化的 Adam 與 AdamW：權重衰減進入自適應動差，或繞過動差直接作用於參數](../../../assets/concept-animations/adamw-decoupled-paths-motion.svg)
 
@@ -35,9 +61,9 @@ AdamW 是帶有解耦權重衰減的 Adam。它把權重衰減懲罰直接作用
 
 ### Decoupled Weight Decay Regularization（Loshchilov & Hutter，2017/2019）
 
-- **問題：** 對自適應方法而言，在損失中加入 L2 懲罰並不等同於權重衰減。懲罰項會被自適應分母重新縮放，因此梯度大的參數其正則化效果會減弱。
+- **問題：** 對自適應方法而言，在損失中加入 L2 懲罰並不等同於權重衰減。懲罰項會進入兩個自適應動差估計，而不是直接收縮參數。[^decoupling]
 - **核心想法：** 把權重衰減直接作用在參數上，置於自適應步驟之外，使衰減係數與梯度縮放脫鉤。
-- **公式或演算法：** 上述更新式，其中 \(\lambda\) 為衰減係數。
+- **公式或演算法：** 上述更新式，其中 $\lambda$ 為所述實作慣例下的衰減係數。
 - **結果：** 摘要指出，脫鉤後的衰減能大幅改善 Adam 的泛化能力，使其在影像分類上能與帶動量的 SGD 競爭。摘要中未給出具體數字。
 - **限制：** 論文的證據主要來自影像分類，在其他任務上的優勢仍取決於調校。AdamW 廣泛用於 Transformer 模型，其相對於帶 L2 正則化的 Adam 的增益，取決於設定。
 
@@ -69,3 +95,7 @@ AdamW 是帶有解耦權重衰減的 Adam。它把權重衰減懲罰直接作用
 
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). Optimization Methods for Large-Scale Machine Learning. *SIAM Review*. https://arxiv.org/abs/1606.04838 — 隨機梯度方法綜述，包含自適應變體及其取捨。
 - Goodfellow, I., Bengio, Y. & Courville, A. (2016). *Deep Learning*，第 7 章正則化。MIT Press。https://www.deeplearningbook.org/ — 將權重衰減作為正則化項的教科書說明，可線上免費閱讀。
+
+### 官方文件
+
+- PyTorch。《AdamW》，2.16 版文件。https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html — 說明動差更新，以及示例採用的學習率縮放權重衰減慣例。
