@@ -16,7 +16,7 @@ aliases:
 
 # Cosine Annealing with Warm Restarts
 
-Cosine annealing with warm restarts (SGDR) lowers the learning rate along a half cosine curve, raises it back to its maximum at fixed points, and starts the decay again. Each run is longer than the one before. Loshchilov and Hutter introduced it at ICLR 2017. The parent overview is [Learning-Rate Schedules and Warm-up](learning-rate-schedules.md).
+Cosine annealing with warm restarts (SGDR) lowers the learning rate along a half cosine curve, raises it back to its maximum at fixed points, and starts the decay again. Cycles may have equal lengths or grow after each restart. Loshchilov and Hutter introduced it at ICLR 2017. The parent overview is [Learning-Rate Schedules and Warm-up](learning-rate-schedules.md).
 
 ## Overview
 
@@ -28,7 +28,7 @@ Training budgets are finite, and the usual decay is fixed before training starts
 
 ## Core idea
 
-Within run \(i\), the rate falls along a cosine curve from \(\eta^i_{\max}\) to \(\eta^i_{\min}\). At the end of the run it is reset to \(\eta^i_{\max}\), which is the warm restart, and run \(i+1\) begins. Each run is \(T_{\mathrm{mult}}\) times as long as the one before, so the late part of training has longer phases.
+Within run \(i\), the rate falls along a cosine curve from \(\eta^i_{\max}\) to \(\eta^i_{\min}\). At the end of the run it is reset to \(\eta^i_{\max}\), which is the warm restart, and run \(i+1\) begins. Each run is \(T_{\mathrm{mult}}\) times as long as the one before; the phases grow only when \(T_{\mathrm{mult}}>1\).
 
 ### Schedule in motion
 
@@ -44,13 +44,44 @@ The moving marker traces a schematic schedule with cycle lengths 1, 2 and 4 and 
 
 ## Algorithm
 
-Let \(T_i\) be the length of run \(i\) in epochs, and let \(T_{\mathrm{cur}}\) be the epochs elapsed since the last restart. The paper updates \(T_{\mathrm{cur}}\) after every batch, so it takes fractional values. The learning rate is
+Let $T_i$ be cycle $i$'s length in epochs and $T_{\mathrm{cur}}$ the epochs elapsed since its restart. The paper advances this clock after each batch, allowing fractional epochs:[^sgdr]
 
-\[
-\eta_t = \eta^i_{\min} + \frac{1}{2}\left(\eta^i_{\max} - \eta^i_{\min}\right)\left(1 + \cos\!\left(\frac{T_{\mathrm{cur}}}{T_i}\,\pi\right)\right)
-\]
+$$
+\eta(t)=\eta^i_{\min}
++\frac{\eta^i_{\max}-\eta^i_{\min}}{2}
+\left[1+\cos\left(\pi\frac{T_{\mathrm{cur}}}{T_i}\right)\right].
+$$
 
-The rate equals \(\eta^i_{\max}\) at a restart and falls to \(\eta^i_{\min}\) at the end of the run. The paper keeps the bounds fixed across restarts and sets \(T_{i+1} = T_{\mathrm{mult}}\, T_i\). A setting with \(T_{\mathrm{mult}} = 1\) gives runs of equal length. The paper takes snapshots at the ends of runs and combines them in an ensemble.
+The paper keeps the bounds fixed and uses $T_{i+1}=T_{\mathrm{mult}}T_i$. Equal-length cycles use $T_{\mathrm{mult}}=1$; lengths grow when $T_{\mathrm{mult}}>1$.[^sgdr]
+
+### Global time and cycle time
+
+Number cycles from zero. Cycle $i$ starts at $S_i=\sum_{j=0}^{i-1}T_j$, with $S_0=0$. For $S_i\le t<S_i+T_i$, use $T_{\mathrm{cur}}=t-S_i$, not the total training time $t$.
+
+For a **constructed schedule**, take $T_0=2$, $T_{\mathrm{mult}}=2$, $\eta_{\max}=0.1$ and $\eta_{\min}=0$. The first two intervals are $[0,2)$ and $[2,6)$:
+
+| Global epoch $t$ | Cycle length $T_i$ | Cycle time $T_{\mathrm{cur}}$ | Learning rate |
+|---|---|---|---|
+| 0 | 2 | 0 | 0.100000 |
+| 1 | 2 | 1 | 0.050000 |
+| 1.5 | 2 | 1.5 | 0.014645 |
+| 2 | 4 | 0 | 0.100000 |
+| 4 | 4 | 2 | 0.050000 |
+| 5.5 | 4 | 3.5 | 0.003806 |
+| 6 | 8 | 0 | 0.100000 |
+
+These are formula evaluations, not training measurements. At epoch 4, using $t/T_i=4/4$ would incorrectly give the minimum; the correct phase is $(4-2)/4=1/2$.
+
+### The boundary is a reset, not an extra minimum-rate step
+
+The cosine reaches $\eta_{\min}$ at its formal endpoint $T_{\mathrm{cur}}=T_i$. With the intervals above, that global time belongs to the **next** cycle and its rate is $\eta_{\max}$. PyTorch 2.16's implementation wraps the cycle at the boundary, so discrete samples need not include a step at exactly $\eta_{\min}$.[^clock] For example, sampling the first cycle every half epoch gives its last pre-restart value at 1.5, then the maximum at 2.
+
+### Keep the scheduler clock consistent
+
+PyTorch documents fractional calls such as `scheduler.step(epoch + batch_index / batches_per_epoch)`. This keeps $T_0$ in epoch units while evaluating the schedule per batch. Calling `step()` without an argument advances its clock by one; doing that per batch instead makes $T_0$ count scheduler advances, not whole data epochs.[^clock] Record the call frequency and whether a rate is logged before or after the optimizer update when comparing traces.
+
+[^sgdr]: Loshchilov and Hutter (2017), §3 and equation (5), listed in References.
+[^clock]: PyTorch 2.16, *CosineAnnealingWarmRestarts* documentation and versioned step implementation, listed in References; checked 2026-12-28.
 
 ## Results
 
@@ -96,3 +127,7 @@ The rate equals \(\eta^i_{\max}\) at a restart and falls to \(\eta^i_{\min}\) at
 ### Surveys and textbooks
 
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). *Optimization Methods for Large-Scale Machine Learning*. SIAM Review, 60(2), 223–311. doi:[10.1137/16M1080173](https://doi.org/10.1137/16M1080173) — Survey of step-size choices and convergence theory for stochastic gradient methods.
+
+### Official documentation
+
+- PyTorch. *CosineAnnealingWarmRestarts*, version 2.16 [documentation](https://docs.pytorch.org/docs/2.16/generated/torch.optim.lr_scheduler.CosineAnnealingWarmRestarts.html) and [versioned implementation](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/optim/lr_scheduler.py). — Defines fractional scheduler calls and the cycle-boundary handling used in the example.
