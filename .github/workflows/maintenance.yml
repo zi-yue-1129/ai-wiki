@@ -52,21 +52,21 @@ jobs:
           output: lychee.md
           format: markdown
           fail: false
+      - name: Preserve full health reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiki-health-reports
+          path: |
+            report.md
+            lychee.md
+          if-no-files-found: warn
       - name: Publish health report issue
         env:
           GH_TOKEN: ${{ github.token }}
+          LYCHEE_EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
         run: |
-          {
-            cat report.md
-            echo
-            echo "## External links"
-            echo
-            if [ "${{ steps.lychee.outputs.exit_code }}" = "0" ]; then
-              echo "All external links are reachable. 🎉"
-            else
-              cat lychee.md
-            fi
-          } > body.md
+          python scripts/wiki_health_summary.py
           gh label create wiki-health --color 0e8a16 --description "Weekly wiki health report" 2>/dev/null || true
           number=$(gh issue list --label wiki-health --state open --json number --jq '.[0].number')
           if [ -n "$number" ]; then
