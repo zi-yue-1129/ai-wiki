@@ -1,10 +1,10 @@
 ---
-translation_reviewed: 2026-10-31
+translation_reviewed: 2026-12-28
 ---
 
 # 附暖重啟的餘弦退火
 
-附暖重啟的餘弦退火（SGDR）讓學習率沿著半個餘弦曲線下降，在固定時點把它重新拉回最大值，然後再次開始下降。每一輪都比前一輪長。Loshchilov 與 Hutter 在 ICLR 2017 提出此方法。上層總覽為[學習率排程與預熱](learning-rate-schedules.zh-TW.md)。
+附暖重啟的餘弦退火（SGDR）讓學習率沿著半個餘弦曲線下降，在固定時點把它重新拉回最大值，然後再次開始下降。週期可以等長，也可以在每次重啟後延長。Loshchilov 與 Hutter 在 ICLR 2017 提出此方法。上層總覽為[學習率排程與預熱](learning-rate-schedules.zh-TW.md)。
 
 ## 概述
 
@@ -16,7 +16,7 @@ translation_reviewed: 2026-10-31
 
 ## 核心概念
 
-在第 \(i\) 輪中，學習率沿餘弦曲線從 \(\eta^i_{\max}\) 下降到 \(\eta^i_{\min}\)。該輪結束時，學習率重設為 \(\eta^i_{\max}\)，這就是「暖重啟」，接著開始第 \(i+1\) 輪。每一輪的長度是前一輪的 \(T_{\mathrm{mult}}\) 倍，因此訓練後段的每個階段都較長。
+在第 \(i\) 輪中，學習率沿餘弦曲線從 \(\eta^i_{\max}\) 下降到 \(\eta^i_{\min}\)。該輪結束時，學習率重設為 \(\eta^i_{\max}\)，這就是「暖重啟」，接著開始第 \(i+1\) 輪。每一輪的長度是前一輪的 \(T_{\mathrm{mult}}\) 倍；僅當 \(T_{\mathrm{mult}}>1\) 時，階段才會延長。
 
 ### 動態排程示意
 
@@ -32,13 +32,44 @@ translation_reviewed: 2026-10-31
 
 ## 演算法
 
-令 \(T_i\) 為第 \(i\) 輪的長度（以 epoch 計），\(T_{\mathrm{cur}}\) 為距離上一次重啟所經過的 epoch 數。論文在每個批次後更新 \(T_{\mathrm{cur}}\)，因此它可以取小數值。學習率為
+令 $T_i$ 為第 $i$ 個週期的長度（以 epoch 計），$T_{\mathrm{cur}}$ 為自該次重啟起經過的 epoch 數。論文在每個批次後推進這個時鐘，因此可以使用小數 epoch：[^sgdr]
 
-\[
-\eta_t = \eta^i_{\min} + \frac{1}{2}\left(\eta^i_{\max} - \eta^i_{\min}\right)\left(1 + \cos\!\left(\frac{T_{\mathrm{cur}}}{T_i}\,\pi\right)\right)
-\]
+$$
+\eta(t)=\eta^i_{\min}
++\frac{\eta^i_{\max}-\eta^i_{\min}}{2}
+\left[1+\cos\left(\pi\frac{T_{\mathrm{cur}}}{T_i}\right)\right].
+$$
 
-在重啟時學習率等於 \(\eta^i_{\max}\)，到該輪結束時降到 \(\eta^i_{\min}\)。論文在各次重啟之間保持上下界不變，並設定 \(T_{i+1} = T_{\mathrm{mult}}\, T_i\)。當 \(T_{\mathrm{mult}} = 1\) 時，每一輪的長度相同。論文在各輪結束時取快照，並將這些快照組合成集成模型。
+論文保持上下界固定，並使用 $T_{i+1}=T_{\mathrm{mult}}T_i$。$T_{\mathrm{mult}}=1$ 表示等長週期；$T_{\mathrm{mult}}>1$ 時，週期才會逐次延長。[^sgdr]
+
+### 全域時間與週期時間
+
+從零開始編號週期。第 $i$ 個週期在 $S_i=\sum_{j=0}^{i-1}T_j$ 開始，其中 $S_0=0$。當 $S_i\le t<S_i+T_i$ 時，應使用 $T_{\mathrm{cur}}=t-S_i$，而非總訓練時間 $t$。
+
+在一個**人工構造的排程**中，取 $T_0=2$、$T_{\mathrm{mult}}=2$、$\eta_{\max}=0.1$、$\eta_{\min}=0$。前兩個區間為 $[0,2)$ 與 $[2,6)$：
+
+| 全域 epoch $t$ | 週期長度 $T_i$ | 週期時間 $T_{\mathrm{cur}}$ | 學習率 |
+|---|---|---|---|
+| 0 | 2 | 0 | 0.100000 |
+| 1 | 2 | 1 | 0.050000 |
+| 1.5 | 2 | 1.5 | 0.014645 |
+| 2 | 4 | 0 | 0.100000 |
+| 4 | 4 | 2 | 0.050000 |
+| 5.5 | 4 | 3.5 | 0.003806 |
+| 6 | 8 | 0 | 0.100000 |
+
+這些是公式計算，不是訓練量測。在第 4 個 epoch，若誤用 $t/T_i=4/4$，會算出下限；正確相位為 $(4-2)/4=1/2$。
+
+### 邊界是重設，不是額外的最低學習率步驟
+
+餘弦在形式上的端點 $T_{\mathrm{cur}}=T_i$ 達到 $\eta_{\min}$。但依上述區間約定，該全域時點屬於**下一個**週期，學習率為 $\eta_{\max}$。PyTorch 2.16 的實作會在邊界切換週期，因此離散取樣不一定包含恰好使用 $\eta_{\min}$ 的步驟。[^clock] 例如，前一週期每半個 epoch 取樣，最後一個重啟前數值在 1.5，接著在 2 回到上限。
+
+### 保持排程時鐘一致
+
+PyTorch 文件提供 `scheduler.step(epoch + batch_index / batches_per_epoch)` 這類小數呼叫方式，讓 $T_0$ 仍以 epoch 為單位，卻能逐批次計算排程。不傳入參數的 `step()` 每次把時鐘推進一；若每批次都如此呼叫，$T_0$ 就是在計算排程推進次數，而不是完整資料 epoch 數。[^clock] 比較訓練軌跡時，應記錄呼叫頻率，以及學習率是在最佳化器更新之前還是之後記錄。
+
+[^sgdr]: 參考文獻中的 Loshchilov 與 Hutter（2017）第 3 節及公式（5）。
+[^clock]: 參考文獻中的 PyTorch 2.16《CosineAnnealingWarmRestarts》文件與該版本的 step 實作；核對日期為 2026-12-28。
 
 ## 結果
 
@@ -84,3 +115,7 @@ translation_reviewed: 2026-10-31
 ### 綜述與教科書
 
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). *Optimization Methods for Large-Scale Machine Learning*. SIAM Review, 60(2), 223–311. doi:[10.1137/16M1080173](https://doi.org/10.1137/16M1080173) — 隨機梯度方法的步長選擇與收斂理論綜述。
+
+### 官方文件
+
+- PyTorch。《CosineAnnealingWarmRestarts》，2.16 版[文件](https://docs.pytorch.org/docs/2.16/generated/torch.optim.lr_scheduler.CosineAnnealingWarmRestarts.html)與[該版實作](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/optim/lr_scheduler.py)。 — 說明小數排程呼叫與示例採用的週期邊界處理。
