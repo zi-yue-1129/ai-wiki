@@ -27,13 +27,47 @@ Deep networks train slowly and are sensitive to learning rate and initialisation
 
 ## Core idea
 
-For each channel, compute the mean and variance over the batch and spatial axes, normalise each activation with them, and apply a learned scale $\gamma$ and shift $\beta$. At test time the layer uses running averages of the statistics collected during training, so that a single example can be processed alone.
+For each channel, compute the mean and variance over the batch and spatial axes, normalise each activation with them, and apply a learned scale $\gamma$ and shift $\beta$. With running-statistic tracking enabled, evaluation uses stored estimates collected during training.[^bn-api]
 
 ## Equation
 
 For a channel with activations $x_1, \ldots, x_m$ over a mini-batch,
 
-$$\mu_B = \frac{1}{m}\sum_{i=1}^{m} x_i, \qquad \sigma_B^2 = \frac{1}{m}\sum_{i=1}^{m}(x_i - \mu_B)^2, \qquad y_i = \gamma\,\frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}} + \beta$$
+$$
+\begin{aligned}
+\mu_B&=\frac{1}{m}\sum_{i=1}^{m}x_i,\\
+\sigma_B^2&=\frac{1}{m}\sum_{i=1}^{m}(x_i-\mu_B)^2,\\
+y_i&=\gamma\frac{x_i-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}+\beta.
+\end{aligned}
+$$
+
+### Which values share statistics?
+
+For a convolutional tensor of shape $(N,C,H,W)$, each channel pools over $(N,H,W)$, giving $m=NHW$ values. Channels remain separate, and each has its own learned scale and shift.[^bn-paper] Thus $N=1$ can still supply multiple values per channel when spatial dimensions exceed one.
+
+### Batch variance and running variance
+
+PyTorch 2.16's BatchNorm2d uses the variance with divisor $m$ for the training forward pass. With running statistics enabled, its variance-buffer update uses the corrected estimate $s_B^2=m\sigma_B^2/(m-1)$, requiring $m>1$.[^bn-api] For a fixed momentum value $a$, its buffer updates are
+
+$$
+\begin{aligned}
+\mu_{\mathrm{new}}&=(1-a)\mu_{\mathrm{old}}+a\mu_B,\\
+v_{\mathrm{new}}&=(1-a)v_{\mathrm{old}}+a s_B^2.
+\end{aligned}
+$$
+
+Here $a$ weights the **new** statistic; it is not optimizer momentum. For a constructed channel with values $(2,4,6,8)$:
+
+| Quantity | Value |
+|---|---|
+| Batch mean $\mu_B$ | $5$ |
+| Training variance $\sigma_B^2$ | $5$ |
+| Corrected variance $s_B^2$ | $20/3$ |
+
+Starting from $\mu_{\mathrm{old}}=0$, $v_{\mathrm{old}}=1$ and $a=0.1$ gives $\mu_{\mathrm{new}}=0.5$ and $v_{\mathrm{new}}=47/30$. Evaluation with tracking enabled uses these buffers, not the current batch's mean $5$ and variance $5$. The learned affine parameters still apply. Setting `track_running_stats=False` instead uses batch statistics in evaluation too.[^bn-api] These are illustrative calculations, not measured activations.
+
+[^bn-paper]: Ioffe and Szegedy (2015), §3.2 and Algorithm 1, listed in References, define convolutional reduction axes and per-channel affine parameters.
+[^bn-api]: PyTorch 2.16 *BatchNorm2d* documentation in References specifies variance estimators, momentum weighting and evaluation behaviour.
 
 The original paper reported that the method reaches the same accuracy as the baseline in 14 times fewer training steps on an image classification model [(Ioffe and Szegedy, 2015)](https://arxiv.org/abs/1502.03167).
 
@@ -75,3 +109,7 @@ Image classifiers, object detectors and segmentation networks trained with large
 - Ba, Kiros and Hinton, *Layer Normalization* (2016). https://arxiv.org/abs/1607.06450 — The sample-wise alternative that avoids batch dependence.
 - Wu and He, *Group Normalization*, European Conference on Computer Vision (2018). https://arxiv.org/abs/1803.08494 — The small-batch alternative, with a numerical comparison to batch normalisation at batch size 2.
 - Xiong, Yang, He, Zheng, Zheng, Xing, Zhang, Lan, Wang and Liu, *On Layer Normalization in the Transformer Architecture* (2020). https://arxiv.org/abs/2002.04745 — Analyses pre-norm and post-norm Transformer blocks at initialisation, relevant to where normalisation sits in residual blocks.
+
+### Official documentation
+
+- PyTorch contributors. *BatchNorm2d*, PyTorch 2.16 API documentation. https://docs.pytorch.org/docs/2.16/generated/torch.nn.BatchNorm2d.html — Specifies reduction axes, variance estimators, running-statistic updates and evaluation options. Accessed 2026-12-20.
