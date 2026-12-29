@@ -1,5 +1,5 @@
 ---
-translation_reviewed: 2026-10-29
+translation_reviewed: 2026-12-29
 ---
 
 # Nesterov 動量
@@ -13,21 +13,65 @@ Nesterov 動量是重球動量的變體，它在前瞻點計算梯度，也就�
 ## 核心概念
 
 - **前瞻點**：\(\theta_{t-1} - \eta\beta v_{t-1}\)，即只靠動量時參數會被帶到的位置。
-- **修正後的速度**：新速度使用前瞻點的梯度，因此能反映前方的曲率。
+- **梯度累積量**：$v_t$ 儲存累積梯度；依下方慣例，帶符號的參數位移為 $-\eta v_t$。
 - **加速**：在光滑凸問題上，比普通梯度下降更快的收斂速率。
 
 ## 運作方式
 
-深度學習中常見的 Nesterov 加速梯度形式為
+對固定學習率 $\eta>0$ 與動量 $0<\beta<1$，前瞻形式可寫成[^lookahead]
 
-\[
+$$
 \begin{aligned}
-v_t &= \beta\, v_{t-1} + \nabla L\big(\theta_{t-1} - \eta\beta\, v_{t-1}\big) \\
-\theta_t &= \theta_{t-1} - \eta\, v_t
+v_t&=\beta v_{t-1}
++\nabla L(\theta_{t-1}-\eta\beta v_{t-1}),\\
+\theta_t&=\theta_{t-1}-\eta v_t.
 \end{aligned}
-\]
+$$
 
-與重球法相比，改變的只是計算梯度的位置。實務上，框架常使用等價的重新排列，在目前的點計算梯度，再改寫參數更新，因此不需要額外的前向計算。
+此處 $v_t$ 是**梯度累積量**；帶符號的參數位移為 $-\eta v_t$。Sutskever 等人把速度寫成這個位移，因此比較公式時，必須對齊符號與學習率所在的位置。[^lookahead]
+
+### 當前梯度形式所儲存的點
+
+定義前瞻座標 $y_t=\theta_t-\eta\beta v_t$。若 $v_0=b_0=0$ 且 $y_0=\theta_0$，等價的遞迴式為
+
+$$
+\begin{aligned}
+g_t&=\nabla L(y_{t-1}),\\
+b_t&=\beta b_{t-1}+g_t,\\
+y_t&=y_{t-1}-\eta(g_t+\beta b_t).
+\end{aligned}
+$$
+
+這對應 PyTorch 2.16 SGD 在啟用 Nesterov、**衰減動量係數 dampening 為零、不含權重衰減**並執行最小化時的文件形式。其儲存參數對應 $y_t$，動量緩衝區則對應 $b_t=v_t$。[^implementation] 梯度在當前儲存的 $y_{t-1}$ 計算，因此不必為另一個前瞻梯度增加一次前向計算。
+
+將第一組遞迴式代入 $y_t=\theta_t-\eta\beta v_t$，即可核對變數轉換：
+
+$$
+y_t=y_{t-1}
+-\eta\left[(1+\beta)g_t+\beta^2v_{t-1}\right]
+=y_{t-1}-\eta(g_t+\beta v_t).
+$$
+
+因此，經座標轉換後，兩種形式的梯度查詢點相符。若直接比較 $\theta_t$ 與框架儲存的 $y_t$，比較的會是不同的點。
+
+### 二次損失的兩步示例
+
+使用**人工構造的損失** $L(z)=z^2/2$，取 $\eta=0.1$、$\beta=0.9$、$\theta_0=y_0=1$，初始狀態為零：
+
+| 步驟 $t$ | 累積量 $v_t=b_t$ | 基準點 $\theta_t$ | 前瞻／儲存點 $y_t$ |
+|---|---|---|---|
+| 0 | 0 | 1 | 1 |
+| 1 | 1 | 0.9 | 0.81 |
+| 2 | 1.71 | 0.729 | 0.5751 |
+
+第一種形式在 $0.9-0.1\cdot0.9\cdot1=0.81$ 計算第二次梯度，恰好就是第二種形式儲存的點。因此，第一步儲存值 0.81 與基準點數值 0.9 並不矛盾。這些是算術示例，不是實測網路軌跡。
+
+### 重新排列的適用範圍
+
+此推導假設 $\eta$ 與 $\beta$ 固定、初始狀態對齊，並使用相同的損失梯度。學習率排程、變動動量、dampening 或正則化都需要另外比較遞迴式；不應原封不動套用固定係數的座標映射。座標等價本身不是收斂定理。
+
+[^lookahead]: 參考文獻中的 Sutskever 等人（2013）第 2 節、公式（3）至（4）。
+[^implementation]: 參考文獻中的 PyTorch 2.16《SGD》算法框與動量慣例說明；核對日期為 2026-12-29。
 
 ![Nesterov 動量動畫：先預測動量前瞻點，在該點計算梯度，再從原始參數位置執行修正更新。](../../../assets/concept-animations/nesterov-lookahead-motion.svg)
 
@@ -67,3 +111,7 @@ v_t &= \beta\, v_{t-1} + \nabla L\big(\theta_{t-1} - \eta\beta\, v_{t-1}\big) \\
 - Bubeck, S. (2014). Convex Optimization: Algorithms and Complexity. https://arxiv.org/abs/1405.4980 — 呈現加速梯度下降及其複雜度分析的專著。
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). Optimization Methods for Large-Scale Machine Learning. *SIAM Review*. https://arxiv.org/abs/1606.04838 — 動量變體及其在隨機訓練中行為的綜述。
 - Nesterov, Y. (2004). *Introductory Lectures on Convex Optimization: A Basic Course*. Springer. doi:[10.1007/978-1-4419-8853-9](https://doi.org/10.1007/978-1-4419-8853-9) — 加速梯度法及其在光滑凸函數上最壞情況速率的教科書式說明。
+
+### 官方文件
+
+- PyTorch。《SGD》，2.16 版文件。https://docs.pytorch.org/docs/2.16/generated/torch.optim.SGD.html — 說明 Nesterov 緩衝區更新、第一步初始化，以及比較採用的梯度緩衝區慣例。

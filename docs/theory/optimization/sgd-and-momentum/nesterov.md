@@ -24,21 +24,65 @@ Heavy-ball momentum can overshoot, because the velocity is applied before the gr
 ## Key concepts
 
 - **Look-ahead point**: \(\theta_{t-1} - \eta\beta v_{t-1}\), where the momentum alone would take the parameters.
-- **Corrected velocity**: the new velocity uses the gradient at the look-ahead point, so it responds to the curvature ahead.
+- **Gradient accumulator**: $v_t$ stores accumulated gradients; the signed parameter displacement is $-\eta v_t$ in the convention below.
 - **Acceleration**: a faster convergence rate than plain gradient descent on smooth convex problems.
 
 ## How it works
 
-Nesterov's accelerated gradient in the common deep-learning form is
+For fixed learning rate $\eta>0$ and momentum $0<\beta<1$, write the look-ahead form as[^lookahead]
 
-\[
+$$
 \begin{aligned}
-v_t &= \beta\, v_{t-1} + \nabla L\big(\theta_{t-1} - \eta\beta\, v_{t-1}\big) \\
-\theta_t &= \theta_{t-1} - \eta\, v_t
+v_t&=\beta v_{t-1}
++\nabla L(\theta_{t-1}-\eta\beta v_{t-1}),\\
+\theta_t&=\theta_{t-1}-\eta v_t.
 \end{aligned}
-\]
+$$
 
-Compared with heavy-ball, only the place where the gradient is evaluated changes. In practice, frameworks often implement an equivalent rearrangement that evaluates the gradient at the current point and rewrites the parameter update, so the look-ahead does not need an extra forward pass.
+Here $v_t$ is a **gradient accumulator**; the signed parameter displacement is $-\eta v_t$. Sutskever et al. write their velocity as that displacement, so signs and learning-rate placement must be matched when comparing formulas.[^lookahead]
+
+### The stored point in the current-gradient form
+
+Define the look-ahead coordinate $y_t=\theta_t-\eta\beta v_t$. With $v_0=b_0=0$ and $y_0=\theta_0$, an equivalent recurrence is
+
+$$
+\begin{aligned}
+g_t&=\nabla L(y_{t-1}),\\
+b_t&=\beta b_{t-1}+g_t,\\
+y_t&=y_{t-1}-\eta(g_t+\beta b_t).
+\end{aligned}
+$$
+
+This is the form documented for PyTorch 2.16 SGD with Nesterov enabled, **zero dampening and no weight decay**, for minimisation. Its stored parameter corresponds to $y_t$, while its momentum buffer corresponds to $b_t=v_t$.[^implementation] The gradient is evaluated at the currently stored $y_{t-1}$; an additional forward pass to form a separate look-ahead gradient is unnecessary.
+
+To check the change of variables, substitute the first recurrence into $y_t=\theta_t-\eta\beta v_t$:
+
+$$
+y_t=y_{t-1}
+-\eta\left[(1+\beta)g_t+\beta^2v_{t-1}\right]
+=y_{t-1}-\eta(g_t+\beta v_t).
+$$
+
+Thus the two forms agree on their gradient query points after the coordinate transformation. Comparing $\theta_t$ directly with a framework's stored $y_t$ would compare different points.
+
+### A two-step quadratic example
+
+Use the **constructed loss** $L(z)=z^2/2$, $\eta=0.1$, $\beta=0.9$ and $\theta_0=y_0=1$ with zero initial state:
+
+| Step $t$ | Accumulator $v_t=b_t$ | Base point $\theta_t$ | Look-ahead / stored point $y_t$ |
+|---|---|---|---|
+| 0 | 0 | 1 | 1 |
+| 1 | 1 | 0.9 | 0.81 |
+| 2 | 1.71 | 0.729 | 0.5751 |
+
+The first form evaluates its second gradient at $0.9-0.1\cdot0.9\cdot1=0.81$, exactly the point stored by the second form. A first stored value of 0.81 therefore does not contradict the base-point value 0.9. These are arithmetic examples, not measured network trajectories.
+
+### Scope of the rearrangement
+
+This derivation assumes fixed $\eta$ and $\beta$, aligned initial states and the same loss gradients. Learning-rate schedules, changing momentum, dampening or regularisation require their own recurrence comparison; the fixed-coefficient coordinate map should not be reused unchanged. Coordinate equivalence alone is not a convergence theorem.
+
+[^lookahead]: Sutskever et al. (2013), §2, equations (3)–(4), listed in References.
+[^implementation]: PyTorch 2.16, *SGD*, algorithm box and momentum-convention note, listed in References; checked 2026-12-29.
 
 ![Animated Nesterov momentum: momentum predicts a look-ahead point, the gradient is evaluated there, and the corrected step starts from the original weights.](../../../assets/concept-animations/nesterov-lookahead-motion.svg)
 
@@ -79,3 +123,7 @@ Compared with heavy-ball, only the place where the gradient is evaluated changes
 - Bubeck, S. (2014). Convex Optimization: Algorithms and Complexity. https://arxiv.org/abs/1405.4980 — Monograph that presents accelerated gradient descent and its complexity analysis.
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). Optimization Methods for Large-Scale Machine Learning. *SIAM Review*. https://arxiv.org/abs/1606.04838 — Survey of momentum variants and their behaviour in stochastic training.
 - Nesterov, Y. (2004). *Introductory Lectures on Convex Optimization: A Basic Course*. Springer. doi:[10.1007/978-1-4419-8853-9](https://doi.org/10.1007/978-1-4419-8853-9) — Textbook treatment of accelerated gradient methods and their worst-case rates on smooth convex functions.
+
+### Official documentation
+
+- PyTorch. *SGD*, version 2.16 documentation. https://docs.pytorch.org/docs/2.16/generated/torch.optim.SGD.html — Specifies Nesterov buffer updates, first-step initialisation and the gradient-buffer convention used in the comparison.
