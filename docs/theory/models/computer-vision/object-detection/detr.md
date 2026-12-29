@@ -36,6 +36,55 @@ A convolutional backbone extracts image features. A transformer encoder refines 
 
 During training, the Hungarian algorithm matches the N predictions to the ground-truth objects, and the loss is applied to each matched pair. Unmatched predictions are trained toward "no object". The paper adds prediction feed-forward networks and the Hungarian loss after every decoder layer. The layer-wise results show that accuracy improves at each depth. The ablation model uses six encoder and six decoder layers with width 256.[^detr]
 
+### Matching cost and training loss
+
+Let $M\le N$ be the number of real objects. Object $i$ has class $c_i$ and box $b_i$; query $j$ predicts class probabilities $\hat p_j$ and box $\hat b_j$. The paper combines coordinate error with a generalised intersection-over-union (GIoU) loss:[^detr-matching]
+
+$$
+\begin{aligned}
+B_{ij}&=\lambda_{L1}\|b_i-\hat b_j\|_1\\
+&\quad{}+\lambda_{\mathrm{GIoU}}L_{\mathrm{GIoU}}(b_i,\hat b_j),\\
+C_{ij}&=-\hat p_j(c_i)+B_{ij}.
+\end{aligned}
+$$
+
+An assignment $\sigma$ maps each real object to a distinct query. Let $\mathcal A$ contain all such one-to-one assignments. The Hungarian algorithm finds
+
+$$
+\hat\sigma=\arg\min_{\sigma\in\mathcal A}
+\sum_{i=1}^{M}C_{i,\sigma(i)}.
+$$
+
+The classification term used to select this assignment is the negative probability, $-\hat p_j(c_i)$. The classification training loss uses the negative **log** probability. Padded "no object" targets contribute zero matching cost, but still receive classification supervision.[^detr-matching]
+
+Let $U$ be the indices of queries left unmatched to real objects. The per-layer training terms can be written as
+
+$$
+\begin{aligned}
+L_{\mathrm{objects}}
+&=\sum_{i=1}^{M}\big[-\log\hat p_{\hat\sigma(i)}(c_i)\\
+&\qquad\qquad{}+B_{i,\hat\sigma(i)}\big],\\
+L_{\varnothing}
+&=-\lambda_{\varnothing}\sum_{j\in U}\log\hat p_j(\varnothing),\\
+L&=L_{\mathrm{objects}}+L_{\varnothing}.
+\end{aligned}
+$$
+
+These are per-image sums before loss normalisation across a training batch. Training also adds the auxiliary decoder-layer losses. The paper uses $\lambda_{\varnothing}=0.1$ to down-weight "no object" classification. Box regression applies only to real objects; every unused query is trained to predict $\varnothing$.[^detr-matching]
+
+### A small assignment example
+
+Suppose two ground-truth objects, A and B, and three queries have the following **constructed, precomputed matching costs**:
+
+| Ground-truth object | Query 1 | Query 2 | Query 3 |
+| --- | --- | --- | --- |
+| A | 0.2 | 1.0 | 1.1 |
+| B | 0.1 | 2.0 | 2.1 |
+
+Both rows prefer query 1. Greedily giving A its cheapest query leaves query 2 as B's cheapest available choice, for total cost $0.2+2.0=2.2$. The global optimum assigns A to query 2 and B to query 1, costing $1.0+0.1=1.1$. Query 3 receives the "no object" target.
+
+Enumerating all six assignments to distinct queries verifies the optimum. Reordering the ground-truth rows or query columns preserves the optimal cost, although ties can permit different optimal pairings. The numbers illustrate assignment, not detector measurements. The value $1.1$ is a matching cost; computing the training loss also requires the class probabilities, box losses and query 3's "no object" probability.
+
 ## Key methods
 
 This page is the detail for one of the landmark methods in the [Object Detection](index.md) overview. Its closest relatives are:
@@ -60,6 +109,8 @@ Deformable DETR (Zhu et al., 2020) targets both points. Its abstract reports bet
 ## Connections
 
 The encoder and decoder of DETR are transformers, described on the [Transformer](../../transformer/index.md) page. Its backbone is a convolutional network, as on the [Convolutional Networks](../../cnn/index.md) page.
+
+[^detr-matching]: Carion et al. (below), §3.1, equations (1)–(2) and the bounding-box-loss paragraph distinguish assignment from supervision, including the no-object weight. https://arxiv.org/pdf/2005.12872
 
 ## References
 
