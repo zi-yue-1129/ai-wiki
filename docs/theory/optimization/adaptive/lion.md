@@ -15,11 +15,11 @@ aliases:
 
 # Lion
 
-Lion is an optimiser discovered by program search, whose update uses only the sign of a momentum-based quantity. Every parameter therefore moves by the same magnitude in each step. It keeps a single momentum buffer, where Adam keeps two. Chen et al. (2023) introduced it, reporting gains in accuracy and compute on image, language and diffusion tasks. The parent overview is [Adaptive Methods](index.md).
+Lion is an optimiser discovered by program search, whose update uses only the sign of a momentum-based quantity. Nonzero sign components have equal magnitude, while weight decay can make the full parameter steps differ.[^update] It keeps a single momentum buffer, where Adam keeps two. Chen et al. (2023) introduced it, reporting gains in accuracy and compute on image, language and diffusion tasks. The parent overview is [Adaptive Methods](index.md).
 
 ## Overview
 
-Lion trades the per-coordinate scaling of Adam for a sign operation. This removes the second-moment state and makes the update's size uniform across parameters, which changes how the learning rate must be set.
+Lion trades the per-coordinate scaling of Adam for a sign operation. This removes the second-moment state and makes nonzero sign components uniform, which changes how the learning rate must be set.
 
 ## Problem
 
@@ -31,15 +31,36 @@ Compute the update from the sign of an interpolation between the momentum and th
 
 ## Algorithm
 
-With momentum \(m_t\), interpolation factor \(\beta_1\) and momentum decay \(\beta_2\), the update is
+Use the old momentum $m_{t-1}$ to form the current direction, then store the new momentum with a separate decay. With learning rate $\eta$ and decoupled weight decay $\lambda$:[^update]
 
-\[
-c_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t,\qquad
-\theta_{t+1} = \theta_t - \eta\,\big(\operatorname{sign}(c_t) + \lambda\theta_t\big),\qquad
-m_t = \beta_2 m_{t-1} + (1 - \beta_2) g_t,
-\]
+$$
+\begin{aligned}
+c_t&=\beta_1m_{t-1}+(1-\beta_1)g_t,\\
+\theta_{t+1}&=(1-\eta\lambda)\theta_t\\
+&\quad-\eta\operatorname{sign}(c_t),\\
+m_t&=\beta_2m_{t-1}+(1-\beta_2)g_t.
+\end{aligned}
+$$
 
-where \(\lambda\) is a decoupled weight decay. The sign of \(c_t\) is \(\pm 1\) per coordinate, so the step has the same magnitude in every coordinate.
+The sign operation is elementwise, with $\operatorname{sign}(0)=0$. Only the **nonzero sign component** has magnitude $\eta$; the full update also contains $-\eta\lambda\theta_t$, which depends on the parameter value.
+
+### Direction and stored momentum can disagree
+
+In the animation's second step, the old momentum is $0.26$, the gradient is $-1$, and the illustrative decays are $\beta_1=0.8$, $\beta_2=0.7$. This gives $c_t=0.008$ but $m_t=-0.118$. The current sign component therefore moves the parameter downward, even though the newly stored momentum is negative. Taking the sign of $m_t$ would implement a different rule.[^update]
+
+### Separate the sign step from weight decay
+
+For a constructed three-coordinate example, let $\theta_t=(2,-3,4)$, $c_t=(0.008,-0.5,0)$, $\eta=0.1$ and $\lambda=0.2$:
+
+| Coordinate | Sign component | Full update |
+|---|---|---|
+| 1 | $-0.1$ | $-0.14$ |
+| 2 | $+0.1$ | $+0.16$ |
+| 3 | $0$ | $-0.08$ |
+
+The new parameters are $(1.86,-2.84,3.92)$. In coordinate 3, a zero sign still leaves a decay contribution. The decay uses the old parameter value and is added outside the sign operation.[^update] These values are illustrative arithmetic, not model measurements or recommended hyperparameters.
+
+[^update]: Chen et al. (2023), Algorithm 2 and Program 1, listed in References; the [full paper](https://arxiv.org/pdf/2302.06675) separates the sign update, weight decay and momentum update. The authors' implementation in References follows this order.
 
 
 <img data-source-asset-urls src="../../../assets/concept-animations/lion-sign-momentum-still.svg" data-motion-src="../../../assets/concept-animations/lion-sign-momentum-motion.svg" data-still-src="../../../assets/concept-animations/lion-sign-momentum-still.svg" alt="Five-step Lion gradient sequence, interpolated momentum signal and equal-length sign-based parameter steps" width="640" height="360" loading="lazy">
@@ -87,3 +108,7 @@ The abstract reports that Lion improves ViT accuracy on ImageNet by up to 2% and
 ### Surveys and textbooks
 
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). *Optimization Methods for Large-Scale Machine Learning*. SIAM Review. https://arxiv.org/abs/1606.04838 — Survey of adaptive stochastic methods and their trade-offs in large-scale training.
+
+### Official implementation
+
+- Google Research (2023). *lion_pytorch.py*. https://github.com/google/automl/blob/master/lion/lion_pytorch.py — Authors' implementation, separating parameter decay, the sign of the old-momentum blend and the stored momentum update. Accessed 2026-12-22.
