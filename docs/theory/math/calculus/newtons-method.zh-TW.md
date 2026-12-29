@@ -1,5 +1,5 @@
 ---
-translation_reviewed: 2026-11-21
+translation_reviewed: 2026-12-04
 ---
 
 # 牛頓法
@@ -75,6 +75,47 @@ $$
 
 其中 $C$ 為某個有限常數。阻尼與近似求解會影響進入此區域前，以及在其中實際達到的收斂速率。[^convergence][^large-scale]
 
+### 使用牛頓減量前，先檢查近似求解
+
+在某個迭代點，將梯度與海森矩陣寫成 $g$ 與 $H$。對近似方向 $\tilde p$，線性系統的殘差為 $r=H\tilde p+g$。左乘 $\tilde p^\top$ 可得
+
+$$
+g^\top\tilde p=-\tilde p^\top H\tilde p+\tilde p^\top r.
+$$
+
+因此，精確牛頓減量等式中的兩個表示式可能不再相等。這個特定方向的模型預測改善量為
+
+$$
+\begin{aligned}
+\Delta m&=m(0)-m(\tilde p)\\
+&=-g^\top\tilde p-\tfrac12\tilde p^\top H\tilde p.
+\end{aligned}
+$$
+
+相對歐幾里得殘差衡量求解精度，$g^\top\tilde p$ 的正負則檢查下降性。單憑殘差界，不能保證任意近似向量都是下降方向。[^inexact-check]
+
+考慮**人工構造的二次函數** $m(p)=g^\top p+\tfrac12p^\top Hp$，其中
+
+$$
+\begin{aligned}
+H&=\operatorname{diag}(1,10^6),\\
+g&=(1,100)^\top,\\
+p_*&=(-1,-10^{-4})^\top,\\
+\tilde p&=(0.1,-10^{-4})^\top.
+\end{aligned}
+$$
+
+此處 $p_*$ 是精確的牛頓方向。近似向量的殘差為 $r=(1.1,0)^\top$，相對殘差因此為 $1.1/\sqrt{10001}\approx0.011$，低於容許值 $0.02$：
+
+| 方向 | 相對殘差 $\|r\|_2/\|g\|_2$ | 斜率 $g^\top p$ | 變化 $m(p)-m(0)$ |
+| --- | --- | --- | --- |
+| 精確 $p_*$ | 0 | −1.01 | −0.505 |
+| 人工構造的 $\tilde p$ | ≈0.011 | +0.09 | +0.10 |
+
+梯度的第二個座標很大，使第一個座標的誤差在此範數檢查中被掩蓋。對近似向量，$-g^\top\tilde p=-0.09$，但 $\tilde p^\top H\tilde p=0.02$。預測改善量是 $-0.10$，表示模型預測目標會增加。而且，任何正阻尼步長都會產生 $0.09\alpha+0.01\alpha^2>0$ 的變化，回溯線搜尋無法修復這個特定的上升方向。
+
+這些是精確的教學計算，並非求解器實測。在精確算術及正定系統下，從零向量初始化的共軛梯度法具有額外的下降結構；此處沒有把人工向量宣稱為該方法的某次迭代。除了殘差檢查，也須考量求解器的假設與控制機制。[^inexact-check]
+
 ## 教學動畫：曲率調整的牛頓更新
 
 <div class="concept-motion-scroll" style="overflow-x:auto;max-width:100%" tabindex="0">
@@ -147,6 +188,8 @@ $$
 [^line-search]: Boyd 與 Vandenberghe（2004）第 9.2 節與修訂版講義第 9.10 頁說明回溯線搜尋。
 [^convergence]: Boyd 與 Vandenberghe（2004）第 9.5.3 節與修訂版講義第 9.25 至 9.26 頁，列出古典收斂分析中的正定性與海森矩陣 Lipschitz 條件。
 [^large-scale]: Bottou 等人（2018）第 6.1 節討論無海森矩陣的近似牛頓法、求解精度與非凸曲率。
+
+[^inexact-check]: Bottou 等人（2018）第 6.1 節與演算法 6.1 討論近似求解、殘差停止條件及從零初始化的共軛梯度法；Boyd 與 Vandenberghe（2004）第 9.5.1 節給出精確牛頓減量等式。兩者皆列於下方參考文獻。本節的殘差等式與反例則由代數直接計算。
 
 ## 參考文獻
 
