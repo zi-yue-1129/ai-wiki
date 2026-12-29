@@ -27,7 +27,7 @@ Semantic segmentation methods such as [FCN](fcn.md) label every pixel by class, 
 
 ## Core idea
 
-Mask R-CNN keeps the two-stage structure of Faster R-CNN. A region proposal network proposes candidate regions, and for each region the network extracts features and predicts a class and a refined box. The new step is a small fully convolutional branch that predicts a binary mask for each region of interest (RoI). The mask branch runs in parallel with the box branch, so the mask prediction does not change how the boxes are found. The paper reports that the method adds only a small overhead to Faster R-CNN and runs at 5 frames per second.
+Mask R-CNN keeps the two-stage structure of Faster R-CNN. A region proposal network proposes candidate regions, and for each region the network extracts features and predicts a class and a refined box. The new step is a small fully convolutional branch that predicts a binary mask for each region of interest (RoI). During training, the mask branch runs in parallel with the box branch. At inference, the paper applies the mask branch to detection boxes after box prediction and non-maximum suppression (NMS).[^mask-supervision] The paper reports that the method adds only a small overhead to Faster R-CNN and runs at 5 frames per second.
 
 Two design choices matter most.
 
@@ -61,7 +61,7 @@ This deliberately simplified, synthetic 4 × 4 feature map illustrates the **2D 
 
 ## Equation and procedure
 
-Each sampled RoI carries a multi-task loss
+Each sampled training RoI carries a multi-task loss
 
 $$
 \mathcal{L} = \mathcal{L}_{\text{cls}} + \mathcal{L}_{\text{box}} + \mathcal{L}_{\text{mask}},
@@ -73,15 +73,56 @@ $$
 \mathcal{L}_{\text{mask}} = -\frac{1}{m^2}\sum_{i,j}\Big[\,y_{ij}\log \hat{y}^{k}_{ij} + (1-y_{ij})\log\big(1-\hat{y}^{k}_{ij}\big)\Big],
 $$
 
-where $y_{ij}$ is the ground-truth mask value and $\hat{y}^{k}_{ij}$ the predicted probability for class $k$.
+where $y_{ij}$ is the ground-truth mask value and $\hat{y}^{k}_{ij}$ the predicted probability for class $k$. This mask formula applies only to positive RoIs.[^mask-supervision]
 
-The procedure for one image is:
+### Which RoIs and mask channels receive supervision?
+
+The paper defines the mask loss only for **positive training RoIs** (box IoU at least 0.5 with a ground-truth box in its setup). A negative RoI has no mask-loss contribution; it is not trained as an all-zero mask.[^mask-supervision]
+
+| Stage | Mask channel used | Mask supervision |
+|---|---|---|
+| Positive training RoI | Ground-truth class $k$ | Binary target for the matched instance |
+| Negative training RoI | None | No mask loss |
+| Inference | Class predicted by the classifier | No training loss |
+
+For a positive RoI, the other class channels are excluded from this RoI's mask loss.[^mask-supervision] This concerns the **direct mask-loss gradient at those output channels**; shared features can still change through the selected channel and other losses.
+
+Consider an **invented positive RoI** with a $2\times2$ target $Y$ and predicted probabilities $\hat Y^k$:
+
+$$
+\begin{aligned}
+Y &= \begin{bmatrix}1&1\\0&0\end{bmatrix},\\
+\hat Y^k &= \begin{bmatrix}0.9&0.8\\0.1&0.2\end{bmatrix}.
+\end{aligned}
+$$
+
+Using natural logarithms, its average mask loss is
+
+$$
+\begin{aligned}
+\mathcal L_{\text{mask}}
+&=-\frac{2\log(0.9)+2\log(0.8)}{4}\\
+&\approx 0.16425.
+\end{aligned}
+$$
+
+For each selected-channel logit (the input to the sigmoid), the derivative is $(\hat y^k_{ij}-y_{ij})/4$. In row order, the four derivatives are
+
+$$
+(-0.025,\;-0.05,\;0.025,\;0.05).
+$$
+
+Changing an unselected channel's probabilities leaves this example's mask loss unchanged. If the RoI were negative, this mask calculation would be skipped, rather than replacing $Y$ with zeros. These values illustrate loss routing, not measured model performance or full mini-batch loss normalisation.
+
+[^mask-supervision]: He et al., *Mask R-CNN* (2017), listed in References; see §3 (mask loss) and §3.1 (training and inference) in the [full paper](https://arxiv.org/pdf/1703.06870).
+
+The procedure for one image, distinguishing training from inference, is:
 
 1. The backbone network computes a feature map.
 2. The region proposal network proposes candidate boxes.
 3. RoIAlign extracts a fixed-size feature grid for each proposal.
-4. The class and box branches predict a label and a refined box. The mask branch predicts a per-class mask for the same RoI.
-5. At inference, the mask for the predicted class is kept and resized to the box.
+4. During training, the class, box and mask branches process the RoI in parallel.
+5. At inference, run the box branch and NMS first, then the mask branch on retained detection boxes. Keep the predicted class's mask, resize its probabilities to the box, then binarise at 0.5.[^mask-supervision]
 
 ## Results
 
