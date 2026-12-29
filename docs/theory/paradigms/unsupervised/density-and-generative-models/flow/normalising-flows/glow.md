@@ -32,6 +32,45 @@ Kingma and Dhariwal (2018) build a deeper flow out of the Real NVP coupling laye
 
 One flow step is actnorm, then an invertible 1×1 convolution, then an affine coupling layer. For an \(h \times w\) feature map, the 1×1 convolution contributes \(h\,w\,\log\lvert\det W\rvert\) to the log-determinant. Steps are stacked in the same multi-scale design as Real NVP, with squeezing and factoring out at each scale. Training maximises the exact log-likelihood.
 
+### Channel mixing and the spatial multiplier
+
+At each spatial position, regard the $C$ channels as a column vector. A bias-free 1×1 convolution applies the same invertible $C\times C$ matrix:[^mixing]
+
+$$
+y_{i,j}=W x_{i,j}.
+$$
+
+It mixes channels at a position; it does not directly combine neighbouring spatial positions. For an $H\times W_{\!s}$ feature map, the full Jacobian $J_f$ has one copy of the channel matrix per position. Writing the spatial width as $W_{\!s}$ keeps it distinct from the matrix $W$:
+
+$$
+\begin{aligned}
+\log|\det J_f|&=H W_{\!s}\log|\det W|,\\
+\log p_X(x)&=\log p_Y(f(x))\\
+&\quad+\log|\det J_f|.
+\end{aligned}
+$$
+
+This uses the data-to-latent direction $y=f(x)$. The inverse transformation has the opposite log-determinant. All logarithms here are natural logarithms.[^mixing]
+
+### A two-channel example
+
+Take an **illustrative** channel matrix
+
+$$
+W=\begin{pmatrix}1&1\\0&2\end{pmatrix}.
+$$
+
+A vector $(3,4)^\top$ maps to $(7,8)^\top$. Recover it using $x_2=y_2/2$ and $x_1=y_1-y_2/2$. The determinant is $2$, so on a feature map with $H=2$ and $W_{\!s}=3$:
+
+| Transformation | Full log-determinant |
+|---|---|
+| Forward channel mixing | $6\log 2$ |
+| Inverse channel mixing | $-6\log 2$ |
+
+The single-position contribution is $\log 2$; the six-position contribution is $6\log 2$. These are exact toy calculations, not trained Glow weights or likelihood measurements. Invertibility requires a nonzero determinant; a singular channel matrix loses information and cannot supply this inverse.
+
+[^mixing]: Kingma and Dhariwal (2018), listed in References; see §2, §3.2 and Table 1 in the [conference paper](https://proceedings.neurips.cc/paper_files/paper/2018/file/d139db6a236200b21cc7f752979132d0-Paper.pdf#page=3). The example expands the channel transform and change-of-variables calculation.
+
 ## Key methods
 
 ### Glow (Kingma & Dhariwal, 2018)
