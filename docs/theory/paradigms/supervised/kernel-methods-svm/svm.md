@@ -21,7 +21,7 @@ aliases:
 
 # Support Vector Machines
 
-A support vector machine (SVM) is a classifier that chooses, among all boundaries that separate the classes, the one with the widest margin. It can draw non-linear boundaries by working with a kernel instead of explicit features. The family-level picture of kernel methods is on the [Support Vector Machines and Kernel Methods](index.md) page.
+A support vector machine (SVM) learns a decision score by balancing a wide margin against penalties for margin violations. It can draw non-linear boundaries by working with a kernel instead of explicit features. The family-level picture of kernel methods is on the [Support Vector Machines and Kernel Methods](index.md) page.
 
 ## Overview
 
@@ -31,37 +31,78 @@ Boser, Guyon and Vapnik (1992) gave a training algorithm that maximises the marg
 
 ## Key concepts
 
-- **Margin**: the distance between the decision boundary and the nearest training points. For a hyperplane \(w^\top x + b = 0\), the gap between the two supporting hyperplanes is \(2/\lVert w\rVert\).
-- **Support vectors**: training points on or inside the margin. Only they have non-zero weights in the solution.
-- **Slack and soft margin**: slack variables \(\xi_i \ge 0\) let some points violate the margin, and a constant \(C\) sets the cost of those violations.
-- **Hinge loss**: the penalty \(\max(0, 1 - y f(x))\) that the soft-margin objective applies to each point.
-- **Kernel**: a function \(k(x, x') = \langle \phi(x), \phi(x') \rangle\) that equals an inner product in a feature space \(\phi\), which is never computed directly. A valid kernel is symmetric and positive semi-definite (Mercer's condition).
+- **Margin**: for a nonzero linear weight vector $w$, the decision boundary is $w^\top x+b=0$ and the two unit-level hyperplanes are $w^\top x+b=\pm1$. Their gap is $2/\lVert w\rVert$; soft-margin training points may lie inside this gap.
+- **Support vectors**: training points with nonzero dual weights $\alpha_i$. At an optimum, a point with $y_i f(x_i)>1$ has zero weight.
+- **Slack and soft margin**: slack variables $\xi_i \ge 0$ let some points violate the margin, and a constant $C$ sets the cost of those violations.
+- **Hinge loss**: the penalty $\max(0, 1 - y f(x))$ that the soft-margin objective applies to each point.
+- **Kernel**: a function $k(x, x') = \langle \phi(x), \phi(x') \rangle$ that equals an inner product in a feature space $\phi$, which is never computed directly. A valid kernel is symmetric and positive semi-definite (Mercer's condition).
 
 ## How it works
 
-The soft-margin problem in primal form is
+For binary labels $y_i\in\{-1,+1\}$ and $C>0$, the soft-margin problem in primal form is[^svm-score]
 
-\[
+$$
 \min_{w, b, \xi}\ \tfrac12\lVert w\rVert^2 + C\sum_{i=1}^{n}\xi_i \quad \text{subject to}\quad y_i\big(w^\top\phi(x_i) + b\big) \ge 1 - \xi_i,\ \ \xi_i \ge 0
-\]
+$$
 
 Its dual depends on the data only through kernel values:
 
-\[
+$$
 \max_{\alpha}\ \sum_{i}\alpha_i - \tfrac12\sum_{i,j}\alpha_i\alpha_j\,y_i y_j\,k(x_i,x_j) \quad \text{subject to}\quad 0 \le \alpha_i \le C,\ \ \sum_i \alpha_i y_i = 0
-\]
+$$
 
-Prediction uses only the support vectors, the points with \(\alpha_i > 0\):
+Prediction computes a real-valued decision score from the support vectors, the points with $\alpha_i>0$, then takes its sign for the label:[^svm-score]
 
-\[
-f(x) = \operatorname{sign}\Big(\sum_{i} \alpha_i\, y_i\, k(x_i, x) + b\Big)
-\]
+$$
+f(x)=\sum_i\alpha_i y_i k(x_i,x)+b,\qquad \hat y(x)=\operatorname{sign}(f(x)).
+$$
 
 The usual kernels are linear, polynomial and Gaussian (RBF):
 
-- Linear: \(k(x, x') = x^\top x'\).
-- Polynomial: \(k(x, x') = (x^\top x' + c)^p\).
-- Gaussian (RBF): \(k(x, x') = \exp(-\gamma\lVert x - x'\rVert^2)\).
+- Linear: $k(x, x') = x^\top x'$.
+- Polynomial: $k(x, x') = (x^\top x' + c)^p$.
+- Gaussian (RBF): $k(x, x') = \exp(-\gamma\lVert x - x'\rVert^2)$.
+
+## What the support-vector weights mean
+
+For the displayed binary C-SVC problem, put $m_i=y_i f(x_i)$. At an optimum with $C>0$, each slack is the hinge loss:
+
+$$\xi_i=\max(0,1-m_i).$$
+
+The Karush–Kuhn–Tucker (KKT) complementarity conditions include[^svm-kkt]
+
+$$\alpha_i(m_i-1+\xi_i)=0,\qquad (C-\alpha_i)\xi_i=0.$$
+
+Together with primal and dual feasibility, these imply:
+
+| Dual weight at an optimum | Functional margin | Slack / hinge loss |
+| --- | --- | --- |
+| $\alpha_i=0$ | $m_i\ge1$ | $0$ |
+| $0<\alpha_i<C$ | $m_i=1$ | $0$ |
+| $\alpha_i=C$ | $m_i\le1$ | $1-m_i$ |
+
+The equality cases matter: a point at $m_i=1$ need not have a nonzero weight, and a weight at $C$ need not indicate a classification error. Points with $0<m_i<1$ are correctly classified but violate the unit margin. A negative margin indicates an incorrect sign; at zero, the score is tied.
+
+### An exact soft-margin example
+
+These six one-dimensional training points form an **invented, analytically checked example**. Use the linear kernel, $C=1/2$, $w=1$ and $b=0$, so $f(x)=x$.
+
+| $x_i$ | $y_i$ | $m_i=y_i f(x_i)$ | $\alpha_i$ | $\xi_i$ |
+| --- | --- | --- | --- | --- |
+| $-2$ | $-1$ | $2$ | $0$ | $0$ |
+| $-1$ | $-1$ | $1$ | $1/4$ | $0$ |
+| $-1/2$ | $-1$ | $1/2$ | $1/2$ | $1/2$ |
+| $1/2$ | $1$ | $1/2$ | $1/2$ | $1/2$ |
+| $1$ | $1$ | $1$ | $1/4$ | $0$ |
+| $2$ | $1$ | $2$ | $0$ | $0$ |
+
+The table satisfies both sets of constraints and both complementarity equations. It also gives $\sum_i\alpha_i y_i=0$ and $\sum_i\alpha_i y_i x_i=1=w$. The primal and dual objective values agree:
+
+$$P=\tfrac12 w^2+C\sum_i\xi_i=1,\qquad D=\sum_i\alpha_i-\tfrac12\left(\sum_i\alpha_i y_i x_i\right)^2=1.$$
+
+Primal feasibility, dual feasibility and equal objective values certify optimality for this convex linear-kernel problem. This is an exact constructed solution, not a solver benchmark or a claim that the optimum is unique.
+
+All six labels are predicted correctly. Nevertheless, the two points at $x=\pm1/2$ have hinge loss $1/2$ and weights at $C$. Replacing the real-valued $f(x)$ by its predicted sign inside the hinge loss would incorrectly report zero loss for these points. Soft-margin SVM can therefore accept margin violations even on a separable dataset.
 
 ## Margin-to-hinge visual walkthrough
 
@@ -81,11 +122,11 @@ The blue and teal points are **fixed, synthetic examples**. Only the orange posi
 
 - **Problem:** A maximum-margin classifier generalises well, but it needs a non-linear boundary. Computing a high-dimensional feature map explicitly is expensive, so the method must work without it.
 - **Core idea:** Train the maximum-margin classifier through its dual form, where the data appear only as inner products. Replacing each inner product with a kernel evaluates the classifier in a feature space without constructing it. The solution is a linear combination of the supporting patterns.
-- **Equation or algorithm:** the hard-margin dual. It is the soft-margin dual above with the upper bound \(C\) removed and \(\alpha_i \ge 0\):
+- **Equation or algorithm:** the hard-margin dual. It is the soft-margin dual above with the upper bound $C$ removed and $\alpha_i \ge 0$:
 
-\[
+$$
 \max_{\alpha}\ \sum_{i}\alpha_i - \tfrac12\sum_{i,j}\alpha_i\alpha_j\,y_i y_j\,k(x_i,x_j) \quad \text{subject to}\quad \alpha_i \ge 0,\ \ \sum_i \alpha_i y_i = 0
-\]
+$$
 
 - **Results:** The paper reports experiments on handwritten digit databases. The abstract gives no error figures, and the paper's tables were not checked in this pass, so no values are stated here.
 - **Limitations:** The hard-margin form requires separable data. Training solves a quadratic programme over all training points, so the cost grows quickly with the number of examples.
@@ -93,10 +134,10 @@ The blue and teal points are **fixed, synthetic examples**. Only the orange posi
 ### Support-vector networks (Cortes & Vapnik, 1995)
 
 - **Problem:** Real training data are rarely separable, so the hard-margin problem may have no solution. The method needs to allow some errors while keeping the margin idea.
-- **Core idea:** Extend the margin method to non-separable data. Inputs are mapped into a very high-dimensional feature space, where a linear decision surface is built. Each violation is charged through slack variables and the constant \(C\).
+- **Core idea:** Extend the margin method to non-separable data. Inputs are mapped into a very high-dimensional feature space, where a linear decision surface is built. Each violation is charged through slack variables and the constant $C$.
 - **Equation or algorithm:** the soft-margin primal and dual, and the kernel decision function, as given in How it works.
 - **Results:** The abstract mentions a benchmark on optical character recognition but gives no error rates, so none are stated here.
-- **Limitations:** The constant \(C\) and the kernel parameters, such as \(\gamma\) for the RBF kernel, must be tuned, usually by cross-validation. On noisy data the number of support vectors, and with it the prediction cost, can grow. Training cost still rises quickly with the number of examples.
+- **Limitations:** The constant $C$ and the kernel parameters, such as $\gamma$ for the RBF kernel, must be tuned, usually by cross-validation. On noisy data the number of support vectors, and with it the prediction cost, can grow. Training cost still rises quickly with the number of examples.
 
 ## Connections
 
@@ -110,7 +151,10 @@ The blue and teal points are **fixed, synthetic examples**. Only the orange posi
 ## Open questions
 
 - Learned deep features can replace hand-chosen kernels. When is a fixed kernel still the better choice, especially with little data?
-- How should \(C\) and the kernel width be set when the data are too large for repeated cross-validation?
+- How should $C$ and the kernel width be set when the data are too large for repeated cross-validation?
+
+[^svm-score]: Chang & Lin, *LIBSVM* (below), §2.1 gives the binary C-SVC primal, dual and prediction formulas. https://www.csie.ntu.edu.tw/~cjlin/papers/libsvm.pdf
+[^svm-kkt]: Schölkopf & Smola (2003, below), §4, especially equations (37)–(41), covers soft margins, dual bounds and complementarity; the table follows from these conditions. https://alex.smola.org/papers/2003/SchSmo03c.pdf
 
 ## References
 
@@ -121,8 +165,10 @@ The blue and teal points are **fixed, synthetic examples**. Only the orange posi
 
 ### Surveys and textbooks
 
+- Schölkopf, B. & Smola, A. J. (2003). *A Short Introduction to Learning with Kernels*. In *Advanced Lectures on Machine Learning*. https://alex.smola.org/papers/2003/SchSmo03c.pdf — Author-hosted tutorial deriving margin classifiers, soft-margin dual bounds and complementarity.
+
 - Vapnik, V. N. (1995). *The Nature of Statistical Learning Theory*. Springer. https://doi.org/10.1007/978-1-4757-2440-0 — The statistical learning theory behind margin-based generalisation.
-- Schölkopf, B. & Smola, A. J. (2002). *Learning with Kernels*. MIT Press. https://dblp.uni-trier.de/rec/books/lib/ScholkopfS02.html — Standard text on kernels, support vector machines and their theory and algorithms.
+- Schölkopf, B. & Smola, A. J. (2002). *Learning with Kernels*. MIT Press. https://mitpress.mit.edu/9780262194754/learning-with-kernels/ — Standard text on kernels, support vector machines and their theory and algorithms.
 
 ### Articles and documentation
 
