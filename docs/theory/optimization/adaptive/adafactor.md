@@ -27,10 +27,10 @@ The memory used by per-parameter second moments equals the number of parameters.
 
 ## Core idea
 
-For a matrix parameter \(W \in \mathbb{R}^{n \times m}\), the second moment of the squared gradient, \(V\), is approximated by a rank-one factorisation built from its row sums \(R\) and column sums \(C\):
+For a matrix parameter \(W \in \mathbb{R}^{n \times m}\), the second-moment estimate of the gradient, \(V\), is approximated by a rank-one factorisation built from its row sums \(R\) and column sums \(C\):
 
 \[
-\hat V_{ij} \approx \frac{R_i\, C_j}{\sum_k R_k}.
+\hat V_{ij} = \frac{R_i\, C_j}{\sum_k R_k}.
 \]
 
 Only \(n + m\) values are stored instead of \(n m\). Vectors, such as biases, keep a full second moment, because the factorisation does not apply to them.
@@ -50,7 +50,42 @@ Use **Play/Pause, Previous/Next, the seek slider, and 0.5×/1×/2× playback spe
 
 ## Algorithm
 
-At each step, update the row and column sums of the squared gradients with an exponential average, form the factored estimate \(\hat V\), and scale the gradient by \(1/\sqrt{\hat V}\). The paper also uses an update-clipping rule and a relative step size, which this page does not reproduce in full.
+At each step, update the row and column sums of the squared gradients with an exponential average, form the factored estimate \(\hat V\), and scale the gradient by \(1/\sqrt{\hat V}\). The update-clipping stage is detailed below; the relative step-size schedule is not reproduced in full.
+
+### Update clipping acts after adaptive scaling
+
+Let $G$ be a gradient tensor and $\hat V$ its positive second-moment estimate. First form the elementwise scaled direction $U=G/\sqrt{\hat V}$. Adafactor clips this direction separately for each parameter matrix or vector, before multiplying by the step size.[^clip]
+
+For a tensor with $N$ entries, define
+
+$$
+\operatorname{RMS}(U)
+=\sqrt{\frac{1}{N}\sum_{i=1}^{N}U_i^2}.
+$$
+
+With threshold $d>0$, use
+
+$$
+\widetilde U
+=\frac{U}{\max(1,\operatorname{RMS}(U)/d)}.
+$$
+
+The resulting direction has RMS at most $d$. This is not a cap on every entry or on the whole model's gradient norm. Clipping raw gradients before adaptive scaling is a different operation, because the second-moment denominator can change their relative sizes.[^clip]
+
+### A two-entry example
+
+For a **constructed example**, take $G=(3,8)$ and $\hat V=(1,4)$. Then $U=(3,4)$ and $\operatorname{RMS}(U)=5/\sqrt{2}$. With $d=1$:
+
+| Entry | Before clipping | After clipping |
+|---|---|---|
+| 1 | $3$ | $3\sqrt{2}/5$ |
+| 2 | $4$ | $4\sqrt{2}/5$ |
+
+The clipped values are approximately $(0.8485,1.1314)$. Their RMS is exactly 1 even though the second entry exceeds 1. Their ratio remains $3:4$, since both receive the same divisor.
+
+The parameter change is subsequently $-\alpha\widetilde U$, so its RMS is at most $\alpha d$ for a positive step size $\alpha$. The paper's parameter-scale and relative-step rules determine that step size separately. An all-zero direction stays zero because the clipping divisor is 1. These are illustrative calculations, not model measurements.
+
+[^clip]: Shazeer and Stern (2018), §6, §6.1 and Algorithm 4, listed in References; the [full paper](https://proceedings.mlr.press/v80/shazeer18a/shazeer18a.pdf) defines clipping of the adaptively scaled update and distinguishes it from gradient clipping.
 
 ## Key results
 
