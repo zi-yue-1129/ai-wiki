@@ -23,28 +23,68 @@ Go has a far larger space of legal positions than chess, and a position's value 
 ## Key concepts
 
 - **Policy network**: given a position, outputs a probability for each legal move. It proposes which moves are worth examining.
-- **Value network**: given a position, estimates the probability that the player to move will win. It judges positions without playing them to the end.
+- **Value network**: predicts the expected outcome for the player to move, on a scale from loss ($-1$) to win ($+1$).[^search-2016]
 - **Monte Carlo tree search (MCTS)**: builds a search tree by simulating games from the current position, guided by the policy and evaluated by the value network.
 - **Self-play**: the networks improve by playing against earlier versions of themselves.
 
 ## Core idea
 
-The policy network narrows the set of moves the search considers, and the value network replaces many random game playouts with a single learned judgement of each position. Search then chooses the move with the best combined evidence. Neither network alone is enough: the policy keeps the search focused, and the value keeps it from playing out every line to the end.
+The policy guides search; the value network and fast game rollouts jointly evaluate positions. Search combines these signals to choose a move.[^search-2016]
 
 ## Algorithm
 
 1. **Supervised policy.** Train a policy network to predict moves from a database of expert human games.
 2. **Reinforcement-learning policy.** Improve that policy by self-play, playing the current network against a pool of earlier versions and updating it from the results.
 3. **Value network.** Train a value network on positions sampled from self-play games, with the eventual game outcome as the target.
-4. **Search.** At each move, run MCTS. Each simulation selects an edge by a rule that balances the value estimate and the policy prior, expands a new position, evaluates it with the value network, and backs the result up the tree.
+4. **Search.** Run MCTS with supervised-policy priors, combining value predictions and fast rollout results at leaves and backing evaluations up the tree.[^search-2016]
 
 The selection rule in the paper has the form
 
-```latex
-a_t = \arg\max_a \left( Q(s_t, a) + u(s_t, a) \right), \qquad u(s, a) \propto \frac{P(s, a)}{1 + N(s, a)}
-```
+$$
+\begin{aligned}
+a_t &= \arg\max_a \left( Q(s_t, a) + u(s_t, a) \right),\\
+u(s,a) &\propto \frac{P(s,a)}{1+N(s,a)}.
+\end{aligned}
+$$
 
-where \(Q\) is the average value of simulations through an edge, \(P\) is the policy prior and \(N\) is the visit count.
+where $Q$ is the average value of simulations through an edge, $P$ is the policy prior and $N$ is the visit count.[^search-2016]
+
+### Network roles and leaf evaluation
+
+The 2016 system uses distinct policies for training and search.[^search-2016]
+
+| Component | Role |
+|---|---|
+| Supervised policy $p_\sigma$ | Supplies search priors $P$. |
+| Reinforcement-learning policy $p_\rho$ | Generates self-play data for value training. |
+| Fast rollout policy $p_\pi$ | Plays from the leaf to a terminal result. |
+| Value network $v_\theta$ | Predicts expected game outcome. |
+
+At a leaf $s_L$, combine the value prediction and rollout outcome $z_L$, expressed from the same player's perspective:
+
+$$
+V(s_L)=(1-\lambda)v_\theta(s_L)+\lambda z_L.
+$$
+
+The paper's configuration uses $\lambda=0.5$.[^search-2016] For an **invented example**, $v_\theta(s_L)=0.6$ and a losing rollout $z_L=-1$ give
+
+$$
+V(s_L)=0.5(0.6)+0.5(-1)=-0.2.
+$$
+
+The prediction is on a win/loss scale: if outcomes are only $+1$ and $-1$, a value of $0.6$ corresponds to an estimated win probability $(0.6+1)/2=0.8$. This conversion does not establish that the estimate is calibrated.
+
+After search, AlphaGo plays the root move with the largest visit count.[^search-2016] Consider these **invented root statistics**:
+
+| Move | Prior $P$ | Mean value $Q$ | Visits $N$ |
+|---|---:|---:|---:|
+| A | 0.6 | 0.2 | 40 |
+| B | 0.3 | 0.5 | 60 |
+| C | 0.1 | 0.7 | 10 |
+
+The choice is B: it has the most visits. A has the largest prior and C the largest mean value; neither is the final selection criterion. These numbers illustrate the rule, not an actual search trace or measured AlphaGo performance.
+
+[^search-2016]: Silver et al. (2016), listed in References; see Figure 1, “Searching with policy and value networks”, Methods (search algorithm), and Extended Data Table 5 in the [authors' full paper](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf).
 
 ## Results
 
