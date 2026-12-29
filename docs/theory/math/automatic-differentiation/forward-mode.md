@@ -138,13 +138,74 @@ x_{t+1}=\tfrac12 x_t+1,\qquad \dot x_{t+1}=\tfrac12\dot x_t.
 
 The two synchronized curves show \(x_t=2+2^{1-t}\) approaching the fixed point \(2\) and \(\dot x_t=2^{-t}\) shrinking to zero. At \(t=5\), \(x_5=2.0625\) while \(\dot x_5=0.03125\). **Do not conflate state convergence with sensitivity:** the orange curve is the derivative with respect to the initial state, not the state itself. These are exact hand-calculated toy values, not measurements from a learned model. On MkDocs the shared player supports Play/Pause and keyboard activation; reduced-motion visitors initially see the still.
 
+### Finite iterations and the fixed-point JVP
+
+The loop above differentiates with respect to its **initial state**. A solver may instead depend on a parameter at every iteration. Differentiating a fixed number of iterations gives the derivative of that finite computation; implicitly differentiating its fixed-point equation targets the solution map. These are different objects before convergence.[^implicit]
+
+For a **constructed scalar example**, hold the initial state at zero, vary the coefficient $a$ with seed $\dot a=1$, and keep the constant term fixed:
+
+$$
+\begin{aligned}
+x_0&=0,&x_{t+1}&=a x_t+1,\\
+s_0&=0,&s_{t+1}&=x_t+a s_t,
+\end{aligned}
+$$
+
+where $s_t=\partial x_t/\partial a$. The term $x_t$ comes from differentiating the coefficient; omitting it incorrectly treats the coefficient as constant and leaves this parameter tangent at zero. For a fixed integer $T\geq0$, the finite output and its JVP are
+
+$$
+\begin{aligned}
+x_T(a)&=\sum_{j=0}^{T-1}a^j,\\
+s_T(a)&=\sum_{j=1}^{T-1}j a^{j-1}.
+\end{aligned}
+$$
+
+Empty sums are zero. At $a=1/2$, exact arithmetic gives:
+
+| Iterations $T$ | State $x_T$ | Parameter JVP $s_T$ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 0 |
+| 2 | 1.5 | 1 |
+| 4 | 1.875 | 2.75 |
+| 8 | 1.9921875 | 3.859375 |
+
+For $|a|<1$, the fixed point is $x_*(a)=1/(1-a)$. Differentiating $x_*=a x_*+1$ gives $(1-a)s_*=x_*$, hence $s_*(1/2)=4$. Both finite sequences converge to their fixed-point values, but their errors at $a=1/2$ differ:
+
+$$
+\begin{aligned}
+2-x_T&=2^{1-T},\\
+4-s_T&=(T+1)2^{2-T}.
+\end{aligned}
+$$
+
+At eight iterations the relative state error is $1/256$, while the relative JVP error is $9/256$. A state close to its limit therefore need not meet the same relative accuracy target for its derivative. These are analytic teaching values, not measured solver performance.
+
+More generally, let a continuously differentiable map $g$ define a local solution branch by $x_*(\theta)=g(x_*(\theta),\theta)$. For parameter seed $v$, its JVP $w=J_{x_*}(\theta)v$ satisfies
+
+$$
+(I-G_x)w=G_\theta v,
+$$
+
+where $G_x=\partial_x g(x_*,\theta)$ and $G_\theta=\partial_\theta g(x_*,\theta)$. The implicit function theorem requires $I-G_x$ to be nonsingular here. Computing this JVP entails a linear solve; it does not require forming the full solution Jacobian.[^implicit] At an approximate root, the implicit derivative also has approximation error. State convergence alone is not a general justification for interchanging a limit and differentiation.
+
+Specify whether the intended derivative is that of **$T$ fixed iterations** or the **solution equation**, and check derivative accuracy separately. If a tolerance determines $T$ through comparisons, ordinary branchwise AD does not differentiate that discrete stopping decision.
+
+[^implicit]: Blondel et al., *Efficient and Modular Implicit Differentiation* (2022), in References: Section 1 contrasts unrolled iterations with solution differentiation; Section 2.1 derives fixed-point JVPs from a linear system, and Section 3 studies approximate-solution Jacobian errors.
+
 ### Forward-over-reverse: differentiate the gradient along a direction
 
 <div style="max-width:100%;overflow-x:auto" role="group" tabindex="0" aria-label="Horizontally scrollable Hessian-vector product teaching animation">
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-hessian-vector-still.svg" alt="Synchronized dots move along a seed direction in input space and its image in gradient space; the gradient directional derivative is Hessian-vector product (1,-3)." style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12-second animated SVG](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg).* For the synthetic quadratic \(f(x,y)=x^2+xy+2y^2\), first obtain its gradient \(g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y)\). At \(p=(1,1)\), follow the seed \(v=(1,-1)\). The left marker moves along \(p(t)=(1+t,1-t)\) while the right marker follows
+*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-hessian-vector-still.svg) · [12-second animated SVG](../../../assets/concept-animations/forward-ad-hessian-vector-motion.svg).* For the synthetic quadratic \(f(x,y)=x^2+xy+2y^2\), first obtain its gradient:
+
+$$
+g(x,y)=\nabla f(x,y)=(2x+y,\ x+4y).
+$$
+
+At \(p=(1,1)\), follow the seed \(v=(1,-1)\). The left marker moves along \(p(t)=(1+t,1-t)\) while the right marker follows
 
 \[
 g(p(t))=(3+t,\ 5-3t),\qquad
@@ -192,7 +253,17 @@ The highlighted teal seed \(s_A=(1,1,0,0)^\top\) gives \(Js_A=(1,3,5,7)^\top\); 
 <img data-source-asset-urls src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" data-motion-src="../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg" data-still-src="../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg" alt="Three probability bars redistribute continuously as one logit rises and another falls; the tangent vector at the centre has components 0.375, minus 0.0625, minus 0.3125, summing to zero." style="width:800px;min-width:800px;max-width:none;height:auto">
 </div>
 
-*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10-second animated SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg).* For a **synthetic**, three-class softmax, take $z(0)=(\ln 2,0,0)$, $p(0)=(1/2,1/4,1/4)$, and tangent seed $v=(1,0,-1)$. Each output depends on every logit through the normalization denominator. Differentiating the softmax gives
+*Original CC BY-SA 4.0 teaching motion. [GitHub static fallback](../../../assets/concept-animations/forward-ad-softmax-tangent-still.svg) · [10-second animated SVG](../../../assets/concept-animations/forward-ad-softmax-tangent-motion.svg).* For a **synthetic**, three-class softmax, use the logits, probabilities and tangent seed
+
+$$
+\begin{aligned}
+z(0)&=(\ln 2,0,0),\\
+p(0)&=(1/2,1/4,1/4),\\
+v&=(1,0,-1).
+\end{aligned}
+$$
+
+ Each output depends on every logit through the normalization denominator. Differentiating the softmax gives
 
 $$
 \dot p_i=p_i\left(v_i-\sum_j p_jv_j\right),\qquad
@@ -259,7 +330,16 @@ As \(h\) decreases from \(1\) to \(0.2\), the secant endpoints converge toward t
 J_u(x)v=\frac{(I-uu^\top)v}{\|x\|}.
 \]
 
-At the synthetic input \(x=(3,4)\), set \(u=(3/5,4/5)\), its orthogonal unit vector \(q=(-4/5,3/5)\), and \(v(\theta)=\cos\theta\,u+\sin\theta\,q\). The resulting directional derivative is exactly \(J_u(x)v(\theta)=(\sin\theta/5)q\). The teal radial component is **annihilated**, while the purple tangential component survives. The animation samples the rotation of \(v\) and linearly interpolates the arrow endpoints between radial (zero JVP) and tangential (JVP norm \(1/5\)); its right-hand tangent arrow is **magnified fivefold for visibility**, not a change in the derivative. Intermediate arrow geometry approximates the exact rotation; the formulas and sampled frames are exact. The derivative formula is undefined at \(x=0\). These are analytic toy values, not empirical model traces. MkDocs provides Play/Pause, keyboard activation and a reduced-motion still.
+At the synthetic input \(x=(3,4)\), define the orthogonal unit vectors
+
+$$
+\begin{aligned}
+u&=(3/5,4/5),\\
+q&=(-4/5,3/5).
+\end{aligned}
+$$
+
+Take \(v(\theta)=\cos\theta\,u+\sin\theta\,q\). The resulting directional derivative is exactly \(J_u(x)v(\theta)=(\sin\theta/5)q\). The teal radial component is **annihilated**, while the purple tangential component survives. The animation samples the rotation of \(v\) and linearly interpolates the arrow endpoints between radial (zero JVP) and tangential (JVP norm \(1/5\)); its right-hand tangent arrow is **magnified fivefold for visibility**, not a change in the derivative. Intermediate arrow geometry approximates the exact rotation; the formulas and sampled frames are exact. The derivative formula is undefined at \(x=0\). These are analytic toy values, not empirical model traces. MkDocs provides Play/Pause, keyboard activation and a reduced-motion still.
 
 ## Limitations
 
@@ -294,6 +374,8 @@ Forward mode is the efficient choice for sensitivity analysis and for Jacobian-v
 
 - Griewank and Walther, *Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation*, SIAM (2008). https://doi.org/10.1137/1.9780898717761 — Standard textbook covering tangent-linear models, the cost of each mode, and second derivatives.
 - Baydin, Pearlmutter, Radul and Siskind, *Automatic differentiation in machine learning: a survey*, arXiv (2015). https://arxiv.org/abs/1502.05767 — Survey of automatic differentiation for machine learning; Section 3.1 covers forward mode and Section 3.2 reverse mode.
+
+- Blondel et al., *Efficient and Modular Implicit Differentiation*, arXiv (2022 revision). https://arxiv.org/abs/2105.15183 — Derives implicit derivatives of roots and fixed points, matrix-free JVPs, and error bounds for approximate solutions.
 
 ### Articles and documentation
 
