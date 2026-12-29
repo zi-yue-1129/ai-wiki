@@ -44,6 +44,42 @@ v_i &\leftarrow \omega\,v_i + c_1r_1(p_i-x_i)
 
 where \(\omega\) is an inertia weight, and \(c_1\) and \(c_2\) weight the pull toward personal and neighbourhood bests. The inertia term was added later by Shi and Eberhart (1998); the original 1995 formulation has no such weight. After each move, \(p_i\) and \(g\) are updated if the new position is better. The method is not guaranteed to converge; in practice the swarm settles near the best region found.
 
+### Boundary handling: position and velocity are separate choices
+
+The update above can leave a bounded search space. Limiting the magnitude of the velocity does not by itself keep the position inside the box.[^bounds] For coordinate bounds $l_j\leq x_j\leq u_j$, first distinguish the proposed position $y$ from the position that will be evaluated. One possible position repair is coordinatewise clipping:
+
+$$
+\begin{aligned}
+y_j&=x_j+v_j^{\mathrm{new}},\\
+x_j^{\mathrm{new}}&=\min(u_j,\max(l_j,y_j)).
+\end{aligned}
+$$
+
+This formula says nothing about the velocity stored for the next iteration. Retaining it, setting the offending component to zero, or changing its sign gives different subsequent dynamics. Bound-handling choices can affect search bias and performance, so the rule belongs in the algorithm specification.[^bounds]
+
+For a **constructed one-dimensional example**, use the interval $[0,1]$, current position $x=0.9$ and proposed velocity $v^{\mathrm{new}}=0.4$. The uncorrected position is $y=1.3$. Three explicitly defined policies give:
+
+| Policy for this example | New position | Stored velocity |
+|---|---|---|
+| Clip position, retain velocity | 1 | 0.4 |
+| Clip position, zero velocity | 1 | 0 |
+| Reflect position and reverse velocity | 0.7 | −0.4 |
+
+The reflected row uses $x^{\mathrm{new}}=2u-y$ and reverses the velocity after a single upper-bound crossing. A large overshoot can cross several boundaries; one reflection is then insufficient and must be repeated, or replaced by an equivalent rule that handles all crossings. The table defines these illustrative policies, not a universal naming convention or a recommended default.
+
+For a box-constrained implementation that repairs every proposal, the evaluation order is:
+
+1. Compute the proposed velocity and position from the current swarm state.
+2. Apply the declared position repair and velocity rule.
+3. Evaluate the objective at the repaired, feasible position.
+4. Compare that evaluation with the personal and neighbourhood best records, storing each position together with its matching score.
+
+For example, minimising $f(x)=x^2$ with initial personal best $p=0.9$ gives score $0.81$. Clipping to 1 gives score 1 and retains the old personal best; reflecting to $0.7$ gives $0.49$ and updates it to $0.7$. Recording an unevaluated proposal or pairing a repaired position with the proposal's score corrupts this memory.
+
+All numbers here are exact toy calculations, not benchmark results. Box repair alone does not enforce additional constraints, such as a nonlinear inequality coupling several coordinates.
+
+[^bounds]: Bonyadi and Michalewicz (2017), Section 3.1.1, explains why limiting velocity alone does not bound position; see the [author-hosted full text](https://cs.adelaide.edu.au/~zbyszek/PapersRB/PSOreview.pdf). Helwig, Branke and Mostaghim (2013), in References, reports bound-handling effects on bias and performance; its university repository provides the abstract and bibliographic record.
+
 ## Animated walkthrough: personal and global bests
 
 <div style="max-width:100%;overflow-x:auto" role="group" aria-label="Particle swarm best-position memory animation" tabindex="0">
@@ -102,6 +138,8 @@ This page does not quote results from Kennedy and Eberhart (1995), since the pap
 - Clerc, M. & Kennedy, J. (2002). *The particle swarm: explosion, stability, and convergence in a multidimensional complex space*. IEEE Transactions on Evolutionary Computation, 6, 58–73. https://doi.org/10.1109/4235.985692 — Analyses the particle dynamics and introduces a constriction coefficient for the velocity update.
 - Poli, R. (2008). *Analysis of the publications on the applications of particle swarm optimisation*. Journal of Artificial Evolution and Applications. https://doi.org/10.1155/2008/685175 — Surveys the published applications of PSO.
 - Bonyadi, M. R. & Michalewicz, Z. (2017). *Particle swarm optimization for single objective continuous space problems: a review*. Evolutionary Computation, 25, 1–54. https://doi.org/10.1162/evco_r_00180 — Reviews PSO variants for single-objective continuous problems.
+
+- Helwig, S., Branke, J. & Mostaghim, S. (2013). *Experimental analysis of bound handling techniques in particle swarm optimization*. IEEE Transactions on Evolutionary Computation, 17(2), 259–271. https://wrap.warwick.ac.uk/id/eprint/49962/ — Compares boundary-handling techniques and their effects on search bias and performance; the university record provides the abstract and publication metadata.
 
 ## Further learning
 
