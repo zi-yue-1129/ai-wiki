@@ -61,6 +61,43 @@ so the rate rises and falls linearly, once per \(2s\) iterations. The *triangula
 
 **Step size.** The paper finds results "quite robust" to the cycle length, and suggests a step size of 2 to 10 times the number of iterations in an epoch. For CIFAR-10 with 500 iterations per epoch it uses a step size of 2,000 (a 4,000-iteration cycle). For AlexNet and GoogLeNet on ImageNet it uses 30,000 iterations.
 
+## PyTorch cycle lengths and momentum
+
+PyTorch 2.16's `CyclicLR` separately sets the rising length $u$ (`step_size_up`) and falling length $d$ (`step_size_down`). Omitting $d$ makes it equal to $u$; the full cycle has $u+d$ scheduler advances.[^runtime]
+
+For a triangular cycle with positive $u,d$, its normalised ramp is
+
+$$
+a=t\bmod(u+d),\qquad
+q(a)=
+\begin{cases}
+a/u,&0\le a\le u,\\
+(u+d-a)/d,&u<a<u+d,
+\end{cases}
+\qquad
+\eta_t=\eta_{\min}+(\eta_{\max}-\eta_{\min})q(a).
+$$
+
+Take **constructed values** $u=2$, $d=4$, $\eta_{\min}=0.1$ and $\eta_{\max}=1.0$. The momentum column uses SGD, triangular mode, `cycle_momentum=True`, `base_momentum=0.8` and `max_momentum=0.9`:[^runtime]
+
+| Scheduler advances $t$ | Ramp $q$ | Learning rate | SGD momentum coefficient |
+|---|---|---|---|
+| 0 | 0 | 0.100 | 0.900 |
+| 1 | 0.5 | 0.550 | 0.850 |
+| 2 | 1 | 1.000 | 0.800 |
+| 3 | 0.75 | 0.775 | 0.825 |
+| 4 | 0.5 | 0.550 | 0.850 |
+| 6 | 0 | 0.100 | 0.900 |
+| 8 | 1 | 1.000 | 0.800 |
+
+The ascent lasts two advances and the descent four. These are scheduler outputs, not parameter changes or training measurements.
+
+`cycle_momentum` defaults to True, so this configuration changes **both learning rate and momentum**. Set `cycle_momentum=False` for a learning-rate-only comparison.[^runtime]
+
+PyTorch calls for `scheduler.step()` after `optimizer.step()`, per training batch.[^runtime] Here $t=0$ denotes initialisation; later rows show the rate after $t$ scheduler advances. Keep that call count distinct from epochs when setting cycle lengths.
+
+[^runtime]: PyTorch 2.16, *`CyclicLR`*, parameter descriptions and step ordering, listed in References; checked 2026-12-30.
+
 ## Results
 
 - **CIFAR-10, Caffe.** With a fixed rate, accuracy reaches 81.4% at 70,000 iterations. The triangular2 policy reaches 81.4% at 25,000 iterations.
@@ -103,3 +140,7 @@ so the rate rises and falls linearly, once per \(2s\) iterations. The *triangula
 ### Surveys and textbooks
 
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). *Optimization Methods for Large-Scale Machine Learning*. SIAM Review, 60(2), 223–311. doi:[10.1137/16M1080173](https://doi.org/10.1137/16M1080173) — Survey of step-size choices for stochastic gradient methods, the background to a range test.
+
+### Official documentation
+
+- PyTorch. *CyclicLR*, version 2.16 documentation. https://docs.pytorch.org/docs/2.16/generated/torch.optim.lr_scheduler.CyclicLR.html — Documents separate rising and falling lengths, momentum cycling and scheduler call order.

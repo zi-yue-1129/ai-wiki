@@ -1,5 +1,5 @@
 ---
-translation_reviewed: 2026-10-31
+translation_reviewed: 2026-12-30
 ---
 
 # 循環學習率
@@ -50,6 +50,43 @@ MkDocs 提供**播放／暫停**（Tab、Enter 或 Space），減少動態效果
 
 **步長。** 論文發現結果對循環長度「相當穩健」，並建議步長為每個 epoch 迭代次數的 2 至 10 倍。對於每個 epoch 有 500 次迭代的 CIFAR-10，步長設為 2,000（即 4,000 次迭代的循環）。對於 ImageNet 上的 AlexNet 與 GoogLeNet，步長則為 30,000 次迭代。
 
+## PyTorch 的週期長度與動量
+
+PyTorch 2.16 的 `CyclicLR` 分別設定上升長度 $u$（`step_size_up`）與下降長度 $d$（`step_size_down`）。省略 $d$ 時，會令它等於 $u$；完整週期包含 $u+d$ 次排程推進。[^runtime]
+
+對正的 $u,d$，三角週期的正規化斜坡為
+
+$$
+a=t\bmod(u+d),\qquad
+q(a)=
+\begin{cases}
+a/u,&0\le a\le u,\\
+(u+d-a)/d,&u<a<u+d,
+\end{cases}
+\qquad
+\eta_t=\eta_{\min}+(\eta_{\max}-\eta_{\min})q(a).
+$$
+
+取**人工構造的數值** $u=2$、$d=4$、$\eta_{\min}=0.1$、$\eta_{\max}=1.0$。動量欄使用 SGD、triangular 模式、`cycle_momentum=True`、`base_momentum=0.8`、`max_momentum=0.9`：[^runtime]
+
+| 排程推進次數 $t$ | 斜坡 $q$ | 學習率 | SGD 動量係數 |
+|---|---|---|---|
+| 0 | 0 | 0.100 | 0.900 |
+| 1 | 0.5 | 0.550 | 0.850 |
+| 2 | 1 | 1.000 | 0.800 |
+| 3 | 0.75 | 0.775 | 0.825 |
+| 4 | 0.5 | 0.550 | 0.850 |
+| 6 | 0 | 0.100 | 0.900 |
+| 8 | 1 | 1.000 | 0.800 |
+
+上升持續兩次推進，下降則持續四次。這些是排程輸出，不是參數變化或訓練量測。
+
+`cycle_momentum` 預設為 True，因此這個設定會**同時改變學習率與動量**。若只想比較學習率的影響，應設定 `cycle_momentum=False`。[^runtime]
+
+PyTorch 要求每個訓練批次在 `optimizer.step()` 之後呼叫 `scheduler.step()`。[^runtime] 此處 $t=0$ 表示初始化；後續各列顯示排程推進 $t$ 次後的學習率。設定週期長度時，應把呼叫次數與 epoch 數區分。
+
+[^runtime]: 參考文獻中的 PyTorch 2.16《`CyclicLR`》參數說明與 step 呼叫順序；核對日期為 2026-12-30。
+
 ## 結果
 
 - **CIFAR-10，Caffe。** 固定學習率在 70,000 次迭代時達到 81.4% 準確率。三角2策略在 25,000 次迭代時即達到 81.4%。
@@ -92,3 +129,7 @@ MkDocs 提供**播放／暫停**（Tab、Enter 或 Space），減少動態效果
 ### 綜述與教科書
 
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). *Optimization Methods for Large-Scale Machine Learning*. SIAM Review, 60(2), 223–311. doi:[10.1137/16M1080173](https://doi.org/10.1137/16M1080173) — 隨機梯度方法的步長選擇綜述，是範圍測試的理論背景。
+
+### 官方文件
+
+- PyTorch。《CyclicLR》，2.16 版文件。https://docs.pytorch.org/docs/2.16/generated/torch.optim.lr_scheduler.CyclicLR.html — 說明獨立的上升與下降長度、動量循環，以及排程呼叫順序。
