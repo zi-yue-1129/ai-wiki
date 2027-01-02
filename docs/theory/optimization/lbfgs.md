@@ -133,6 +133,10 @@ Liu and Nocedal report numerical experiments on large-scale test problems. The a
 - How should the curvature pairs be built when the gradients are noisy, so that L-BFGS can be used in stochastic training?
 - What is the best choice of $m$ for a given problem class?
 
+[^limited]: Nocedal (1980), Sections 2 and 4, [*Updating Quasi-Newton Matrices with Limited Storage*](https://courses.grainger.illinois.edu/ece544na/fa2014/nocedal80.pdf).
+[^liu]: Liu & Nocedal (1989), Algorithm 2.1 and Section 4, [author-hosted paper](https://users.iems.northwestern.edu/~nocedal/PDFfiles/limited-memory.pdf). The Wolfe inequalities and inverse-Hessian scaling are used here; the numerical example is original arithmetic.
+[^stochastic]: Bottou, Curtis & Nocedal (2018), Section 6.2, [*Optimization Methods for Large-Scale Machine Learning*](https://arxiv.org/abs/1606.04838), especially curvature construction and positive-definiteness safeguards.
+
 ## References
 
 ### Seminal papers
@@ -147,7 +151,3 @@ Liu and Nocedal report numerical experiments on large-scale test problems. The a
 - Nocedal, J. & Wright, S. J. (2006). *Numerical Optimization*. 2nd ed. Springer. https://doi.org/10.1007/978-0-387-40065-5 — Textbook treatment of quasi-Newton methods, including limited-memory updates and the Wolfe line search.
 - Nocedal, J. & Wright, S. J. (2006). *Numerical Optimization*, Chapter 7: Large-Scale Unconstrained Optimization. Springer. https://doi.org/10.1007/978-0-387-40065-5_7 — The textbook chapter on large-scale unconstrained optimisation, the setting in which limited-memory methods are usually presented.
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). *Optimization Methods for Large-Scale Machine Learning*. arXiv:1606.04838. https://arxiv.org/abs/1606.04838 — Survey that discusses quasi-Newton methods and their use with stochastic gradients.
-
-[^limited]: Nocedal (1980), Sections 2 and 4, [*Updating Quasi-Newton Matrices with Limited Storage*](https://courses.grainger.illinois.edu/ece544na/fa2014/nocedal80.pdf).
-[^liu]: Liu & Nocedal (1989), Algorithm 2.1 and Section 4, [author-hosted paper](https://users.iems.northwestern.edu/~nocedal/PDFfiles/limited-memory.pdf). The Wolfe inequalities and inverse-Hessian scaling are used here; the numerical example is original arithmetic.
-[^stochastic]: Bottou, Curtis & Nocedal (2018), Section 6.2, [*Optimization Methods for Large-Scale Machine Learning*](https://arxiv.org/abs/1606.04838), especially curvature construction and positive-definiteness safeguards.

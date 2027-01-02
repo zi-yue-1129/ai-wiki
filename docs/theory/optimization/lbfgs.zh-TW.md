@@ -123,6 +123,10 @@ Liu 與 Nocedal 報告了大型測試問題上的數值實驗。其演算法與�
 - 在梯度有雜訊時，應如何建構曲率對，才能讓 L-BFGS 用於隨機訓練？
 - 對某一類問題，$m$ 的最佳選擇是什麼？
 
+[^limited]: Nocedal（1980），第 2、4 節，[*Updating Quasi-Newton Matrices with Limited Storage*](https://courses.grainger.illinois.edu/ece544na/fa2014/nocedal80.pdf)。
+[^liu]: Liu 與 Nocedal（1989），演算法 2.1 與第 4 節，[作者提供的論文](https://users.iems.northwestern.edu/~nocedal/PDFfiles/limited-memory.pdf)。本頁使用其 Wolfe 不等式與逆 Hessian 縮放；數值範例為原創算術示例。
+[^stochastic]: Bottou、Curtis 與 Nocedal（2018），第 6.2 節，[*Optimization Methods for Large-Scale Machine Learning*](https://arxiv.org/abs/1606.04838)，特別是曲率建構與正定性保護機制。
+
 ## 參考文獻
 
 ### 開創性論文
@@ -137,7 +141,3 @@ Liu 與 Nocedal 報告了大型測試問題上的數值實驗。其演算法與�
 - Nocedal, J. & Wright, S. J. (2006). *Numerical Optimization*. 第 2 版. Springer. https://doi.org/10.1007/978-0-387-40065-5 — 擬牛頓法的教科書式介紹，包括有限記憶更新與 Wolfe 線搜尋。
 - Nocedal, J. & Wright, S. J. (2006). *Numerical Optimization*，第 7 章：Large-Scale Unconstrained Optimization。Springer. https://doi.org/10.1007/978-0-387-40065-5_7 — 教科書中關於大型無約束最佳化的章節，有限記憶方法通常是在此情境下介紹的。
 - Bottou, L., Curtis, F. E. & Nocedal, J. (2018). *Optimization Methods for Large-Scale Machine Learning*. arXiv:1606.04838. https://arxiv.org/abs/1606.04838 — 綜述擬牛頓法及其在隨機梯度下的使用。
-
-[^limited]: Nocedal（1980），第 2、4 節，[*Updating Quasi-Newton Matrices with Limited Storage*](https://courses.grainger.illinois.edu/ece544na/fa2014/nocedal80.pdf)。
-[^liu]: Liu 與 Nocedal（1989），演算法 2.1 與第 4 節，[作者提供的論文](https://users.iems.northwestern.edu/~nocedal/PDFfiles/limited-memory.pdf)。本頁使用其 Wolfe 不等式與逆 Hessian 縮放；數值範例為原創算術示例。
-[^stochastic]: Bottou、Curtis 與 Nocedal（2018），第 6.2 節，[*Optimization Methods for Large-Scale Machine Learning*](https://arxiv.org/abs/1606.04838)，特別是曲率建構與正定性保護機制。
